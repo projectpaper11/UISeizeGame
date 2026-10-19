@@ -19,12 +19,12 @@ MonoBehaviour:
   Trigger: 2
   Target: 1
   Effects:
-  - rid: 4099939550574411883
+  - rid: 4099939655845150728
   references:
     version: 2
     RefIds:
-    - rid: 4099939550574411883
-      type: {class: StatusEffect, ns: _00_Work._02_Scripts.Skill.SkillEffects, asm: Assembly-CSharp}
+    - rid: 4099939655845150728
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: 181404068e3c4c743a51aef693d2980d, type: 2}
-        addCount: 1
+        addCount: 0

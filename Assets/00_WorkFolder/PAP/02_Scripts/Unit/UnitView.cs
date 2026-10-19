@@ -66,6 +66,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             StatusFrameView.transform.position = transform.position;
         }
 
+        public void DrawHealth(int health)
+        {
+            
+        }
+        
+        #region FeedbackMoveset
+
         public async UniTask Lunge(Vector3 pos)
         {
             group.sortingOrder = 1;
@@ -87,6 +94,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             await transform.DOMove(pos, 0.3f).SetEase(Ease.InQuart).AsyncWaitForCompletion();
         }
+        #endregion
+        
+        #region UIFeedbacks
 
         public void CharacterScaleClose()
         {
@@ -107,12 +117,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             UnitUI.Close();
         }
+        #endregion
 
         public void ChangeCharacter(int index)
         {
             profile.ChangeSprite(index);
         }
         
+        #region PointerEvents
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
@@ -141,5 +153,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             
             CursorManager.Instance.AnchorTarget(null);
         }
+        #endregion
     }
 }
