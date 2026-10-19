@@ -45,6 +45,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == team).ToList())
                 unit.Cost = unit.MaxCost;
             IsBusy = false;
+            
+            
+            if (CurrentTeam == Team.Enemy)
+            {
+                EnemyAILogic();
+            }
+        }
+
+        private void EnemyAILogic()
+        {
         }
 
         public void EndTurn()

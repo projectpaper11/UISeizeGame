@@ -5520,7 +5520,7 @@ MonoBehaviour:
     prefab: {fileID: 4073239802680097909, guid: c13c6d11fa9b4a24e8ab46600f116c18, type: 3}
     team: 0
   - data: {fileID: 11400000, guid: 43ef9f04a14318c44b0ee9b7ff1731e7, type: 2}
-    prefab: {fileID: 4073239802680097909, guid: fec712b1c82356649a8e26862658f3ea, type: 3}
+    prefab: {fileID: 7299291582572453942, guid: 5b3e5020591d96f45a140e45b20c4b62, type: 3}
     team: 1
   playerSpawnpoint: {fileID: 484344178}
   enemySpawnpoint: {fileID: 1783119008}

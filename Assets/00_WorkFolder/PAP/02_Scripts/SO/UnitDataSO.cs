@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using _00_WorkFolder.PAP._02_Scripts.Effect;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SO
@@ -10,6 +11,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
         public int damage;
         public int cost;
         public string unitName;
+        public UnitProfile profile;
         public List<SkillDataSO> skillDatas = new();
         public List<PassiveDataSO> passiveDatas = new();
         public bool isMain = false;

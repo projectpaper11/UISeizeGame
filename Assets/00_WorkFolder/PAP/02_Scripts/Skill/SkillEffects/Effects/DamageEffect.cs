@@ -33,12 +33,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     instance.Data.ModifierDamage(statusCtx, out damage);
                 }
                 
+                foreach (StatusInstance instance in effectContext.target.StatusInstances)
+                {
+                    StatusContext statusCtx = new();
+                    statusCtx.Owner = effectContext.target;
+                    statusCtx.Damage = damage;
+                    statusCtx.Instance = instance;
+                    instance.Data.ModifierTakeDamage(statusCtx, out damage);
+                }
+
+                
                 foreach (AbstractDamageModifier modifier in hit.modifiers.ToList())
                 {
                     modifier.Apply(damage, out damage);
                 }
                 
-                effectContext.target.TakeDamage(damage, effectContext);
+                int currentHealth = effectContext.target.TakeDamage(damage, effectContext);
 
                 //피드백 처리
                 
@@ -48,6 +58,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 
                 DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, damage, view.transform);
                 SequenceManager.Instance.Append(damageAction);
+
+                DrawHealthAction drawHealthAction = new DrawHealthAction(view, currentHealth);
+                SequenceManager.Instance.Append(drawHealthAction);
                 
                 if (hit.delay > 0)
                     SequenceManager.Instance.AppendInterval(hit.delay);

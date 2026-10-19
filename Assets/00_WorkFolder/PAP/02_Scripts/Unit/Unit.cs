@@ -16,6 +16,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public UnitDataSO Data { get; private set; }
         
         private int _health;
+        public int MaxHealth;
         public int Damage;
         public int MaxCost;
         public int Cost;
@@ -30,6 +31,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             Data = data;
             CurrentTeam = team;
             _health = data.health;
+            MaxHealth = _health;
             Damage = data.damage;
             Cost = data.cost;
             MaxCost = data.cost;
@@ -110,9 +112,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         }
 
 
-        public void TakeDamage(int damage, EffectContext context)
+        public int TakeDamage(int damage, EffectContext context)
         {
             _health = Mathf.Max(0, _health - damage);
+            return _health;
         }
     }
 }

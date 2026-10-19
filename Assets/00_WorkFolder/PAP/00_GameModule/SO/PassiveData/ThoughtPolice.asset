@@ -27,4 +27,4 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: 181404068e3c4c743a51aef693d2980d, type: 2}
-        addCount: 0
+        addCount: 1

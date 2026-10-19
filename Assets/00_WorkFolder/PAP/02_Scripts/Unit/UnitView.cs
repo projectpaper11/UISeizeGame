@@ -1,9 +1,12 @@
 ﻿using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
+using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Febucci.UI;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -15,19 +18,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
     {
         [field: SerializeField] public Transform EffectTrm { get; private set; }
         [SerializeField] private SortingGroup group;
-        [SerializeField] private UnitProfile profile;
-        [SerializeField] private SpriteRenderer healthFillRenderer;
+        [SerializeField] private Transform profileTrm;
+        [SerializeField] private TextMeshPro nameText;
+        [SerializeField] private TypewriterByCharacter attackWriter;
+        [SerializeField] private HealthBarUI healthBar;
         public AbstractUnitUI UnitUI { get; private set; }
         public StatusFrameView StatusFrameView { get; private set; }
 
+        private UnitProfile _profile;
         private Unit _unit;
         private bool _hovered;
-        private MaterialPropertyBlock _mpb;
-
-        private void Start()
-        {
-            _mpb = new MaterialPropertyBlock();
-        }
+        private static readonly int _fillAmountHash = Shader.PropertyToID("_FillAmount");
 
         private void Update()
         {
@@ -64,11 +65,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             StatusFrameView.Initialize(_unit);
             
             StatusFrameView.transform.position = transform.position;
+            
+            nameText.SetText(_unit.Data.unitName);
+            attackWriter.ShowText(_unit.Data.damage.ToString());
+            DrawHealth(_unit.MaxHealth);
+            _profile = Instantiate(_unit.Data.profile, profileTrm);
         }
 
         public void DrawHealth(int health)
         {
-            
+            healthBar.ChangeFillBar((float)health/_unit.MaxHealth, health);
         }
         
         #region FeedbackMoveset
@@ -121,13 +127,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void ChangeCharacter(int index)
         {
-            profile.ChangeSprite(index);
+            _profile.ChangeSprite(index);
         }
         
         #region PointerEvents
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
+            if (TurnManager.Instance.CurrentTeam != Team.Player) return;
             if (TurnManager.Instance.IsBusy) return;
             if (_unit.CurrentTeam == Team.Player || SelectController.Instance.IsEquipSkill())
             {

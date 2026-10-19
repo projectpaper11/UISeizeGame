@@ -38,7 +38,7 @@ MonoBehaviour:
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         hits:
-        - percent: 0
+        - percent: 100
           delay: 0
           vfx: {fileID: 4687373904486308234, guid: c51b51faaf61e634dbc5bf6643eadd26, type: 3}
           modifiers: []
