@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 103e863f5c0347be8a512f431aaf5ec1, type: 3}
+  m_Name: Behaviors Database
+  m_EditorClassIdentifier: Febucci.TextAnimator.Runtime::Febucci.UI.Effects.AnimationsDatabase
+  data:
+  - {fileID: 11400000, guid: bb22c95f7fce7be4087f83dfb8f5e1f4, type: 2}
+  - {fileID: 11400000, guid: e48a1ba4199e122499c17d8e72d1eeff, type: 2}
+  - {fileID: 11400000, guid: 32da01b313d89d1429e5922f02968322, type: 2}
+  - {fileID: 11400000, guid: a47103e226c4cba46a4de5232600b7c9, type: 2}
+  - {fileID: 11400000, guid: 8b0786606f9973247a205df0549e0ce5, type: 2}
+  - {fileID: 11400000, guid: ead6dd23e3b8dd442b603c3cbe2c004c, type: 2}
+  - {fileID: 11400000, guid: ea921a558ef55af4db6b0f24dc2611a8, type: 2}
+  - {fileID: 11400000, guid: 594f142e6a15102488d70ae9ae616f05, type: 2}
+  - {fileID: 11400000, guid: 425140071fc4f2a459ef9fff036cba27, type: 2}
+  - {fileID: 11400000, guid: 6eb357275a7edd946bd077bb6295f52b, type: 2}
+  - {fileID: 11400000, guid: b1e071d0f535f484cb9b8a4dc1630dc1, type: 2}
+  - {fileID: 11400000, guid: 64c5dffd7b5879141a498e11cd2e06d6, type: 2}

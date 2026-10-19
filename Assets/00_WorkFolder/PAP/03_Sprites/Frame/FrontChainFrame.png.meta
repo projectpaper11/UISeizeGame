@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: fd4b9d5c0190a0843a44c3fc467a0adb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5577549063234381846
+    second: FrontChainFrame_0
+  - first:
+      213: -3839579232431371058
+    second: FrontChainFrame_1
+  - first:
+      213: 6744358463764142237
+    second: FrontChainFrame_2
+  - first:
+      213: -2203263772049908892
+    second: FrontChainFrame_3
+  - first:
+      213: 2196105847654863900
+    second: FrontChainFrame_4
+  - first:
+      213: -7394506461276894840
+    second: FrontChainFrame_5
+  - first:
+      213: -5094091829557873558
+    second: FrontChainFrame_6
+  - first:
+      213: 824278064949677844
+    second: FrontChainFrame_7
+  - first:
+      213: 2053523544218592827
+    second: FrontChainFrame_8
+  - first:
+      213: -1952405521110658909
+    second: FrontChainFrame_9
+  - first:
+      213: 407455299793357915
+    second: FrontChainFrame_10
+  - first:
+      213: -1058923410330067514
+    second: FrontChainFrame_11
+  - first:
+      213: -8172370420013597354
+    second: FrontChainFrame_12
+  - first:
+      213: 8812575869725562364
+    second: FrontChainFrame_13
+  - first:
+      213: 2046756535054813644
+    second: FrontChainFrame_14
+  - first:
+      213: -8065313192405774557
+    second: FrontChainFrame_15
+  - first:
+      213: -3476894709431222670
+    second: FrontChainFrame_16
+  - first:
+      213: -1292851685010839330
+    second: FrontChainFrame_17
+  - first:
+      213: 745063342190488471
+    second: FrontChainFrame_18
+  - first:
+      213: -6778095279677442482
+    second: FrontChainFrame_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FrontChainFrame_0
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 932
+        width: 440
+        height: 343
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae71a989da09892b0800000000000000
+      internalID: -5577549063234381846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_1
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 928
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc06f3f70317bac0800000000000000
+      internalID: -3839579232431371058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_2
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 843
+        width: 29
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d989f862a46c89d50800000000000000
+      internalID: 6744358463764142237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_3
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 920
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b5a70d54f6c61e0800000000000000
+      internalID: -2203263772049908892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_4
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 853
+        width: 10
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1450aa02a22a7e10800000000000000
+      internalID: 2196105847654863900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_5
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 886
+        width: 12
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889824e1d8f616990800000000000000
+      internalID: -7394506461276894840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_6
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 876
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a64bbfd78762e49b0800000000000000
+      internalID: -5094091829557873558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_7
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 853
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41fc879688c607b00800000000000000
+      internalID: 824278064949677844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_8
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 861
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36ec0f88c49f7c10800000000000000
+      internalID: 2053523544218592827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_9
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 757
+        width: 19
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a010b8d589a7e4e0800000000000000
+      internalID: -1952405521110658909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_10
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 763
+        width: 18
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c8806bf6297a500800000000000000
+      internalID: 407455299793357915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_11
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 746
+        width: 23
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd5eeac4c2fd41f0800000000000000
+      internalID: -1058923410330067514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_12
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 672
+        width: 19
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65dfd2ee668e59e80800000000000000
+      internalID: -8172370420013597354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_13
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 676
+        width: 54
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf5db2fff0f8c4a70800000000000000
+      internalID: 8812575869725562364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_14
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 227
+        width: 890
+        height: 427
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc9c6a5793a876c10800000000000000
+      internalID: 2046756535054813644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_15
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 479
+        width: 33
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32fc1642260421090800000000000000
+      internalID: -8065313192405774557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_16
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 314
+        width: 34
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ebae2eea69fbfc0800000000000000
+      internalID: -3476894709431222670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_17
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 298
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed8e9a70e3ede0ee0800000000000000
+      internalID: -1292851685010839330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_18
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 26
+        width: 224
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79bed66892ff65a00800000000000000
+      internalID: 745063342190488471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontChainFrame_19
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 28
+        width: 199
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46f219414e5fe1a0800000000000000
+      internalID: -6778095279677442482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FrontChainFrame_0: -5577549063234381846
+      FrontChainFrame_1: -3839579232431371058
+      FrontChainFrame_10: 407455299793357915
+      FrontChainFrame_11: -1058923410330067514
+      FrontChainFrame_12: -8172370420013597354
+      FrontChainFrame_13: 8812575869725562364
+      FrontChainFrame_14: 2046756535054813644
+      FrontChainFrame_15: -8065313192405774557
+      FrontChainFrame_16: -3476894709431222670
+      FrontChainFrame_17: -1292851685010839330
+      FrontChainFrame_18: 745063342190488471
+      FrontChainFrame_19: -6778095279677442482
+      FrontChainFrame_2: 6744358463764142237
+      FrontChainFrame_3: -2203263772049908892
+      FrontChainFrame_4: 2196105847654863900
+      FrontChainFrame_5: -7394506461276894840
+      FrontChainFrame_6: -5094091829557873558
+      FrontChainFrame_7: 824278064949677844
+      FrontChainFrame_8: 2053523544218592827
+      FrontChainFrame_9: -1952405521110658909
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

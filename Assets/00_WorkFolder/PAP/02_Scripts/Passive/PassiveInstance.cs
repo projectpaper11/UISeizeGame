@@ -1,0 +1,29 @@
+﻿using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
+using _00_WorkFolder.PAP._02_Scripts.SO;
+
+namespace _00_WorkFolder.PAP._02_Scripts.Passive
+{
+    public class PassiveInstance : ISeizable
+    {
+        public PassiveDataSO data;
+        public int leftCount;
+        public Unit.Unit _unit;
+        
+        public PassiveInstance(Unit.Unit unit,PassiveDataSO data)
+        {
+            this.data = data;
+            _unit = unit;
+        }
+
+        public void Attach(Unit.Unit unit)
+        {
+            unit.PassiveInstances.Add(this);
+            _unit = unit;
+        }
+
+        public void Detach(Unit.Unit unit)
+        {
+            unit.PassiveInstances.Remove(this);
+        }
+    }
+}

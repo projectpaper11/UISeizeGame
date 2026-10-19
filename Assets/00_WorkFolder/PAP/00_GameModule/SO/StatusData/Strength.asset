@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b70e914790114d079a2e5a6f96b87c1a, type: 3}
+  m_Name: Strength
+  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.StatusEffects.EffectData.Strength
+  EffectName: "\uD798"
+  EffectIcon: {fileID: 21300000, guid: 0928a9831a4a6b8408d2e8856e817ffe, type: 3}
+  MaxStack: 99

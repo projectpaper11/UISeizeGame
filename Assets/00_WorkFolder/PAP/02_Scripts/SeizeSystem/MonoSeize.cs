@@ -1,0 +1,60 @@
+﻿using Cysharp.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
+{
+    public interface IMonoSeize
+    {
+        void SelectSeize();
+        void HoverEffect();
+        void UnHoverEffect();
+        void Pull(Unit.Unit target, Unit.Unit sender);
+    }
+
+    public class MonoSeize : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IMonoSeize
+    {
+        protected ISeizable _seizable;
+        protected Unit.Unit _targetUnit;
+        protected RectTransform _rectTrm;
+        protected int chainCount = 5;
+
+        protected virtual void Awake()
+        {
+            _rectTrm = GetComponent<RectTransform>();
+        }
+        
+        public virtual void OnPointerEnter(PointerEventData eventData)
+        {
+            if (SeizeMainManager.Instance.CurrentEnable)
+                HoverEffect();
+        }
+
+        public virtual void OnPointerExit(PointerEventData eventData)
+        {
+            if (SeizeMainManager.Instance.CurrentEnable)
+                UnHoverEffect();
+        }
+
+        public virtual void SelectSeize()
+        {
+            if (SeizeMainManager.Instance.CurrentEnable)
+                SeizeMainManager.Instance.FireChainEffect(_rectTrm, chainCount, _seizable,_targetUnit, this).Forget();
+        }
+
+        public virtual void HoverEffect()
+        {
+            SeizeMainManager.Instance.SetLastSeize(this);
+        }
+
+        public virtual void UnHoverEffect()
+        {
+            SeizeMainManager.Instance.SetLastSeize(this);
+        }
+
+        public void Pull(Unit.Unit target, Unit.Unit sender)
+        {
+        }
+
+    }
+}

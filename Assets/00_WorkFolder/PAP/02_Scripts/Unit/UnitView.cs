@@ -1,0 +1,145 @@
+﻿using _00_WorkFolder.PAP._02_Scripts.Effect;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
+using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+
+namespace _00_WorkFolder.PAP._02_Scripts.Unit
+{
+    public class UnitView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
+    {
+        [field: SerializeField] public Transform EffectTrm { get; private set; }
+        [SerializeField] private SortingGroup group;
+        [SerializeField] private UnitProfile profile;
+        [SerializeField] private SpriteRenderer healthFillRenderer;
+        public AbstractUnitUI UnitUI { get; private set; }
+        public StatusFrameView StatusFrameView { get; private set; }
+
+        private Unit _unit;
+        private bool _hovered;
+        private MaterialPropertyBlock _mpb;
+
+        private void Start()
+        {
+            _mpb = new MaterialPropertyBlock();
+        }
+
+        private void Update()
+        {
+            if (!TurnManager.Instance.IsBusy && TurnManager.Instance.CurrentTeam == Team.Player)
+            {
+                if (_hovered)
+                    CharacterScaleOpen();
+                else
+                {
+                    if (SelectController.Instance.CurrentIsTarget(this)) return; 
+                    CharacterScaleClose();
+                }
+            }
+        }
+
+        public void Initialize(Unit unit, StatusFrameView view)
+        {
+            _unit = unit;
+            SequenceManager.Instance.RegisterUnit(_unit, this);
+
+            if (unit.CurrentTeam == Team.Player)
+            {
+                UnitUI = transform.AddComponent<PlayerUnitUI>();
+            }
+            else if (unit.CurrentTeam == Team.Enemy)
+            {
+                UnitUI = transform.AddComponent<EnemyUnitUI>();
+            }
+            
+            UnitUI?.Initialize(_unit, this);
+
+            StatusFrameView = view;
+            
+            StatusFrameView.Initialize(_unit);
+            
+            StatusFrameView.transform.position = transform.position;
+        }
+
+        public async UniTask Lunge(Vector3 pos)
+        {
+            group.sortingOrder = 1;
+            await transform.DOMove(pos, 0.35f).SetEase(Ease.InQuart).AsyncWaitForCompletion();
+        }
+
+        public async UniTask Return(Vector3 pos)
+        {
+            await transform.DOMove(pos, 0.8f).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
+            group.sortingOrder = 0;
+        }
+
+        public async UniTask Knockback(Vector3 pos)
+        {
+            await transform.DOMove(pos, 0.3f).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
+        }
+
+        public async UniTask KnockbackReturn(Vector3 pos)
+        {
+            await transform.DOMove(pos, 0.3f).SetEase(Ease.InQuart).AsyncWaitForCompletion();
+        }
+
+        public void CharacterScaleClose()
+        {
+            transform.DOScale(1f,0.2f).SetEase(Ease.OutExpo);
+        }
+
+        public void CharacterScaleOpen()
+        {
+            transform.DOScale(1.1f,0.2f).SetEase(Ease.OutExpo);
+        }
+
+        public void CharacterUIOpen()
+        {
+            UnitUI.Open();
+        }
+
+        public void CharacterUIClose()
+        {
+            UnitUI.Close();
+        }
+
+        public void ChangeCharacter(int index)
+        {
+            profile.ChangeSprite(index);
+        }
+        
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.button != PointerEventData.InputButton.Left) return;
+            if (TurnManager.Instance.IsBusy) return;
+            if (_unit.CurrentTeam == Team.Player || SelectController.Instance.IsEquipSkill())
+            {
+                SelectController.Instance.UnitSelect(_unit, this);
+            }
+            else if (_unit.CurrentTeam == Team.Enemy)
+            {
+                SelectController.Instance.SelectEnemyInfo(this);
+            }
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            _hovered = true;
+            
+            if (SelectController.Instance.CheckIsTarget(_unit))
+                CursorManager.Instance.AnchorTarget(transform);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            _hovered = false;
+            
+            CursorManager.Instance.AnchorTarget(null);
+        }
+    }
+}

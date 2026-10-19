@@ -1,0 +1,246 @@
+﻿using System;
+using System.Collections.Generic;
+using _00_WorkFolder.PAP._02_Scripts.Commands;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.SO;
+using _00_WorkFolder.PAP._02_Scripts.Unit;
+using DG.Tweening;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
+{
+    public enum CancelLayer
+    {
+        Caster,
+        Skill,
+        Info
+    }
+    public class SelectController : MonoBehaviour
+    {
+        
+        public static SelectController Instance { get; private set; }
+
+        [Header("References")] 
+        [field:SerializeField] public Transform SkillSelectTrm { get; private set; }
+
+        [SerializeField] private CanvasGroup selectGroup;
+        [SerializeField] private SkillDescriptionView descriptionView;
+        [SerializeField] private SkillDescriptionView enemyDescriptionView;
+        
+        private Unit.Unit _currentUnit;
+        private UnitView _currentView;
+        private SkillInstance _currentSkill;
+
+        private UnitView _currentEnemyView;
+        
+        private List<(CancelLayer layer,Action action)> _cancelStack = new();
+        
+        private bool _isEnable = true;
+
+        private void Awake() => Instance = this;
+
+        private void Update()
+        {
+            if (!_isEnable) return;
+            if (Mouse.current.rightButton.wasPressedThisFrame || Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                OnCancel();
+            }
+        }
+
+        public void HoverSkillView(SkillDataSO data, CurrentViewType viewType)
+        {
+            SkillDescriptionView view = viewType == CurrentViewType.Use ? descriptionView : enemyDescriptionView;
+            view.ShowSkill(data);
+        }
+
+        public void UnHoverSkillView(CurrentViewType viewType)
+        {
+            SkillDescriptionView view = viewType == CurrentViewType.Use ? descriptionView : enemyDescriptionView;
+            view.HideSkill();
+        }
+
+        public void CloseAll()
+        {
+            selectGroup.blocksRaycasts = false;
+            CancelAll();
+            selectGroup.DOFade(0f, 0.2f);
+        }
+
+        public void ReturnAll()
+        {
+            selectGroup.blocksRaycasts = true;
+            selectGroup.DOFade(1f, 0.2f);
+        }
+
+        public void DisableAll()
+        {
+            selectGroup.blocksRaycasts = false;
+            _isEnable = false;
+        }
+
+        public void EnableAll()
+        {
+            selectGroup.blocksRaycasts = true;
+            _isEnable = true;
+        }
+        
+        #region Cancel Logic
+        private void PushCancel(CancelLayer cancelLayer, Action action)
+        {
+            RemoveCancel(cancelLayer);
+            _cancelStack.Add((cancelLayer, action));
+        }
+        
+        private void RemoveCancel(CancelLayer layer) => _cancelStack.RemoveAll(x => x.layer == layer);
+
+        private void OnCancel()
+        {
+            if (_cancelStack.Count == 0) return;
+            _cancelStack[^1].action.Invoke();
+        }
+
+        private void CancelSkill()
+        {
+            RemoveCancel(CancelLayer.Skill);
+            _currentSkill = null;
+            
+            _currentView.CharacterUIOpen();
+            
+            CursorManager.Instance.DeactiveTarget();
+        }
+
+        private void CancelUnit()
+        {
+            if (_currentUnit == null) return;
+            RemoveCancel(CancelLayer.Caster);
+            _currentView.CharacterScaleClose();
+            
+            _currentView.CharacterUIClose();
+            
+            _currentUnit = null;
+            _currentView = null;
+        }
+
+        private void CancelInfo()
+        {
+            if (_currentEnemyView == null) return;
+            RemoveCancel(CancelLayer.Info);
+            
+            _currentEnemyView.CharacterScaleClose();
+            _currentEnemyView.CharacterUIClose();
+
+            _currentEnemyView = null;
+        }
+
+        private void CancelAll()
+        {
+            _cancelStack.Clear();
+            _currentSkill = null;
+            
+            CursorManager.Instance.DeactiveTarget();
+            if (_currentView != null)
+            {
+                _currentView.CharacterScaleClose();
+            
+                _currentView.CharacterUIClose();
+            }
+            
+            _currentUnit = null;
+            _currentView = null;
+            
+            if (_currentEnemyView == null) return;
+            
+            _currentEnemyView.CharacterScaleClose();
+            _currentEnemyView.CharacterUIClose();
+
+            _currentEnemyView = null;
+        }
+        #endregion
+
+        #region Select Logic
+        public void UnitSelect(Unit.Unit unit, UnitView view)
+        {
+            if (_currentSkill == null)
+            {
+                SelectCaster(unit, view);
+            }
+            else if (_currentSkill != null)
+            {
+                List<Unit.Unit> targets = new List<Unit.Unit>();
+                if (!CheckIsTarget(unit)) return;
+                
+                targets.Add(unit);
+
+                SkillCommand command = new SkillCommand(_currentUnit, targets, _currentSkill);
+                TurnManager.Instance.Submit(command);
+                view.CharacterScaleClose();
+                CancelAll();
+            } 
+        }
+        
+        public void SelectEnemyInfo(UnitView view)
+        {
+            if (_currentEnemyView == view) return;
+            
+            PushCancel(CancelLayer.Info, CancelInfo);
+            
+            if (_currentEnemyView != null)
+                CancelInfo();
+            
+            _currentEnemyView = view;
+            _currentEnemyView.CharacterUIOpen();
+        }
+        
+        private void SelectCaster(Unit.Unit unit, UnitView view)
+        {
+            if (unit.CurrentTeam != Team.Player) return;
+            if (TurnManager.Instance.CurrentTeam != unit.CurrentTeam) return;
+            if (unit == _currentUnit) return;
+            
+            CancelUnit();
+            
+            _currentUnit = unit;
+            _currentView = view;
+            
+            _currentView.CharacterUIOpen();
+            _currentView.CharacterScaleOpen();
+            PushCancel(CancelLayer.Caster, CancelUnit);
+        }
+
+        public bool SkillSelect(SkillInstance instance)
+        {
+            if (_currentUnit.Cost < instance.CurrentCost) return false;
+            _currentSkill = instance;
+            _currentView.CharacterUIClose();
+            CursorManager.Instance.ActiveTarget();
+            
+            PushCancel(CancelLayer.Skill, CancelSkill);
+            return true;
+        }
+        #endregion
+
+        #region  CheckRegion
+        public bool CheckIsTarget(Unit.Unit unit)
+        {
+            if (_currentSkill == null) return false;
+            if (_currentSkill.data.TargetType == TargetType.Ally && 
+                _currentUnit.CurrentTeam != unit.CurrentTeam) return false;
+            if (_currentSkill.data.TargetType == TargetType.Enemy &&
+                _currentUnit.CurrentTeam == unit.CurrentTeam) return false;        
+            return true;
+        }
+
+        public bool CurrentIsTarget(UnitView view)
+        {
+            return _currentView == view || _currentEnemyView == view;
+        }
+
+        public bool IsEquipSkill()
+        {
+            return _currentSkill != null;
+        }
+        #endregion
+    }
+}

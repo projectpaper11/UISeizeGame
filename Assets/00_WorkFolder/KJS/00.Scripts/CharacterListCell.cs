@@ -1,0 +1,183 @@
+using _00_WorkFolder.PAP._02_Scripts.Effect;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.Passive;
+using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
+using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
+using _00_WorkFolder.PAP._02_Scripts.Unit;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using FancyScrollView;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace _00_WorkFolder.KJS._00.Scripts
+{
+    public class CharacterListCell : FancyCell<PassiveInstance, CharacterListContext>, IMonoSeize, IPointerEnterHandler, IPointerExitHandler
+    {
+        [SerializeField] TMP_Text label;
+        [SerializeField] Image backgroundImage;
+        [SerializeField] private Image selectImage;
+        [SerializeField] Button button;
+        [SerializeField] ChainView chainPrefab;
+
+        RectTransform rectTransform;
+        CanvasGroup canvasGroup;
+        private ChainView _chainView;
+        private bool isOpened = false;
+        private RectTransform _rectTrm;
+        private Tween _shakeTween;
+        private PassiveInstance _passive;
+
+        readonly Color normalColor = new Color(0.38f, 0.38f, 0.38f, 1f);
+        readonly Color selectedColor = new Color(0.05f, 0.62f, 0.62f, 1f);
+
+        void Awake()
+        {
+            rectTransform = transform as RectTransform;
+            canvasGroup = GetComponent<CanvasGroup>();
+            _rectTrm = canvasGroup.transform as RectTransform;
+        }
+
+        private void OnDestroy()
+        {
+            Context.OnOpen -= Open;
+            Context.OnClose -= Close;
+        }
+
+        public override void Initialize()
+        {
+            button.onClick.AddListener(() =>
+            {
+                if (Context.selectedIndex == Index)
+                    SelectSeize();
+            });
+            button.onClick.AddListener(() => Context.onCellClicked?.Invoke(Index));
+            Context.OnOpen += Open;
+            Context.OnClose += Close;
+            _chainView = Instantiate(chainPrefab, SelectController.Instance.SkillSelectTrm);
+            _chainView.Initialize(new Vector3(40,40,0), false);
+            _chainView.transform.SetAsFirstSibling();
+        }
+
+        public override void UpdateContent(PassiveInstance itemData)
+        {
+            label.text = itemData.data.PassiveName;
+
+            bool selected = Context.selectedIndex == Index;
+            backgroundImage.color = selected ? selectedColor : normalColor;
+            selectImage.DOFade(selected ? 1f : 0f, 0.2f);
+            rectTransform.localScale = selected ? Vector3.one * 1.05f : Vector3.one;
+
+            _passive = itemData;
+
+        }
+
+        public override void SetVisible(bool visible)
+        {
+            base.SetVisible(visible);
+            
+            _chainView.Group.alpha = visible ? 1f : 0f;
+        }
+
+        public override void UpdatePosition(float position)
+        {
+            RectTransform container = rectTransform.parent as RectTransform;
+
+            UnHoverEffect();
+            
+            float y = (0.5f - position) * container.rect.height;
+
+            rectTransform.anchoredPosition = new Vector2(0f, y);
+
+            if (isOpened)
+            {
+                _chainView.transform.position = transform.position + new Vector3(-1.9f, 0, 0);
+            }
+        }
+
+        private void Open()
+        {
+            isOpened = true;
+            _chainView.transform.position = transform.position + new Vector3(-1.8f, 0, 0);
+            _chainView.Open();
+        }
+
+        private void Close()
+        {
+            isOpened = false;
+            _chainView.CloseLeft();
+        }
+
+
+        public void SelectSeize()
+        {
+            if (SeizeMainManager.Instance.CurrentEnable && SeizeMainManager.Instance.CanSeizePassive(_passive))
+                SeizeMainManager.Instance.FireChainEffect(_rectTrm, 3, _passive, _passive._unit, this).Forget();
+        }
+
+        private void Hover()
+        {
+            if (!SeizeMainManager.Instance.CurrentEnable || !SeizeMainManager.Instance.CanSeizePassive(_passive)) return;
+            HoverEffect();
+        }
+
+        private void UnHover()
+        {
+            if (!SeizeMainManager.Instance.CurrentEnable || !SeizeMainManager.Instance.CanSeizePassive(_passive)) return;
+            UnHoverEffect();
+        }
+
+        public void HoverEffect()
+        {
+            SeizeMainManager.Instance.SetLastSeize(this);
+            _chainView.Shake();
+            
+            _shakeTween = _rectTrm.DOShakeAnchorPos(1f,2f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart);
+        }
+
+        public void UnHoverEffect()
+        {
+            SeizeMainManager.Instance.SetLastSeize(this);
+
+            _chainView.StopShake();
+            
+            if (_shakeTween != null)
+                _shakeTween.Kill();
+        }
+
+        public void Pull(Unit target, Unit sender)
+        {
+            _chainView.BrokenChain();
+            _chainView.CloseLeft();
+            Transform originParent = transform.parent;
+            transform.SetParent(SelectController.Instance.SkillSelectTrm);
+            
+            SequenceManager.Instance.UnitViews[target].UnitUI.PassiveViewController.SetIndex(target.PassiveInstances.Count-2);
+            
+            transform.DOMove(SequenceManager.Instance.UnitViews[target].transform.position 
+                             + new Vector3(3.25f,0.5f,0),
+                0.4f)
+                .SetEase(Ease.OutBack)
+                .OnComplete(() =>
+            {
+                SeizeMainManager.Instance.SeizeMotion = false;
+                SequenceManager.Instance.UnitViews[target].UnitUI.RefreshPassive(target.PassiveInstances, target.PassiveInstances.Count-2);
+                transform.SetParent(originParent);
+                SequenceManager.Instance.UnitViews[sender].UnitUI.RefreshPassive(sender.PassiveInstances);
+                _chainView.Open();
+            });
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            Hover();
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            UnHover();
+        }
+    }
+}

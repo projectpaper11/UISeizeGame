@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e39bf33ba97485896514e63d338f3bd, type: 3}
+  m_Name: Patience
+  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.StatusEffects.EffectData.Patience
+  EffectName: "\uBCF4\uD638"
+  EffectIcon: {fileID: 21300000, guid: 4b70c328773eaa041985f3263925c31f, type: 3}
+  MaxStack: 99
