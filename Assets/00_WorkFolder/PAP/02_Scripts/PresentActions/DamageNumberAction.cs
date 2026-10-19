@@ -22,7 +22,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
         
         public override UniTask Play(SequenceManager sequence)
         {
-            DamageNumberSpawnRequest request = new DamageNumberSpawnRequest(position + new Vector3(Random.Range(-1f,1f),-1,0), damage, targetTrm);
+            DamageNumberSpawnRequest request = new DamageNumberSpawnRequest(position + new Vector3(Random.Range(-1f,1f),0,0), damage);
             Factories.GetFactory<DamageNumber, DamageNumberSpawnRequest>().Create(request);
             return UniTask.CompletedTask;
         }
