@@ -24,5 +24,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
         {
             damage = ctx.Damage;
         }
+
+        public virtual void ModifierDamageMultiplier(StatusContext ctx, out int damage)
+        {
+            damage = ctx.Damage;
+        }
+
+        public virtual void ModifierTakeDamageMultiplier(StatusContext ctx, out int damage)
+        {
+            damage = ctx.Damage;
+        }
     }
 }

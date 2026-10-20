@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using UnityEngine;

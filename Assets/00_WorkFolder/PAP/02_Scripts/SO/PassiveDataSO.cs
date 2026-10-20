@@ -2,6 +2,7 @@
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SO
 {
@@ -14,7 +15,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
 
         [Header("Trigger")] 
         public PassiveTrigger Trigger;
-        public PassiveTarget Target;
+        [FormerlySerializedAs("Target")] public TargetType targetType;
         [SerializeReference] public List<AbstractSkillEffect> Effects;
     }
 }

@@ -21,8 +21,8 @@ MonoBehaviour:
     impactTime: 0
     projectileVFX: {fileID: 0}
   SkillType: 0
-  TargetType: 0
-  Cost: 0
+  TargetType: 1
+  Cost: 1
   skillEffects:
   - rid: 4099939655845150731
   - rid: 4099939655845150732
@@ -33,7 +33,8 @@ MonoBehaviour:
     RefIds:
     - rid: 4099939655845150731
       type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data: 
+      data:
+        speed: 1
     - rid: 4099939655845150732
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
@@ -44,7 +45,9 @@ MonoBehaviour:
           modifiers: []
     - rid: 4099939655845150733
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data: 
+      data:
+        speed: 1
     - rid: 4099939655845150734
       type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data: 
+      data:
+        speed: 1

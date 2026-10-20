@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
@@ -19,6 +20,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
 
         public void Refresh(List<StatusInstance> instances)
         {
+            StatusDescriptionManager.Instance.HideDescription();
             foreach (StatusInstance inst in instances)
             {
                 if (!_icons.TryGetValue(inst, out StatusIconView view))

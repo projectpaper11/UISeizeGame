@@ -28,6 +28,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
 
         public void Execute()
         {
+            _caster.Cost -= _skill.CurrentCost;
+            _skill.usedThisTurn++;
+            SequenceManager.Instance.UnitViews[_caster].DrawChargeCost();
             EffectContext effectContext = new EffectContext(_caster, null);
             foreach (Unit.Unit target in _targets)
             {
