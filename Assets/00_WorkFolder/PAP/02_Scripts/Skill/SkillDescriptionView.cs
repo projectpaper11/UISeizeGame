@@ -19,7 +19,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         [SerializeField] private float closeY;
 
         private Sequence _seq;
-
         public void ShowSkill(SkillInstance skill)
         {
             _seq?.Kill();
@@ -34,8 +33,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
                 colorHex = "#FF4444";
             }
             costWriter.ShowText($"<color={colorHex}>{skill.CurrentCost.ToString()}</color>");
-
-
+            
         }
 
         public void HideSkill()

@@ -1,4 +1,6 @@
 using _00_WorkFolder.PAP._02_Scripts.Passive;
+using _00_WorkFolder.PAP._02_Scripts.Skill;
+using _00_WorkFolder.PAP._02_Scripts.UI;
 using DG.Tweening;
 using Febucci.UI;
 using UnityEngine;
@@ -12,6 +14,7 @@ namespace _00_WorkFolder.KJS._00.Scripts
         [SerializeField] Image portraitImage;
         [SerializeField] TypewriterByCharacter nameText;
         [SerializeField] TypewriterByCharacter descriptionText;
+        [SerializeField] private DetailDescriptionFrame descriptionFrame;
 
         public void Show(PassiveInstance inst)
         {
@@ -31,11 +34,13 @@ namespace _00_WorkFolder.KJS._00.Scripts
             seq.Play();
             nameText.StartShowingText();
             descriptionText.StartShowingText();
+            descriptionFrame.EnableDescription();
         }
 
         public void Close()
         {
             group.DOFade(0f, 0.2f).SetEase(Ease.OutExpo);
+            descriptionFrame.DisableDescription();
         }
         
         

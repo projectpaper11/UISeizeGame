@@ -23,6 +23,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 int damage = Mathf.RoundToInt(effectContext.caster.Damage * (hit.percent / 100f));
                 HitInfo info = new HitInfo(effectContext.target, damage, hit.delay, hit.vfx);
                                 
+                
+                
+                foreach (AbstractDamageModifier modifier in hit.modifiers.ToList())
+                {
+                    modifier.Apply(damage, out damage);
+                }
+                
+                #region 상태 데미지 뻥튀기 처리
                 //상태 효과 처리
                 foreach (StatusInstance instance in effectContext.caster.StatusInstances)
                 {
@@ -41,12 +49,26 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     statusCtx.Instance = instance;
                     instance.Data.ModifierTakeDamage(statusCtx, out damage);
                 }
-
                 
-                foreach (AbstractDamageModifier modifier in hit.modifiers.ToList())
+                foreach (StatusInstance instance in effectContext.caster.StatusInstances)
                 {
-                    modifier.Apply(damage, out damage);
+                    StatusContext statusCtx = new();
+                    statusCtx.Owner = effectContext.caster;
+                    statusCtx.Damage = damage;
+                    statusCtx.Instance = instance;
+                    instance.Data.ModifierDamageMultiplier(statusCtx, out damage);
                 }
+                
+                foreach (StatusInstance instance in effectContext.target.StatusInstances)
+                {
+                    StatusContext statusCtx = new();
+                    statusCtx.Owner = effectContext.target;
+                    statusCtx.Damage = damage;
+                    statusCtx.Instance = instance;
+                    instance.Data.ModifierTakeDamageMultiplier(statusCtx, out damage);
+                }
+                #endregion
+
                 
                 int currentHealth = effectContext.target.TakeDamage(damage, effectContext);
 

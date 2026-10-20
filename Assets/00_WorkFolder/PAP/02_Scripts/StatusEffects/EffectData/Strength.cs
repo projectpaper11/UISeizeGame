@@ -11,7 +11,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
             damage = ctx.Damage + ctx.Instance.Stacks;
         }
 
-        public override string GetDescription(StatusInstance inst) => $"명중시 입히는 피해량 +{inst.Stacks}\n\n턴 종료 시 소멸";
+        public override string GetDescription(StatusInstance inst) => $"[명중 시] 입히는 피해량 +{inst.Stacks}\n\n턴 종료 시 소멸";
+        public override string DefaultDescription() => $"[명중 시] 입히는 피해량 +(스택)\n\n턴 종료 시 소멸";
 
         public override void OnTurnEnd(StatusContext ctx)
         {

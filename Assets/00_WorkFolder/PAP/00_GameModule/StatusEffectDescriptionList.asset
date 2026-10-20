@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08f5395a0eea4b53ac3e720a8bd57d64, type: 3}
+  m_Name: StatusEffectDescriptionList
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.StatusEffectDescriptionList
+  StatusEffectDictionary:
+  - Key: strength
+    Effect: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
+  - Key: patience
+    Effect: {fileID: 11400000, guid: 459b1d8ef96ad614283355f477d9d70f, type: 2}
+  - Key: fragile
+    Effect: {fileID: 11400000, guid: faf452ee4a909b5429409bbf98ef4100, type: 2}
+  - Key: weakness
+    Effect: {fileID: 11400000, guid: 181404068e3c4c743a51aef693d2980d, type: 2}

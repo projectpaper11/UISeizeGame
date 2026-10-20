@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: SelfDestruction
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC790\uAE30\uD574\uCCB4"
-  Description: "\uD134 \uC2DC\uC791 \uC2DC \uD798 4 \uC5BB\uC74C \uCDE8\uC57D 2 \uC5BB\uC74C\n\n<color=#AAAAAA>\uB2F9\uC2E0\uC774
+  Description: "\uD134 \uC2DC\uC791 \uC2DC <u><link=\"strength\"><color=#F99>[\uD798]</color></link></u>
+    4,  <u><link=\"fragile\"><color=#F9F>[\uCDE8\uC57D]</color></link></u> 2 \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uB2F9\uC2E0\uC774
     \uB0B4\uB294 \uC18C\uB9AC\uB294 \uB0AE\uC774\uB4E0 \uBC24\uC774\uB4E0 \uBAA8\uB450
     \uB3C4\uCCAD\uB418\uC5C8\uACE0,\n\uD154\uB808\uC2A4\uD06C\uB9B0\uC758 \uC2DC\uC57C\uC5D0
     \uBA38\uBB34\uB294 \uD55C \uD589\uB3D9 \uD558\uB098\uD558\uB098\uAE4C\uC9C0 \uAC10\uC2DC\uB2F9\uD588\uB2E4.</color>"

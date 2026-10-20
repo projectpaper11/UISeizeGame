@@ -12,6 +12,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
         }
 
         public override string GetDescription(StatusInstance inst) => $"피격시 받는 피해량 +{inst.Stacks}\n\n턴 종료 시 소멸";
+        public override string DefaultDescription() => $"피격시 받는 피해량 +(스택)\n\n턴 종료 시 소멸";
 
         public override void OnTurnEnd(StatusContext ctx)
         {
