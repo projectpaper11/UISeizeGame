@@ -16,14 +16,16 @@ MonoBehaviour:
   Description: "\uD134 \uC2DC\uC791 \uC2DC \uCD5C\uB300 \uB9C8\uB098 1 \uC99D\uAC00"
   Portrait: {fileID: 5921259577713138430, guid: c035b2b848089b54189e02a6fa1c45ac, type: 3}
   Trigger: 1
-  Target: 0
+  targetType: 0
   Effects:
-  - rid: 2875956746549723136
+  - rid: 2875956746549723213
   references:
     version: 2
     RefIds:
-    - rid: 2875956746549723136
-      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+    - rid: 2875956746549723213
+      type: {class: StatusChangeEffect, ns: _00_WorkFolder.KJS._00.Scripts.Passive, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 0}
-        addCount: 0
+        ChangeMaxHealth: 0
+        ChangeMaxCost: 1
+        ChangeCurrentCost: 0
+        ChangeDamage: 0
