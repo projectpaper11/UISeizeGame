@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
@@ -8,6 +9,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using UnityEngine;
+using TargetType = _00_WorkFolder.PAP._02_Scripts.Passive.TargetType;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Unit
 {
@@ -33,7 +35,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             _health = data.health;
             MaxHealth = _health;
             Damage = data.damage;
-            Cost = data.cost;
+            Cost = 0;
             MaxCost = data.cost;
 
             if (data.isMain)
@@ -55,7 +57,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             
             StatusInstances = new List<StatusInstance>();
         }
-        
+
+        public bool TryGetSkill(out SkillInstance instance)
+        {
+            foreach (SkillInstance inst in SkillInstances.OrderByDescending(x => x.CurrentCost))
+            {
+                if (Cost >= inst.CurrentCost)
+                {
+                    instance = inst;
+                    return true;
+                }
+            }
+            instance = null;
+            return false;
+        }
+
         public void TriggerPassives(PassiveTrigger trigger, PassiveContext passiveContext)
         {
             foreach (PassiveInstance inst in PassiveInstances)
@@ -63,20 +79,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                     foreach (AbstractSkillEffect effect in inst.data.Effects)
                     {
                         List<Unit> targets = new List<Unit>();
-                        switch (inst.data.Target)
+                        switch (inst.data.targetType)
                         {
-                            case PassiveTarget.Self:
+                            case TargetType.Self:
                                 targets.Add(this);
                                 break;
-                            case PassiveTarget.AllAllies:
+                            case TargetType.AllAllies:
                                 foreach (Unit unit in TurnManager.Instance.GetUnits(CurrentTeam,true))
                                     targets.Add(unit);
                                 break;
-                            case PassiveTarget.AllEnemies:
+                            case TargetType.AllEnemies:
                                 foreach (Unit unit in TurnManager.Instance.GetUnits(CurrentTeam,false))
                                     targets.Add(unit);
                                 break;
-                            case PassiveTarget.Opponent:
+                            case TargetType.Opponent:
                                 targets.Add(passiveContext.Other);
                                 break;
                         }
@@ -96,7 +112,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 instance.Stacks += count;
             else
             {
-                instance = new StatusInstance(status)
+                instance = new StatusInstance(status,this)
                 {
                     Stacks = count
                 };
@@ -115,6 +131,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public int TakeDamage(int damage, EffectContext context)
         {
             _health = Mathf.Max(0, _health - damage);
+            return _health;
+        }
+
+        public int TakeHeal(int heal, EffectContext context)
+        {
+            _health = Mathf.Max(0, _health + heal);
             return _health;
         }
     }

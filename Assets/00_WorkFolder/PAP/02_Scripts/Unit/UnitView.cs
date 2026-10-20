@@ -1,6 +1,8 @@
-﻿using _00_WorkFolder.PAP._02_Scripts.Effect;
+﻿using System.Collections.Generic;
+using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
+using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using Cysharp.Threading.Tasks;
@@ -22,6 +24,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         [SerializeField] private TextMeshPro nameText;
         [SerializeField] private TypewriterByCharacter attackWriter;
         [SerializeField] private HealthBarUI healthBar;
+        [SerializeField] private List<CostVisual> costVisuals;
         public AbstractUnitUI UnitUI { get; private set; }
         public StatusFrameView StatusFrameView { get; private set; }
 
@@ -32,7 +35,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         private void Update()
         {
-            if (!TurnManager.Instance.IsBusy && TurnManager.Instance.CurrentTeam == Team.Player)
+            if (!TurnManager.Instance.IsBusy && TurnManager.Instance.CurrentTeam != Team.Enemy)
             {
                 if (_hovered)
                     CharacterScaleOpen();
@@ -68,9 +71,39 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             
             nameText.SetText(_unit.Data.unitName);
             attackWriter.ShowText(_unit.Data.damage.ToString());
+            healthBar.Initialize(unit);
             DrawHealth(_unit.MaxHealth);
             _profile = Instantiate(_unit.Data.profile, profileTrm);
+            DrawMaxCost();
+            DrawChargeCost();
         }
+
+        public void DrawMaxCost()
+        {
+            for (int i = 0; i < _unit.MaxCost; i++)
+            {
+                costVisuals[i].EnableCost();
+            }
+
+            for (int i = _unit.MaxCost; i < costVisuals.Count; i++)
+            {
+                costVisuals[i].DisableCost();
+            }
+        }
+
+        public void DrawChargeCost()
+        {
+            for (int i = 0; i < _unit.Cost; i++)
+            {
+                costVisuals[i].Charge();
+            }
+
+            for (int i = _unit.Cost; i < _unit.MaxCost; i++)
+            {
+                costVisuals[i].Use();
+            }
+        }
+        
 
         public void DrawHealth(int health)
         {
@@ -79,26 +112,26 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         
         #region FeedbackMoveset
 
-        public async UniTask Lunge(Vector3 pos)
+        public async UniTask Lunge(Vector3 pos, float speed)
         {
             group.sortingOrder = 1;
-            await transform.DOMove(pos, 0.35f).SetEase(Ease.InQuart).AsyncWaitForCompletion();
+            await transform.DOMove(pos, 0.35f * 1/speed).SetEase(Ease.InQuart).AsyncWaitForCompletion();
         }
 
-        public async UniTask Return(Vector3 pos)
+        public async UniTask Return(Vector3 pos, float speed)
         {
-            await transform.DOMove(pos, 0.8f).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
+            await transform.DOMove(pos, 0.8f * 1/speed).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
             group.sortingOrder = 0;
         }
 
-        public async UniTask Knockback(Vector3 pos)
+        public async UniTask Knockback(Vector3 pos, float speed)
         {
-            await transform.DOMove(pos, 0.3f).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
+            await transform.DOMove(pos, 0.3f * 1/speed).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
         }
 
-        public async UniTask KnockbackReturn(Vector3 pos)
+        public async UniTask KnockbackReturn(Vector3 pos, float speed)
         {
-            await transform.DOMove(pos, 0.3f).SetEase(Ease.InQuart).AsyncWaitForCompletion();
+            await transform.DOMove(pos, 0.3f * 1/speed).SetEase(Ease.InQuart).AsyncWaitForCompletion();
         }
         #endregion
         
@@ -134,7 +167,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
-            if (TurnManager.Instance.CurrentTeam != Team.Player) return;
+            if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
             if (TurnManager.Instance.IsBusy) return;
             if (_unit.CurrentTeam == Team.Player || SelectController.Instance.IsEquipSkill())
             {

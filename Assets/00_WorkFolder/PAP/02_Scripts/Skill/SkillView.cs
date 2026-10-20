@@ -41,9 +41,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
 
         public void OpenView()
         {
-            SkillDataSO data = _skill.data;
-            openText.ShowText(data.skillName);
-            costText.ShowText(_skill.CurrentCost.ToString());
+            openText.ShowText(_skill.data.skillName);
+            string colorHex = "#FFFFFF";
+            if (_skill.data.Cost < _skill.CurrentCost)
+            {
+                colorHex = "#FF4444";
+            }
+            costText.ShowText($"<color={colorHex}>{_skill.CurrentCost.ToString()}</color>");
             
             
             openImage.transform.DOLocalMoveX(15, 0.5f).SetEase(Ease.OutExpo);
@@ -69,7 +73,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         {
             base.OnPointerEnter(eventData);
             openImage.transform.DOScale(1.025f, 0.2f).SetEase(Ease.OutExpo);
-            SelectController.Instance.HoverSkillView(_skill.data, viewType);
+            SelectController.Instance.HoverSkillView(_skill, viewType);
             
         }
 
@@ -99,7 +103,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             transform.DOMove(pos, 0.5f).SetEase(Ease.OutBack).OnComplete(() =>
             {
                 _chainView.Open();
+                
                 SeizeMainManager.Instance.SeizeMotion = false;
+                
             });
             _chainView.CloseRight().OnComplete(() =>
             {

@@ -170,6 +170,10 @@ namespace _00_WorkFolder.KJS._00.Scripts
             });
         }
 
+        public void Connect(Unit target, Unit sender)
+        {
+        }
+
         public void OnPointerEnter(PointerEventData eventData)
         {
             Hover();

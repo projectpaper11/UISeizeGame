@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Commands;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using DG.Tweening;
@@ -49,10 +50,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             }
         }
 
-        public void HoverSkillView(SkillDataSO data, CurrentViewType viewType)
+        public void HoverSkillView(SkillInstance inst, CurrentViewType viewType)
         {
             SkillDescriptionView view = viewType == CurrentViewType.Use ? descriptionView : enemyDescriptionView;
-            view.ShowSkill(data);
+            view.ShowSkill(inst);
         }
 
         public void UnHoverSkillView(CurrentViewType viewType)
@@ -196,7 +197,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         private void SelectCaster(Unit.Unit unit, UnitView view)
         {
             if (unit.CurrentTeam != Team.Player) return;
-            if (TurnManager.Instance.CurrentTeam != unit.CurrentTeam) return;
+            if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
             if (unit == _currentUnit) return;
             
             CancelUnit();
@@ -225,9 +226,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         public bool CheckIsTarget(Unit.Unit unit)
         {
             if (_currentSkill == null) return false;
-            if (_currentSkill.data.TargetType == TargetType.Ally && 
+            if (_currentSkill.data.TargetType == TargetType.AllAllies && 
                 _currentUnit.CurrentTeam != unit.CurrentTeam) return false;
-            if (_currentSkill.data.TargetType == TargetType.Enemy &&
+            if (_currentSkill.data.TargetType == TargetType.Opponent &&
                 _currentUnit.CurrentTeam == unit.CurrentTeam) return false;        
             return true;
         }

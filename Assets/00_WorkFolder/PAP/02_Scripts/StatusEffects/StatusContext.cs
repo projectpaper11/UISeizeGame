@@ -8,7 +8,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
         public Unit.Unit Sender;
         public Unit.Unit Owner;
         public StatusInstance Instance;
-        public List<HitInfo> Infos;
         public int Damage;
     }
 }

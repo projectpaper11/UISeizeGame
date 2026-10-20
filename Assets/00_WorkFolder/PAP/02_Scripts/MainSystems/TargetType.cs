@@ -1,6 +1,6 @@
 ﻿namespace _00_WorkFolder.PAP._02_Scripts.Passive
 {
-    public enum PassiveTarget
+    public enum TargetType
     {
         Self,
         Opponent,

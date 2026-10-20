@@ -2,8 +2,12 @@
 using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.Commands;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
+using _00_WorkFolder.PAP._02_Scripts.Skill;
+using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers;
 using Cysharp.Threading.Tasks;
+using Febucci.UI;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
@@ -12,7 +16,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
     {
         public static TurnManager Instance { get; private set; }
 
-        public Team CurrentTeam { get; private set; } = Team.Enemy;
+        [SerializeField] private TypewriterByCharacter turnWriter;
+        public Team CurrentTeam { get; private set; } = Team.Ready;
         
         public bool IsBusy { get; private set; }
         
@@ -26,8 +31,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         {
             IsBusy = true;
             CurrentTeam = team;
-            CurrentTurn++;
-
+            SelectController.Instance.CloseAll();
+            if (team == Team.Player)
+            {
+                CurrentTurn++;
+                turnWriter.ShowText(CurrentTurn.ToString());
+                SelectController.Instance.ReturnAll();
+            }
+            
             foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == team).ToList())
             {
                 PassiveContext ctx = new PassiveContext();
@@ -40,25 +51,78 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     statusContext.Instance = instance;
                     instance.Data.OnTurnStart(statusContext);
                 }
+                
+                SequenceManager.Instance.UnitViews[unit].StatusFrameView.Refresh(unit.StatusInstances);
+            }
+
+            foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == team).ToList())
+            {
+                unit.Cost = unit.MaxCost;
+                SequenceManager.Instance.UnitViews[unit].DrawChargeCost();
             }
             
-            foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == team).ToList())
-                unit.Cost = unit.MaxCost;
             IsBusy = false;
             
             
             if (CurrentTeam == Team.Enemy)
             {
-                EnemyAILogic();
+                EnemyAILogic().Forget();
             }
         }
 
-        private void EnemyAILogic()
+        private async UniTaskVoid EnemyAILogic()
         {
+            await UniTask.Delay(1000);
+            foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == CurrentTeam).ToList())
+            {
+                while (unit.TryGetSkill(out SkillInstance instance))
+                {
+                    List<Unit.Unit> target = new List<Unit.Unit>();
+                    switch (instance.data.TargetType)
+                    {
+                        case TargetType.Opponent:
+                            target.Add(_units.Where(x => x.CurrentTeam == Team.Player).ToList()[0]);
+                            break;
+                    }
+                    if (target.Count > 0)
+                    {
+                        SkillCommand command = new SkillCommand(unit, target, instance);
+                        Submit(command);
+                    }
+                    await UniTask.WaitUntil(() => !IsBusy);
+                }
+            }
+            await UniTask.Delay(1000);
+            EndTurn();
         }
 
         public void EndTurn()
         {
+            if (CurrentTeam == Team.Ready)
+            {
+                BeginTurn(Team.Player);
+                return;
+            }
+            foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == CurrentTeam).ToList())
+            {
+                foreach (StatusInstance instance in unit.StatusInstances.ToList())
+                {
+                    StatusContext ctx = new StatusContext();
+                    ctx.Owner = unit;
+                    ctx.Sender = unit;
+                    ctx.Instance = instance;
+                    instance.Data.OnTurnEnd(ctx);
+                }
+                
+                foreach (SkillInstance instance in unit.SkillInstances)
+                {
+                    instance.usedThisTurn = 0;
+                }
+                
+                PassiveContext ctx2 = new PassiveContext();
+                unit.TriggerPassives(PassiveTrigger.OnTurnEnd, ctx2);
+                SequenceManager.Instance.UnitViews[unit].StatusFrameView.Refresh(unit.StatusInstances);
+            }
             BeginTurn(CurrentTeam == Team.Player ? Team.Enemy : Team.Player);
         }
         
@@ -83,8 +147,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         private async UniTaskVoid  WaitEffectAsync()
         {
             IsBusy = true;
+            if (CurrentTeam == Team.Player)
+            {
+                SelectController.Instance.CloseAll();
+                StatusDescriptionManager.Instance.EnableRayCast(false);
+            }
             await UniTask.WaitUntil(() => !SequenceManager.Instance.IsPlaying);
             IsBusy = false;
+            if (CurrentTeam == Team.Player)
+            {
+                SelectController.Instance.ReturnAll();
+                StatusDescriptionManager.Instance.EnableRayCast(true);
+            }
         }
     }
 }

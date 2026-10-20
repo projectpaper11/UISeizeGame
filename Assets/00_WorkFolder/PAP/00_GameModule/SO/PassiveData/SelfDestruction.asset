@@ -13,15 +13,16 @@ MonoBehaviour:
   m_Name: SelfDestruction
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC790\uAE30\uD574\uCCB4"
-  Description: "\uD53C\uACA9\uC2DC [\uD798] 1 \uC5BB\uC74C\n\n<color=#AAAAAA>\uB2F9\uC2E0\uC774
+  Description: "\uD134 \uC2DC\uC791 \uC2DC \uD798 4 \uC5BB\uC74C \uCDE8\uC57D 2 \uC5BB\uC74C\n\n<color=#AAAAAA>\uB2F9\uC2E0\uC774
     \uB0B4\uB294 \uC18C\uB9AC\uB294 \uB0AE\uC774\uB4E0 \uBC24\uC774\uB4E0 \uBAA8\uB450
     \uB3C4\uCCAD\uB418\uC5C8\uACE0,\n\uD154\uB808\uC2A4\uD06C\uB9B0\uC758 \uC2DC\uC57C\uC5D0
     \uBA38\uBB34\uB294 \uD55C \uD589\uB3D9 \uD558\uB098\uD558\uB098\uAE4C\uC9C0 \uAC10\uC2DC\uB2F9\uD588\uB2E4.</color>"
   Portrait: {fileID: 21300000, guid: 30fe8db42d2dab449bc2469dd86e6d92, type: 3}
-  Trigger: 2
-  Target: 0
+  Trigger: 1
+  targetType: 0
   Effects:
   - rid: 4099939655845150726
+  - rid: 4099939676945121438
   references:
     version: 2
     RefIds:
@@ -29,4 +30,9 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
-        addCount: 1
+        addCount: 4
+    - rid: 4099939676945121438
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: faf452ee4a909b5429409bbf98ef4100, type: 2}
+        addCount: 2
