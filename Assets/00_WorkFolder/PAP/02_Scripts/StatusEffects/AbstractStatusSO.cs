@@ -6,6 +6,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
     {
         public string EffectName;
         public abstract string GetDescription(StatusInstance inst);
+        public abstract string DefaultDescription();
         public Sprite EffectIcon;
         public int MaxStack = 99;
 
