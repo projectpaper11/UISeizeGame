@@ -14,7 +14,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
         public RefreshStatusAction(StatusFrameView view, List<StatusInstance> instances)
         {
             _view = view;
-            _instances = instances.ToList();
+            _instances = instances.Select(item =>
+            {
+                StatusInstance inst = new StatusInstance(item.Data, item.owner);
+                inst.Stacks = item.Stacks;
+                return inst;
+            }).ToList();
         }
         public override UniTask Play(SequenceManager sequence)
         {

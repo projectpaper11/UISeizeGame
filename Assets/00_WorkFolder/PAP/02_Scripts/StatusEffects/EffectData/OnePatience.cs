@@ -4,7 +4,7 @@ using UnityEngine;
 namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
 {
     [CreateAssetMenu(fileName = "Patience", menuName = "StatusEffects/Patience", order = 0)]
-    public class Patience : AbstractStatusSO
+    public class OnePatience : AbstractStatusSO
     {
         public override void ModifierTakeDamage(StatusContext ctx, out int damage)
         {

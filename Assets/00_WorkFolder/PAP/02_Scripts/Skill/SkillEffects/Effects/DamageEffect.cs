@@ -75,7 +75,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 //피드백 처리
                 
                 UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];
-                FeedbackAction feedbackAction = new FeedbackAction(info.vfx, view.transform.position, view.transform.rotation);
+                FeedbackAction feedbackAction = new FeedbackAction(info.vfx, view.EffectTrm.position, view.EffectTrm.rotation);
                 SequenceManager.Instance.Append(feedbackAction);
                 
                 DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, damage, view.transform);

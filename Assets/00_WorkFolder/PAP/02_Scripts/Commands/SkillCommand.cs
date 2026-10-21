@@ -3,6 +3,7 @@ using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Commands
 {
@@ -28,7 +29,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
 
         public void Execute()
         {
-            _caster.Cost -= _skill.CurrentCost;
+            int needCost = _skill.CurrentCost;
+            int publicCost = Mathf.Max(0,needCost - _caster.Cost);
+            _caster.Cost -= (needCost - publicCost);
+            PublicCostManager.Instance.ChangeTeamCost(_caster.CurrentTeam, -publicCost);
+            
+            
             _skill.usedThisTurn++;
             SequenceManager.Instance.UnitViews[_caster].DrawChargeCost();
             EffectContext effectContext = new EffectContext(_caster, null);

@@ -15,7 +15,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
         {
             Data = data;
             this.owner = owner;
-            
         }
 
         public int Stacks

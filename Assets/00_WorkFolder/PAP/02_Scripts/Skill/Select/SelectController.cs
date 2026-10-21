@@ -173,6 +173,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
                 if (!CheckIsTarget(unit)) return;
                 
                 targets.Add(unit);
+                
+                PublicCostManager.Instance.HideDiscost();
 
                 SkillCommand command = new SkillCommand(_currentUnit, targets, _currentSkill);
                 TurnManager.Instance.Submit(command);
@@ -212,7 +214,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
 
         public bool SkillSelect(SkillInstance instance)
         {
-            if (_currentUnit.Cost < instance.CurrentCost) return false;
+            if (!CheckCostSkill(instance)) return false;
             _currentSkill = instance;
             _currentView.CharacterUIClose();
             CursorManager.Instance.ActiveTarget();
@@ -220,6 +222,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             PushCancel(CancelLayer.Skill, CancelSkill);
             return true;
         }
+
+        private bool CheckCostSkill(SkillInstance instance)
+        {
+            if (_currentUnit.Cost + PublicCostManager.Instance.GetTeamCost(_currentUnit.CurrentTeam) < instance.CurrentCost ) return false;
+            PublicCostManager.Instance.ShowDiscost(_currentUnit.CurrentTeam, _currentUnit.Cost - instance.CurrentCost);
+            return true;
+        }
+
         #endregion
 
         #region  CheckRegion

@@ -1,4 +1,5 @@
-﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+﻿using System;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers;
@@ -8,6 +9,7 @@ using Febucci.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
 {
@@ -30,6 +32,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
             _targetUnit = inst.owner;
         }
 
+        private void OnDestroy()
+        {
+            if (_shakeTween != null)
+                _shakeTween.Kill();
+        }
+
         private void OpenAnimation()
         {
             
@@ -42,8 +50,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
 
         public void RemoveView()
         {
-            profile.DOFade(0f, 0.15f).OnComplete(() => Destroy(gameObject));
-            stackText.StartDisappearingText();
+            Destroy(gameObject);
+            // profile.DOFade(0f, 0.15f).OnComplete(() => Destroy(gameObject));
+            // stackText.StartDisappearingText();
         }
 
         public override void OnPointerEnter(PointerEventData eventData)

@@ -40,7 +40,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             group.DOFade(1f, 0.1f);
         }
 
-        private void HidePanel()
+        public void HidePanel()
         {
             group.DOFade(0f, 0.1f);
         }

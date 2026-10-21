@@ -81,6 +81,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         public override void SelectSeize()
         {
+            if (_targetUnit.CurrentTeam == Team.Player) return;
             if (SeizeMainManager.Instance.CurrentEnable)
             {
                 SeizeMainManager.Instance.FireChainEffect(_rectTrm, chainCount, _seizable, _targetUnit, this, SeizeType.health).Forget();
@@ -98,10 +99,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             base.Pull(target, sender);
 
             
-            WaitPull().Forget();
+            WaitPull(target).Forget();
         }
 
-        private async UniTaskVoid WaitPull()
+        private async UniTaskVoid WaitPull(Unit.Unit unit)
         {
             await UniTask.Delay(Random.Range(300,600));
             heartSprite.DOFade(0f, 0f);
@@ -111,6 +112,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             {
                 crackHeartSprite.transform.localScale = Vector3.one;
             });
+            SequenceManager.Instance.UnitViews[unit].DrawHealth(unit.Health);
             SeizeMainManager.Instance.SeizeMotion = false;
         }
     }

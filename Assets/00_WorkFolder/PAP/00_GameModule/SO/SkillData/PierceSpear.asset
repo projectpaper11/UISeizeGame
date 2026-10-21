@@ -22,7 +22,7 @@ MonoBehaviour:
     projectileVFX: {fileID: 0}
   SkillType: 0
   TargetType: 1
-  Cost: 1
+  Cost: 3
   skillEffects:
   - rid: 4099939655845150731
   - rid: 4099939655845150732

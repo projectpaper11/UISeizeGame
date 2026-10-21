@@ -15,9 +15,11 @@ namespace _00_WorkFolder.KJS._00.Scripts
         [SerializeField] TypewriterByCharacter nameText;
         [SerializeField] TypewriterByCharacter descriptionText;
         [SerializeField] private DetailDescriptionFrame descriptionFrame;
-
+        private PassiveInstance _inst;
+        
         public void Show(PassiveInstance inst)
         {
+            _inst = inst;
             nameText.ShowText(inst.data.PassiveName);
             descriptionText.ShowText(inst.data.Description);
 
@@ -25,10 +27,12 @@ namespace _00_WorkFolder.KJS._00.Scripts
             
             portraitImage.enabled = hasPortrait;
             portraitImage.sprite = inst.data.Portrait;
+            descriptionFrame.HidePanel();
         }
 
         public void Open()
         {
+            if (_inst == null) return;
             Sequence seq = DOTween.Sequence();
             seq.Append(group.DOFade(1f, 0.2f).SetEase(Ease.OutExpo));
             seq.Play();

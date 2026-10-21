@@ -2,6 +2,7 @@
 using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.Commands;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
+using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
@@ -38,6 +39,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 turnWriter.ShowText(CurrentTurn.ToString());
                 SelectController.Instance.ReturnAll();
             }
+            PublicCostManager.Instance.ChangeTeamCost(CurrentTeam, CurrentTurn);
             
             foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == team).ToList())
             {
@@ -46,9 +48,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
                 foreach (StatusInstance instance in unit.StatusInstances)
                 {
-                    StatusContext statusContext = new StatusContext();
-                    statusContext.Owner = unit;
-                    statusContext.Instance = instance;
+                    StatusContext statusContext = new StatusContext
+                    {
+                        Owner = unit,
+                        Instance = instance
+                    };
                     instance.Data.OnTurnStart(statusContext);
                 }
                 
@@ -98,6 +102,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         public void EndTurn()
         {
+            if (SeizeMainManager.Instance.CurrentEnable) return;
             if (CurrentTeam == Team.Ready)
             {
                 BeginTurn(Team.Player);

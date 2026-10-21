@@ -35,7 +35,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
             PassiveSelectSpawnRequest requestPassive = new PassiveSelectSpawnRequest(
                 SelectController.Instance.SkillSelectTrm, unit.PassiveInstances,
-                unitView.transform.position + new Vector3(6f, 0f, 0f));
+                unitView.transform.position + new Vector3(12.5f, 0f, 0f));
             PassiveViewController = Factories.GetFactory<PassiveSelectController, PassiveSelectSpawnRequest>().Create(requestPassive);
         }
 

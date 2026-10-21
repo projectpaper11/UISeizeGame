@@ -51,6 +51,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         public async UniTask InteractSkill()
         {
             if (!_canInteract) return;
+            if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
             _canInteract = false;
             CurrentEnable = !CurrentEnable;
             if (CurrentEnable)
@@ -128,6 +129,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                 case(SeizeType.health):
                     HealthSeize(mainUnit, target);
                     break;
+                case(SeizeType.cost):
+                    break;
+                case(SeizeType.damage):
+                    DamageSeize(mainUnit, target);
+                    break;
             }
             seize.Pull(mainUnit, target);
             while (SeizeMotion)
@@ -166,6 +172,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             }
         }
 
+        private void DamageSeize(Unit.Unit unit, Unit.Unit target)
+        {
+            int targetDamage = target.Damage / 3;
+            
+            target.Damage -= targetDamage;
+            
+            unit.Damage += targetDamage;
+            
+            SequenceManager.Instance.UnitViews[target].DrawDamage(target.Damage);
+        }
+
         private void HealthSeize(Unit.Unit unit, Unit.Unit target)
         {
             int targetMaxHealth = target.MaxHealth / 3;
@@ -179,7 +196,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             int unitHealth = unit.TakeHeal(targetMaxHealth, ctx);
             
             SequenceManager.Instance.UnitViews[target].DrawHealth(targetHealth);
-            SequenceManager.Instance.UnitViews[unit].DrawHealth(unitHealth);
         }
 
         private void Seize(ISeizable seizable, Unit.Unit target)

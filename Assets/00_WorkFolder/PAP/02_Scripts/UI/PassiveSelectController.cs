@@ -18,12 +18,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         {
             characterListView.SelectionChanged += detailPanel.Show;
             characterListView.SetItems(passives, 0);
-            characterListView.transform.localPosition = new Vector3(-550, characterListView.transform.localPosition.y, 0);
+            characterListView.transform.localPosition = new Vector3(-1210, characterListView.transform.localPosition.y, 0);
         }
 
         public void Open()
         {
-            _tween = characterListView.transform.DOLocalMoveX(-275, 0.2f).SetEase(Ease.OutExpo)
+            _tween = characterListView.transform.DOLocalMoveX(-940, 0.2f).SetEase(Ease.OutExpo)
                 .OnComplete(() => characterListView.Open());
             
             characterListView.UpdateSelection(0);
@@ -36,7 +36,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
                 _tween.Kill();
             characterListView.SelectCell(0);
             characterListView.Close();
-            characterListView.transform.DOLocalMoveX(-550, 0.2f).SetEase(Ease.OutExpo);
+            characterListView.transform.DOLocalMoveX(-1210, 0.2f).SetEase(Ease.OutExpo);
             detailPanel.Close();
             group.blocksRaycasts = false;
         }

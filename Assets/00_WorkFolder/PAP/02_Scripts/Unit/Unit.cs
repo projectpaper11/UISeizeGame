@@ -17,7 +17,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
     {
         public UnitDataSO Data { get; private set; }
         
-        private int _health;
+        public int Health { get; private set; }
         public int MaxHealth;
         public int Damage;
         public int MaxCost;
@@ -32,8 +32,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             Data = data;
             CurrentTeam = team;
-            _health = data.health;
-            MaxHealth = _health;
+            Health = data.health;
+            MaxHealth = Health;
             Damage = data.damage;
             Cost = 0;
             MaxCost = data.cost;
@@ -60,9 +60,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public bool TryGetSkill(out SkillInstance instance)
         {
-            foreach (SkillInstance inst in SkillInstances.OrderByDescending(x => x.CurrentCost))
+            foreach (SkillInstance inst in SkillInstances.OrderBy(x => x.usedThisTurn).ThenByDescending(x => x.CurrentCost))
             {
-                if (Cost >= inst.CurrentCost)
+                if (Cost + PublicCostManager.Instance.GetTeamCost(CurrentTeam)>= inst.CurrentCost)
                 {
                     instance = inst;
                     return true;
@@ -123,21 +123,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void RemoveStatusInstance(StatusInstance instance)
         {
-            StatusInstances.Remove(instance);
+            StatusInstances.Remove(StatusInstances.Find(x => x.Data == instance.Data));
             OnStatusChanged?.Invoke();
         }
 
 
         public int TakeDamage(int damage, EffectContext context)
         {
-            _health = Mathf.Max(0, _health - damage);
-            return _health;
+            Health = Mathf.Max(0, Health - damage);
+            return Health;
         }
 
         public int TakeHeal(int heal, EffectContext context)
         {
-            _health = Mathf.Max(0, _health + heal);
-            return _health;
+            Health = Mathf.Max(0, Health + heal);
+            return Health;
         }
     }
 }

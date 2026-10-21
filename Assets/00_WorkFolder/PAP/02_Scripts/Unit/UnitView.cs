@@ -24,6 +24,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         [SerializeField] private TextMeshPro nameText;
         [SerializeField] private TypewriterByCharacter attackWriter;
         [SerializeField] private HealthBarUI healthBar;
+        [SerializeField] private DamageUI damageUI;
         [SerializeField] private List<CostVisual> costVisuals;
         public AbstractUnitUI UnitUI { get; private set; }
         public StatusFrameView StatusFrameView { get; private set; }
@@ -69,6 +70,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             
             StatusFrameView.transform.position = transform.position;
             
+            damageUI.Initialize(_unit);
+            
             nameText.SetText(_unit.Data.unitName);
             attackWriter.ShowText(_unit.Data.damage.ToString());
             healthBar.Initialize(unit);
@@ -108,6 +111,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public void DrawHealth(int health)
         {
             healthBar.ChangeFillBar((float)health/_unit.MaxHealth, health);
+        }
+
+        public void DrawDamage(int damage)
+        {
+            attackWriter.ShowText(damage.ToString());
         }
         
         #region FeedbackMoveset
