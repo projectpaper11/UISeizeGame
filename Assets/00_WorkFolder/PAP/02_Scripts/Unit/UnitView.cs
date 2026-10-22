@@ -26,6 +26,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         [SerializeField] private HealthBarUI healthBar;
         [SerializeField] private DamageUI damageUI;
         [SerializeField] private List<CostVisual> costVisuals;
+        [SerializeField] private SpriteRenderer deadEffect;
         public AbstractUnitUI UnitUI { get; private set; }
         public StatusFrameView StatusFrameView { get; private set; }
 
@@ -42,7 +43,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                     CharacterScaleOpen();
                 else
                 {
-                    if (SelectController.Instance.CurrentIsTarget(this)) return; 
+                    if (SelectController.Instance.CurrentIsTarget(this)) return;
                     CharacterScaleClose();
                 }
             }
@@ -61,17 +62,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             {
                 UnitUI = transform.AddComponent<EnemyUnitUI>();
             }
-            
+
             UnitUI?.Initialize(_unit, this);
 
             StatusFrameView = view;
-            
+
             StatusFrameView.Initialize(_unit);
-            
+
             StatusFrameView.transform.position = transform.position;
-            
+
             damageUI.Initialize(_unit);
-            
+
             nameText.SetText(_unit.Data.unitName);
             attackWriter.ShowText(_unit.Data.damage.ToString());
             healthBar.Initialize(unit);
@@ -106,14 +107,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 costVisuals[i].Use();
             }
         }
-        
+
 
         public void DrawHealth(int health)
         {
-            healthBar.ChangeFillBar((float)health/_unit.MaxHealth, health);
+            healthBar.ChangeFillBar((float)health / _unit.MaxHealth, health);
         }
 
-        public void DrawDamage(int damage)
+        public void DeadMotion()
+        {
+            deadEffect.DOFade(1f, 0.25f);
+            deadEffect.transform.DOScale(1f, 0.25f).SetEase(Ease.OutExpo);
+        }
+
+    public void DrawDamage(int damage)
         {
             attackWriter.ShowText(damage.ToString());
         }

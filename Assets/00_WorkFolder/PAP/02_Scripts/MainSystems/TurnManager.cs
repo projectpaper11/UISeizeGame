@@ -7,6 +7,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers;
+using _00_WorkFolder.PAP._02_Scripts.UI;
 using Cysharp.Threading.Tasks;
 using Febucci.UI;
 using UnityEngine;
@@ -18,6 +19,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public static TurnManager Instance { get; private set; }
 
         [SerializeField] private TypewriterByCharacter turnWriter;
+        [SerializeField] private TurnPassUI turnPass;
         public Team CurrentTeam { get; private set; } = Team.Ready;
         
         public bool IsBusy { get; private set; }
@@ -37,6 +39,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             {
                 CurrentTurn++;
                 turnWriter.ShowText(CurrentTurn.ToString());
+                turnPass.PassTurnCount(CurrentTurn);
                 SelectController.Instance.ReturnAll();
             }
             PublicCostManager.Instance.ChangeTeamCost(CurrentTeam, CurrentTurn);
@@ -163,6 +166,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             {
                 SelectController.Instance.ReturnAll();
                 StatusDescriptionManager.Instance.EnableRayCast(true);
+            }
+
+            foreach (Unit.Unit unit in _units)
+            {
+                if (unit.Health > 0 && unit.IsDead) continue;
+                unit.IsDead = true;
+                SequenceManager.Instance.UnitViews[unit].DrawHealth(unit.Health);
             }
         }
     }

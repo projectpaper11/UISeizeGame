@@ -24,7 +24,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 HitInfo info = new HitInfo(effectContext.target, damage, hit.delay, hit.vfx);
                                 
                 
-                
                 foreach (AbstractDamageModifier modifier in hit.modifiers.ToList())
                 {
                     modifier.Apply(damage, out damage);

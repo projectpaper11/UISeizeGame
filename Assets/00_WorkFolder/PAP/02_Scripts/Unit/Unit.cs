@@ -22,6 +22,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public int Damage;
         public int MaxCost;
         public int Cost;
+        public bool IsDead;
         public Team CurrentTeam { get; private set; }
         public List<SkillInstance> SkillInstances { get; private set; }
         public List<PassiveInstance> PassiveInstances { get; private set; }
@@ -130,6 +131,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public int TakeDamage(int damage, EffectContext context)
         {
+            if (Health <= 0) return 0;
             Health = Mathf.Max(0, Health - damage);
             return Health;
         }
