@@ -11,6 +11,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Passive
     public class StatusChangeEffect : AbstractSkillEffect
     {
         public int ChangeMaxHealth = 0;
+        public int AddHealth = 0;
         public int ChangeMaxCost = 0;
         public int ChangeCurrentCost = 0;
         public int ChangeDamage = 0;
@@ -21,6 +22,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Passive
             effectContext.target.Cost +=  ChangeCurrentCost;
             effectContext.target.MaxHealth+=  ChangeMaxHealth;
             effectContext.target.Damage+=  ChangeDamage;
+            effectContext.target.TakeHeal(AddHealth, effectContext);
         }
     }
 }
