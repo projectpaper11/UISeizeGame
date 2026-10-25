@@ -503,6 +503,23 @@ MonoBehaviour:
   - {fileID: 1384927418}
   - {fileID: 1963128024}
   _bringDestination: {fileID: 265794318}
+  fastFlowSpeed: 2000
+  slowFlowSpeed: 60
+  slowDownDuration: 0
+  linkCount: 3
+  linkOriginDistance: 1500
+  linkExtendDuration: 0.1
+  linkInterval: {x: 0.05, y: 0.14}
+  linkAttachArea: 0.6
+  linkImpact: 15
+  spinWait: 0.3
+  chainBreakEffect: {fileID: 2433962663317796714, guid: 84362d87d7e8da44a97aa6da5d6da989, type: 3}
+  breakDelay: 0.25
+  breakStagger: 0.12
+  chainFadeDuration: 0.2
+  vanishDuration: 0.45
+  vanishFallDistance: 250
+  vanishAngle: 30
 --- !u!1 &559308269
 GameObject:
   m_ObjectHideFlags: 0
@@ -1195,7 +1212,7 @@ MonoBehaviour:
   - {fileID: 2076585629}
   - {fileID: 579638171}
   shadow: {fileID: 83500802}
-  fadeDelay: 2
+  fadeDelay: 0.5
 --- !u!4 &1264765499
 Transform:
   m_ObjectHideFlags: 0
@@ -1934,6 +1951,23 @@ MonoBehaviour:
   - {fileID: 1710367137}
   - {fileID: 1719007672}
   _bringDestination: {fileID: 1956869892}
+  fastFlowSpeed: 2000
+  slowFlowSpeed: 60
+  slowDownDuration: 0
+  linkCount: 3
+  linkOriginDistance: 1500
+  linkExtendDuration: 0.1
+  linkInterval: {x: 0.05, y: 0.14}
+  linkAttachArea: 0.6
+  linkImpact: 15
+  spinWait: 0.3
+  chainBreakEffect: {fileID: 2433962663317796714, guid: 84362d87d7e8da44a97aa6da5d6da989, type: 3}
+  breakDelay: 0.25
+  breakStagger: 0.12
+  chainFadeDuration: 0.2
+  vanishDuration: 0.45
+  vanishFallDistance: 250
+  vanishAngle: 30
 --- !u!1 &1841914135
 GameObject:
   m_ObjectHideFlags: 0
@@ -2025,6 +2059,23 @@ MonoBehaviour:
   - {fileID: 777609129}
   - {fileID: 1111888462}
   _bringDestination: {fileID: 1013831271}
+  fastFlowSpeed: 2000
+  slowFlowSpeed: 60
+  slowDownDuration: 0
+  linkCount: 3
+  linkOriginDistance: 1500
+  linkExtendDuration: 0.1
+  linkInterval: {x: 0.05, y: 0.14}
+  linkAttachArea: 0.6
+  linkImpact: 15
+  spinWait: 0.3
+  chainBreakEffect: {fileID: 2433962663317796714, guid: 84362d87d7e8da44a97aa6da5d6da989, type: 3}
+  breakDelay: 0.25
+  breakStagger: 0.12
+  chainFadeDuration: 0.2
+  vanishDuration: 0.45
+  vanishFallDistance: 250
+  vanishAngle: 30
 --- !u!1 &1956869891
 GameObject:
   m_ObjectHideFlags: 0

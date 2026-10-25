@@ -53,8 +53,6 @@ public class SelectionManager : MonoBehaviour
             ShowFrames();
             shadow.raycastTarget = false;
         });
-        
-        Debug.Log("fadeout");
     }
 
     private async void ShowFrames()

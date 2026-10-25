@@ -13,6 +13,7 @@ namespace _00.Scripts.Select
         private Image _image;
         private Shadow _shadow;
         public event Action OnClicked;
+        public event Action OnShownDown;   // 프레임이 다 내려왔을 때
         private bool _canClick = true;
         public bool CanClick
         {
@@ -60,7 +61,8 @@ namespace _00.Scripts.Select
 
         public void ShowDownFrame()
         {
-            _rect.parent.GetComponent<RectTransform>().DOAnchorPosY(-859f, 0.4f);
+            _rect.parent.GetComponent<RectTransform>().DOAnchorPosY(-859f, 0.4f)
+                .OnComplete(() => OnShownDown?.Invoke());
         }
     }
 }

@@ -38,6 +38,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             _seizable = _skill;
             _targetUnit = unit;
             group.blocksRaycasts = false;
+            chainCount = 4;
         }
 
         public void OpenView()
