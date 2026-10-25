@@ -17,6 +17,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             chainCount = 1;
         }
 
+        public override void OnPointerEnter(PointerEventData eventData)
+        {
+            if (SeizeMainManager.Instance.CurrentEnable)
+                HoverEffect();
+        }
+
+        public override void OnPointerExit(PointerEventData eventData)
+        {
+            if (SeizeMainManager.Instance.CurrentEnable)
+                UnHoverEffect();
+        }
+
         public override void HoverEffect()
         {
             base.HoverEffect();

@@ -31,13 +31,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         public Tween CloseLeft()
         {
             isOpened = false;
-            return chain.DOAnchorPosX(-100, 0.3f).SetEase(Ease.InBack);
+            return chain.DOAnchorPosX(-100, 0.3f).SetEase(Ease.InSine);
         }
 
         public Tween CloseRight()
         {
             isOpened = false;
-            return chain.DOAnchorPosX(100, 0.3f).SetEase(Ease.InBack);
+            return chain.DOAnchorPosX(100, 0.3f).SetEase(Ease.InSine);
         }
 
         public void BrokenChain()

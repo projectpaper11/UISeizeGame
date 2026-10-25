@@ -8,6 +8,7 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
 using UnityEngine;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
@@ -46,6 +47,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         private void Awake()
         {
             Instance = this;
+
+            // 강탈 사슬은 연출용이라 클릭을 받을 필요가 없다. 켜져 있으면 사슬이 지나가는 자리를 막는다
+            foreach (RectTransform chain in chainTransforms)
+            {
+                if (chain.TryGetComponent(out Graphic graphic))
+                    graphic.raycastTarget = false;
+            }
         }
 
         public async UniTask InteractSkill()

@@ -16,14 +16,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
     public class Unit
     {
         public UnitDataSO Data { get; private set; }
-        
+
         public int Health { get; private set; }
         public int MaxHealth;
         public int Damage;
         public int MaxCost;
         public int Cost;
-        public bool IsDead;
-        public Team CurrentTeam { get; private set; }
+        public bool IsDead { get; private set; }
+
+    public Team CurrentTeam { get; private set; }
         public List<SkillInstance> SkillInstances { get; private set; }
         public List<PassiveInstance> PassiveInstances { get; private set; }
         public List<StatusInstance> StatusInstances { get; private set; }
@@ -127,6 +128,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             StatusInstances.Remove(StatusInstances.Find(x => x.Data == instance.Data));
             OnStatusChanged?.Invoke();
         }
+        
+        public void SetDead() => IsDead = true;
 
 
         public int TakeDamage(int damage, EffectContext context)
@@ -138,7 +141,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public int TakeHeal(int heal, EffectContext context)
         {
-            Health = Mathf.Max(0, Health + heal);
+            Health = Mathf.Min(MaxHealth, Health + heal);
             return Health;
         }
     }

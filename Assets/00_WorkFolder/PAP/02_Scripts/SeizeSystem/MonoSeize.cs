@@ -27,13 +27,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         
         public virtual void OnPointerEnter(PointerEventData eventData)
         {
-            if (SeizeMainManager.Instance.CurrentEnable)
+            if (SeizeMainManager.Instance.CurrentEnable && !_targetUnit.IsDead)
                 HoverEffect();
         }
 
         public virtual void OnPointerExit(PointerEventData eventData)
         {
-            if (SeizeMainManager.Instance.CurrentEnable)
+            if (SeizeMainManager.Instance.CurrentEnable && !_targetUnit.IsDead)
                 UnHoverEffect();
         }
 

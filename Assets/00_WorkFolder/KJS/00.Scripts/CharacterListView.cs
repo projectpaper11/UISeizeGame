@@ -12,9 +12,10 @@ namespace _00_WorkFolder.KJS._00.Scripts
         [SerializeField] Scroller scroller;
         [SerializeField] GameObject cellPrefab;
 
-        public event Action<PassiveInstance> SelectionChanged;
+        public event Action<PassiveInstance, Vector3> SelectionChanged;
 
         protected override GameObject CellPrefab => cellPrefab;
+
 
         protected override void Initialize()
         {
@@ -59,16 +60,16 @@ namespace _00_WorkFolder.KJS._00.Scripts
             if (ItemsSource.Count <= 0) return;
             if (Context.selectedIndex == index)
             {
-                SelectionChanged?.Invoke(ItemsSource[index]);
+                SelectionChanged?.Invoke(ItemsSource[index], transform.parent.position);
                 return;
             }
 
             Context.selectedIndex = index;
             Refresh();
 
-            SelectionChanged?.Invoke(ItemsSource[index]);
+            SelectionChanged?.Invoke(ItemsSource[index], transform.parent.position);
         }
-        
+
         public void Open() => Context.OnOpen?.Invoke();
         public void Close() => Context.OnClose?.Invoke();
     }

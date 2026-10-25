@@ -6,6 +6,7 @@ using _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Febucci.UI;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -16,7 +17,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
     public class StatusIconView : MonoSeize, IPointerClickHandler
     {
         [SerializeField] private Image profile;
-        [SerializeField] private TypewriterByCharacter stackText;
+        [SerializeField] private TextMeshProUGUI stackText;
         private StatusInstance _inst;
         private Tween _shakeTween;
         private Vector3 _originPos;
@@ -45,7 +46,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
 
         public void UpdateStack()
         {
-            stackText.ShowText(_inst.Stacks.ToString());
+            stackText.SetText(_inst.Stacks.ToString());
         }
 
         public void RemoveView()

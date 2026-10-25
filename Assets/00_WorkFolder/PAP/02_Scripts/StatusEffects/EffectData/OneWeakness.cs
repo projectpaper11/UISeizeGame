@@ -17,7 +17,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
         public override void OnTurnEnd(StatusContext ctx)
         {
             ctx.Owner.RemoveStatusInstance(ctx.Instance);
-            SequenceManager.Instance.UnitViews[ctx.Owner].StatusFrameView.Refresh(ctx.Owner.StatusInstances);
         }
     }
 }

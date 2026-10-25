@@ -186,11 +186,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         public void SelectEnemyInfo(UnitView view)
         {
             if (_currentEnemyView == view) return;
-            
-            PushCancel(CancelLayer.Info, CancelInfo);
-            
+                        
             if (_currentEnemyView != null)
                 CancelInfo();
+            
+            PushCancel(CancelLayer.Info, CancelInfo);
+
             
             _currentEnemyView = view;
             _currentEnemyView.CharacterUIOpen();

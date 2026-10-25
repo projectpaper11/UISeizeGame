@@ -18,7 +18,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 {
     public class UnitView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
     {
-        [field: SerializeField] public Transform EffectTrm { get; private set; }
         [SerializeField] private SortingGroup group;
         [SerializeField] private Transform profileTrm;
         [SerializeField] private TextMeshPro nameText;
@@ -35,9 +34,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         private bool _hovered;
         private static readonly int _fillAmountHash = Shader.PropertyToID("_FillAmount");
 
+        // UI가 열린 유닛이 있으면 나머지 유닛을 어둡게 해서 어느 유닛의 UI인지 바로 보이게 한다
+        private const float DimBrightness = 0.4f;
+        private static readonly HashSet<UnitView> _uiOpenViews = new HashSet<UnitView>();
+        private SpriteRenderer[] _dimSprites;
+        private TMP_Text[] _dimTexts;
+        private Color[] _spriteBase;
+        private Color[] _textBase;
+        private float _dimAmount;
+        private Tween _dimTween;
+
         private void Update()
         {
-            if (!TurnManager.Instance.IsBusy && TurnManager.Instance.CurrentTeam != Team.Enemy)
+            if (!TurnManager.Instance.IsBusy && TurnManager.Instance.CurrentTeam != Team.Enemy && !_unit.IsDead)
             {
                 if (_hovered)
                     CharacterScaleOpen();
@@ -116,8 +125,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void DeadMotion()
         {
-            deadEffect.DOFade(1f, 0.25f);
+            // 어두운 상태에서 죽어도 나중에 원래 색으로 되돌려서 회색을 덮어쓰지 않게, 밝기 조절을 먼저 멈춘다
+            _dimTween?.Kill();
+            _dimAmount = 0f;
+            _uiOpenViews.Remove(this);
+            _unit.SetDead();
+            Destroy(StatusFrameView);
+            TurnManager.Instance.RemoveUnit(_unit);
+            UnitUI.ClearAllUI();
+            foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
+            {
+                sr.DOColor(new Color(0.6f, 0.6f, 0.6f, sr.color.a), 0.3f);
+            }
+            deadEffect.DOKill();
+            deadEffect.DOColor(new Color(1,1,1,1), 0.25f).SetEase(Ease.OutExpo);
             deadEffect.transform.DOScale(1f, 0.25f).SetEase(Ease.OutExpo);
+            DrawHealth(0);
         }
 
     public void DrawDamage(int damage)
@@ -165,11 +188,81 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public void CharacterUIOpen()
         {
             UnitUI.Open();
+            _uiOpenViews.Add(this);
+            RefreshDimAll();
         }
 
         public void CharacterUIClose()
         {
             UnitUI.Close();
+            _uiOpenViews.Remove(this);
+            RefreshDimAll();
+        }
+
+        // UI가 열린 유닛과 같은 팀의 나머지만 어둡게 한다. 반대 팀은 그대로 둔다
+        private static void RefreshDimAll()
+        {
+            foreach (UnitView view in SequenceManager.Instance.UnitViews.Values)
+            {
+                if (view == null) continue;
+                bool teamHasOpen = false;
+                foreach (UnitView open in _uiOpenViews)
+                {
+                    if (open._unit.CurrentTeam == view._unit.CurrentTeam) { teamHasOpen = true; break; }
+                }
+                view.SetDim(teamHasOpen && !_uiOpenViews.Contains(view));
+            }
+        }
+
+        private void SetDim(bool dim)
+        {
+            float target = dim && !_unit.IsDead ? 1f : 0f;
+            if (_dimTween == null && Mathf.Approximately(_dimAmount, target)) return;
+
+            // 밝은 상태에서 어두워지기 시작할 때 지금 색을 기억해 두고, 다시 밝아질 때 그 색으로 돌린다
+            if (_dimAmount <= 0f && target > 0f) CaptureDimBase();
+            if (_dimSprites == null) return;
+
+            _dimTween?.Kill();
+            _dimTween = DOTween.To(() => _dimAmount, ApplyDim, target, 0.2f).OnComplete(() => _dimTween = null);
+            UnitUI.SetDim(target > 0f);
+        }
+
+        private void CaptureDimBase()
+        {
+            _dimSprites = GetComponentsInChildren<SpriteRenderer>(true);
+            _dimTexts = GetComponentsInChildren<TMP_Text>(true);
+            _spriteBase = new Color[_dimSprites.Length];
+            _textBase = new Color[_dimTexts.Length];
+            for (int i = 0; i < _dimSprites.Length; i++) _spriteBase[i] = _dimSprites[i].color;
+            for (int i = 0; i < _dimTexts.Length; i++) _textBase[i] = _dimTexts[i].color;
+        }
+
+        // RGB만 바꾸고 알파는 그때그때 현재 값을 유지한다 (코스트·체력 연출이 DOFade로 알파를 쓰고 있어서)
+        private void ApplyDim(float amount)
+        {
+            _dimAmount = amount;
+            float m = Mathf.Lerp(1f, DimBrightness, amount);
+            for (int i = 0; i < _dimSprites.Length; i++)
+            {
+                SpriteRenderer sr = _dimSprites[i];
+                if (sr == null) continue;
+                Color c = _spriteBase[i];
+                sr.color = new Color(c.r * m, c.g * m, c.b * m, sr.color.a);
+            }
+            for (int i = 0; i < _dimTexts.Length; i++)
+            {
+                TMP_Text text = _dimTexts[i];
+                if (text == null) continue;
+                Color c = _textBase[i];
+                text.color = new Color(c.r * m, c.g * m, c.b * m, text.color.a);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            _dimTween?.Kill();
+            _uiOpenViews.Remove(this);
         }
         #endregion
 
@@ -184,6 +277,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             if (eventData.button != PointerEventData.InputButton.Left) return;
             if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
             if (TurnManager.Instance.IsBusy) return;
+            if (_unit.IsDead) return;
             if (_unit.CurrentTeam == Team.Player || SelectController.Instance.IsEquipSkill())
             {
                 SelectController.Instance.UnitSelect(_unit, this);
@@ -196,6 +290,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            if (_unit.IsDead) return;
             _hovered = true;
             
             if (SelectController.Instance.CheckIsTarget(_unit))

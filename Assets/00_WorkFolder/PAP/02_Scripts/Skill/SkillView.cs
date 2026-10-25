@@ -33,10 +33,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             _skill = skill;
             _rectTrm = openImage.GetComponent<RectTransform>();
             _chainView = Instantiate(chainPrefab, transform.parent);
-            _chainView.Initialize(transform.position + new Vector3(2.75f, 0, 0), true);
+            _chainView.Initialize(transform.position + new Vector3(2.5f, 0, 0), true);
             transform.SetAsLastSibling();
             _seizable = _skill;
             _targetUnit = unit;
+            group.blocksRaycasts = false;
         }
 
         public void OpenView()
@@ -50,11 +51,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             costText.ShowText($"<color={colorHex}>{_skill.CurrentCost.ToString()}</color>");
             
             
-            openImage.transform.DOLocalMoveX(15, 0.5f).SetEase(Ease.OutExpo);
+            openImage.transform.DOLocalMoveX(120, 0.5f).SetEase(Ease.OutExpo);
             _chainView.Open();
             
             _isEnable = true;
             group.blocksRaycasts = true;
+            transform.SetAsLastSibling();
         }
 
         public void CloseView()
@@ -62,11 +64,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             openText.StartDisappearingText();
             costText.StartDisappearingText();
             
-            openImage.transform.DOLocalMoveX(425, 0.5f).SetEase(Ease.OutExpo);
+            openImage.transform.DOLocalMoveX(400, 0.5f).SetEase(Ease.OutExpo);
             _chainView.CloseRight();
                 
             _isEnable = false;
             group.blocksRaycasts = false;
+        }
+
+        public void SetDim(bool dim)
+        {
+            group.DOKill();
+            group.DOFade(dim ? 0.4f : 1f, 0.2f);
         }
 
         public override void OnPointerEnter(PointerEventData eventData)
@@ -109,7 +117,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             });
             _chainView.CloseRight().OnComplete(() =>
             {
-                _chainView.Initialize(pos + new Vector3(2.75f, 0, 0), true);
+                _chainView.Initialize(pos + new Vector3(2.5f, 0, 0), true);
             });
             _chainView.BrokenChain();
         }
@@ -134,7 +142,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             
             if (_shakeTween != null)
                 _shakeTween.Kill();
-            _rectTrm.DOAnchorPos(new Vector2(15,0), 0.1f);
+            _rectTrm.DOAnchorPos(new Vector2(120,0), 0.1f);
         }
     }
 }

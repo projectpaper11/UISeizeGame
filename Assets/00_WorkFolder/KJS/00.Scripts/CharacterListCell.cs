@@ -8,6 +8,7 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using FancyScrollView;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -21,6 +22,9 @@ namespace _00_WorkFolder.KJS._00.Scripts
         [SerializeField] private Image selectImage;
         [SerializeField] Button button;
         [SerializeField] ChainView chainPrefab;
+
+        // 닫혔을 때 카드 옆으로 보이는 사진 조각 (PassiveThumb/Portrait)
+        [SerializeField] private Image thumbImage;
 
         RectTransform rectTransform;
         CanvasGroup canvasGroup;
@@ -57,7 +61,7 @@ namespace _00_WorkFolder.KJS._00.Scripts
             Context.OnOpen += Open;
             Context.OnClose += Close;
             _chainView = Instantiate(chainPrefab, SelectController.Instance.SkillSelectTrm);
-            _chainView.Initialize(new Vector3(40,40,0), false);
+            _chainView.Initialize(new Vector3(80,40,0), false);
             _chainView.transform.SetAsFirstSibling();
         }
 
@@ -72,6 +76,9 @@ namespace _00_WorkFolder.KJS._00.Scripts
 
             _passive = itemData;
 
+            Sprite portrait = itemData.data.Portrait;
+            thumbImage.sprite = portrait;
+            thumbImage.enabled = portrait != null;
         }
 
         public override void SetVisible(bool visible)
@@ -93,14 +100,14 @@ namespace _00_WorkFolder.KJS._00.Scripts
 
             if (isOpened)
             {
-                _chainView.transform.position = transform.position + new Vector3(-1.9f, 0, 0);
+                _chainView.transform.position = transform.position + new Vector3(-1.3f, 0, 0);
             }
         }
 
         private void Open()
         {
             isOpened = true;
-            _chainView.transform.position = transform.position + new Vector3(-1.8f, 0, 0);
+            _chainView.transform.position = transform.position + new Vector3(-1.3f, 0, 0);
             _chainView.Open();
         }
 
@@ -114,7 +121,10 @@ namespace _00_WorkFolder.KJS._00.Scripts
         public void SelectSeize()
         {
             if (SeizeMainManager.Instance.CurrentEnable && SeizeMainManager.Instance.CanSeizePassive(_passive))
+            {
                 SeizeMainManager.Instance.FireChainEffect(_rectTrm, 3, _passive, _passive._unit, this).Forget();
+            }
+
         }
 
         private void Hover()
@@ -149,6 +159,8 @@ namespace _00_WorkFolder.KJS._00.Scripts
 
         public void Pull(Unit target, Unit sender)
         {
+            PassiveDescriptionManager.Instance.DetailPanel.Close();
+            PassiveDescriptionManager.Instance.DetailPanel.IsEnable = false;
             _chainView.BrokenChain();
             _chainView.CloseLeft();
             Transform originParent = transform.parent;
@@ -157,11 +169,12 @@ namespace _00_WorkFolder.KJS._00.Scripts
             SequenceManager.Instance.UnitViews[target].UnitUI.PassiveViewController.SetIndex(target.PassiveInstances.Count-2);
             
             transform.DOMove(SequenceManager.Instance.UnitViews[target].transform.position 
-                             + new Vector3(3.25f,0.5f,0),
+                             + new Vector3(2.75f,0.5f,0),
                 0.4f)
                 .SetEase(Ease.OutBack)
                 .OnComplete(() =>
             {
+                PassiveDescriptionManager.Instance.DetailPanel.IsEnable = true;
                 SeizeMainManager.Instance.SeizeMotion = false;
                 SequenceManager.Instance.UnitViews[target].UnitUI.RefreshPassive(target.PassiveInstances, target.PassiveInstances.Count-2);
                 transform.SetParent(originParent);

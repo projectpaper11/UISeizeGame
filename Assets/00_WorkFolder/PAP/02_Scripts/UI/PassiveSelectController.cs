@@ -1,57 +1,113 @@
+using System;
 using System.Collections.Generic;
 using _00_WorkFolder.KJS._00.Scripts;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 namespace _00_WorkFolder.PAP._02_Scripts.UI
 {
-    public class PassiveSelectController : MonoBehaviour, IPointerExitHandler
+    public class PassiveSelectController : MonoBehaviour
     {
         [SerializeField] CharacterListView characterListView;
-        [SerializeField] CharacterDetailPanel detailPanel;
         [SerializeField] private CanvasGroup group;
+        [SerializeField] private float closeDelay = 0.15f;
+        [SerializeField] private float openX = -1000f;
+        // 닫혔을 때 목록 위치. 카드 옆으로 사진 조각만 얇게 보이도록 -1180에서 더 왼쪽으로 넣었다
+        [SerializeField] private float closedX = -1210f;
+        [SerializeField] private float dimAlpha = 0.4f;
 
+        private RectTransform _listArea;
         private Tween _tween;
+        private bool _isOpen;
+        private bool _hovering;
+        private float _outTime;
+
+        private void Awake()
+        {
+            _listArea = characterListView.transform as RectTransform;
+        }
+
         public void Initialize(List<PassiveInstance> passives)
         {
-            characterListView.SelectionChanged += detailPanel.Show;
+            characterListView.SelectionChanged += PassiveDescriptionManager.Instance.DetailPanel.Show;
             characterListView.SetItems(passives, 0);
-            characterListView.transform.localPosition = new Vector3(-1210, characterListView.transform.localPosition.y, 0);
+            characterListView.transform.localPosition = new Vector3(closedX, characterListView.transform.localPosition.y, 0);
+            group.blocksRaycasts = false;
         }
 
         public void Open()
         {
-            _tween = characterListView.transform.DOLocalMoveX(-940, 0.2f).SetEase(Ease.OutExpo)
+            _tween = characterListView.transform.DOLocalMoveX(openX, 0.2f).SetEase(Ease.OutExpo)
                 .OnComplete(() => characterListView.Open());
             
             characterListView.UpdateSelection(0);
             group.blocksRaycasts = true;
+            transform.SetAsLastSibling();
+            _isOpen = true;
+            _hovering = false;
+            _outTime = 0f;
         }
 
         public void Close()
         {
             if (_tween != null)
                 _tween.Kill();
+            _isOpen = false;
+            _hovering = false;
             characterListView.SelectCell(0);
             characterListView.Close();
-            characterListView.transform.DOLocalMoveX(-1210, 0.2f).SetEase(Ease.OutExpo);
-            detailPanel.Close();
+            characterListView.transform.DOLocalMoveX(closedX, 0.2f).SetEase(Ease.OutExpo);
+            PassiveDescriptionManager.Instance.DetailPanel.Close();
             group.blocksRaycasts = false;
+        }
+
+        // 다른 유닛의 UI가 열려 있을 때 이 유닛의 닫힌 사진 조각도 같이 어둡게
+        public void SetDim(bool dim)
+        {
+            group.DOKill();
+            group.DOFade(dim ? dimAlpha : 1f, 0.2f);
+        }
+
+        private void Update()
+        {
+            if (!_isOpen) return;
+
+            Vector2 mousePos = Mouse.current.position.ReadValue();
+            RectTransform detail = (RectTransform)PassiveDescriptionManager.Instance.DetailPanel.transform;
+            bool inside = Contains(_listArea, mousePos) || Contains(detail, mousePos);
+
+            if (inside)
+            {
+                _hovering = true;
+                _outTime = 0f;
+                return;
+            }
+            if (!_hovering) return;
+
+            _outTime += Time.unscaledDeltaTime;
+            if (_outTime < closeDelay) return;
+
+            _hovering = false;
+            PassiveDescriptionManager.Instance.DetailPanel.Close();
+        }
+        
+        private bool Contains(RectTransform area, Vector2 screenPos)
+        {
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(area, screenPos, Camera.main, out Vector2 local))
+                return false;
+            Rect r = area.rect;
+            return r.Contains(local);
         }
 
         void OnDestroy()
         {
             if (characterListView != null)
             {
-                characterListView.SelectionChanged -= detailPanel.Show;
+                characterListView.SelectionChanged -= PassiveDescriptionManager.Instance.DetailPanel.Show;
             }
-        }
-
-        public void OnPointerExit(PointerEventData eventData)
-        {
-            detailPanel.Close();
         }
 
         public void Refresh(List<PassiveInstance> passives, int index)

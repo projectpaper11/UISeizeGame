@@ -30,7 +30,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private void Awake() => Instance = this;
 
-        public void BeginTurn(Team team)
+        public async UniTaskVoid BeginTurn(Team team)
         {
             IsBusy = true;
             CurrentTeam = team;
@@ -38,6 +38,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             if (team == Team.Player)
             {
                 CurrentTurn++;
+
+                if (CurrentTurn == 1)
+                {
+                    foreach (Unit.Unit unit in _units.ToList())
+                    {
+                        PassiveContext ctx = new PassiveContext();
+                        unit.TriggerPassives(PassiveTrigger.OnBattleStarted, ctx);
+                
+                        SequenceManager.Instance.UnitViews[unit].StatusFrameView.Refresh(unit.StatusInstances);
+                    }
+                }
+                
                 turnWriter.ShowText(CurrentTurn.ToString());
                 turnPass.PassTurnCount(CurrentTurn);
                 SelectController.Instance.ReturnAll();
@@ -67,6 +79,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 unit.Cost = unit.MaxCost;
                 SequenceManager.Instance.UnitViews[unit].DrawChargeCost();
             }
+
+            await SequenceManager.Instance.Play();
+            
+            CheckDead();
             
             IsBusy = false;
             
@@ -85,6 +101,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 while (unit.TryGetSkill(out SkillInstance instance))
                 {
                     List<Unit.Unit> target = new List<Unit.Unit>();
+                    if (_units.Where(x => x.CurrentTeam == Team.Player).ToList().Count <= 0) 
+                        break;
                     switch (instance.data.TargetType)
                     {
                         case TargetType.Opponent:
@@ -108,7 +126,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             if (SeizeMainManager.Instance.CurrentEnable) return;
             if (CurrentTeam == Team.Ready)
             {
-                BeginTurn(Team.Player);
+                BeginTurn(Team.Player).Forget();
                 return;
             }
             foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == CurrentTeam).ToList())
@@ -131,10 +149,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 unit.TriggerPassives(PassiveTrigger.OnTurnEnd, ctx2);
                 SequenceManager.Instance.UnitViews[unit].StatusFrameView.Refresh(unit.StatusInstances);
             }
-            BeginTurn(CurrentTeam == Team.Player ? Team.Enemy : Team.Player);
+            
+            CheckDead();
+            
+            BeginTurn(CurrentTeam == Team.Player ? Team.Enemy : Team.Player).Forget();
         }
         
         public void RegisterUnit(Unit.Unit unit) => _units.Add(unit);
+        
+        public void RemoveUnit(Unit.Unit unit) => _units.Remove(unit);
         
         public int UnitCount(Team team)
         {
@@ -168,11 +191,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 StatusDescriptionManager.Instance.EnableRayCast(true);
             }
 
-            foreach (Unit.Unit unit in _units)
+            CheckDead();
+        }
+
+        public void CheckDead()
+        {
+            foreach (Unit.Unit unit in _units.ToList())
             {
-                if (unit.Health > 0 && unit.IsDead) continue;
-                unit.IsDead = true;
-                SequenceManager.Instance.UnitViews[unit].DrawHealth(unit.Health);
+                if (unit.Health > 0 || unit.IsDead) continue;
+                SequenceManager.Instance.UnitViews[unit].DeadMotion();
             }
         }
     }
