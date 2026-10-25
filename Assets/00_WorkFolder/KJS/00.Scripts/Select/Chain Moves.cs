@@ -6,17 +6,14 @@ using UnityEngine;
 
 public class ChainMoves : MonoBehaviour
 {
-    private MouseHover _mouseHover;
+    [SerializeField]private FrameSelection frameSelection;
+    [SerializeField] private RectTransform parentTrs;
     [SerializeField]private RectTransform[] _chains;
-    [SerializeField]private RectTransform chainsDestinations;
     [SerializeField]private RectTransform _bringDestination;
-    Sequence _sequence;
 
     private void Start()
     {
-        _mouseHover = GetComponentInParent<MouseHover>();
-        _mouseHover.OnClicked += MoveChains;
-        _sequence = DOTween.Sequence();
+        frameSelection.OnClicked += MoveChains;
     }
 
     private async void MoveChains()
@@ -25,12 +22,13 @@ public class ChainMoves : MonoBehaviour
         
         for(int i = 0; i < _chains.Length; i++)
         {
-            _chains[i].DOScale(-0.6f, 0.6f);
+            _chains[i].DOScale(-0.6f, 0.3f);
+            await Task.Delay(300);
+
         }
 
-        await Task.Delay(1000);
-        var item = _mouseHover.gameObject.GetComponent<RectTransform>();
-        item.DOAnchorPos(_bringDestination.anchoredPosition, 0.6f);
+        await Task.Delay(300);
+        parentTrs.DOAnchorPosY(_bringDestination.anchoredPosition.y, 0.6f);
         
         for(int i = 0; i < _chains.Length; i++)
         {
@@ -39,8 +37,8 @@ public class ChainMoves : MonoBehaviour
 
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
-        _sequence.Kill();
+        frameSelection.OnClicked -= MoveChains;
     }
 }

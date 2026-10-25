@@ -7,13 +7,19 @@ using UnityEngine.UI;
 
 namespace _00.Scripts.Select
 {
-    public class MouseHover : MonoBehaviour , IPointerEnterHandler , IPointerExitHandler , IPointerClickHandler
+    public class FrameSelection : MonoBehaviour , IPointerEnterHandler , IPointerExitHandler , IPointerClickHandler
     {
         private RectTransform _rect;
         private Image _image;
         private Shadow _shadow;
         public event Action OnClicked;
         private bool _canClick = true;
+        public bool CanClick
+        {
+            get => _canClick;
+            set => _canClick = value;
+        }
+
         private void Start()
         {
             _rect = GetComponent<RectTransform>();
@@ -50,6 +56,11 @@ namespace _00.Scripts.Select
             _rect.DORotate(new Vector3(0f, 0f, 360f), 0.3f);
              OnClicked?.Invoke();
             _canClick = false;
+        }
+
+        public void ShowDownFrame()
+        {
+            _rect.parent.GetComponent<RectTransform>().DOAnchorPosY(-859f, 0.4f);
         }
     }
 }
