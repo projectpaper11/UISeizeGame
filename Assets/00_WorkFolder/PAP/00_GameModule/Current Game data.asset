@@ -17,3 +17,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4207c77030608614ba1ee2d75dcf8855, type: 2}
   PlayerUnitList:
   - {fileID: 11400000, guid: e942997fb7ed2274182f502ddc69c318, type: 2}
+  CurrentLevel: 1

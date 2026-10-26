@@ -52,7 +52,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             costText.ShowText($"<color={colorHex}>{_skill.CurrentCost.ToString()}</color>");
             
             
-            openImage.transform.DOLocalMoveX(120, 0.5f).SetEase(Ease.OutExpo);
+            openImage.transform.DOLocalMoveX(70, 0.5f).SetEase(Ease.OutExpo);
             _chainView.Open();
             
             _isEnable = true;
@@ -65,7 +65,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             openText.StartDisappearingText();
             costText.StartDisappearingText();
             
-            openImage.transform.DOLocalMoveX(400, 0.5f).SetEase(Ease.OutExpo);
+            openImage.transform.DOLocalMoveX(370, 0.5f).SetEase(Ease.OutExpo);
             _chainView.CloseRight();
                 
             _isEnable = false;
@@ -143,7 +143,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             
             if (_shakeTween != null)
                 _shakeTween.Kill();
-            _rectTrm.DOAnchorPos(new Vector2(120,0), 0.1f);
+            _rectTrm.DOAnchorPos(new Vector2(70,0), 0.1f);
         }
     }
 }

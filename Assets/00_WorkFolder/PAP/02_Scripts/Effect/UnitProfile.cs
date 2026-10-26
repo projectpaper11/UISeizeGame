@@ -16,6 +16,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             sprites[_currentIndex]?.DOFade(1f, 0.3f);
         }
 
+        public void ShadowSprite()
+        {
+            foreach (SpriteRenderer sprite in sprites)
+            {
+                sprite.DOColor(new Color(0, 0, 0, 1), 0.1f);
+            }
+        }
+        
         public void Initialize(List<SpriteRenderer> targetSprites)
         {
             sprites = targetSprites;

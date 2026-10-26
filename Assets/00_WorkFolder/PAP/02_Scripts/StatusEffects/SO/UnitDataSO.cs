@@ -15,5 +15,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
         public List<SkillDataSO> skillDatas = new();
         public List<PassiveDataSO> passiveDatas = new();
         public bool isMain = false;
+
+        [Header("Behind")] 
+        public string behindName;
+        [TextArea(10,10)]public string behindDescription;
     }
 }

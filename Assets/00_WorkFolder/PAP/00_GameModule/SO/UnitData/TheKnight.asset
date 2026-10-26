@@ -23,3 +23,5 @@ MonoBehaviour:
   passiveDatas:
   - {fileID: 11400000, guid: 317f1127114b86244adfe450040987de, type: 2}
   isMain: 0
+  behindName: "\uB3C8\uD0A4\uD638\uD14C"
+  behindDescription: "\uAFC8\uC744 \uBC84\uB9AC\uB294 \uAC83\uC740 \uBBF8\uCE5C \uC9D3\uC774\uC5C8\uB2E4"

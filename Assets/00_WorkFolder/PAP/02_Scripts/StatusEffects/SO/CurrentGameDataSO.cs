@@ -8,5 +8,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
     {
         public List<UnitDataSO> TargetUnitList;
         public List<UnitDataSO> PlayerUnitList;
+        public int CurrentLevel;
     }
 }

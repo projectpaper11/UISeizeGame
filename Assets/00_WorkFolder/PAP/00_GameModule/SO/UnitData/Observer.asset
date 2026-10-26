@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
-  m_Name: Dummy
+  m_Name: Observer
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
   health: 30
   damage: 2
   cost: 3
-  unitName: "\uB354\uBBF8"
+  unitName: "\uC751\uC2DC"
   profile: {fileID: 5117810094949447339, guid: f6a7709721ec99742842973d9e782a7f, type: 3}
   skillDatas:
   - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
@@ -23,3 +23,6 @@ MonoBehaviour:
   passiveDatas:
   - {fileID: 11400000, guid: 317f1127114b86244adfe450040987de, type: 2}
   isMain: 0
+  behindName: "\uC2DC\uC120"
+  behindDescription: "\uBE45 \uBE0C\uB77C\uB354\uAC00 \uB2F9\uC2E0\uC744 \uC9C0\uCF1C\uBCF4\uACE0
+    \uC788\uB2E4."
