@@ -135,6 +135,7 @@ public class ChainMoves : MonoBehaviour
 
     private void MoveChains()
     {
+        bool _first = true;
         Sequence seq = DOTween.Sequence().SetLink(gameObject);
         seq.AppendInterval(spinWait);
 
@@ -143,39 +144,83 @@ public class ChainMoves : MonoBehaviour
         {
             seq.AppendCallback(FireLink);
             seq.AppendInterval(Random.Range(linkInterval.x, linkInterval.y));
+            if (_first)
+            {
+                if (FadeManager.Instance != null)
+                    FadeManager.Instance.FadeInMoveNextScene(null);
+                _first = false;
+            }
+                
         }
 
         // 다 박히면 모든 칸의 사슬이 끊기고, 선택된 프레임만 남는다
         seq.AppendInterval(breakDelay);
-        seq.AppendCallback(() => AnySelected?.Invoke(this));
+        seq.AppendCallback(() =>
+        {
+            AnySelected?.Invoke(this);
+        });
     }
 
     private void OnAnySelected(ChainMoves selected)
     {
         bool isSelected = selected == this;
-        DOVirtual.DelayedCall(isSelected ? 0f : Random.Range(0f, breakStagger), () => BreakChains(isSelected))
-            .SetLink(gameObject);
+
+        DOVirtual.DelayedCall(
+            isSelected ? 0f : Random.Range(0f, breakStagger),
+            () => BreakChains(isSelected)
+        ).SetLink(gameObject);
     }
 
     // 걸려 있던 사슬을 끊는다. 선택 안 된 칸은 프레임까지 떨어지며 사라진다
     private void BreakChains(bool isSelected)
     {
-        _frameLanded = true;   // 더 이상 사슬 위치를 붙잡지 않는다
+        _frameLanded = true;
 
-        // 프레임 윗부분(사슬이 걸린 곳)에서 끊어지는 이펙트
         if (chainBreakEffect != null)
         {
-            Vector3 breakPoint = _frame.TransformPoint(new Vector3(0f, _frame.rect.yMax, 0f));
-            MMF_Player effect = Instantiate(chainBreakEffect, breakPoint, Quaternion.identity);
+            Vector3 breakPoint = _frame.TransformPoint(
+                new Vector3(0f, _frame.rect.yMax, 0f)
+            );
+
+            MMF_Player effect = Instantiate(
+                chainBreakEffect,
+                breakPoint,
+                Quaternion.identity
+            );
+
             effect.PlayFeedbacks();
         }
 
-        foreach ((RectTransform chain, float _) in _pinnedChains)
-            FadeOutAndHide(chain);
-        foreach (RectTransform chain in _chains)
-            FadeOutAndHide(chain);
+        Sequence seq = DOTween.Sequence().SetLink(gameObject);
 
-        if (!isSelected) Vanish();
+        foreach ((RectTransform chain, float _) in _pinnedChains)
+            AddFadeToSequence(seq, chain);
+
+        foreach (RectTransform chain in _chains)
+            AddFadeToSequence(seq, chain);
+
+        if (!isSelected)
+        {
+            Vanish();
+        }
+        else
+        {
+            // 모든 사슬 페이드가 완료된 후 씬 전환
+            seq.OnComplete(() =>
+            {
+                
+            });
+        }
+    }
+
+    private void AddFadeToSequence(Sequence seq, RectTransform chain)
+    {
+        if (chain == null || !chain.TryGetComponent(out Image image))
+            return;
+
+        seq.Join(image.DOFade(0f, chainFadeDuration)
+            .SetLink(chain.gameObject)
+            .OnComplete(() => chain.gameObject.SetActive(false)));
     }
 
     private void FadeOutAndHide(RectTransform chain)
