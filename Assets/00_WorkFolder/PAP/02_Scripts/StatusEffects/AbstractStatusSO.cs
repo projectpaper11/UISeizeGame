@@ -35,5 +35,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
         {
             damage = ctx.Damage;
         }
+        public virtual void OnStackChanged(StatusContext ctx) {}
     }
 }

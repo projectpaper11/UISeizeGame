@@ -7,5 +7,6 @@
         OnTurnEnd,
         OnHit,
         OnDamaged,
+        OnRemoveStack,
     }
 }

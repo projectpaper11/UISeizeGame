@@ -120,12 +120,26 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 };
                 StatusInstances.Add(instance);
             }
+
+            StatusContext ctx = new StatusContext()
+            {
+                Instance = instance,
+                Owner = this,
+            };
+            instance.Data.OnStackChanged(ctx);
+            _ = SequenceManager.Instance.Play();
             OnStatusChanged?.Invoke();
         }
 
         public void RemoveStatusInstance(StatusInstance instance)
         {
             StatusInstances.Remove(StatusInstances.Find(x => x.Data == instance.Data));
+            PassiveContext ctx = new PassiveContext()
+            {
+                
+            };
+            TriggerPassives(PassiveTrigger.OnRemoveStack,ctx);
+            
             OnStatusChanged?.Invoke();
         }
         
