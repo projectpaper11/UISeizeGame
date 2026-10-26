@@ -13,11 +13,6 @@ public class SelectionManager : MonoBehaviour
     
     [Header("Objects")]
     [SerializeField] private List<FrameSelection> _rects;
-
-    [SerializeField] private Image shadow;
-    
-    [Header("Setting")]
-    [SerializeField]private float fadeDelay = 2f;
     
     private Queue<FrameSelection> _randomQueue;
     private int index;
@@ -25,7 +20,6 @@ public class SelectionManager : MonoBehaviour
     private void Start()
     {
         _randomQueue = new Queue<FrameSelection>();
-        shadow.gameObject.SetActive(true);
         index = Random.Range(0, _rects.Count);
         
         foreach (var frame in _rects)
@@ -43,16 +37,7 @@ public class SelectionManager : MonoBehaviour
         }
 
         _rects.Add(item);
-        FadeOut();
-    }
-
-    private void FadeOut()
-    {
-        shadow.DOFade(0f, fadeDelay).OnComplete(()=>
-        {
-            ShowFrames();
-            shadow.raycastTarget = false;
-        });
+        ShowFrames();
     }
 
     private async void ShowFrames()

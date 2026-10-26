@@ -21,12 +21,13 @@ namespace _00.Scripts.Select
             set => _canClick = value;
         }
 
-        private void Start()
+        private void Awake()
         {
             _rect = GetComponent<RectTransform>();
             _image = GetComponent<Image>();
             _shadow = GetComponent<Shadow>();
             _shadow.enabled = false;
+            
         }
 
         public void OnPointerEnter(PointerEventData eventData)
