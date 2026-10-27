@@ -15,4 +15,5 @@ MonoBehaviour:
   EffectName: "\uBC14\uC704"
   EffectIcon: {fileID: 0}
   MaxStack: 5
+  Temp: 0
   hitFeedback: {fileID: 4687373904486308234, guid: c51b51faaf61e634dbc5bf6643eadd26, type: 3}

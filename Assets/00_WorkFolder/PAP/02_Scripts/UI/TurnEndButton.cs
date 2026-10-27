@@ -7,7 +7,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
     {
         public void PassTurnPlayer()
         {
-            if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
+            if (TurnManager.Instance.CurrentTeam == Team.Enemy || TurnManager.Instance.IsBusy) return;
             TurnManager.Instance.EndTurn();
         }
     }

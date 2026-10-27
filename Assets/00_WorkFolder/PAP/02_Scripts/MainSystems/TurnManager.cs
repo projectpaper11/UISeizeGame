@@ -10,6 +10,7 @@ using _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers;
 using _00_WorkFolder.PAP._02_Scripts.UI;
 using Cysharp.Threading.Tasks;
 using Febucci.UI;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
@@ -20,6 +21,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         [SerializeField] private TypewriterByCharacter turnWriter;
         [SerializeField] private TurnPassUI turnPass;
+        [SerializeField] private WinSystem winSystem;
+        [SerializeField] private MMF_Player deadPlayer;
         public Team CurrentTeam { get; private set; } = Team.Ready;
         
         public bool IsBusy { get; private set; }
@@ -200,6 +203,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             {
                 if (unit.Health > 0 || unit.IsDead) continue;
                 SequenceManager.Instance.UnitViews[unit].DeadMotion();
+                deadPlayer.PlayFeedbacks();
+            }
+
+            if (_units.Where(x => x.CurrentTeam == Team.Player).ToList().Count <= 0)
+            {
+                IsBusy = true;
+                SelectController.Instance.CloseAll();
+                return;
+            }
+
+            if (_units.Where(x => x.CurrentTeam == Team.Enemy).ToList().Count <= 0)
+            {
+                IsBusy = true;
+                SelectController.Instance.CloseAll();
+                winSystem.OpenWinFrame();
+                return;
             }
         }
     }

@@ -33,13 +33,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         private Unit _unit;
         private bool _hovered;
         private static readonly int _fillAmountHash = Shader.PropertyToID("_FillAmount");
-
-        // UI가 열린 유닛이 있으면 나머지 유닛을 어둡게 해서 어느 유닛의 UI인지 바로 보이게 한다
+        
         private const float DimBrightness = 0.4f;
         private static readonly HashSet<UnitView> _uiOpenViews = new HashSet<UnitView>();
         private SpriteRenderer[] _dimSprites;
         private TMP_Text[] _dimTexts;
-        private Color[] _spriteBase;
+        private Color[] _spriteBase;    
         private Color[] _textBase;
         private float _dimAmount;
         private Tween _dimTween;
@@ -81,6 +80,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             StatusFrameView.transform.position = transform.position;
 
             damageUI.Initialize(_unit);
+            
 
             nameText.SetText(_unit.Data.unitName);
             attackWriter.ShowText(_unit.Data.damage.ToString());
@@ -90,7 +90,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             DrawMaxCost();
             DrawChargeCost();
         }
-
         public void DrawMaxCost()
         {
             for (int i = 0; i < _unit.MaxCost; i++)
@@ -125,7 +124,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void DeadMotion()
         {
-            // 어두운 상태에서 죽어도 나중에 원래 색으로 되돌려서 회색을 덮어쓰지 않게, 밝기 조절을 먼저 멈춘다
             _dimTween?.Kill();
             _dimAmount = 0f;
             _uiOpenViews.Remove(this);
@@ -199,7 +197,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             RefreshDimAll();
         }
 
-        // UI가 열린 유닛과 같은 팀의 나머지만 어둡게 한다. 반대 팀은 그대로 둔다
         private static void RefreshDimAll()
         {
             foreach (UnitView view in SequenceManager.Instance.UnitViews.Values)
@@ -219,7 +216,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             float target = dim && !_unit.IsDead ? 1f : 0f;
             if (_dimTween == null && Mathf.Approximately(_dimAmount, target)) return;
 
-            // 밝은 상태에서 어두워지기 시작할 때 지금 색을 기억해 두고, 다시 밝아질 때 그 색으로 돌린다
             if (_dimAmount <= 0f && target > 0f) CaptureDimBase();
             if (_dimSprites == null) return;
 
@@ -238,7 +234,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             for (int i = 0; i < _dimTexts.Length; i++) _textBase[i] = _dimTexts[i].color;
         }
 
-        // RGB만 바꾸고 알파는 그때그때 현재 값을 유지한다 (코스트·체력 연출이 DOFade로 알파를 쓰고 있어서)
         private void ApplyDim(float amount)
         {
             _dimAmount = amount;

@@ -9,6 +9,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
         public abstract string DefaultDescription();
         public Sprite EffectIcon;
         public int MaxStack = 99;
+        public bool Temp;
 
         public virtual void OnBattleStart(StatusContext ctx) {}
         public virtual void OnTurnStart(StatusContext ctx) {}

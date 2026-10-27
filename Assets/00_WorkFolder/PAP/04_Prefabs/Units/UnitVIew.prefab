@@ -2239,7 +2239,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c79eeb2175434d85977e5cf024e5c1d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.Unit.UnitView
-  <EffectTrm>k__BackingField: {fileID: 6566445796179477572}
   group: {fileID: 2706522322020729304}
   profileTrm: {fileID: 1344443167302839868}
   nameText: {fileID: 3806223997514676527}

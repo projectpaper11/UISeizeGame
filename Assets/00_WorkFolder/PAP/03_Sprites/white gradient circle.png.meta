@@ -1,0 +1,1521 @@
+fileFormatVersion: 2
+guid: 750cd9139b1ed34489d89ea4944610aa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6977904928230292382
+    second: white gradient circle_0
+  - first:
+      213: 8804169000530179361
+    second: white gradient circle_1
+  - first:
+      213: -7881321206201646520
+    second: white gradient circle_2
+  - first:
+      213: 7091787335868376230
+    second: white gradient circle_3
+  - first:
+      213: -944224722437317346
+    second: white gradient circle_4
+  - first:
+      213: 9022549043719080908
+    second: white gradient circle_5
+  - first:
+      213: 3131960690932417468
+    second: white gradient circle_6
+  - first:
+      213: 1972966848216068872
+    second: white gradient circle_7
+  - first:
+      213: -1222720308883055616
+    second: white gradient circle_8
+  - first:
+      213: -5516806115170676263
+    second: white gradient circle_9
+  - first:
+      213: 1412227631017209640
+    second: white gradient circle_10
+  - first:
+      213: -677324034958405816
+    second: white gradient circle_11
+  - first:
+      213: 3014645329098415655
+    second: white gradient circle_12
+  - first:
+      213: 7335775552872725545
+    second: white gradient circle_13
+  - first:
+      213: 4006050967085479328
+    second: white gradient circle_14
+  - first:
+      213: 8481525371053514964
+    second: white gradient circle_15
+  - first:
+      213: -8641657338130088749
+    second: white gradient circle_16
+  - first:
+      213: 5615504340180319206
+    second: white gradient circle_17
+  - first:
+      213: 7648453436013068714
+    second: white gradient circle_18
+  - first:
+      213: -1382924830361315608
+    second: white gradient circle_19
+  - first:
+      213: -3691099958064411594
+    second: white gradient circle_20
+  - first:
+      213: -518791943166119942
+    second: white gradient circle_21
+  - first:
+      213: 5175199754158329455
+    second: white gradient circle_22
+  - first:
+      213: -8659143927870687448
+    second: white gradient circle_23
+  - first:
+      213: -8970093407103957145
+    second: white gradient circle_24
+  - first:
+      213: -4397970357000605547
+    second: white gradient circle_25
+  - first:
+      213: -84360945353854678
+    second: white gradient circle_26
+  - first:
+      213: 71781508301229286
+    second: white gradient circle_27
+  - first:
+      213: 5141216990843271712
+    second: white gradient circle_28
+  - first:
+      213: -856217312289708254
+    second: white gradient circle_29
+  - first:
+      213: 3895696786756735995
+    second: white gradient circle_30
+  - first:
+      213: 3363287401038537317
+    second: white gradient circle_31
+  - first:
+      213: 4246313925226475536
+    second: white gradient circle_32
+  - first:
+      213: -4961983078032965396
+    second: white gradient circle_33
+  - first:
+      213: 1248134140347951411
+    second: white gradient circle_34
+  - first:
+      213: -3515948537581554361
+    second: white gradient circle_35
+  - first:
+      213: 891759017793205113
+    second: white gradient circle_36
+  - first:
+      213: 5514444770395460745
+    second: white gradient circle_37
+  - first:
+      213: 635186442518706187
+    second: white gradient circle_38
+  - first:
+      213: -5570580771823451720
+    second: white gradient circle_39
+  - first:
+      213: -6344016788319148121
+    second: white gradient circle_40
+  - first:
+      213: -8549758302012589228
+    second: white gradient circle_41
+  - first:
+      213: 7261921607346004305
+    second: white gradient circle_42
+  - first:
+      213: 2329391099006056609
+    second: white gradient circle_43
+  - first:
+      213: 5715404556125098412
+    second: white gradient circle_44
+  - first:
+      213: 4070561239111634470
+    second: white gradient circle_45
+  - first:
+      213: 6780213212247122733
+    second: white gradient circle_46
+  - first:
+      213: -1782929583325525432
+    second: white gradient circle_47
+  - first:
+      213: 1819984250090895700
+    second: white gradient circle_48
+  - first:
+      213: 6499526159305256446
+    second: white gradient circle_49
+  - first:
+      213: 3251789597856015673
+    second: white gradient circle_50
+  - first:
+      213: -8339722780237833181
+    second: white gradient circle_51
+  - first:
+      213: 3509148845542078443
+    second: white gradient circle_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: white gradient circle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 769
+        width: 355
+        height: 478
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 264c2643070892f90800000000000000
+      internalID: -6977904928230292382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_1
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1207
+        width: 35
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1257b1b3f01be2a70800000000000000
+      internalID: 8804169000530179361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_2
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1171
+        width: 125
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8420997be1cef9290800000000000000
+      internalID: -7881321206201646520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_3
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1203
+        width: 88
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a46c0112071b6260800000000000000
+      internalID: 7091787335868376230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_4
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 1205
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d5bfe1e9075e2f0800000000000000
+      internalID: -944224722437317346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_5
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 692
+        width: 581
+        height: 562
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb8a6f3d88863d70800000000000000
+      internalID: 9022549043719080908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_6
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 0
+        width: 1148
+        height: 1176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3838197a5f67b20800000000000000
+      internalID: 3131960690932417468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_7
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 1175
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8037a8d25e2616b10800000000000000
+      internalID: 1972966848216068872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_8
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1175
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c9e597b56080fe0800000000000000
+      internalID: -1222720308883055616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_9
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 1176
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d19c8a411e5073b0800000000000000
+      internalID: -5516806115170676263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 729
+        width: 5
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82fa5c05c8d399310800000000000000
+      internalID: 1412227631017209640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_11
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 761
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84f487af069a996f0800000000000000
+      internalID: -677324034958405816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_12
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 749
+        width: 31
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e93bc54fb26d920800000000000000
+      internalID: 3014645329098415655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_13
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 722
+        width: 27
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92c39fcaff8edc560800000000000000
+      internalID: 7335775552872725545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_14
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 714
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a57d3d212a589730800000000000000
+      internalID: 4006050967085479328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_15
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 682
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0ab1f436e64b570800000000000000
+      internalID: 8481525371053514964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_16
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 610
+        width: 46
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dcbb1abf6aa21880800000000000000
+      internalID: -8641657338130088749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_17
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 534
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ebbc17f1774eed40800000000000000
+      internalID: 5615504340180319206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_18
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 536
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa1cca670e3c42a60800000000000000
+      internalID: 7648453436013068714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_19
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 530
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e61f3f913ddecce0800000000000000
+      internalID: -1382924830361315608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_20
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 512
+        width: 22
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c8c19f42496ccc0800000000000000
+      internalID: -3691099958064411594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_21
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 521
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affaf33f971ecc8f0800000000000000
+      internalID: -518791943166119942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_22
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 489
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ecb4cc1c002d740800000000000000
+      internalID: 5175199754158329455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_23
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 508
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8277948c97a84d780800000000000000
+      internalID: -8659143927870687448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_24
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 499
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767ce736293d38380800000000000000
+      internalID: -8970093407103957145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_25
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 503
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 590f742034547f2c0800000000000000
+      internalID: -4397970357000605547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 488
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21744bca2a44def0800000000000000
+      internalID: -84360945353854678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 355
+        height: 488
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec8cb7c6e40ff000800000000000000
+      internalID: 71781508301229286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_28
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 481
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a7a642d95495740800000000000000
+      internalID: 5141216990843271712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_29
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 436
+        width: 37
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227ae6214ea1e14f0800000000000000
+      internalID: -856217312289708254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_30
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 95
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf31447569b401630800000000000000
+      internalID: 3895696786756735995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_31
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 103
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 562e270621cccae20800000000000000
+      internalID: 3363287401038537317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_32
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 101
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0103bed5400fdea30800000000000000
+      internalID: 4246313925226475536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_33
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 106
+        width: 38
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce088542eae732bb0800000000000000
+      internalID: -4961983078032965396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_34
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 0
+        width: 292
+        height: 420
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3392a734363425110800000000000000
+      internalID: 1248134140347951411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_35
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 86
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745b5e0fe67d43fc0800000000000000
+      internalID: -3515948537581554361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_36
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 85
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973b0d81a1a206c00800000000000000
+      internalID: 891759017793205113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_37
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 69
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9849ee84d4e378c40800000000000000
+      internalID: 5514444770395460745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_38
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 81
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08b87044b2a0d800800000000000000
+      internalID: 635186442518706187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 77
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b187de5d4251b2b0800000000000000
+      internalID: -5570580771823451720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_40
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 80
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a76f13d75685f7a0800000000000000
+      internalID: -6344016788319148121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_41
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 65
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45bb7157f18295980800000000000000
+      internalID: -8549758302012589228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_42
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 0
+        width: 100
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 151a7900a3787c460800000000000000
+      internalID: 7261921607346004305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_43
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 65
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a87637ecd8a35020800000000000000
+      internalID: 2329391099006056609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_44
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 65
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca15c7b8922315f40800000000000000
+      internalID: 5715404556125098412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_45
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 65
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e09b551e98d7830800000000000000
+      internalID: 4070561239111634470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_46
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 25
+        width: 27
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2366615ef7281e50800000000000000
+      internalID: 6780213212247122733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_47
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 47
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84ac8568df2c147e0800000000000000
+      internalID: -1782929583325525432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_48
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 23
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45939736802e14910800000000000000
+      internalID: 1819984250090895700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_49
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 23
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efdafbd1b94f23a50800000000000000
+      internalID: 6499526159305256446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_50
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 15
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 935a488196da02d20800000000000000
+      internalID: 3251789597856015673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_51
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 23
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32cd0be215a534c80800000000000000
+      internalID: -8339722780237833181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white gradient circle_52
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 8
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be7f182684003b030800000000000000
+      internalID: 3509148845542078443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      white gradient circle_0: -6977904928230292382
+      white gradient circle_1: 8804169000530179361
+      white gradient circle_10: 1412227631017209640
+      white gradient circle_11: -677324034958405816
+      white gradient circle_12: 3014645329098415655
+      white gradient circle_13: 7335775552872725545
+      white gradient circle_14: 4006050967085479328
+      white gradient circle_15: 8481525371053514964
+      white gradient circle_16: -8641657338130088749
+      white gradient circle_17: 5615504340180319206
+      white gradient circle_18: 7648453436013068714
+      white gradient circle_19: -1382924830361315608
+      white gradient circle_2: -7881321206201646520
+      white gradient circle_20: -3691099958064411594
+      white gradient circle_21: -518791943166119942
+      white gradient circle_22: 5175199754158329455
+      white gradient circle_23: -8659143927870687448
+      white gradient circle_24: -8970093407103957145
+      white gradient circle_25: -4397970357000605547
+      white gradient circle_26: -84360945353854678
+      white gradient circle_27: 71781508301229286
+      white gradient circle_28: 5141216990843271712
+      white gradient circle_29: -856217312289708254
+      white gradient circle_3: 7091787335868376230
+      white gradient circle_30: 3895696786756735995
+      white gradient circle_31: 3363287401038537317
+      white gradient circle_32: 4246313925226475536
+      white gradient circle_33: -4961983078032965396
+      white gradient circle_34: 1248134140347951411
+      white gradient circle_35: -3515948537581554361
+      white gradient circle_36: 891759017793205113
+      white gradient circle_37: 5514444770395460745
+      white gradient circle_38: 635186442518706187
+      white gradient circle_39: -5570580771823451720
+      white gradient circle_4: -944224722437317346
+      white gradient circle_40: -6344016788319148121
+      white gradient circle_41: -8549758302012589228
+      white gradient circle_42: 7261921607346004305
+      white gradient circle_43: 2329391099006056609
+      white gradient circle_44: 5715404556125098412
+      white gradient circle_45: 4070561239111634470
+      white gradient circle_46: 6780213212247122733
+      white gradient circle_47: -1782929583325525432
+      white gradient circle_48: 1819984250090895700
+      white gradient circle_49: 6499526159305256446
+      white gradient circle_5: 9022549043719080908
+      white gradient circle_50: 3251789597856015673
+      white gradient circle_51: -8339722780237833181
+      white gradient circle_52: 3509148845542078443
+      white gradient circle_6: 3131960690932417468
+      white gradient circle_7: 1972966848216068872
+      white gradient circle_8: -1222720308883055616
+      white gradient circle_9: -5516806115170676263
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

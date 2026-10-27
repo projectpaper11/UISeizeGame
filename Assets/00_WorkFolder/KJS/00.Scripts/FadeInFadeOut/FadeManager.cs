@@ -12,6 +12,8 @@ public class FadeManager : MonoBehaviour
     [SerializeField] private Image shadow;
     [SerializeField] private GameObject canvas;
 
+    private bool IsBusy;
+
     private void Awake()
     {
         if (Instance == null)
@@ -27,16 +29,20 @@ public class FadeManager : MonoBehaviour
         FadeOut(null);
     }
 
-    public void FadeInMoveNextScene(string sceneName)
+    public void FadeInMoveNextScene(int sceneOrder)
     {
-        shadow.DOFade(1f, 1.5f).OnComplete(()=>
+        if (IsBusy) return;
+        IsBusy = true;
+        shadow.DOFade(1f, 1f).OnComplete(()=>
         {
-            SceneManager.LoadSceneAsync("BattleScene")!.completed += FadeOut;
+            DOTween.KillAll();
+            SceneManager.LoadSceneAsync(sceneOrder)!.completed += FadeOut;
         });
     }
 
     public void FadeOut(AsyncOperation async)
     {
+        IsBusy = false;
         shadow.gameObject.SetActive(true);
         shadow.DOFade(0f, 0.5f);
     }

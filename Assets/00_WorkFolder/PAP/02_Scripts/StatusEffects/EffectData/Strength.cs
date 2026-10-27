@@ -13,10 +13,5 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
 
         public override string GetDescription(StatusInstance inst) => $"[명중 시] 입히는 피해량 +{inst.Stacks}";
         public override string DefaultDescription() => $"[명중 시] 입히는 피해량 +(스택)";
-
-        public override void OnTurnEnd(StatusContext ctx)
-        {
-            ctx.Owner.RemoveStatusInstance(ctx.Instance);
-        }
     }
 }

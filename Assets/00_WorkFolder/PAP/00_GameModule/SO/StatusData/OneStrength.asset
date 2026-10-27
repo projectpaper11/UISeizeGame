@@ -15,3 +15,4 @@ MonoBehaviour:
   EffectName: "\uC77C\uC2DC \uD798"
   EffectIcon: {fileID: 21300000, guid: 0928a9831a4a6b8408d2e8856e817ffe, type: 3}
   MaxStack: 99
+  Temp: 1

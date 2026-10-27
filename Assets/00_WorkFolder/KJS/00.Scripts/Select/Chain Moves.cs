@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00.Scripts.Select;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
@@ -195,7 +196,7 @@ public class ChainMoves : MonoBehaviour
                 seq.AppendCallback(() =>
                 {
                     if (FadeManager.Instance != null)
-                        FadeManager.Instance.FadeInMoveNextScene(null);
+                        FadeManager.Instance.FadeInMoveNextScene((int)SceneIndex.Battle);
                 });
 
                 _first = false;

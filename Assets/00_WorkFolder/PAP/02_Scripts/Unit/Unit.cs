@@ -134,11 +134,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public void RemoveStatusInstance(StatusInstance instance)
         {
             StatusInstances.Remove(StatusInstances.Find(x => x.Data == instance.Data));
-            PassiveContext ctx = new PassiveContext()
+
+            if (!instance.Data.Temp)
             {
-                
-            };
-            TriggerPassives(PassiveTrigger.OnRemoveStack,ctx);
+                PassiveContext ctx = new PassiveContext();
+                TriggerPassives(PassiveTrigger.OnRemoveStack,ctx);
+            }
             
             OnStatusChanged?.Invoke();
         }
