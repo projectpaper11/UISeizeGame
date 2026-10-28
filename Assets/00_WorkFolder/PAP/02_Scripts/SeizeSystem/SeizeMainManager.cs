@@ -60,6 +60,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         {
             if (!_canInteract) return;
             if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
+            if(mainUnit.IsStunt)  return;
             _canInteract = false;
             CurrentEnable = !CurrentEnable;
             if (CurrentEnable)

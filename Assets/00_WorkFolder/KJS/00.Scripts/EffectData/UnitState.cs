@@ -1,11 +1,14 @@
-﻿namespace _00_WorkFolder.KJS._00.Scripts.Passive
+﻿using System;
+
+namespace _00_WorkFolder.KJS._00.Scripts.Passive
 {
-    public enum UnitState
+    [Serializable]
+    public class UnitState
     {
-        MaxHealth,
-        Health,
-        MaxCost,
-        CurrentCost,
-        Damage
+        public int MaxHealth = 0;
+        public int Health = 0;
+        public int MaxCost = 0;
+        public int CurrentCost = 0;
+        public int Damage = 0;
     }
 }

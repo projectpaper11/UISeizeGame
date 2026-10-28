@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: Lust
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uC0C9\uC695"
+  Description: "\uACF5\uACA9 \uBA85\uC911 \uC2DC 10% \uB85C [\uD589\uB3D9 \uBD88\uAC00]
+    \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uC778\uAC04\uC740 \uC131\uC695\uC5D0
+    \uC758\uD574 \uC0B4\uACE0 \uC8FD\uB294\uB2E4. \uD558\uC9C0\uB9CC \uC0C9\uC695\uC744
+    \uCD94\uAD6C\uD558\uB294 \uC790\uB294 \uC5B8\uC820\uAC00\uB294 \uC0C9\uC695\uC5D0
+    \uB2AA\uC5D0 \uBE60\uC9C8 \uAC83\uC774\uB2E4.</color></size>\n"
+  Portrait: {fileID: 5902167899570604564, guid: c98a2971258ab8c459687dee9de7352a, type: 3}
+  Trigger: 4
+  targetType: 1
+  Effects:
+  - rid: 2875956905662742604
+  references:
+    version: 2
+    RefIds:
+    - rid: 2875956905662742604
+      type: {class: StatusImplantByChanceEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: b342aaadb899c9e40897081c86ed10dc, type: 2}

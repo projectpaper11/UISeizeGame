@@ -21,15 +21,11 @@ MonoBehaviour:
   Trigger: 1
   targetType: 0
   Effects:
-  - rid: 2875956746549723213
+  - rid: 2875956882482135117
   references:
     version: 2
     RefIds:
-    - rid: 2875956746549723213
-      type: {class: StatusChangeEffect, ns: _00_WorkFolder.KJS._00.Scripts.Passive, asm: Assembly-CSharp}
+    - rid: 2875956882482135117
+      type: {class: StatusChangeByDamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        ChangeMaxHealth: 10
-        AddHealth: 10
-        ChangeMaxCost: 0
-        ChangeCurrentCost: 0
-        ChangeDamage: 3
+        targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
