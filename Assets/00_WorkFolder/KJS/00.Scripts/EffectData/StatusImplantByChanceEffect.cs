@@ -15,7 +15,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             int chance = Random.Range(0, 10);
             if (chance < 1)
             {
-               effectContext.target.AddStatusInstance(targetStatus, effectContext.target.Damage);
+               effectContext.target.AddStatusInstance(targetStatus, 1);
             }
             
             RefreshStatusAction action = new RefreshStatusAction(
