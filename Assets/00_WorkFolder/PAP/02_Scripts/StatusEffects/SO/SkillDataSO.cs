@@ -11,7 +11,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
     {
         public string skillName;
         [TextArea(10,10)]public string skillDescription;
-        public SkillAction SkillAction;
         public SkillType SkillType;
         public TargetType TargetType;
         public int Cost;

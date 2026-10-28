@@ -20,6 +20,8 @@ MonoBehaviour:
   skillDatas:
   - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
   - {fileID: 11400000, guid: ebbc9d4ae9ca95d4e8a9abe4a5c5b69c, type: 2}
+  - {fileID: 11400000, guid: 968c7c146c94e2f4bb9afccc8665714d, type: 2}
+  - {fileID: 11400000, guid: 4c28386a9e3b8bf488b5fb676cf65794, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 317f1127114b86244adfe450040987de, type: 2}
   - {fileID: 11400000, guid: de4930086bcd06845bdcddd6de706ec0, type: 2}
@@ -27,3 +29,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: be572eac565b1c840ad3bf7a94ef6aa7, type: 2}
   - {fileID: 11400000, guid: 54c1ea07bcbdba14996b383a36f80348, type: 2}
   isMain: 1
+  behindName: 
+  behindDescription: 
