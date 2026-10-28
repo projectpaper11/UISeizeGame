@@ -87,6 +87,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             IsBusy = false;
             
             
+            
             if (CurrentTeam == Team.Enemy)
             {
                 EnemyAILogic().Forget();
@@ -103,6 +104,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     List<Unit.Unit> target = new List<Unit.Unit>();
                     if (_units.Where(x => x.CurrentTeam == Team.Player).ToList().Count <= 0) 
                         break;
+                    
+                    
                     switch (instance.data.TargetType)
                     {
                         case TargetType.Opponent:

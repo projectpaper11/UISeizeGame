@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using _00_WorkFolder.KJS._00.Scripts.EffectData;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
@@ -23,6 +24,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public int MaxCost;
         public int Cost;
         public bool IsDead { get; private set; }
+
+        public bool IsStunt { get; private set; } = false;
 
     public Team CurrentTeam { get; private set; }
         public List<SkillInstance> SkillInstances { get; private set; }
@@ -62,6 +65,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public bool TryGetSkill(out SkillInstance instance)
         {
+
+            if (IsStunt)
+            {
+                instance = null;
+                return false;
+            }
+
             foreach (SkillInstance inst in SkillInstances.OrderBy(x => x.usedThisTurn).ThenByDescending(x => x.CurrentCost))
             {
                 if (Cost + PublicCostManager.Instance.GetTeamCost(CurrentTeam)>= inst.CurrentCost)
@@ -130,6 +140,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         }
         
         public void SetDead() => IsDead = true;
+        
+        public void EnableStunt() => IsStunt = true;
+        
+        public void DisEnableStunt() => IsStunt = false;
+        
 
 
         public int TakeDamage(int damage, EffectContext context)

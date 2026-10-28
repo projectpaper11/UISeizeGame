@@ -21,7 +21,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
 
         public override void OnTurnEnd(StatusContext ctx)
         {
-            ctx.Sender.TakeDamage(ctx.Instance.Stacks, new EffectContext());
+            ctx.Owner.TakeDamage(ctx.Instance.Stacks, new EffectContext());
             ctx.Owner.RemoveStatusInstance(ctx.Instance);
         }
     }

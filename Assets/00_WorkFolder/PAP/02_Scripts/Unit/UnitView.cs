@@ -182,14 +182,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void CharacterScaleOpen()
         {
-            transform.DOScale(1.1f,0.2f).SetEase(Ease.OutExpo);
+            if (!_unit.IsStunt)
+            {
+                transform.DOScale(1.1f,0.2f).SetEase(Ease.OutExpo);
+            }
         }
 
         public void CharacterUIOpen()
         {
-            UnitUI.Open();
-            _uiOpenViews.Add(this);
-            RefreshDimAll();
+            if (!_unit.IsStunt)
+            {
+                UnitUI.Open();
+                _uiOpenViews.Add(this);
+                RefreshDimAll();
+            }
+            
         }
 
         public void CharacterUIClose()

@@ -4,25 +4,25 @@ using UnityEngine;
 
 namespace _00_WorkFolder.KJS._00.Scripts.EffectData
 {
-    [CreateAssetMenu(fileName = "Indefinite", menuName = "StatusEffects/Indefinite", order = 0)]
+    [CreateAssetMenu(fileName = "Stunt", menuName = "StatusEffects/Stunt", order = 0)]
     
     public class StuntStatus : AbstractStatusSO
     {
-        public override string GetDescription(StatusInstance inst) => $"이번 턴 행동 불가 ";
+        public override string GetDescription(StatusInstance inst) => $"이번 턴 행동 불가. 턴 종료시 소멸";
         
-        public override string DefaultDescription() => $"이번 턴 행동 불가 ";
-        
+        public override string DefaultDescription() => $"이번 턴 행동 불가. 턴 종료시 소멸";
 
-        public override void ModifierTakeDamageMultiplier(StatusContext ctx, out int damage)
+
+        public override void OnTurnStart(StatusContext ctx)
         {
-            ctx.Instance.Stacks += ctx.Damage;
-            damage = 0;
+            base.OnTurnStart(ctx);
+            ctx.Owner.EnableStunt();
         }
 
         public override void OnTurnEnd(StatusContext ctx)
         {
-            ctx.Sender.TakeDamage(ctx.Instance.Stacks, new EffectContext());
-            ctx.Owner.RemoveStatusInstance(ctx.Instance);
+            ctx.Owner.DisEnableStunt();
+            ctx.Owner.RemoveStatusInstance(ctx.Instance); 
         }
     }
 }
