@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: FireSlash
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uD654\uC5FC\uCC38"
+  skillDescription: "100%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uD654\uC0C1\uC744
+    \uC785\uD788\uACE0\uC2F6\uC740\uB370 \uC544\uC9C1\uC740 \uBABB\uC785\uD798\n"
+  SkillAction:
+    motion: 0
+    targetting: 0
+    meleeVFX: {fileID: 0}
+    impactTime: 0
+    projectileVFX: {fileID: 0}
+  SkillType: 0
+  TargetType: 1
+  Cost: 3
+  skillEffects:
+  - rid: 4099939655845150731
+  - rid: 4099939845563220063
+  - rid: 4099939655845150732
+  - rid: 4099939655845150733
+  - rid: 4099939655845150734
+  references:
+    version: 2
+    RefIds:
+    - rid: 4099939655845150731
+      type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 4099939655845150732
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - percent: 100
+          delay: 0
+          vfx: {fileID: 4687373904486308234, guid: e3dad16ec07b1c049b865e28e1d2b9f8, type: 3}
+          modifiers: []
+    - rid: 4099939655845150733
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 4099939655845150734
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 4099939845563220063
+      type: {class: FeedbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        player: {fileID: 7704197750071896873, guid: 046138ada3f41e74ba7c911b4e02a185, type: 3}

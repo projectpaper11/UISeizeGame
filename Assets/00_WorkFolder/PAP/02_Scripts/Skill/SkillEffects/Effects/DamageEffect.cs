@@ -116,10 +116,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 
                 Vector2 dir = (Vector2)view.transform.position - (Vector2)SequenceManager.Instance.UnitViews[effectContext.caster].transform.position;
                 dir.Normalize();
-                              
+   
                 FeedbackAction feedbackAction = new FeedbackAction(info.vfx, view.transform.position, Quaternion.Euler(new Vector3(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90)));
                 SequenceManager.Instance.Append(feedbackAction);
-                
+                                                           
+                if (hit.delay > 0)
+                    SequenceManager.Instance.AppendInterval(hit.delay);
+
                 DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, damage, view.transform);
                 SequenceManager.Instance.Append(damageAction);
 
@@ -128,9 +131,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 
                 RefreshStatusAction refreshStatusAction = new RefreshStatusAction(view.StatusFrameView, effectContext.target.StatusInstances);
                 SequenceManager.Instance.Append(refreshStatusAction);
-                
-                if (hit.delay > 0)
-                    SequenceManager.Instance.AppendInterval(hit.delay);
+
                 
             }
         }
