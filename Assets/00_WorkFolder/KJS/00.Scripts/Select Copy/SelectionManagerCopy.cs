@@ -12,19 +12,19 @@ public class SelectionManagerCopy : MonoBehaviour
     
     
     [Header("Objects")]
-    [SerializeField] private List<FrameSelection> _rects;
+    [SerializeField] private List<FrameSelectionCopy> _rects;
 
     [SerializeField] private Image shadow;
     
     [Header("Setting")]
     [SerializeField]private float fadeDelay = 2f;
     
-    private Queue<FrameSelection> _randomQueue;
+    private Queue<FrameSelectionCopy> _randomQueue;
     private int index;
     
     private void Start()
     {
-        _randomQueue = new Queue<FrameSelection>();
+        _randomQueue = new Queue<FrameSelectionCopy>();
         shadow.gameObject.SetActive(true);
         index = Random.Range(0, _rects.Count);
         
@@ -37,7 +37,7 @@ public class SelectionManagerCopy : MonoBehaviour
         var item = _rects[index];
         _rects.RemoveAt(index);
         
-        foreach (FrameSelection frame in _rects)
+        foreach (var frame in _rects)
         {
             _randomQueue.Enqueue(frame);
         }
