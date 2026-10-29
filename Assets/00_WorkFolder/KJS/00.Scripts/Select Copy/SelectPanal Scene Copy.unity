@@ -494,11 +494,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 427869489}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24dac003c88546240826f9df52a6517c, type: 3}
+  m_Script: {fileID: 11500000, guid: da11ce2630604e0bafada9a16e0375d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChainMoves
-  frameSelection: {fileID: 1338783290}
-  parentTrs: {fileID: 595617650}
+  m_EditorClassIdentifier: Assembly-CSharp::ChainMovesCopy
+  frameSelection: {fileID: 1338783293}
+  parentTrs: {fileID: 402776527}
   _chains:
   - {fileID: 1384927418}
   - {fileID: 1963128024}
@@ -593,8 +593,8 @@ GameObject:
   - component: {fileID: 579638169}
   - component: {fileID: 579638173}
   - component: {fileID: 579638172}
-  - component: {fileID: 579638171}
   - component: {fileID: 579638170}
+  - component: {fileID: 579638174}
   m_Layer: 5
   m_Name: Frame 3
   m_TagString: Untagged
@@ -636,18 +636,6 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
   m_EffectDistance: {x: 20, y: -20}
   m_UseGraphicAlpha: 1
---- !u!114 &579638171
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 579638168}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15e040a34279a4e4e953e67f14b03fad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00.Scripts.Select.MouseHover
 --- !u!114 &579638172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -686,6 +674,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 579638168}
   m_CullTransparentMesh: 1
+--- !u!114 &579638174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579638168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8303f58e0c946ba84ac4b239813331a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00.Scripts.Select.FrameSelectionCopy
 --- !u!1 &595617649
 GameObject:
   m_ObjectHideFlags: 0
@@ -1170,7 +1170,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1264765499}
-  - component: {fileID: 1264765498}
+  - component: {fileID: 1264765500}
   m_Layer: 0
   m_Name: SelectionManager
   m_TagString: Untagged
@@ -1178,24 +1178,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1264765498
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1264765497}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09625abd7dc86ef44a49248115eff9f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SelectionManager
-  _rects:
-  - {fileID: 1338783290}
-  - {fileID: 2076585629}
-  - {fileID: 579638171}
-  shadow: {fileID: 83500802}
-  fadeDelay: 2
 --- !u!4 &1264765499
 Transform:
   m_ObjectHideFlags: 0
@@ -1211,6 +1193,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1264765500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264765497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af51ce9debf24697bcd38311a38d6ba9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectionManagerCopy
+  _rects:
+  - {fileID: 2076585632}
+  - {fileID: 1338783293}
+  - {fileID: 579638174}
+  shadow: {fileID: 83500802}
+  fadeDelay: 2
 --- !u!1 &1338783288
 GameObject:
   m_ObjectHideFlags: 0
@@ -1222,8 +1222,8 @@ GameObject:
   - component: {fileID: 112849886}
   - component: {fileID: 1338783292}
   - component: {fileID: 1338783291}
-  - component: {fileID: 1338783290}
   - component: {fileID: 1338783289}
+  - component: {fileID: 1338783293}
   m_Layer: 5
   m_Name: Frame 2
   m_TagString: Untagged
@@ -1246,18 +1246,6 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
   m_EffectDistance: {x: 20, y: -20}
   m_UseGraphicAlpha: 1
---- !u!114 &1338783290
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1338783288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15e040a34279a4e4e953e67f14b03fad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00.Scripts.Select.MouseHover
 --- !u!114 &1338783291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1296,6 +1284,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1338783288}
   m_CullTransparentMesh: 1
+--- !u!114 &1338783293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338783288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8303f58e0c946ba84ac4b239813331a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00.Scripts.Select.FrameSelectionCopy
 --- !u!1 &1384927417
 GameObject:
   m_ObjectHideFlags: 0
@@ -1925,11 +1925,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1803380481}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24dac003c88546240826f9df52a6517c, type: 3}
+  m_Script: {fileID: 11500000, guid: da11ce2630604e0bafada9a16e0375d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChainMoves
-  frameSelection: {fileID: 579638171}
-  parentTrs: {fileID: 1446774026}
+  m_EditorClassIdentifier: Assembly-CSharp::ChainMovesCopy
+  frameSelection: {fileID: 579638174}
+  parentTrs: {fileID: 325184280}
   _chains:
   - {fileID: 1710367137}
   - {fileID: 1719007672}
@@ -2016,11 +2016,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1956594553}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24dac003c88546240826f9df52a6517c, type: 3}
+  m_Script: {fileID: 11500000, guid: da11ce2630604e0bafada9a16e0375d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChainMoves
-  frameSelection: {fileID: 2076585629}
-  parentTrs: {fileID: 222921751}
+  m_EditorClassIdentifier: Assembly-CSharp::ChainMovesCopy
+  frameSelection: {fileID: 2076585632}
+  parentTrs: {fileID: 1148305832}
   _chains:
   - {fileID: 777609129}
   - {fileID: 1111888462}
@@ -2220,8 +2220,8 @@ GameObject:
   - component: {fileID: 2076585627}
   - component: {fileID: 2076585631}
   - component: {fileID: 2076585630}
-  - component: {fileID: 2076585629}
   - component: {fileID: 2076585628}
+  - component: {fileID: 2076585632}
   m_Layer: 5
   m_Name: Frame 1
   m_TagString: Untagged
@@ -2263,18 +2263,6 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
   m_EffectDistance: {x: 20, y: -20}
   m_UseGraphicAlpha: 1
---- !u!114 &2076585629
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2076585626}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15e040a34279a4e4e953e67f14b03fad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00.Scripts.Select.MouseHover
 --- !u!114 &2076585630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2313,6 +2301,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2076585626}
   m_CullTransparentMesh: 1
+--- !u!114 &2076585632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076585626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8303f58e0c946ba84ac4b239813331a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00.Scripts.Select.FrameSelectionCopy
 --- !u!224 &2085531686
 RectTransform:
   m_ObjectHideFlags: 0
