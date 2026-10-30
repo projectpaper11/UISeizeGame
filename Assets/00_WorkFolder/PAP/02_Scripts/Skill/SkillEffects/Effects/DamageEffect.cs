@@ -23,43 +23,119 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 int damage = Mathf.RoundToInt(effectContext.caster.Damage * (hit.percent / 100f));
                 HitInfo info = new HitInfo(effectContext.target, damage, hit.delay, hit.vfx);
                                 
-                //상태 효과 처리
-                foreach (StatusInstance instance in effectContext.caster.StatusInstances)
-                {
-                    StatusContext statusCtx = new();
-                    statusCtx.Owner = effectContext.caster;
-                    statusCtx.Damage = damage;
-                    statusCtx.Instance = instance;
-                    instance.Data.ModifierDamage(statusCtx, out damage);
-                }
                 
                 foreach (AbstractDamageModifier modifier in hit.modifiers.ToList())
                 {
                     modifier.Apply(damage, out damage);
                 }
                 
-                effectContext.target.TakeDamage(damage, effectContext);
+                #region 상태 데미지 뻥튀기 처리
+                //상태 효과 처리
+                foreach (StatusInstance instance in effectContext.caster.StatusInstances)
+                {
+                    StatusContext statusCtx = new()
+                    {
+                        Owner = effectContext.caster,
+                        Damage = damage,
+                        Instance = instance
+                    };
+                    instance.Data.ModifierDamage(statusCtx, out damage);
+                }
+                
+                foreach (StatusInstance instance in effectContext.target.StatusInstances)
+                {
+                    StatusContext statusCtx = new()
+                    {
+                        Owner = effectContext.target,
+                        Damage = damage,
+                        Instance = instance
+                    };
+                    instance.Data.ModifierTakeDamage(statusCtx, out damage);
+                }
+                
+                foreach (StatusInstance instance in effectContext.caster.StatusInstances)
+                {
+                    StatusContext statusCtx = new()
+                    {
+                        Owner = effectContext.caster,
+                        Damage = damage,
+                        Instance = instance
+                    };
+                    instance.Data.ModifierDamageMultiplier(statusCtx, out damage);
+                }
+                
+                foreach (StatusInstance instance in effectContext.target.StatusInstances)
+                {
+                    StatusContext statusCtx = new()
+                    {
+                        Owner = effectContext.target,
+                        Damage = damage,
+                        Instance = instance
+                    };
+                    instance.Data.ModifierTakeDamageMultiplier(statusCtx, out damage);
+                }
+                #endregion
 
-                //피드백 처리
-                
-                UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];
-                FeedbackAction feedbackAction = new FeedbackAction(info.vfx, view.transform.position, view.transform.rotation);
-                SequenceManager.Instance.Append(feedbackAction);
-                
-                DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, damage, view.transform);
-                SequenceManager.Instance.Append(damageAction);
-                
-                if (hit.delay > 0)
-                    SequenceManager.Instance.AppendInterval(hit.delay);
-
-                //패시브 처리
-                
+             
+                #region 패시브&상태효과 주고 받기 처리
                 PassiveContext onDamagedCtx = new PassiveContext(effectContext.target, damage);
                 effectContext.caster.TriggerPassives(PassiveTrigger.OnDamaged, onDamagedCtx);
                 
                 PassiveContext onHitCtx = new PassiveContext(effectContext.caster, damage);
                 effectContext.target.TriggerPassives(PassiveTrigger.OnHit, onHitCtx);
+                
+                foreach (StatusInstance instance in effectContext.caster.StatusInstances)
+                {
+                    StatusContext statusCtx = new()
+                    {
+                        Owner = effectContext.caster,
+                        Damage = damage,
+                        Instance = instance
+                    };
+                    instance.Data.OnDamaged(statusCtx);
+                }
 
+                foreach (StatusInstance instance in effectContext.target.StatusInstances)
+                {
+                    StatusContext statusCtx = new()
+                    {
+                        Owner = effectContext.target,
+                        Damage = damage,
+                        Instance = instance
+                    };
+                    instance.Data.OnHit(statusCtx);
+                }
+                #endregion
+                
+                //피드백 처리
+                   
+                int currentHealth = effectContext.target.TakeDamage(damage, effectContext);
+                
+
+                UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];
+                
+                Vector2 dir = (Vector2)view.transform.position - (Vector2)SequenceManager.Instance.UnitViews[effectContext.caster].transform.position;
+                dir.Normalize();
+   
+                FeedbackAction feedbackAction = new FeedbackAction(info.vfx, view.transform.position, Quaternion.Euler(new Vector3(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90)));
+                SequenceManager.Instance.Append(feedbackAction);
+                                                           
+                if (hit.delay > 0)
+                    SequenceManager.Instance.AppendInterval(hit.delay);
+
+                DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, damage, view.transform);
+                SequenceManager.Instance.Append(damageAction);
+
+                DrawHealthAction drawHealthAction = new DrawHealthAction(view, currentHealth);
+                SequenceManager.Instance.Append(drawHealthAction);
+                
+                KnockbackProfileAction profileAction = new KnockbackProfileAction(view);
+                SequenceManager.Instance.Append(profileAction);
+                
+                RefreshStatusAction refreshStatusAction = new RefreshStatusAction(view.StatusFrameView, effectContext.target.StatusInstances);
+                SequenceManager.Instance.Append(refreshStatusAction);
+
+                
             }
         }
     }

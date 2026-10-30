@@ -10,6 +10,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         void HoverEffect();
         void UnHoverEffect();
         void Pull(Unit.Unit target, Unit.Unit sender);
+        void Connect(Unit.Unit target, Unit.Unit sender);
     }
 
     public class MonoSeize : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IMonoSeize
@@ -26,13 +27,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         
         public virtual void OnPointerEnter(PointerEventData eventData)
         {
-            if (SeizeMainManager.Instance.CurrentEnable)
+            if (SeizeMainManager.Instance.CurrentEnable && !_targetUnit.IsDead)
                 HoverEffect();
         }
 
         public virtual void OnPointerExit(PointerEventData eventData)
         {
-            if (SeizeMainManager.Instance.CurrentEnable)
+            if (SeizeMainManager.Instance.CurrentEnable && !_targetUnit.IsDead)
                 UnHoverEffect();
         }
 
@@ -52,9 +53,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             SeizeMainManager.Instance.SetLastSeize(this);
         }
 
-        public void Pull(Unit.Unit target, Unit.Unit sender)
+        public virtual void Pull(Unit.Unit target, Unit.Unit sender)
         {
         }
 
+        public virtual void Connect(Unit.Unit target, Unit.Unit sender)
+        {
+            
+        }
     }
 }

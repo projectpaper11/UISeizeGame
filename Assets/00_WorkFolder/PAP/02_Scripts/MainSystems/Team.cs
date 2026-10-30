@@ -3,6 +3,7 @@
     public enum Team
     {
         Player,
-        Enemy
+        Enemy,
+        Ready,
     }
 }

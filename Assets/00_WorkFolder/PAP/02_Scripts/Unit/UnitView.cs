@@ -1,9 +1,14 @@
-﻿using _00_WorkFolder.PAP._02_Scripts.Effect;
+﻿using System.Collections.Generic;
+using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
+using _00_WorkFolder.PAP._02_Scripts.SO;
+using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Febucci.UI;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -13,31 +18,40 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 {
     public class UnitView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
     {
-        [field: SerializeField] public Transform EffectTrm { get; private set; }
         [SerializeField] private SortingGroup group;
-        [SerializeField] private UnitProfile profile;
-        [SerializeField] private SpriteRenderer healthFillRenderer;
+        [SerializeField] private Transform profileTrm;
+        [SerializeField] private TextMeshPro nameText;
+        [SerializeField] private TypewriterByCharacter attackWriter;
+        [SerializeField] private HealthBarUI healthBar;
+        [SerializeField] private DamageUI damageUI;
+        [SerializeField] private List<CostVisual> costVisuals;
+        [SerializeField] private SpriteRenderer deadEffect;
         public AbstractUnitUI UnitUI { get; private set; }
         public StatusFrameView StatusFrameView { get; private set; }
 
+        private UnitProfile _profile;
         private Unit _unit;
         private bool _hovered;
-        private MaterialPropertyBlock _mpb;
-
-        private void Start()
-        {
-            _mpb = new MaterialPropertyBlock();
-        }
+        private static readonly int _fillAmountHash = Shader.PropertyToID("_FillAmount");
+        
+        private const float DimBrightness = 0.4f;
+        private static readonly HashSet<UnitView> _uiOpenViews = new HashSet<UnitView>();
+        private SpriteRenderer[] _dimSprites;
+        private TMP_Text[] _dimTexts;
+        private Color[] _spriteBase;    
+        private Color[] _textBase;
+        private float _dimAmount;
+        private Tween _dimTween;
 
         private void Update()
         {
-            if (!TurnManager.Instance.IsBusy && TurnManager.Instance.CurrentTeam == Team.Player)
+            if (!TurnManager.Instance.IsBusy && TurnManager.Instance.CurrentTeam != Team.Enemy && !_unit.IsDead)
             {
                 if (_hovered)
                     CharacterScaleOpen();
                 else
                 {
-                    if (SelectController.Instance.CurrentIsTarget(this)) return; 
+                    if (SelectController.Instance.CurrentIsTarget(this)) return;
                     CharacterScaleClose();
                 }
             }
@@ -56,43 +70,109 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             {
                 UnitUI = transform.AddComponent<EnemyUnitUI>();
             }
-            
+
             UnitUI?.Initialize(_unit, this);
 
             StatusFrameView = view;
-            
+
             StatusFrameView.Initialize(_unit);
-            
+
             StatusFrameView.transform.position = transform.position;
+
+            damageUI.Initialize(_unit);
+            
+
+            nameText.SetText(_unit.Data.unitName);
+            attackWriter.ShowText(_unit.Data.damage.ToString());
+            healthBar.Initialize(unit);
+            DrawHealth(_unit.MaxHealth);
+            _profile = Instantiate(_unit.Data.profile, profileTrm);
+            DrawMaxCost();
+            DrawChargeCost();
         }
+        public void DrawMaxCost()
+        {
+            for (int i = 0; i < _unit.MaxCost; i++)
+            {
+                costVisuals[i].EnableCost();
+            }
+
+            for (int i = _unit.MaxCost; i < costVisuals.Count; i++)
+            {
+                costVisuals[i].DisableCost();
+            }
+        }
+
+        public void DrawChargeCost()
+        {
+            for (int i = 0; i < _unit.Cost; i++)
+            {
+                costVisuals[i].Charge();
+            }
+
+            for (int i = _unit.Cost; i < _unit.MaxCost; i++)
+            {
+                costVisuals[i].Use();
+            }
+        }
+
 
         public void DrawHealth(int health)
         {
-            
+            healthBar.ChangeFillBar((float)health / _unit.MaxHealth, health);
+        }
+
+        public void DeadMotion()
+        {
+            _dimTween?.Kill();
+            _dimAmount = 0f;
+            _uiOpenViews.Remove(this);
+            _unit.SetDead();
+            Destroy(StatusFrameView);
+            TurnManager.Instance.RemoveUnit(_unit);
+            UnitUI.ClearAllUI();
+            foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
+            {
+                sr.DOColor(new Color(0.6f, 0.6f, 0.6f, sr.color.a), 0.3f);
+            }
+            deadEffect.DOKill();
+            deadEffect.DOColor(new Color(1,1,1,1), 0.25f).SetEase(Ease.OutExpo);
+            deadEffect.transform.DOScale(1f, 0.25f).SetEase(Ease.OutExpo);
+            DrawHealth(0);
+        }
+
+    public void DrawDamage(int damage)
+        {
+            attackWriter.ShowText(damage.ToString());
         }
         
         #region FeedbackMoveset
 
-        public async UniTask Lunge(Vector3 pos)
+        public async UniTask Lunge(Vector3 pos, float speed)
         {
             group.sortingOrder = 1;
-            await transform.DOMove(pos, 0.35f).SetEase(Ease.InQuart).AsyncWaitForCompletion();
+            await transform.DOMove(pos, 0.35f * 1/speed).SetEase(Ease.InQuart).AsyncWaitForCompletion();
         }
 
-        public async UniTask Return(Vector3 pos)
+        public async UniTask Return(Vector3 pos, float speed)
         {
-            await transform.DOMove(pos, 0.8f).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
+            await transform.DOMove(pos, 0.8f * 1/speed).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
             group.sortingOrder = 0;
         }
 
-        public async UniTask Knockback(Vector3 pos)
+        public void HurtProfile()
         {
-            await transform.DOMove(pos, 0.3f).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
+            _profile.KnockbackProfile();
         }
 
-        public async UniTask KnockbackReturn(Vector3 pos)
+        public async UniTask Knockback(Vector3 pos, float speed)
         {
-            await transform.DOMove(pos, 0.3f).SetEase(Ease.InQuart).AsyncWaitForCompletion();
+            await transform.DOMove(pos, 0.3f * 1/speed).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
+        }
+
+        public async UniTask KnockbackReturn(Vector3 pos, float speed)
+        {
+            await transform.DOMove(pos, 0.3f * 1/speed).SetEase(Ease.InQuart).AsyncWaitForCompletion();
         }
         #endregion
         
@@ -105,30 +185,106 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void CharacterScaleOpen()
         {
-            transform.DOScale(1.1f,0.2f).SetEase(Ease.OutExpo);
+            if (!_unit.IsStunt)
+            {
+                transform.DOScale(1.1f,0.2f).SetEase(Ease.OutExpo);
+            }
         }
 
         public void CharacterUIOpen()
         {
-            UnitUI.Open();
+            if (!_unit.IsStunt)
+            {
+                UnitUI.Open();
+                _uiOpenViews.Add(this);
+                RefreshDimAll();
+            }
+            
         }
 
         public void CharacterUIClose()
         {
             UnitUI.Close();
+            _uiOpenViews.Remove(this);
+            RefreshDimAll();
+        }
+
+        private static void RefreshDimAll()
+        {
+            foreach (UnitView view in SequenceManager.Instance.UnitViews.Values)
+            {
+                if (view == null) continue;
+                bool teamHasOpen = false;
+                foreach (UnitView open in _uiOpenViews)
+                {
+                    if (open._unit.CurrentTeam == view._unit.CurrentTeam) { teamHasOpen = true; break; }
+                }
+                view.SetDim(teamHasOpen && !_uiOpenViews.Contains(view));
+            }
+        }
+
+        private void SetDim(bool dim)
+        {
+            float target = dim && !_unit.IsDead ? 1f : 0f;
+            if (_dimTween == null && Mathf.Approximately(_dimAmount, target)) return;
+
+            if (_dimAmount <= 0f && target > 0f) CaptureDimBase();
+            if (_dimSprites == null) return;
+
+            _dimTween?.Kill();
+            _dimTween = DOTween.To(() => _dimAmount, ApplyDim, target, 0.2f).OnComplete(() => _dimTween = null);
+            UnitUI.SetDim(target > 0f);
+        }
+
+        private void CaptureDimBase()
+        {
+            _dimSprites = GetComponentsInChildren<SpriteRenderer>(true);
+            _dimTexts = GetComponentsInChildren<TMP_Text>(true);
+            _spriteBase = new Color[_dimSprites.Length];
+            _textBase = new Color[_dimTexts.Length];
+            for (int i = 0; i < _dimSprites.Length; i++) _spriteBase[i] = _dimSprites[i].color;
+            for (int i = 0; i < _dimTexts.Length; i++) _textBase[i] = _dimTexts[i].color;
+        }
+
+        private void ApplyDim(float amount)
+        {
+            _dimAmount = amount;
+            float m = Mathf.Lerp(1f, DimBrightness, amount);
+            for (int i = 0; i < _dimSprites.Length; i++)
+            {
+                SpriteRenderer sr = _dimSprites[i];
+                if (sr == null) continue;
+                Color c = _spriteBase[i];
+                sr.color = new Color(c.r * m, c.g * m, c.b * m, sr.color.a);
+            }
+            for (int i = 0; i < _dimTexts.Length; i++)
+            {
+                TMP_Text text = _dimTexts[i];
+                if (text == null) continue;
+                Color c = _textBase[i];
+                text.color = new Color(c.r * m, c.g * m, c.b * m, text.color.a);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            _dimTween?.Kill();
+            _uiOpenViews.Remove(this);
         }
         #endregion
 
         public void ChangeCharacter(int index)
         {
-            profile.ChangeSprite(index);
+            _profile.ChangeSprite(index);
         }
         
         #region PointerEvents
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
+            if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
             if (TurnManager.Instance.IsBusy) return;
+            if (_unit.IsDead) return;
             if (_unit.CurrentTeam == Team.Player || SelectController.Instance.IsEquipSkill())
             {
                 SelectController.Instance.UnitSelect(_unit, this);
@@ -141,6 +297,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            if (_unit.IsDead) return;
             _hovered = true;
             
             if (SelectController.Instance.CheckIsTarget(_unit))

@@ -13,12 +13,18 @@ MonoBehaviour:
   m_Name: DoubleMind
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC774\uC911\uC0AC\uACE0"
-  Description: "[\uAE30\uB85D] \uD6A8\uACFC\uB97C \uC5BB\uC74C\n\n<color=#AAAAAA>\uC804\uC7C1\uC740
+  Description: "<link=\"record\"><color=#BBB>[\uAE30\uB85D]</color></link> \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uC804\uC7C1\uC740
     \uD3C9\uD654\n\uC790\uC720\uB294 \uC608\uC18D\n\uBB34\uC9C0\uB294 \uD798\n</color>"
   Portrait: {fileID: 21300000, guid: 8d77bc5a4bbeee646a9a124a5cd4c222, type: 3}
   Trigger: 0
-  Target: 0
-  Effects: []
+  targetType: 0
+  Effects:
+  - rid: 4099939791583576151
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 4099939791583576151
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: b54d58d2d74f23147bc75f09ff019581, type: 2}
+        addCount: 0

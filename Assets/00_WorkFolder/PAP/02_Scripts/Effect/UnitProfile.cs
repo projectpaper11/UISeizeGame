@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -9,6 +10,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         [SerializeField] private List<SpriteRenderer> sprites;
 
         private int _currentIndex = 0;
+        private Vector3 localOriginPos;
+        private Vector3 localNewPos;
+
+        private void Start()
+        {
+            localOriginPos = transform.localPosition;
+            localNewPos = transform.localPosition + new Vector3(0, 0.1f, 0);
+        }
+
         public void ChangeSprite(int index)
         {
             sprites[_currentIndex]?.DOFade(0f, 0.3f);
@@ -16,6 +26,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             sprites[_currentIndex]?.DOFade(1f, 0.3f);
         }
 
+        public void ShadowSprite()
+        {
+            foreach (SpriteRenderer sprite in sprites)
+            {
+                sprite.DOColor(new Color(0, 0, 0, 1), 0.1f);
+            }
+        }
+        
         public void Initialize(List<SpriteRenderer> targetSprites)
         {
             sprites = targetSprites;
@@ -31,6 +49,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
                     targetSprites[i].DOFade(0f, 0f);
                 }
             }
+        }
+        
+        public void KnockbackProfile()
+        {
+            Sequence seq =  DOTween.Sequence();
+            seq.Append(transform.DOLocalMove(localNewPos, 0.1f));
+            seq.Join(transform.DOScale(new Vector3(1.06f, 0.88f,1f), 0.1f));
+            seq.Append(transform.DOLocalMove(localOriginPos, 0.1f));
+            seq.Join(transform.DOScale(Vector3.one, 0.1f));
         }
     }
 }

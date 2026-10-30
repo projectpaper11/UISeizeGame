@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.Factory;
 using _00_WorkFolder.PAP._02_Scripts.Factory.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Factory.Skill;
@@ -27,7 +28,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             {
                 SkillViewSpawnRequest requestSkillView = new SkillViewSpawnRequest(
                     SelectController.Instance.SkillSelectTrm, instance,
-                    unitView.transform.position + new Vector3(-4.4f, 1.5f - count++, 0f)
+                    unitView.transform.position + new Vector3(-4.1f, 1.5f - count++, 0f)
                     ,index,unit);
                 SkillView view = Factories.GetFactory<SkillView, SkillViewSpawnRequest>().Create(requestSkillView);
                 SkillViews[instance] = view;
@@ -35,7 +36,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
             PassiveSelectSpawnRequest requestPassive = new PassiveSelectSpawnRequest(
                 SelectController.Instance.SkillSelectTrm, unit.PassiveInstances,
-                unitView.transform.position + new Vector3(6f, 0f, 0f));
+                unitView.transform.position + new Vector3(12.5f, 0f, 0f));
             PassiveViewController = Factories.GetFactory<PassiveSelectController, PassiveSelectSpawnRequest>().Create(requestPassive);
         }
 
@@ -51,8 +52,27 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public void AddSkill(SkillInstance instance, SkillView skillView)
         {
             SkillViews.Add(instance, skillView);
-            skillView.MoveTargetPos(_unitView.transform.position + new Vector3(-4.4f, 1.5f - count++));
+            skillView.MoveTargetPos(_unitView.transform.position + new Vector3(-4.1f, 1.5f - count++));
             skillView.ChangeViewType();
+        }
+
+        public void ClearAllUI()
+        {
+            foreach (SkillView view in SkillViews.Values)
+            {
+                Destroy(view.gameObject);
+            }
+            Destroy(PassiveViewController.gameObject);
+        }
+
+        // 닫혀서 카드 옆에 보이는 스킬·패시브 조각도 유닛과 같이 어둡게
+        public void SetDim(bool dim)
+        {
+            foreach (SkillView view in SkillViews.Values)
+            {
+                if (view != null) view.SetDim(dim);
+            }
+            if (PassiveViewController != null) PassiveViewController.SetDim(dim);
         }
 
         public void RefreshPassive(List<PassiveInstance> passives, int index = 0)

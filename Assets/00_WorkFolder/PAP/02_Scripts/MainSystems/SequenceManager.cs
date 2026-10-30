@@ -48,12 +48,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public async UniTask Play()
         {
             if (IsPlaying) return;
-            
             IsPlaying = true;
             OnPlayStart?.Invoke();
-            SelectController.Instance.CloseAll();
-            StatusDescriptionManager.Instance.EnableRayCast(false);
-            
             try
             {
                 while (_actions.Count > 0)
@@ -74,8 +70,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             {
                 IsPlaying = false;
                 OnPlayEnd?.Invoke();
-                SelectController.Instance.ReturnAll();
-                StatusDescriptionManager.Instance.EnableRayCast(true);
                 Clear();
             }
         }

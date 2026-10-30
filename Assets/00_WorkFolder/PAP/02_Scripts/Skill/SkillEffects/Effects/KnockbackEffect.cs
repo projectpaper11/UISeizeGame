@@ -8,6 +8,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     [Serializable]
     public class KnockbackEffect : AbstractSkillEffect
     {
+        public float speed = 1;
         public override void Apply(EffectContext effectContext)
         {
             Vector2 position = SequenceManager.Instance.UnitPositions[effectContext.caster];
@@ -15,7 +16,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             Vector2 dir = (targetPos - position).normalized;
             targetPos += dir * 1f;
             KnockbackAction effect = new KnockbackAction(SequenceManager.Instance.UnitViews[effectContext.target], 
-                targetPos, SequenceManager.Instance.UnitPositions[effectContext.target]);
+                targetPos, SequenceManager.Instance.UnitPositions[effectContext.target], speed);
             
             SequenceManager.Instance.Append(effect);
         }

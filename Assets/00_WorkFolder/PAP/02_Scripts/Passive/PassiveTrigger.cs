@@ -4,7 +4,9 @@
     {
         OnBattleStarted,
         OnTurnStarted,
+        OnTurnEnd,
         OnHit,
         OnDamaged,
+        OnRemoveStack,
     }
 }

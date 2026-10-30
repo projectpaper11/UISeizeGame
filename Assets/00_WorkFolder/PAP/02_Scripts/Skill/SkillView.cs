@@ -33,24 +33,31 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             _skill = skill;
             _rectTrm = openImage.GetComponent<RectTransform>();
             _chainView = Instantiate(chainPrefab, transform.parent);
-            _chainView.Initialize(transform.position + new Vector3(2.75f, 0, 0), true);
+            _chainView.Initialize(transform.position + new Vector3(2.5f, 0, 0), true);
             transform.SetAsLastSibling();
             _seizable = _skill;
             _targetUnit = unit;
+            group.blocksRaycasts = false;
+            chainCount = 4;
         }
 
         public void OpenView()
         {
-            SkillDataSO data = _skill.data;
-            openText.ShowText(data.skillName);
-            costText.ShowText(_skill.CurrentCost.ToString());
+            openText.ShowText(_skill.data.skillName);
+            string colorHex = "#FFFFFF";
+            if (_skill.data.Cost < _skill.CurrentCost)
+            {
+                colorHex = "#FF4444";
+            }
+            costText.ShowText($"<color={colorHex}>{_skill.CurrentCost.ToString()}</color>");
             
             
-            openImage.transform.DOLocalMoveX(15, 0.5f).SetEase(Ease.OutExpo);
+            openImage.transform.DOLocalMoveX(70, 0.5f).SetEase(Ease.OutExpo);
             _chainView.Open();
             
             _isEnable = true;
             group.blocksRaycasts = true;
+            transform.SetAsLastSibling();
         }
 
         public void CloseView()
@@ -58,18 +65,24 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             openText.StartDisappearingText();
             costText.StartDisappearingText();
             
-            openImage.transform.DOLocalMoveX(425, 0.5f).SetEase(Ease.OutExpo);
+            openImage.transform.DOLocalMoveX(370, 0.5f).SetEase(Ease.OutExpo);
             _chainView.CloseRight();
                 
             _isEnable = false;
             group.blocksRaycasts = false;
         }
 
+        public void SetDim(bool dim)
+        {
+            group.DOKill();
+            group.DOFade(dim ? 0.4f : 1f, 0.2f);
+        }
+
         public override void OnPointerEnter(PointerEventData eventData)
         {
             base.OnPointerEnter(eventData);
             openImage.transform.DOScale(1.025f, 0.2f).SetEase(Ease.OutExpo);
-            SelectController.Instance.HoverSkillView(_skill.data, viewType);
+            SelectController.Instance.HoverSkillView(_skill, viewType);
             
         }
 
@@ -99,11 +112,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             transform.DOMove(pos, 0.5f).SetEase(Ease.OutBack).OnComplete(() =>
             {
                 _chainView.Open();
+                
                 SeizeMainManager.Instance.SeizeMotion = false;
+                
             });
             _chainView.CloseRight().OnComplete(() =>
             {
-                _chainView.Initialize(pos + new Vector3(2.75f, 0, 0), true);
+                _chainView.Initialize(pos + new Vector3(2.5f, 0, 0), true);
             });
             _chainView.BrokenChain();
         }
@@ -128,7 +143,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             
             if (_shakeTween != null)
                 _shakeTween.Kill();
-            _rectTrm.DOAnchorPos(new Vector2(15,0), 0.1f);
+            _rectTrm.DOAnchorPos(new Vector2(70,0), 0.1f);
         }
     }
 }

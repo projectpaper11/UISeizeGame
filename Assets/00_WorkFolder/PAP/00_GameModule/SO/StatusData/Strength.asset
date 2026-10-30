@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b70e914790114d079a2e5a6f96b87c1a, type: 3}
+  m_Script: {fileID: 11500000, guid: cd82ff7a0ec741aebee1a342a0f83675, type: 3}
   m_Name: Strength
-  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.StatusEffects.EffectData.Strength
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData.Strength
   EffectName: "\uD798"
   EffectIcon: {fileID: 21300000, guid: 0928a9831a4a6b8408d2e8856e817ffe, type: 3}
   MaxStack: 99

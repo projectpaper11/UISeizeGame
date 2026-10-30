@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c89986414724a0cad3e879735961284, type: 3}
+  m_Name: Record
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData.Record
+  EffectName: "\uAE30\uB85D"
+  EffectIcon: {fileID: 21300000, guid: aaf87d4216fcca14eb558c9bf553b018, type: 3}
+  MaxStack: 99

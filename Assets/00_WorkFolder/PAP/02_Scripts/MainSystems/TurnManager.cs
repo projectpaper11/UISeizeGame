@@ -2,8 +2,15 @@
 using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.Commands;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
+using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
+using _00_WorkFolder.PAP._02_Scripts.Skill;
+using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers;
+using _00_WorkFolder.PAP._02_Scripts.UI;
 using Cysharp.Threading.Tasks;
+using Febucci.UI;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
@@ -12,7 +19,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
     {
         public static TurnManager Instance { get; private set; }
 
-        public Team CurrentTeam { get; private set; } = Team.Enemy;
+        [SerializeField] private TypewriterByCharacter turnWriter;
+        [SerializeField] private TurnPassUI turnPass;
+        [SerializeField] private WinSystem winSystem;
+        [SerializeField] private MMF_Player deadPlayer;
+        public Team CurrentTeam { get; private set; } = Team.Ready;
         
         public bool IsBusy { get; private set; }
         
@@ -22,12 +33,32 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private void Awake() => Instance = this;
 
-        public void BeginTurn(Team team)
+        public async UniTaskVoid BeginTurn(Team team)
         {
             IsBusy = true;
             CurrentTeam = team;
-            CurrentTurn++;
+            SelectController.Instance.CloseAll();
+            if (team == Team.Player)
+            {
+                CurrentTurn++;
 
+                if (CurrentTurn == 1)
+                {
+                    foreach (Unit.Unit unit in _units.ToList())
+                    {
+                        PassiveContext ctx = new PassiveContext();
+                        unit.TriggerPassives(PassiveTrigger.OnBattleStarted, ctx);
+                
+                        SequenceManager.Instance.UnitViews[unit].StatusFrameView.Refresh(unit.StatusInstances);
+                    }
+                }
+                
+                turnWriter.ShowText(CurrentTurn.ToString());
+                turnPass.PassTurnCount(CurrentTurn);
+                SelectController.Instance.ReturnAll();
+            }
+            PublicCostManager.Instance.ChangeTeamCost(CurrentTeam, CurrentTurn);
+            
             foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == team).ToList())
             {
                 PassiveContext ctx = new PassiveContext();
@@ -35,24 +66,104 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
                 foreach (StatusInstance instance in unit.StatusInstances)
                 {
-                    StatusContext statusContext = new StatusContext();
-                    statusContext.Owner = unit;
-                    statusContext.Instance = instance;
+                    StatusContext statusContext = new StatusContext
+                    {
+                        Owner = unit,
+                        Instance = instance
+                    };
                     instance.Data.OnTurnStart(statusContext);
                 }
+                
+                SequenceManager.Instance.UnitViews[unit].StatusFrameView.Refresh(unit.StatusInstances);
             }
-            
+
             foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == team).ToList())
+            {
                 unit.Cost = unit.MaxCost;
+                SequenceManager.Instance.UnitViews[unit].DrawChargeCost();
+            }
+
+            await SequenceManager.Instance.Play();
+            
+            CheckDead();
+            
             IsBusy = false;
+            
+            
+            
+            if (CurrentTeam == Team.Enemy)
+            {
+                EnemyAILogic().Forget();
+            }
+        }
+
+        private async UniTaskVoid EnemyAILogic()
+        {
+            await UniTask.Delay(1000);
+            foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == CurrentTeam).ToList())
+            {
+                while (unit.TryGetSkill(out SkillInstance instance))
+                {
+                    List<Unit.Unit> target = new List<Unit.Unit>();
+                    if (_units.Where(x => x.CurrentTeam == Team.Player).ToList().Count <= 0) 
+                        break;
+                    
+                    
+                    switch (instance.data.TargetType)
+                    {
+                        case TargetType.Opponent:
+                            target.Add(_units.Where(x => x.CurrentTeam == Team.Player).ToList()[0]);
+                            break;
+                    }
+                    if (target.Count > 0)
+                    {
+                        SkillCommand command = new SkillCommand(unit, target, instance);
+                        Submit(command);
+                    }
+                    await UniTask.WaitUntil(() => !IsBusy);
+                }
+            }
+            await UniTask.Delay(1000);
+            EndTurn();
         }
 
         public void EndTurn()
         {
-            BeginTurn(CurrentTeam == Team.Player ? Team.Enemy : Team.Player);
+            if (SeizeMainManager.Instance.CurrentEnable) return;
+            if (CurrentTeam == Team.Ready)
+            {
+                BeginTurn(Team.Player).Forget();
+                return;
+            }
+            foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == CurrentTeam).ToList())
+            {
+                foreach (StatusInstance instance in unit.StatusInstances.ToList())
+                {
+                    StatusContext ctx = new StatusContext();
+                    ctx.Owner = unit;
+                    ctx.Sender = unit;
+                    ctx.Instance = instance;
+                    instance.Data.OnTurnEnd(ctx);
+                }
+                
+                foreach (SkillInstance instance in unit.SkillInstances)
+                {
+                    instance.usedThisTurn = 0;
+                }
+                
+                PassiveContext ctx2 = new PassiveContext();
+                unit.TriggerPassives(PassiveTrigger.OnTurnEnd, ctx2);
+                SequenceManager.Instance.UnitViews[unit].StatusFrameView.Refresh(unit.StatusInstances);
+            }
+            
+            CheckDead();
+            
+            BeginTurn(CurrentTeam == Team.Player ? Team.Enemy : Team.Player).Forget();
         }
         
         public void RegisterUnit(Unit.Unit unit) => _units.Add(unit);
+        
+        public void RemoveUnit(Unit.Unit unit) => _units.Remove(unit);
         
         public int UnitCount(Team team)
         {
@@ -73,8 +184,45 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         private async UniTaskVoid  WaitEffectAsync()
         {
             IsBusy = true;
+            if (CurrentTeam == Team.Player)
+            {
+                SelectController.Instance.CloseAll();
+                StatusDescriptionManager.Instance.EnableRayCast(false);
+            }
             await UniTask.WaitUntil(() => !SequenceManager.Instance.IsPlaying);
             IsBusy = false;
+            if (CurrentTeam == Team.Player)
+            {
+                SelectController.Instance.ReturnAll();
+                StatusDescriptionManager.Instance.EnableRayCast(true);
+            }
+
+            CheckDead();
+        }
+
+        public void CheckDead()
+        {
+            foreach (Unit.Unit unit in _units.ToList())
+            {
+                if (unit.Health > 0 || unit.IsDead) continue;
+                SequenceManager.Instance.UnitViews[unit].DeadMotion();
+                deadPlayer.PlayFeedbacks();
+            }
+
+            if (_units.Where(x => x.CurrentTeam == Team.Player).ToList().Count <= 0)
+            {
+                IsBusy = true;
+                SelectController.Instance.CloseAll();
+                return;
+            }
+
+            if (_units.Where(x => x.CurrentTeam == Team.Enemy).ToList().Count <= 0)
+            {
+                IsBusy = true;
+                SelectController.Instance.CloseAll();
+                winSystem.OpenWinFrame();
+                return;
+            }
         }
     }
 }

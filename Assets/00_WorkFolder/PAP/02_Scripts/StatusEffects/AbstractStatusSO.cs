@@ -6,8 +6,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
     {
         public string EffectName;
         public abstract string GetDescription(StatusInstance inst);
+        public abstract string DefaultDescription();
         public Sprite EffectIcon;
         public int MaxStack = 99;
+        public bool Temp;
 
         public virtual void OnBattleStart(StatusContext ctx) {}
         public virtual void OnTurnStart(StatusContext ctx) {}
@@ -24,5 +26,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
         {
             damage = ctx.Damage;
         }
+
+        public virtual void ModifierDamageMultiplier(StatusContext ctx, out int damage)
+        {
+            damage = ctx.Damage;
+        }
+
+        public virtual void ModifierTakeDamageMultiplier(StatusContext ctx, out int damage)
+        {
+            damage = ctx.Damage;
+        }
+        public virtual void OnStackChanged(StatusContext ctx) {}
     }
 }

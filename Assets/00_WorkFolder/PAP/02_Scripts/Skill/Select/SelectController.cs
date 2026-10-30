@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Commands;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using DG.Tweening;
@@ -49,10 +50,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             }
         }
 
-        public void HoverSkillView(SkillDataSO data, CurrentViewType viewType)
+        public void HoverSkillView(SkillInstance inst, CurrentViewType viewType)
         {
             SkillDescriptionView view = viewType == CurrentViewType.Use ? descriptionView : enemyDescriptionView;
-            view.ShowSkill(data);
+            view.ShowSkill(inst);
         }
 
         public void UnHoverSkillView(CurrentViewType viewType)
@@ -172,6 +173,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
                 if (!CheckIsTarget(unit)) return;
                 
                 targets.Add(unit);
+                
+                PublicCostManager.Instance.HideDiscost();
 
                 SkillCommand command = new SkillCommand(_currentUnit, targets, _currentSkill);
                 TurnManager.Instance.Submit(command);
@@ -183,11 +186,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         public void SelectEnemyInfo(UnitView view)
         {
             if (_currentEnemyView == view) return;
-            
-            PushCancel(CancelLayer.Info, CancelInfo);
-            
+                        
             if (_currentEnemyView != null)
                 CancelInfo();
+            
+            PushCancel(CancelLayer.Info, CancelInfo);
+
             
             _currentEnemyView = view;
             _currentEnemyView.CharacterUIOpen();
@@ -196,7 +200,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         private void SelectCaster(Unit.Unit unit, UnitView view)
         {
             if (unit.CurrentTeam != Team.Player) return;
-            if (TurnManager.Instance.CurrentTeam != unit.CurrentTeam) return;
+            if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
             if (unit == _currentUnit) return;
             
             CancelUnit();
@@ -211,7 +215,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
 
         public bool SkillSelect(SkillInstance instance)
         {
-            if (_currentUnit.Cost < instance.CurrentCost) return false;
+            if (!CheckCostSkill(instance)) return false;
             _currentSkill = instance;
             _currentView.CharacterUIClose();
             CursorManager.Instance.ActiveTarget();
@@ -219,15 +223,23 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             PushCancel(CancelLayer.Skill, CancelSkill);
             return true;
         }
+
+        private bool CheckCostSkill(SkillInstance instance)
+        {
+            if (_currentUnit.Cost + PublicCostManager.Instance.GetTeamCost(_currentUnit.CurrentTeam) < instance.CurrentCost ) return false;
+            PublicCostManager.Instance.ShowDiscost(_currentUnit.CurrentTeam, _currentUnit.Cost - instance.CurrentCost);
+            return true;
+        }
+
         #endregion
 
         #region  CheckRegion
         public bool CheckIsTarget(Unit.Unit unit)
         {
             if (_currentSkill == null) return false;
-            if (_currentSkill.data.TargetType == TargetType.Ally && 
+            if (_currentSkill.data.TargetType == TargetType.AllAllies && 
                 _currentUnit.CurrentTeam != unit.CurrentTeam) return false;
-            if (_currentSkill.data.TargetType == TargetType.Enemy &&
+            if (_currentSkill.data.TargetType == TargetType.Opponent &&
                 _currentUnit.CurrentTeam == unit.CurrentTeam) return false;        
             return true;
         }

@@ -10,16 +10,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
         private UnitView _unitView;
         private Vector3 _position;
         private Vector3 _returnPosition;
-        public KnockbackAction(UnitView unitView, Vector3 position, Vector3 returnPosition)
+        private float _speed;
+        public KnockbackAction(UnitView unitView, Vector3 position, Vector3 returnPosition, float speed)
         {
             _unitView = unitView;
             _position = position;
             _returnPosition = returnPosition;
+            _speed = speed;
         }
         public override UniTask Play(SequenceManager sequence)
         {
-            _unitView.Knockback(_position).ContinueWith(
-                () => _unitView.KnockbackReturn(_returnPosition)).Forget();
+            _unitView.Knockback(_position,_speed).ContinueWith(
+                () => _unitView.KnockbackReturn(_returnPosition,_speed)).Forget();
             return UniTask.CompletedTask;
         }
     }
