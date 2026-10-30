@@ -129,6 +129,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 DrawHealthAction drawHealthAction = new DrawHealthAction(view, currentHealth);
                 SequenceManager.Instance.Append(drawHealthAction);
                 
+                KnockbackProfileAction profileAction = new KnockbackProfileAction(view);
+                SequenceManager.Instance.Append(profileAction);
+                
                 RefreshStatusAction refreshStatusAction = new RefreshStatusAction(view.StatusFrameView, effectContext.target.StatusInstances);
                 SequenceManager.Instance.Append(refreshStatusAction);
 

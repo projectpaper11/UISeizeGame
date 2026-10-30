@@ -10,17 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
-  m_Name: ThunderSkill
+  m_Name: GazePulse
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
-  skillName: "\uCC9C\uB465"
+  skillName: "\uC2DC\uC120"
   skillDescription: "100%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
   SkillType: 0
   TargetType: 1
-  Cost: 0
+  Cost: 1
   skillEffects:
   - rid: 4099939655845150732
-  - rid: 4099939655845150733
-  - rid: 4099939655845150734
   references:
     version: 2
     RefIds:
@@ -30,13 +28,5 @@ MonoBehaviour:
         hits:
         - percent: 100
           delay: 0
-          vfx: {fileID: 2891218201209856422, guid: aca1b24908662c7458d4e6224988754f, type: 3}
+          vfx: {fileID: 11400000, guid: bd0da65f772c42c785bc60745cd988d4, type: 3}
           modifiers: []
-    - rid: 4099939655845150733
-      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data:
-        speed: 1
-    - rid: 4099939655845150734
-      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data:
-        speed: 1
