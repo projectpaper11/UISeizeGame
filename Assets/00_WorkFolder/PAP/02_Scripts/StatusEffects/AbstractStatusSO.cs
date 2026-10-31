@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
 {

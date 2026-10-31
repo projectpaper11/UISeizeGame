@@ -10,7 +10,7 @@ using UnityEngine;
 namespace _00_WorkFolder.KJS._00.Scripts.Passive
 {
     [Serializable]
-    public class GiveEffectByTurn : AbstractSkillEffect
+    public class GiveEffectByTurnEffect : AbstractSkillEffect
     {
         [Header("Even")]
         public AbstractStatusSO evenStatus;

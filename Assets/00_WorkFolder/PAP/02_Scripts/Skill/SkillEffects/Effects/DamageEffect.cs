@@ -112,11 +112,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 //피드백 처리
 
                 
-                bool isLowerThan30Percent = 
-                    effectContext.target.MaxHealth * 0.3 > effectContext.target.Health &&
-                    effectContext.caster.PassiveInstances.Exists(x => x.data == certainPassiveData);
+                // bool isLowerThan30Percent = 
+                //     effectContext.target.MaxHealth * 0.3 > effectContext.target.Health &&
+                //     effectContext.caster.PassiveInstances.Exists(x => x.data == certainPassiveData);
                 
-                int currentHealth = effectContext.target.TakeDamage(isLowerThan30Percent ? damage * 2 : damage, effectContext);
+                // int currentHealth = effectContext.target.TakeDamage(isLowerThan30Percent ? damage * 2 : damage, effectContext);
+                int currentHealth = effectContext.target.TakeDamage(damage, effectContext);
                 
 
                 UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];

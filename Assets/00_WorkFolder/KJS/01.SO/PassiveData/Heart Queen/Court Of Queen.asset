@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: Court Of Queen
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
-  PassiveName: 
-  Description: 
-  Portrait: {fileID: 0}
-  Trigger: 0
-  targetType: 0
+  PassiveName: "\uC5EC\uC655\uC758 \uBC95\uC815"
+  Description: "\uC0C1\uB300 \uCCB4\uB825\uC774 30% \uC774\uD558\uBA74 \uC8FC\uB294
+    \uD53C\uD574 2\uBC30"
+  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  Trigger: 3
+  targetType: 1
   Effects: []
   references:
     version: 2
