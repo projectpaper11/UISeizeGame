@@ -27,7 +27,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 
                 foreach (AbstractDamageModifier modifier in hit.modifiers.ToList())
                 {
-                    modifier.Apply(damage, out damage);
+                    EffectContext statusCtx = new()
+                    {
+                        caster = effectContext.caster,
+                        target = effectContext.target,
+                    };
+                    modifier.Apply(statusCtx, finalDamage, out finalDamage);
                 }
                 
                 #region 상태 데미지 뻥튀기 처리
@@ -81,10 +86,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 
              
                 #region 패시브&상태효과 주고 받기 처리
-                PassiveContext onDamagedCtx = new PassiveContext(effectContext.target, damage);
+                PassiveContext onDamagedCtx = new PassiveContext(effectContext.target, finalDamage);
                 effectContext.caster.TriggerPassives(PassiveTrigger.OnDamaged, onDamagedCtx);
                 
-                PassiveContext onHitCtx = new PassiveContext(effectContext.caster, damage);
+                PassiveContext onHitCtx = new PassiveContext(effectContext.caster, finalDamage);
                 effectContext.target.TriggerPassives(PassiveTrigger.OnHit, onHitCtx);
                 
                 foreach (StatusInstance instance in effectContext.caster.StatusInstances)
@@ -111,10 +116,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 #endregion
                 
                 //피드백 처리
+                
+                foreach (AbstractDamageModifier modifier in hit.lastModifiers.ToList())
+                {
+                    EffectContext statusCtx = new()
+                    {
+                        caster = effectContext.caster,
+                        target = effectContext.target,
+                    };
+                    modifier.Apply(statusCtx, finalDamage, out finalDamage);
+                }
                    
                 int currentHealth = effectContext.target.TakeDamage(finalDamage, effectContext);
                 
 
+                
                 UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];
                 
                 Vector2 dir = (Vector2)view.transform.position - (Vector2)SequenceManager.Instance.UnitViews[effectContext.caster].transform.position;

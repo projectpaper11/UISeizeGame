@@ -33,8 +33,14 @@ MonoBehaviour:
           isDirection: 1
           vfx: {fileID: 11400000, guid: 9a1bf6f766f240e097e3eff9c9669956, type: 3}
           modifiers: []
+          lastModifiers:
+          - rid: 4099939928177901675
     - rid: 4099939928177901666
       type: {class: FeedbackConnectEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
         player: {fileID: 11400000, guid: 68db97152737456fb30ff268ed436243, type: 3}
+    - rid: 4099939928177901675
+      type: {class: HealModifier, ns: _00_WorkFolder.PAP._02_Scripts.DamageModifiers, asm: Assembly-CSharp}
+      data:
+        percent: 100

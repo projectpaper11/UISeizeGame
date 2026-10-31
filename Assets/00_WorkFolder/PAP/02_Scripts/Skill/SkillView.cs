@@ -23,8 +23,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         [SerializeField] private CurrentViewType viewType;
         [SerializeField] private CanvasGroup group;
         [SerializeField] private ChainView chainPrefab;
+        
+        [SerializeField] private float closedAlpha = 0.5f;
+        [SerializeField] private float dimAlpha = 0.4f;
         private SkillInstance _skill;
         private bool _isEnable;
+        private bool _isDim;
         private ChainView _chainView;
         private Tween _shakeTween;
 
@@ -38,6 +42,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             _seizable = _skill;
             _targetUnit = unit;
             group.blocksRaycasts = false;
+            group.alpha = closedAlpha;
             chainCount = 4;
         }
 
@@ -57,6 +62,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             
             _isEnable = true;
             group.blocksRaycasts = true;
+            FadeGroup();
             transform.SetAsLastSibling();
         }
 
@@ -70,12 +76,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
                 
             _isEnable = false;
             group.blocksRaycasts = false;
+            FadeGroup();
         }
 
         public void SetDim(bool dim)
         {
+            _isDim = dim;
+            FadeGroup();
+        }
+
+        private void FadeGroup()
+        {
+            float alpha = Mathf.Min(_isEnable ? 1f : closedAlpha, _isDim ? dimAlpha : 1f);
             group.DOKill();
-            group.DOFade(dim ? 0.4f : 1f, 0.2f);
+            group.DOFade(alpha, 0.2f);
         }
 
         public override void OnPointerEnter(PointerEventData eventData)

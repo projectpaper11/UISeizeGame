@@ -18,16 +18,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
             _rotation = rotation;
         }
 
-        public FeedbackAction(MMF_Player prefab, Transform transform)
+        public FeedbackAction(MMF_Player prefab, Transform transform, Quaternion rotation)
         {
             _prefab = prefab;
             _transform = transform;
+            _rotation = rotation;
         }
         public override UniTask Play(SequenceManager sequence)
         {
             MMF_Player player = null;
             if (_transform)
-                player = Object.Instantiate(_prefab,_transform.position,_transform.rotation);
+                player = Object.Instantiate(_prefab,_transform.position,_rotation);
             else
                 player = Object.Instantiate(_prefab,_position,_rotation);
             player.PlayFeedbacks();

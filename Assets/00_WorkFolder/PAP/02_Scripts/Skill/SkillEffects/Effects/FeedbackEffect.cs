@@ -15,7 +15,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public override void Apply(EffectContext effectContext)
         {
             UnitView view = SequenceManager.Instance.UnitViews[effectContext.caster];
-            FeedbackAction effect = new FeedbackAction(player, view.transform);
+            Vector2 dir = SequenceManager.Instance.UnitViews[effectContext.target].transform.position - view.transform.position;
+            dir.Normalize();
+            FeedbackAction effect = new FeedbackAction(player, view.transform, 
+                Quaternion.Euler(new Vector3(0,0,Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f)));
             SequenceManager.Instance.Append(effect);
         }
     }
