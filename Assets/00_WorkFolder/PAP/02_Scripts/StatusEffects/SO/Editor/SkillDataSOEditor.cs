@@ -11,7 +11,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO.Editor
         {
             DrawDefaultInspector();
 
-            if (GUILayout.Button("+ 이펙트 추가"))
+            if (GUILayout.Button("+ Add Effect"))
             {
                 GenericMenu menu = new GenericMenu();
                 foreach (var type in TypeCache.GetTypesDerivedFrom<AbstractSkillEffect>())

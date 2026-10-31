@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: LifeSteal
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uD761\uD608"
+  skillDescription: "90%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uD53C\uD574\uB7C9
+    \uB9CC\uD07C \uD68C\uBCF5\uD569\uB2C8\uB2E4."
+  SkillType: 0
+  TargetType: 1
+  Cost: 1
+  skillEffects:
+  - rid: 4099939928177901666
+  - rid: 4099939655845150732
+  references:
+    version: 2
+    RefIds:
+    - rid: 4099939655845150732
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - percent: 100
+          delay: 0
+          isDirection: 1
+          vfx: {fileID: 11400000, guid: 9a1bf6f766f240e097e3eff9c9669956, type: 3}
+          modifiers: []
+          lastModifiers:
+          - rid: 4099939928177901675
+    - rid: 4099939928177901666
+      type: {class: FeedbackConnectEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        player: {fileID: 11400000, guid: 68db97152737456fb30ff268ed436243, type: 3}
+    - rid: 4099939928177901675
+      type: {class: HealModifier, ns: _00_WorkFolder.PAP._02_Scripts.DamageModifiers, asm: Assembly-CSharp}
+      data:
+        percent: 100

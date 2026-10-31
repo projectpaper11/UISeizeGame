@@ -26,24 +26,22 @@ Shader "UISeize/BloodDrainStream"
    #pragma vertex vert
    #pragma fragment frag
    #pragma multi_compile_instancing
-   #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
+   #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
    CBUFFER_START(UnityPerMaterial)
     half4 _Tint;
     half4 _EmissionColor;
     float _EmissionStrength, _HalfWidth, _VeinWidth, _VeinSpread, _FlowSpeed, _Brightness;
    CBUFFER_END
-   struct Attributes {COMMON_2D_INPUTS half4 color:COLOR;};
-   struct Varyings {COMMON_2D_OUTPUTS half4 color:COLOR;};
+   struct Attributes {float3 positionOS:POSITION; float2 uv:TEXCOORD0; half4 color:COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID};
+   struct Varyings {float4 positionCS:SV_POSITION; float2 uv:TEXCOORD0; half4 color:COLOR; UNITY_VERTEX_OUTPUT_STEREO};
    Varyings vert(Attributes v)
    {
     UNITY_SETUP_INSTANCE_ID(v);
-    SetUpSpriteInstanceProperties();
     Varyings o=(Varyings)0;
     UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-    v.positionOS=UnityFlipSprite(v.positionOS,unity_SpriteProps.xy);
     o.positionCS=TransformObjectToHClip(v.positionOS);
-    o.uv=v.uv;
-    o.color=v.color*unity_SpriteColor;
+    o.uv=float2(v.uv.y,1.0-v.uv.x);
+    o.color=v.color;
     return o;
    }
    float2 Vein(float2 uv,float direction,float reach,float join,float seed,float phase)

@@ -22,22 +22,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
 
         public virtual void ModifierTakeDamage(StatusContext ctx, int currentDamage, out int damage)
         {
-            damage = ctx.Damage;
+            damage = currentDamage;
         }
         
         public virtual void ModifierDamage(StatusContext ctx, int currentDamage, out int damage)
         {
-            damage = ctx.Damage;
+            damage = currentDamage;
         }
         
         public virtual void AfterModifierTakeDamage(StatusContext ctx, int currentDamage, out int damage)
         {
-            damage = ctx.Damage;
+            damage = currentDamage;
         }
         
         public virtual void AfterModifierDamage(StatusContext ctx, int currentDamage, out int damage)
         {
-            damage = ctx.Damage;
+            damage = currentDamage;
         }
         public virtual void OnStackChanged(StatusContext ctx) {}
 

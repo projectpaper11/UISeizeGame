@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.DamageModifiers;
 using MoreMountains.Feedbacks;
+using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
 {
@@ -12,6 +13,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
         public float delay;
         public bool isDirection = true;
         public MMF_Player vfx;
-        public List<AbstractDamageModifier> modifiers = new List<AbstractDamageModifier>();
+        // 상태효과 보정 전에 적용
+        [SerializeReference] public List<AbstractDamageModifier> modifiers = new List<AbstractDamageModifier>();
+        // 상태효과 보정 후, 실제로 피해를 주기 직전에 적용
+        [SerializeReference] public List<AbstractDamageModifier> lastModifiers = new List<AbstractDamageModifier>();
     }
 }

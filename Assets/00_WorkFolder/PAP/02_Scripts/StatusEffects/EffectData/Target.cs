@@ -8,7 +8,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
     {
         public override void ModifierTakeDamage(StatusContext ctx, int currentDamage, out int damage)
         {
-            damage = currentDamage + (int)(ctx.Damage * 1.5f);
+            damage = currentDamage + (int)(ctx.Damage * 0.5f);
         }
         
         public override void OnTurnEnd(StatusContext ctx)
