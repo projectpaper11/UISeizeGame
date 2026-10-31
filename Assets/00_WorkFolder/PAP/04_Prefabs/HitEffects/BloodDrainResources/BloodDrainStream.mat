@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: BloodDrainStream
+  m_Shader: {fileID: 4800000, guid: 22773e9aada3424d96aabf0d1819f865, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: cb306f12c2c046d083fd32aa857beeff, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Saturation: .75
+    - _Brightness: 1
+    - _DstBlend: 10
+    - _UseSpriteColor: 1
+    - _BrushGrain: 0
+    - _Blur: 0
+    - _HalfWidth: 0.013
+    - _FlowSpeed: 1.4
+    - _Monochrome: 0
+    - _EmissionStrength: 0.9
+    - _VeinWidth: 0.0055
+    - _VeinSpread: 0.2
+    m_Colors:
+    - _Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 3.2, g: 0.09, b: 0.3, a: 1}

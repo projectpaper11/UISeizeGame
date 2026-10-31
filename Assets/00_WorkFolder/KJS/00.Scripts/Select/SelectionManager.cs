@@ -106,7 +106,7 @@ public class SelectionManager : MonoBehaviour
         while (_randomQueue.Count > 0)
         {
             FrameSelection frame = _randomQueue.Dequeue();
-            seq.InsertCallback(startDelay + dropInterval * i++, frame.ShowDownFrame);
+            seq.InsertCallback(startDelay + dropInterval * i++, frame.ShowDownFrame).ToUniTask().Forget();
         }
     }
 

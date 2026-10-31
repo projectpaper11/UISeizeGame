@@ -1,6 +1,7 @@
 ﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.SO;
+using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Skill
 {
@@ -17,7 +18,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             _unit = unit;
         }
         
-        public int CurrentCost => data.SkillType == SkillType.Attack ? data.Cost * (usedThisTurn+1) : data.Cost;
+        public int CurrentCost => data.SkillType == SkillType.Attack ? Mathf.Max(1,data.Cost) * (usedThisTurn+1) : data.Cost;
         
         public bool OnCooldown => cooldownLeft > 0;
         

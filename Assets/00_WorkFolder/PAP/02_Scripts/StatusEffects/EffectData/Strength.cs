@@ -6,9 +6,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
     [CreateAssetMenu(fileName = "Strength", menuName = "StatusEffects/Strength", order = 0)]
     public class Strength : AbstractStatusSO
     {
-        public override void ModifierDamage(StatusContext ctx, out int damage)
+        public override void ModifierDamage(StatusContext ctx, int currentDamage,out int damage)
         {
-            damage = ctx.Damage + ctx.Instance.Stacks;
+            damage = currentDamage + ctx.Instance.Stacks;
         }
 
         public override string GetDescription(StatusInstance inst) => $"[명중 시] 입히는 피해량 +{inst.Stacks}";

@@ -160,6 +160,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             group.sortingOrder = 0;
         }
 
+        public void HurtProfile()
+        {
+            _profile.KnockbackProfile();
+        }
+
         public async UniTask Knockback(Vector3 pos, float speed)
         {
             await transform.DOMove(pos, 0.3f * 1/speed).SetEase(Ease.OutQuart).AsyncWaitForCompletion();

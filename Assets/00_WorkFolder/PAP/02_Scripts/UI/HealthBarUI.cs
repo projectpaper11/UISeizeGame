@@ -105,13 +105,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private async UniTaskVoid WaitPull(Unit.Unit unit)
         {
             await UniTask.Delay(Random.Range(300,600));
-            heartSprite.DOFade(0f, 0f);
-            crackHeartSprite.DOFade(1f, 0f);
-            crackHeartSprite.DOFade(0f,0.6f).SetEase(Ease.OutCubic);
+            heartSprite.DOFade(0f, 0f).ToUniTask().Forget();
+            crackHeartSprite.DOFade(1f, 0f).ToUniTask().Forget();
+            crackHeartSprite.DOFade(0f,0.6f).SetEase(Ease.OutCubic).ToUniTask().Forget();
             crackHeartSprite.transform.DOScale(new Vector3(1.2f,1.2f,1.2f),0.6f).SetEase(Ease.OutCubic).OnComplete(() =>
             {
                 crackHeartSprite.transform.localScale = Vector3.one;
-            });
+            }).ToUniTask().Forget();
             SequenceManager.Instance.UnitViews[unit].DrawHealth(unit.Health);
             SeizeMainManager.Instance.SeizeMotion = false;
         }
