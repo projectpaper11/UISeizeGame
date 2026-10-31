@@ -6,9 +6,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
     [CreateAssetMenu(fileName = "Target", menuName = "StatusEffects/Target", order = 0)]
     public class Target : AbstractStatusSO
     {
-        public override void ModifierTakeDamageMultiplier(StatusContext ctx, out int damage)
+        public override void ModifierTakeDamage(StatusContext ctx, int currentDamage, out int damage)
         {
-            damage = (int)(ctx.Damage * 1.5f);
+            damage = currentDamage + (int)(ctx.Damage * 0.5f);
         }
         
         public override void OnTurnEnd(StatusContext ctx)

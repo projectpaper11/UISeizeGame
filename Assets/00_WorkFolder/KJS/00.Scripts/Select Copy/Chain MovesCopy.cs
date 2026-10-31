@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class ChainMovesCopy : MonoBehaviour
 {
-    [SerializeField]private FrameSelection frameSelection;
+    [SerializeField]private FrameSelectionCopy frameSelection;
     [SerializeField] private RectTransform parentTrs;
     [SerializeField]private RectTransform[] _chains;
     [SerializeField]private RectTransform _bringDestination;

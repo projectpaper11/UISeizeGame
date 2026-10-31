@@ -13,9 +13,9 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
         public override string DefaultDescription() => $"피해를 0으로 만들고 피해를 (스택)에 축적 턴 종료 시 스택만큼 피해를 받고 소멸";
         
 
-        public override void ModifierTakeDamageMultiplier(StatusContext ctx, out int damage)
+        public override void AfterModifierTakeDamage(StatusContext ctx, int currentDamage, out int damage)
         {
-            ctx.Instance.Stacks += ctx.Damage;
+            ctx.Instance.Stacks += currentDamage;
             damage = 0;
         }
 

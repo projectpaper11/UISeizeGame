@@ -11,10 +11,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
     public class Rock : AbstractStatusSO
     {
         [SerializeField] private MMF_Player hitFeedback;
-        public override void ModifierTakeDamage(StatusContext ctx, out int damage)
-        {
-            damage = ctx.Damage + ctx.Instance.Stacks;
-        }
 
         public override string GetDescription(StatusInstance inst) => $"스택이 5가 되면 모두 잃고 모든 상대에게 20피해";
         public override string DefaultDescription() => $"스택이 5가 되면 모두 잃고 모든 상대에게 20피해";
