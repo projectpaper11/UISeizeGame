@@ -6,6 +6,7 @@ using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.DamageModifiers;
+using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     public class DamageEffect : AbstractSkillEffect
     {
         public List<HitData> hits = new List<HitData>();
+        public PassiveDataSO certainPassiveData;
         public override void Apply(EffectContext effectContext)
         {
             foreach (HitData hit in hits)
@@ -108,8 +110,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 #endregion
                 
                 //피드백 처리
-                   
-                int currentHealth = effectContext.target.TakeDamage(damage, effectContext);
+
+                
+                bool isLowerThan30Percent = 
+                    effectContext.target.MaxHealth * 0.3 > effectContext.target.Health &&
+                    effectContext.caster.PassiveInstances.Exists(x => x.data == certainPassiveData);
+                
+                int currentHealth = effectContext.target.TakeDamage(isLowerThan30Percent ? damage * 2 : damage, effectContext);
                 
 
                 UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];

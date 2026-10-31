@@ -36,7 +36,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.Passive
                     SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                     effectContext.target.StatusInstances);
                 SequenceManager.Instance.Append(action);
-                
             }
         }
     }
