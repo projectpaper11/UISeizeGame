@@ -30,5 +30,5 @@ MonoBehaviour:
       data:
         evenStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
         addEvenCount: 2
-        oddStatus: {fileID: 11400000, guid: faf452ee4a909b5429409bbf98ef4100, type: 2}
+        oddStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
         addOddCount: 2

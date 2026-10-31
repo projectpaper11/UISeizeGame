@@ -23,10 +23,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 968c7c146c94e2f4bb9afccc8665714d, type: 2}
   - {fileID: 11400000, guid: 4c28386a9e3b8bf488b5fb676cf65794, type: 2}
   passiveDatas:
-  - {fileID: 11400000, guid: 317f1127114b86244adfe450040987de, type: 2}
-  - {fileID: 11400000, guid: de4930086bcd06845bdcddd6de706ec0, type: 2}
-  - {fileID: 11400000, guid: 851a93e8158a613458e98774331ea229, type: 2}
-  - {fileID: 11400000, guid: ccf9bfc4327e7e9459569741661404ba, type: 2}
+  - {fileID: 11400000, guid: 3cfec57e936ee584ea227091a31c26a6, type: 2}
+  - {fileID: 11400000, guid: d6123400786af2d45aedbbf35bf43f16, type: 2}
   isMain: 1
   behindName: 
   behindDescription: 

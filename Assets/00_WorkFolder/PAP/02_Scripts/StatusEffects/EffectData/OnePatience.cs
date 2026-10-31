@@ -1,11 +1,13 @@
 ﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.SO;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
 {
-    [CreateAssetMenu(fileName = "Patience", menuName = "StatusEffects/Patience", order = 0)]
+    [CreateAssetMenu(fileName = "OnePatience", menuName = "StatusEffects/OnePatience", order = 0)]
     public class OnePatience : AbstractStatusSO
     {
+        [SerializeField]private PassiveDataSO passiveData;
         public override void ModifierTakeDamage(StatusContext ctx, out int damage)
         {
             damage = Mathf.Max(0,ctx.Damage - ctx.Instance.Stacks);
@@ -16,7 +18,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
 
         public override void OnTurnEnd(StatusContext ctx)
         {
-            ctx.Owner.RemoveStatusInstance(ctx.Instance);
+                var data = ctx.Owner.PassiveInstances.Find(x => x.data == passiveData);
+                if (data != null)
+                {
+                    int nextValue = ctx.Instance.Stacks /= 2;
+                    if (nextValue < 1)
+                    {
+                        ctx.Owner.RemoveStatusInstance(ctx.Instance);
+                        return;
+                    }
+                    ctx.Owner.AddStatusInstance(this, ctx.Instance.Stacks - nextValue );
+                    
+                }
+                else
+                {
+                    ctx.Owner.RemoveStatusInstance(ctx.Instance);
+                }
         }
     }
 }

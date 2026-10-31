@@ -10,13 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
-  m_Name: PositionOfDoctor
+  m_Name: delusion
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
-  PassiveName: "\uBC15\uC0AC\uC758 \uC9C0\uC704"
-  Description: "\uD134 \uC2DC\uC791 \uC2DC \uBC29\uC5B4 \uB9CC\uD07C \uCD5C\uB300
-    \uB9C8\uB098 \uC99D\uAC00"
+  PassiveName: "\uB9DD\uC0C1"
+  Description: "\uACF5\uACA9 \uC2DC 50% \uD655\uB960\uB85C \uBE57\uB098\uAC10. \uBE57\uB098\uAC00\uBA74
+    \uD798 2 \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uADF8\uB300\uB294 \uD48D\uCC28\uAC00
+    \uAD34\uC218\uB85C \uBCF4\uC774\uB294\uAC00?</color></size>"
   Portrait: {fileID: 0}
-  Trigger: 1
+  Trigger: 3
   targetType: 0
   Effects: []
   references:

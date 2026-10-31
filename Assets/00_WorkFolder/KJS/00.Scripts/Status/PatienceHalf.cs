@@ -3,9 +3,9 @@ using UnityEngine;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Status
 {
-    [CreateAssetMenu(fileName = "EffectDefection", menuName = "StatusEffects/EffectDefection", order = 0)]
+    [CreateAssetMenu(fileName = "PatienceHalf", menuName = "StatusEffects/PatienceHalf", order = 0)]
     
-    public class EffectDefectionStatus : AbstractStatusSO
+    public class PatienceHalf : AbstractStatusSO
     {
         public override string GetDescription(StatusInstance inst) => $" 디버프를 부여할 때 소모하고 디버프를 부여받지 않음.";
         

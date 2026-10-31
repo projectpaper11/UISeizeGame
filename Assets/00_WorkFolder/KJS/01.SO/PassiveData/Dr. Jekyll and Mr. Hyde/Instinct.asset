@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: Instinct
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uBCF8\uB2A5"
+  Description: "\uB9E4\uD134 \uC2DC\uC791 \uC2DC \uD798\uB9CC\uD07C \uCD5C\uB300
+    \uB9C8\uB098 \uC99D\uAC00\n\n<size=20><color=#AAAAAA>\uBCF8\uB2A5\uC801\uC778
+    \uC0AC\uB78C\uC740 \uC9C4\uC815\uD55C \uC778\uAC04\uC758 \uD45C\uBCF8\uC77C\uAE4C?</color></size>"
+  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  Trigger: 1
+  targetType: 0
+  Effects:
+  - rid: 2875956971548966912
+  references:
+    version: 2
+    RefIds:
+    - rid: 2875956971548966912
+      type: {class: StanceChangeByStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        statusEffect: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        targetStance: 3
