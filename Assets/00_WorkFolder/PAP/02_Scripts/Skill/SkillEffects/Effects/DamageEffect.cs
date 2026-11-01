@@ -80,10 +80,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     {
                         PassiveContext ctx = new()
                         {
-                            Other = effectContext.target,
+                            Other = effectContext.caster,
                             Damage = damage,
                             AddCountStatus = 0,
                             Status = null,
+                            Owner = effectContext.target,
                         };
                         effect.ApplyTakeModifier(ctx, finalDamage, out finalDamage);
                     }
@@ -104,7 +105,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 {
                     StatusContext statusCtx = new()
                     {
-                        Owner = effectContext.target,
+                        Owner = effectContext.caster,
                         Damage = damage,
                         Instance = instance
                     };
