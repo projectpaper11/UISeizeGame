@@ -72,5 +72,11 @@ namespace _00_WorkFolder.KJS._00.Scripts
 
         public void Open() => Context.OnOpen?.Invoke();
         public void Close() => Context.OnClose?.Invoke();
+
+        public PassiveInstance GetCurrentData()
+        {
+            if (ItemsSource.Count <= 0) return null;
+            return ItemsSource[Context.selectedIndex];
+        }
     }
 }

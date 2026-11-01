@@ -18,6 +18,7 @@ MonoBehaviour:
   SkillType: 0
   TargetType: 1
   Cost: 1
+  skillCooldown: 1
   skillEffects:
   - rid: 4099939912480718943
   - rid: 4099939912480718944

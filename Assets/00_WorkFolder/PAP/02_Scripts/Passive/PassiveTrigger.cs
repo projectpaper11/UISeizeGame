@@ -8,5 +8,6 @@
         OnHit,
         OnDamaged,
         OnRemoveStack,
+        OnInflictStatus,
     }
 }

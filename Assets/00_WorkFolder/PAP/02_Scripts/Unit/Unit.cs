@@ -112,13 +112,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
                         foreach (Unit target in targets)
                         {
-                            EffectContext effectContext = new EffectContext(this,target);
+                            EffectContext effectContext = new EffectContext(this,
+                                target,
+                                passiveContext.Status,
+                                passiveContext.AddCountStatus);
                             effect.Apply(effectContext);
                         }
                     }
         }
 
-        public void AddStatusInstance(AbstractStatusSO status, int count)
+        public StatusInstance AddStatusInstance(AbstractStatusSO status, int count)
         {
             StatusInstance instance = StatusInstances.Find(x => x.Data == status);
             if (instance != null)
@@ -143,6 +146,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             
             _ = SequenceManager.Instance.Play();
             OnStatusChanged?.Invoke();
+            return instance;
         }
 
         public void RemoveStatusInstance(StatusInstance instance)

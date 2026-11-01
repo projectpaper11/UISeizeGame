@@ -215,6 +215,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
 
         public bool SkillSelect(SkillInstance instance)
         {
+            if (instance.OnCooldown()) return false; 
             if (!CheckCostSkill(instance)) return false;
             _currentSkill = instance;
             _currentView.CharacterUIClose();

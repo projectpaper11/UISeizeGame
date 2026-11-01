@@ -4,6 +4,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using DG.Tweening;
 using Febucci.UI;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -18,8 +19,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
     public class SkillView : MonoSeize
     {
         [SerializeField] private Image openImage;
-        [SerializeField] private TypewriterByCharacter openText;
-        [SerializeField] private TypewriterByCharacter costText;
+        [SerializeField] private TextMeshProUGUI openText;
+        [SerializeField] private TextMeshProUGUI costText;
         [SerializeField] private CurrentViewType viewType;
         [SerializeField] private CanvasGroup group;
         [SerializeField] private ChainView chainPrefab;
@@ -32,6 +33,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         private ChainView _chainView;
         private Tween _shakeTween;
 
+        public override int MaxCount() => 4;
         public void Initialize(Unit.Unit unit ,SkillInstance skill)
         {
             _skill = skill;
@@ -48,15 +50,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
 
         public void OpenView()
         {
-            openText.ShowText(_skill.data.skillName);
-            string colorHex = "#FFFFFF";
-            if (_skill.data.Cost < _skill.CurrentCost)
-            {
-                colorHex = "#FF4444";
-            }
-            costText.ShowText($"<color={colorHex}>{_skill.CurrentCost.ToString()}</color>");
-            
-            
+            RewriteTexts();
+
             openImage.transform.DOLocalMoveX(70, 0.5f).SetEase(Ease.OutExpo);
             _chainView.Open();
             
@@ -66,17 +61,52 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             transform.SetAsLastSibling();
         }
 
+        private void RewriteTexts()
+        {
+            openText.DOFade(1f, 0.3f);
+            costText.DOFade(1f, 0.3f);
+            openText.SetText(_skill.data.skillName);
+            if (_skill.data.skillCooldown <= 0)
+            {
+                Color colorRGB = Color.white;
+                if (_skill.data.Cost < _skill.CurrentCost)
+                {
+                    colorRGB = new Color(1f,0.5f,0.2f);
+                }
+                costText.color = colorRGB;
+            }
+            
+            costText.SetText(_skill.CurrentCost.ToString());
+            if (_skill.data.skillCooldown > 0)
+            {
+                SetCool(_skill.OnCooldown());
+            } 
+        }
+
         public void CloseView()
         {
-            openText.StartDisappearingText();
-            costText.StartDisappearingText();
-            
+            costText.DOFade(0f, 0.35f);
+            openText.DOFade(0f, 0.35f);
             openImage.transform.DOLocalMoveX(370, 0.5f).SetEase(Ease.OutExpo);
             _chainView.CloseRight();
                 
             _isEnable = false;
             group.blocksRaycasts = false;
             FadeGroup();
+        }
+
+        public void SetCool(bool isCooldown)
+        {
+            if (isCooldown)
+            {
+                openText.color = Color.red;
+                costText.color = Color.red;
+            }
+            else
+            {
+                openText.color = Color.white;
+                costText.color = Color.white;
+            }
         }
 
         public void SetDim(bool dim)
