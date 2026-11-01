@@ -12,9 +12,9 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
         
         public override string DefaultDescription() => $"";
 
-        public override void ModifierTakeDamage(StatusContext ctx, out int damage)
+        public override void ModifierTakeDamage(StatusContext ctx, int currentDamage, out int damage)
         {
-            damage = ctx.Damage + ctx.Instance.Stacks;
+            damage = currentDamage + ctx.Instance.Stacks;
         }
     }
 }

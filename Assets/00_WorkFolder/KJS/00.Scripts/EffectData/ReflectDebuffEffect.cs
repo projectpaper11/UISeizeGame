@@ -9,11 +9,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public override void Apply(EffectContext ctx)
         {
-            var received = ctx.PassiveEvent;
-            if (received.IsReflection || received.AppliedStatus == null || !received.AppliedStatus.IsDeBuff ||
+            var status = ctx.statusEffect?.Data;
+            if (ctx.isReflection || status == null || !status.IsDeBuff ||
                 ctx.target == null || ctx.target.CurrentTeam == ctx.caster.CurrentTeam) return;
 
-            ctx.target.AddStatusInstance(received.AppliedStatus, 1, ctx.caster, isReflection: true);
+            ctx.target.AddStatusInstance(status, 1, ctx.caster, isReflection: true);
             SequenceManager.Instance.
                 Append(new RefreshStatusAction(SequenceManager.Instance.UnitViews[ctx.target].StatusFrameView, ctx.target.StatusInstances));
         }

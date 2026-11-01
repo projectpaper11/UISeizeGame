@@ -9,6 +9,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
         public Unit.Unit target;
         public StatusInstance statusEffect;
         public int addCountStatus;
+        public bool isReflection;
         
         public EffectContext(Unit.Unit c, Unit.Unit t, StatusInstance s = null, int addCounts = 0)
         {
@@ -16,6 +17,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
             target = t;
             statusEffect = s;
             addCountStatus = addCounts;
+            isReflection = false;
         }
     }
 }
