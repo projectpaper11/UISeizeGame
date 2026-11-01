@@ -8,5 +8,7 @@
         OnHit,
         OnDamaged,
         OnRemoveStack,
+        OnStatusImplanted,
+        OnDebuffImplanted
     }
 }

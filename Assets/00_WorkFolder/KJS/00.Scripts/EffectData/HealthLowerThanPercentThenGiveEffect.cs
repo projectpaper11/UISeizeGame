@@ -28,7 +28,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     effectContext.target.RemoveStatusInstance(debuff);
                 }
                 
-                effectContext.target.AddStatusInstance(targetStatus, addCount);
+                effectContext.target.AddStatusInstance(targetStatus, addCount, effectContext.caster);
                 RefreshStatusAction action = new RefreshStatusAction(
                     SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                     effectContext.target.StatusInstances);

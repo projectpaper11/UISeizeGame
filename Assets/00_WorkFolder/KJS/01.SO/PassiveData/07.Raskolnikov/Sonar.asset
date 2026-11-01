@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: Sonar
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uC18C\uB0D0"
+  Description: "\uCCB4\uB825 30% \uC774\uD558\uAC00 \uB418\uBA74 1\uD68C, \uB514\uBC84\uD504
+    \uC804\uBD80 \uC81C\uAC70 + \uBC29\uC5B4 15\n\n<size=20><color=#AAAAAA>\uADF8
+    \uC21C\uAC04, \uBE5B\uC774 \uC788\uAE30 \uC2DC\uC791\uD588\uB2E4.</color></size>"
+  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  Trigger: 1
+  targetType: 0
+  Effects:
+  - rid: 2875956994131624017
+  references:
+    version: 2
+    RefIds:
+    - rid: 2875956994131624017
+      type: {class: IfHealthLowerThanPercentThenGiveAndRemoveDebuffsEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
+        addCount: 15

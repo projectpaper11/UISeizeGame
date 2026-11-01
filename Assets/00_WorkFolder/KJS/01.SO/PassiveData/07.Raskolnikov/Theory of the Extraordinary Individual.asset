@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: Theory of the Extraordinary Individual
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uBE44\uBC94\uC778 \uC774\uB860"
+  Description: "\uD604\uC7AC \uC790\uC2E0\uC774 \uC9C0\uB2CC \uB514\uBC84\uD504 \uC0C1\uD0DC
+    \uD55C \uC885\uB958\uB2F9 \uD798 + 1 \uC99D\uAC00."
+  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  Trigger: 1
+  targetType: 0
+  Effects:
+  - rid: 2875956994131624018
+  references:
+    version: 2
+    RefIds:
+    - rid: 2875956994131624018
+      type: {class: AddStatusRespectiveDebuffsEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}

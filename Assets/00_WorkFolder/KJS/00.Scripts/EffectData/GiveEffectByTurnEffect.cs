@@ -23,7 +23,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Passive
         {
             if (TurnManager.Instance.CurrentTurn % 2 == 0)
             {
-                effectContext.target.AddStatusInstance(evenStatus, addEvenCount);
+                effectContext.target.AddStatusInstance(evenStatus, addEvenCount, effectContext.caster);
                 RefreshStatusAction action = new RefreshStatusAction(
                     SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                     effectContext.target.StatusInstances);
@@ -31,7 +31,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Passive
             }
             else
             {
-                effectContext.target.AddStatusInstance(oddStatus, addOddCount);
+                effectContext.target.AddStatusInstance(oddStatus, addOddCount, effectContext.caster);
                 RefreshStatusAction action = new RefreshStatusAction(
                     SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                     effectContext.target.StatusInstances);

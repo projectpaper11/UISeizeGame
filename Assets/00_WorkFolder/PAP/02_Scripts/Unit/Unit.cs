@@ -106,19 +106,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                                     targets.Add(unit);
                                 break;
                             case TargetType.Opponent:
-                                targets.Add(passiveContext.Other);
+                                if (passiveContext.Other != null) targets.Add(passiveContext.Other);
                                 break;
                         }
 
                         foreach (Unit target in targets)
                         {
-                            EffectContext effectContext = new EffectContext(this,target);
+                            EffectContext effectContext = new EffectContext(this,target) { PassiveEvent = passiveContext };
                             effect.Apply(effectContext);
                         }
                     }
         }
 
-        public void AddStatusInstance(AbstractStatusSO status, int count)
+        public void AddStatusInstance(AbstractStatusSO status, int count, Unit sender = null, bool isReflection = false)
         {
             StatusInstance instance = StatusInstances.Find(x => x.Data == status);
             if (instance != null)
@@ -127,13 +127,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             }
             else
             {
+                if (count <= 0) return;
                 instance = new StatusInstance(status,this)
                 {
                     Stacks = count
                 };
                 StatusInstances.Add(instance);
+                PassiveContext ctx1 = new() { Other = sender, AppliedStatus = status, IsReflection = isReflection };
+                TriggerPassives(status.IsDeBuff ? PassiveTrigger.OnDebuffImplanted : PassiveTrigger.OnStatusImplanted, ctx1);
             }
-
+            
             StatusContext ctx = new StatusContext()
             {
                 Instance = instance,

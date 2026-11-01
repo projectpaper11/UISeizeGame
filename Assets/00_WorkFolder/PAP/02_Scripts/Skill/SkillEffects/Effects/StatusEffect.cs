@@ -12,7 +12,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public int addCount;
         public override void Apply(EffectContext effectContext)
         {
-            effectContext.target.AddStatusInstance(targetStatus, addCount);
+            effectContext.target.AddStatusInstance(targetStatus, addCount, effectContext.caster);
             RefreshStatusAction action = new RefreshStatusAction(
                 SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                 effectContext.target.StatusInstances);

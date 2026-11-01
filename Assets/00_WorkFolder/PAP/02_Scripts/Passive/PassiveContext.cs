@@ -4,9 +4,13 @@
     {
         public Unit.Unit Other;
         public int Damage;
+        public StatusEffects.AbstractStatusSO AppliedStatus;
+        public bool IsReflection;
 
         public PassiveContext(Unit.Unit other, int damage)
         {
+            AppliedStatus = null;
+            IsReflection = false;
             Other = other;
             Damage = damage;
         }
