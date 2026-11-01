@@ -21,12 +21,12 @@ MonoBehaviour:
   Trigger: 1
   targetType: 0
   Effects:
-  - rid: 2875956938011574349
+  - rid: 1183677073123704909
   references:
     version: 2
     RefIds:
-    - rid: 2875956938011574349
-      type: {class: GiveEffectByTurn, ns: _00_WorkFolder.KJS._00.Scripts.Passive, asm: Assembly-CSharp}
+    - rid: 1183677073123704909
+      type: {class: GiveEffectByTurnEffect, ns: _00_WorkFolder.KJS._00.Scripts.Passive, asm: Assembly-CSharp}
       data:
         evenStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
         addEvenCount: 2

@@ -14,18 +14,25 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         [Header("Status1")]
         public AbstractStatusSO targetStatus;
         public int addCount = 0;
+        public bool removeAllDebuffs = false;
+        [Range(0f, 1f)]
+        public float percent = 1f;
+        
         private bool _isFirst = true;
             
         
         public override void Apply(EffectContext effectContext)
         {
-            if (effectContext.target.MaxHealth * 0.3 > effectContext.target.Health && _isFirst)
+            if (effectContext.target.MaxHealth * percent > effectContext.target.Health && _isFirst)
             {
                 _isFirst = false;
-                var debuffs =  effectContext.target.StatusInstances.Where(x => x.Data.IsDeBuff);
-                foreach (var debuff in debuffs)
+                if (removeAllDebuffs)
                 {
-                    effectContext.target.RemoveStatusInstance(debuff);
+                    var debuffs =  effectContext.target.StatusInstances.Where(x => x.Data.IsDeBuff);
+                    foreach (var debuff in debuffs)
+                    {
+                        effectContext.target.RemoveStatusInstance(debuff);
+                    }
                 }
                 
                 effectContext.target.AddStatusInstance(targetStatus, addCount, effectContext.caster);

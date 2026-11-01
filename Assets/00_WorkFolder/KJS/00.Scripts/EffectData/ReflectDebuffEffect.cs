@@ -14,8 +14,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 ctx.target == null || ctx.target.CurrentTeam == ctx.caster.CurrentTeam) return;
 
             ctx.target.AddStatusInstance(received.AppliedStatus, 1, ctx.caster, isReflection: true);
-            var sequence = SequenceManager.Instance;
-            sequence.Append(new RefreshStatusAction(sequence.UnitViews[ctx.target].StatusFrameView, ctx.target.StatusInstances));
+            SequenceManager.Instance.
+                Append(new RefreshStatusAction(SequenceManager.Instance.UnitViews[ctx.target].StatusFrameView, ctx.target.StatusInstances));
         }
     }
 }

@@ -18,7 +18,7 @@ MonoBehaviour:
     \uC120\uD588\uC9C0\uB9CC, \uACE0\uD1B5\uC774 \uB098\uB97C \uC545\uB9C8\uB85C
     \uB9CC\uB4E4\uC5C8\uC18C. </color></size>"
   Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
-  Trigger: 6
+  Trigger: 7
   targetType: 0
   Effects:
   - rid: 1183677073123704832

@@ -19,13 +19,10 @@ MonoBehaviour:
   Trigger: 1
   targetType: 0
   Effects:
-  - rid: -2
   - rid: 2875956994131624014
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
     - rid: 2875956994131624014
       type: {class: StatusImplantByRandomEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
