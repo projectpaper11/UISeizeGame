@@ -20,7 +20,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.DamageModifiers
 
             UnitView view = SequenceManager.Instance.UnitViews[ctx.caster];
             
-            HealNumberAction damageAction = new HealNumberAction(view.transform.position, heal, view.transform);
+            DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, heal, view.transform, new Color(0, 1, 0));
             SequenceManager.Instance.Append(damageAction);
             
             DrawHealthAction drawHealthAction = new DrawHealthAction(view, ctx.caster.Health);

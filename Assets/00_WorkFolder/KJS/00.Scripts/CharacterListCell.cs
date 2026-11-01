@@ -25,6 +25,7 @@ namespace _00_WorkFolder.KJS._00.Scripts
 
         // 닫혔을 때 카드 옆으로 보이는 사진 조각 (PassiveThumb/Portrait)
         [SerializeField] private Image thumbImage;
+        
 
         RectTransform rectTransform;
         CanvasGroup canvasGroup;
@@ -117,6 +118,8 @@ namespace _00_WorkFolder.KJS._00.Scripts
             _chainView.CloseLeft();
         }
 
+
+        public int MaxCount() => 0;
 
         public void SelectSeize()
         {

@@ -1,4 +1,5 @@
 ﻿using System;
+using _00_WorkFolder.PAP._02_Scripts.Passive;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
 {
@@ -6,5 +7,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
     public abstract class AbstractSkillEffect
     {
         public abstract void Apply(EffectContext effectContext);
+
+        public virtual void ApplyModifier(PassiveContext passiveContext, int currentDamage, out int damage)
+        {
+            damage = currentDamage;
+        }
+        
+        public virtual void ApplyTakeModifier(PassiveContext passiveContext, int currentDamage, out int damage)
+        {
+            damage = currentDamage;
+        }
     }
 }

@@ -83,6 +83,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             if (!CurrentEnable) return;
             if (!_canInteract) return;
             if (SeizeMotion) return;
+            if (seize.MaxCount() != 0 && mainUnit.SkillInstances.Count >= seize.MaxCount()) return;
             _lastSeize.UnHoverEffect();
             InteractSkill().Forget();
             SelectController.Instance.DisableAll();

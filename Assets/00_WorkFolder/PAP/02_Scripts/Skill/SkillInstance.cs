@@ -20,7 +20,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         
         public int CurrentCost => data.SkillType == SkillType.Attack ? Mathf.Max(1,data.Cost) * (usedThisTurn+1) : data.Cost;
         
-        public bool OnCooldown => cooldownLeft > 0;
+        public bool OnCooldown() => cooldownLeft > 0;
         
         public void Attach(Unit.Unit unit)
         {
