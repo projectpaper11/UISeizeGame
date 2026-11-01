@@ -28,7 +28,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 _isFirst = false;
                 if (removeAllDebuffs)
                 {
-                    var debuffs =  effectContext.target.StatusInstances.Where(x => x.Data.IsDeBuff);
+                    var debuffs =  effectContext.target.StatusInstances.Where(x => x.Data.IsDebuff);
                     foreach (var debuff in debuffs)
                     {
                         effectContext.target.RemoveStatusInstance(debuff);

@@ -18,7 +18,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         
         public override void Apply(EffectContext effectContext)
         {
-            var debuffs = effectContext.target.StatusInstances.Where(x => x.Data.IsDeBuff);
+            var debuffs = effectContext.target.StatusInstances.Where(x => x.Data.IsDebuff);
             foreach (var debuff in debuffs)
             {
                 addCount++;

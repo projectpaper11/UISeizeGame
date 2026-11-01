@@ -27,7 +27,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public bool IsStunt { get; private set; } = false;
 
-    public Team CurrentTeam { get; private set; }
+        public Team CurrentTeam { get; private set; }
         public List<SkillInstance> SkillInstances { get; private set; }
         public List<PassiveInstance> PassiveInstances { get; private set; }
         public List<StatusInstance> StatusInstances { get; private set; }
@@ -137,7 +137,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 if (instance.Stacks > 0)
                 {
                     var received = new PassiveContext(sender, 0, instance, instance.Stacks) { IsReflection = isReflection };
-                    TriggerPassives(status.IsDeBuff ? PassiveTrigger.OnDebuffImplanted : PassiveTrigger.OnStatusImplanted, received);
+                    TriggerPassives(status.IsDebuff ? PassiveTrigger.OnDebuffImplanted : PassiveTrigger.OnStatusImplanted, received);
                 }
             }
 

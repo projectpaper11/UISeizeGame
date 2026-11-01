@@ -1,7 +1,10 @@
 ﻿using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -12,8 +15,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
         private readonly Unit.Unit _caster;
         private readonly List<Unit.Unit> _targets;
         private readonly SkillInstance _skill;
-        
-        public delegate UniTaskVoid SkillUsedHandler(SkillInstance skill, Unit.Unit caster, List<Unit.Unit> targets, List<HitInfo> infos);
         
         public SkillCommand(Unit.Unit caster, List<Unit.Unit> targets, SkillInstance skill)
         {
@@ -35,7 +36,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
             PublicCostManager.Instance.ChangeTeamCost(_caster.CurrentTeam, -publicCost);
 
             if (_skill.data.skillCooldown <= 0)
+            {
+                StatusInstance targetInst = _caster.StatusInstances.Find(x => x.Data as Swift);
+                if (targetInst != null)
+                {
+                    _caster.AddStatusInstance(targetInst.Data, -1);
+                    
+                    if (targetInst.Stacks <= 0)
+                        _caster.RemoveStatusInstance(targetInst);
+                    
+                    RefreshStatusAction action = new RefreshStatusAction(SequenceManager.Instance.UnitViews[_caster].StatusFrameView, _caster.StatusInstances);
+                    SequenceManager.Instance.Append(action);
+                }
                 _skill.usedThisTurn++;
+            }
             else
                 _skill.cooldownLeft = _skill.data.skillCooldown;
             SequenceManager.Instance.UnitViews[_caster].DrawChargeCost();
