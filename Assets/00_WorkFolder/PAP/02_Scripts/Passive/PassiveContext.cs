@@ -9,14 +9,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive
         public int Damage;
         public StatusInstance Status;
         public int AddCountStatus;
+        public bool IsReflection;
 
-        public PassiveContext(Unit.Unit other, int damage, StatusInstance status = null, int addCount = 0, Unit.Unit owner = null)
+        public PassiveContext(Unit.Unit other, int damage, StatusInstance status = null, int addCount = 0, Unit.Unit owner = null, bool isReflection = false)
         {
             Other = other;
             Damage = damage;
             Status = status;
             AddCountStatus = addCount;
             Owner = owner;
+            IsReflection = isReflection;
         }
     }
 }

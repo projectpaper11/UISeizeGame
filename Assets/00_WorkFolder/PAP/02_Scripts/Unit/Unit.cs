@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using _00_WorkFolder.KJS._00.Scripts.EffectData;
-using _00_WorkFolder.KJS._00.Scripts.Status;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
