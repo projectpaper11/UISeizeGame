@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using _00_WorkFolder.KJS._00.Scripts.EffectData;
+using _00_WorkFolder.KJS._00.Scripts.Status;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
@@ -124,7 +125,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             StatusInstance instance = StatusInstances.Find(x => x.Data == status);
             if (instance != null)
+            {
                 instance.Stacks += count;
+            }
             else
             {
                 instance = new StatusInstance(status,this)
@@ -140,6 +143,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 Owner = this,
             };
             instance.Data.OnStackChanged(ctx);
+            
             _ = SequenceManager.Instance.Play();
             OnStatusChanged?.Invoke();
             return instance;
@@ -154,6 +158,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 PassiveContext ctx = new PassiveContext();
                 TriggerPassives(PassiveTrigger.OnRemoveStack,ctx);
             }
+            
+            StatusContext ctx2 = new StatusContext()
+            {
+                Instance = instance,
+                Owner = this,
+            };
+            
+            instance.Data.OnBuffRemoved(ctx2);
             
             OnStatusChanged?.Invoke();
         }

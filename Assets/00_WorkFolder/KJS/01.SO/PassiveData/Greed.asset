@@ -21,11 +21,12 @@ MonoBehaviour:
   Trigger: 1
   targetType: 0
   Effects:
-  - rid: 2875956882482135117
+  - rid: 2875956938011574353
   references:
     version: 2
     RefIds:
-    - rid: 2875956882482135117
-      type: {class: StatusChangeByDamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+    - rid: 2875956938011574353
+      type: {class: StatusChangeByStance, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
+        baseStance: 2
+        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
