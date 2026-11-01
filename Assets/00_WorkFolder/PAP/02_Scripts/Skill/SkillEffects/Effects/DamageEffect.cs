@@ -6,7 +6,6 @@ using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.DamageModifiers;
-using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using UnityEngine;
@@ -17,18 +16,23 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     public class DamageEffect : AbstractSkillEffect
     {
         public List<HitData> hits = new List<HitData>();
-        public PassiveDataSO certainPassiveData;
         public override void Apply(EffectContext effectContext)
         {
             foreach (HitData hit in hits)
             {
                 int damage = Mathf.RoundToInt(effectContext.caster.Damage * (hit.percent / 100f));
+                int finalDamage = damage;
                 HitInfo info = new HitInfo(effectContext.target, damage, hit.delay, hit.vfx);
                                 
                 
                 foreach (AbstractDamageModifier modifier in hit.modifiers.ToList())
                 {
-                    modifier.Apply(damage, out damage);
+                    EffectContext statusCtx = new()
+                    {
+                        caster = effectContext.caster,
+                        target = effectContext.target,
+                    };
+                    modifier.Apply(statusCtx, finalDamage, out finalDamage);
                 }
                 
                 #region 상태 데미지 뻥튀기 처리
@@ -41,7 +45,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                         Damage = damage,
                         Instance = instance
                     };
-                    instance.Data.ModifierDamage(statusCtx, out damage);
+                    instance.Data.ModifierDamage(statusCtx, finalDamage, out finalDamage);
                 }
                 
                 foreach (StatusInstance instance in effectContext.target.StatusInstances)
@@ -52,9 +56,39 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                         Damage = damage,
                         Instance = instance
                     };
-                    instance.Data.ModifierTakeDamage(statusCtx, out damage);
+                    instance.Data.ModifierTakeDamage(statusCtx, finalDamage, out finalDamage);
+                }
+
+                foreach (PassiveInstance instance in effectContext.caster.PassiveInstances)
+                {
+                    foreach (AbstractSkillEffect effect in instance.data.Effects)
+                    {
+                        PassiveContext ctx = new()
+                        {
+                            Other = effectContext.target,
+                            Damage = damage,
+                            AddCountStatus = 0,
+                            Status = null,
+                        };
+                        effect.ApplyModifier(ctx, finalDamage, out finalDamage);
+                    }
                 }
                 
+                foreach (PassiveInstance instance in effectContext.target.PassiveInstances)
+                {
+                    foreach (AbstractSkillEffect effect in instance.data.Effects)
+                    {
+                        PassiveContext ctx = new()
+                        {
+                            Other = effectContext.target,
+                            Damage = damage,
+                            AddCountStatus = 0,
+                            Status = null,
+                        };
+                        effect.ApplyTakeModifier(ctx, finalDamage, out finalDamage);
+                    }
+                }
+
                 foreach (StatusInstance instance in effectContext.caster.StatusInstances)
                 {
                     StatusContext statusCtx = new()
@@ -63,7 +97,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                         Damage = damage,
                         Instance = instance
                     };
-                    instance.Data.ModifierDamageMultiplier(statusCtx, out damage);
+                    instance.Data.AfterModifierDamage(statusCtx, finalDamage, out finalDamage);
                 }
                 
                 foreach (StatusInstance instance in effectContext.target.StatusInstances)
@@ -74,16 +108,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                         Damage = damage,
                         Instance = instance
                     };
-                    instance.Data.ModifierTakeDamageMultiplier(statusCtx, out damage);
+                    instance.Data.AfterModifierTakeDamage(statusCtx, finalDamage, out finalDamage);
                 }
+
+
                 #endregion
 
              
                 #region 패시브&상태효과 주고 받기 처리
-                PassiveContext onDamagedCtx = new PassiveContext(effectContext.target, damage);
+                PassiveContext onDamagedCtx = new PassiveContext(effectContext.target, finalDamage);
                 effectContext.caster.TriggerPassives(PassiveTrigger.OnDamaged, onDamagedCtx);
                 
-                PassiveContext onHitCtx = new PassiveContext(effectContext.caster, damage);
+                PassiveContext onHitCtx = new PassiveContext(effectContext.caster, finalDamage);
                 effectContext.target.TriggerPassives(PassiveTrigger.OnHit, onHitCtx);
                 
                 foreach (StatusInstance instance in effectContext.caster.StatusInstances)
@@ -91,7 +127,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     StatusContext statusCtx = new()
                     {
                         Owner = effectContext.caster,
-                        Damage = damage,
+                        Damage = finalDamage,
                         Instance = instance
                     };
                     instance.Data.OnDamaged(statusCtx);
@@ -102,7 +138,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     StatusContext statusCtx = new()
                     {
                         Owner = effectContext.target,
-                        Damage = damage,
+                        Damage = finalDamage,
                         Instance = instance
                     };
                     instance.Data.OnHit(statusCtx);
@@ -110,32 +146,41 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 #endregion
                 
                 //피드백 처리
+                
+                foreach (AbstractDamageModifier modifier in hit.lastModifiers.ToList())
+                {
+                    EffectContext statusCtx = new()
+                    {
+                        caster = effectContext.caster,
+                        target = effectContext.target,
+                    };
+                    modifier.Apply(statusCtx, finalDamage, out finalDamage);
+                }
+                   
+                int currentHealth = effectContext.target.TakeDamage(finalDamage, effectContext);
+                
 
                 
-                // bool isLowerThan30Percent = 
-                //     effectContext.target.MaxHealth * 0.3 > effectContext.target.Health &&
-                //     effectContext.caster.PassiveInstances.Exists(x => x.data == certainPassiveData);
-                
-                // int currentHealth = effectContext.target.TakeDamage(isLowerThan30Percent ? damage * 2 : damage, effectContext);
-                int currentHealth = effectContext.target.TakeDamage(damage, effectContext);
-                
-
                 UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];
                 
                 Vector2 dir = (Vector2)view.transform.position - (Vector2)SequenceManager.Instance.UnitViews[effectContext.caster].transform.position;
                 dir.Normalize();
    
-                FeedbackAction feedbackAction = new FeedbackAction(info.vfx, view.transform.position, Quaternion.Euler(new Vector3(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90)));
+                Quaternion rot = hit.isDirection ? Quaternion.Euler(new Vector3(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90)) : Quaternion.identity;
+                FeedbackAction feedbackAction = new FeedbackAction(info.vfx, view.transform.position, rot);
                 SequenceManager.Instance.Append(feedbackAction);
                                                            
                 if (hit.delay > 0)
                     SequenceManager.Instance.AppendInterval(hit.delay);
 
-                DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, damage, view.transform);
+                DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, finalDamage, view.transform);
                 SequenceManager.Instance.Append(damageAction);
 
                 DrawHealthAction drawHealthAction = new DrawHealthAction(view, currentHealth);
                 SequenceManager.Instance.Append(drawHealthAction);
+                
+                KnockbackProfileAction profileAction = new KnockbackProfileAction(view);
+                SequenceManager.Instance.Append(profileAction);
                 
                 RefreshStatusAction refreshStatusAction = new RefreshStatusAction(view.StatusFrameView, effectContext.target.StatusInstances);
                 SequenceManager.Instance.Append(refreshStatusAction);

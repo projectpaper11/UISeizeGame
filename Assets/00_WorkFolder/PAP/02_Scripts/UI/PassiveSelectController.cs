@@ -15,13 +15,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         [SerializeField] private CanvasGroup group;
         [SerializeField] private float closeDelay = 0.15f;
         [SerializeField] private float openX = -1000f;
-        // 닫혔을 때 목록 위치. 카드 옆으로 사진 조각만 얇게 보이도록 -1180에서 더 왼쪽으로 넣었다
         [SerializeField] private float closedX = -1210f;
         [SerializeField] private float dimAlpha = 0.4f;
+        [SerializeField] private float closedAlpha = 0.5f;
 
         private RectTransform _listArea;
         private Tween _tween;
         private bool _isOpen;
+        private bool _isDim;
         private bool _hovering;
         private float _outTime;
 
@@ -36,6 +37,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             characterListView.SetItems(passives, 0);
             characterListView.transform.localPosition = new Vector3(closedX, characterListView.transform.localPosition.y, 0);
             group.blocksRaycasts = false;
+            group.alpha = closedAlpha;
         }
 
         public void Open()
@@ -49,6 +51,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             _isOpen = true;
             _hovering = false;
             _outTime = 0f;
+            FadeGroup();
         }
 
         public void Close()
@@ -62,13 +65,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             characterListView.transform.DOLocalMoveX(closedX, 0.2f).SetEase(Ease.OutExpo);
             PassiveDescriptionManager.Instance.DetailPanel.Close();
             group.blocksRaycasts = false;
+            FadeGroup();
         }
 
-        // 다른 유닛의 UI가 열려 있을 때 이 유닛의 닫힌 사진 조각도 같이 어둡게
         public void SetDim(bool dim)
         {
+            _isDim = dim;
+            FadeGroup();
+        }
+
+        private void FadeGroup()
+        {
+            float alpha = Mathf.Min(_isOpen ? 1f : closedAlpha, _isDim ? dimAlpha : 1f);
             group.DOKill();
-            group.DOFade(dim ? dimAlpha : 1f, 0.2f);
+            group.DOFade(alpha, 0.2f);
         }
 
         private void Update()

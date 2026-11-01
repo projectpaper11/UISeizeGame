@@ -14,12 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uCC3D\uCC0C\uB974\uAE30"
   skillDescription: "50%x3\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
-  SkillAction:
-    motion: 0
-    targetting: 0
-    meleeVFX: {fileID: 0}
-    impactTime: 0
-    projectileVFX: {fileID: 0}
   SkillType: 0
   TargetType: 1
   Cost: 3
@@ -49,6 +43,7 @@ MonoBehaviour:
         hits:
         - percent: 50
           delay: 0
+          isDirection: 1
           vfx: {fileID: 4687373904486308234, guid: f8a535bde3de4764a91ac3a5aa3ad460, type: 3}
           modifiers: []
     - rid: 4099939655845150733

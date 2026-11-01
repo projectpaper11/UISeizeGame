@@ -149,6 +149,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 foreach (SkillInstance instance in unit.SkillInstances)
                 {
                     instance.usedThisTurn = 0;
+                    instance.cooldownLeft = Mathf.Max(0, instance.cooldownLeft - 1);
                 }
                 
                 PassiveContext ctx2 = new PassiveContext();

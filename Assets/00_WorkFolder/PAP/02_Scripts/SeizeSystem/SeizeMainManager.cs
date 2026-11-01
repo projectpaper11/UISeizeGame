@@ -83,6 +83,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             if (!CurrentEnable) return;
             if (!_canInteract) return;
             if (SeizeMotion) return;
+            if (seize.MaxCount() != 0 && mainUnit.SkillInstances.Count >= seize.MaxCount()) return;
             _lastSeize.UnHoverEffect();
             InteractSkill().Forget();
             SelectController.Instance.DisableAll();
@@ -119,7 +120,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                     {
                         MMF_Player effect = Instantiate(sparklePrefab, toWorld, Quaternion.identity);
                         effect.PlayFeedbacks();
-                    });
+                    }).ToUniTask().Forget();
 
                 await UniTask.Delay(Random.Range(10, 120));
             }
@@ -176,7 +177,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             for (int i = 0; i < chainCount; i++)
             {
                 RectTransform trm = chainTransforms[i];
-                trm.DOSizeDelta(new Vector2(trm.sizeDelta.x, 0f), 0.35f).SetEase(Ease.OutCubic);
+                trm.DOSizeDelta(new Vector2(trm.sizeDelta.x, 0f), 0.35f).SetEase(Ease.OutCubic).ToUniTask().Forget();
                 await UniTask.Delay(Random.Range(30, 60));
             }
         }

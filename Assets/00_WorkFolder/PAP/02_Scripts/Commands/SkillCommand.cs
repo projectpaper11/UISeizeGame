@@ -33,9 +33,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
             int publicCost = Mathf.Max(0,needCost - _caster.Cost);
             _caster.Cost -= (needCost - publicCost);
             PublicCostManager.Instance.ChangeTeamCost(_caster.CurrentTeam, -publicCost);
-            
-            
-            _skill.usedThisTurn++;
+
+            if (_skill.data.skillCooldown <= 0)
+                _skill.usedThisTurn++;
+            else
+                _skill.cooldownLeft = _skill.data.skillCooldown;
             SequenceManager.Instance.UnitViews[_caster].DrawChargeCost();
             EffectContext effectContext = new EffectContext(_caster, null);
             foreach (Unit.Unit target in _targets)
