@@ -157,6 +157,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     };
                     modifier.Apply(statusCtx, finalDamage, out finalDamage);
                 }
+
+                finalDamage = hit.fixedDamage != 0 ? hit.fixedDamage : finalDamage;
                    
                 int currentHealth = effectContext.target.TakeDamage(finalDamage, effectContext);
                 

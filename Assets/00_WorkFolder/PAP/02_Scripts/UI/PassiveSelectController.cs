@@ -93,6 +93,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             {
                 _hovering = true;
                 _outTime = 0f;
+                PassiveInstance data = characterListView.GetCurrentData();
+                PassiveDescriptionManager.Instance.DetailPanel.Show(data, transform.position);
+                PassiveDescriptionManager.Instance.DetailPanel.Open(transform.position);
                 return;
             }
             if (!_hovering) return;
@@ -104,7 +107,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             PassiveDescriptionManager.Instance.DetailPanel.Close();
         }
         
-        private bool Contains(RectTransform area, Vector2 screenPos)
+        public static bool Contains(RectTransform area, Vector2 screenPos)
         {
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(area, screenPos, Camera.main, out Vector2 local))
                 return false;

@@ -72,9 +72,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 return false;
             }
 
-            foreach (SkillInstance inst in SkillInstances.OrderBy(x => x.usedThisTurn).ThenByDescending(x => x.CurrentCost))
+            foreach (SkillInstance inst in SkillInstances.OrderByDescending(x => x.data.skillCooldown).ThenBy(x => x.usedThisTurn).ThenByDescending(x => x.CurrentCost))
             {
-                if (Cost + PublicCostManager.Instance.GetTeamCost(CurrentTeam)>= inst.CurrentCost)
+                if (Cost + PublicCostManager.Instance.GetTeamCost(CurrentTeam)>= inst.CurrentCost && !inst.OnCooldown())
                 {
                     instance = inst;
                     return true;

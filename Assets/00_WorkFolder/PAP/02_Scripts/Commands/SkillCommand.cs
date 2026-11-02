@@ -55,6 +55,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
                 _skill.cooldownLeft = _skill.data.skillCooldown;
             SequenceManager.Instance.UnitViews[_caster].DrawChargeCost();
             EffectContext effectContext = new EffectContext(_caster, null);
+            foreach (AbstractSkillEffect effect in _skill.data.beforeSoloEffects)
+            {
+                effectContext.target = _targets[0]; 
+                effect.Apply(effectContext);
+            }
             foreach (Unit.Unit target in _targets)
             {
                 foreach (AbstractSkillEffect effect in _skill.data.skillEffects)
@@ -62,6 +67,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
                     effectContext.target = target; 
                     effect.Apply(effectContext);
                 }
+            }
+            foreach (AbstractSkillEffect effect in _skill.data.afterSoloEffects)
+            {
+                effectContext.target = _targets[0]; 
+                effect.Apply(effectContext);
             }
 
             SequenceManager.Instance.Play().Forget();
