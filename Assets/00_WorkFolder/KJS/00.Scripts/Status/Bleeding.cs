@@ -20,18 +20,17 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
         {
             UnitView view = SequenceManager.Instance.UnitViews[ctx.Owner];
 
-            int stacks = ctx.Instance.Stacks;
-            int healthAfterBleed = ctx.Owner.TakeDamage(stacks, new EffectContext(ctx.Owner, ctx.Owner));
-
-            SequenceManager.Instance.Append(new DamageNumberAction(
-                view.transform.position, stacks, view.transform, Color.red));
+            SequenceManager.Instance.Append
+                (new DamageNumberAction(view.transform.position, ctx.Instance.Stacks, view.transform, Color.red));
+            
+            int healthAfterBleed = ctx.Owner.TakeDamage(ctx.Instance.Stacks, new EffectContext(ctx.Owner, ctx.Owner));
             SequenceManager.Instance.Append(new DrawHealthAction(view, healthAfterBleed));
 
-            int remaining = (int)(stacks * 0.5f);
+            int remaining = (int)(ctx.Instance.Stacks * 0.5f);
             if (remaining == 0)
                 ctx.Owner.RemoveStatusInstance(ctx.Instance);
             else
-                ctx.Owner.AddStatusInstance(this, remaining - stacks);
+                ctx.Owner.AddStatusInstance(this, remaining - ctx.Instance.Stacks);
 
             SequenceManager.Instance.Append(new RefreshStatusAction(view.StatusFrameView, ctx.Owner.StatusInstances));
         }
