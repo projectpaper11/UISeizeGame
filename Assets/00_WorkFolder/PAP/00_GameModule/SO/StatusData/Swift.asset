@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Swift
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData.Swift
   EffectName: "\uC2E0\uC18D"
-  EffectIcon: {fileID: 0}
+  EffectIcon: {fileID: 21300000, guid: 0d48a454ed333c74689dd64be878b097, type: 3}
   MaxStack: 99
   Temp: 0
-  IsDeBuff: 0
+  IsDebuff: 0

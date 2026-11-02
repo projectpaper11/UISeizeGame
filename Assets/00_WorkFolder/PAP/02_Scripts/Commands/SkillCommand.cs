@@ -48,7 +48,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
                     RefreshStatusAction action = new RefreshStatusAction(SequenceManager.Instance.UnitViews[_caster].StatusFrameView, _caster.StatusInstances);
                     SequenceManager.Instance.Append(action);
                 }
-                _skill.usedThisTurn++;
+                else
+                    _skill.usedThisTurn++;
             }
             else
                 _skill.cooldownLeft = _skill.data.skillCooldown;
