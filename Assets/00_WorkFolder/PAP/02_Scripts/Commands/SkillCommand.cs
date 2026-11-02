@@ -54,6 +54,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
             else
                 _skill.cooldownLeft = _skill.data.skillCooldown;
             SequenceManager.Instance.UnitViews[_caster].DrawChargeCost();
+            
+            foreach (StatusInstance instance in _caster.StatusInstances.ToArray())
+            {
+                if (!_caster.StatusInstances.Contains(instance)) continue;
+
+                instance.Data.OnSkillUsed(new StatusContext
+                {
+                    Owner = _caster,
+                    Instance = instance
+                });
+            }
+            
             EffectContext effectContext = new EffectContext(_caster, null);
             foreach (AbstractSkillEffect effect in _skill.data.beforeSoloEffects)
             {

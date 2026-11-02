@@ -1,4 +1,5 @@
-﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+﻿using System.Data;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
@@ -18,21 +19,21 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
         public override void OnSkillUsed(StatusContext ctx)
         {
             UnitView view = SequenceManager.Instance.UnitViews[ctx.Owner];
-            ctx.Instance.owner.TakeDamage(ctx.Instance.Stacks, new EffectContext());
-            
-            DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, ctx.Instance.Stacks, view.transform, Color.red);
-            SequenceManager.Instance.Append(damageAction);
 
-            int addValue = ctx.Instance.Stacks / 2;
-            ctx.Owner.AddStatusInstance(this, -addValue);
-            
-            DrawHealthAction drawHealthAction = new DrawHealthAction(view, ctx.Owner.Health);
-            SequenceManager.Instance.Append(drawHealthAction);
-            
-            if (ctx.Instance.Stacks < 1)
-            {
+            int stacks = ctx.Instance.Stacks;
+            int healthAfterBleed = ctx.Owner.TakeDamage(stacks, new EffectContext(ctx.Owner, ctx.Owner));
+
+            SequenceManager.Instance.Append(new DamageNumberAction(
+                view.transform.position, stacks, view.transform, Color.red));
+            SequenceManager.Instance.Append(new DrawHealthAction(view, healthAfterBleed));
+
+            int remaining = (int)(stacks * 0.5f);
+            if (remaining == 0)
                 ctx.Owner.RemoveStatusInstance(ctx.Instance);
-            }
+            else
+                ctx.Owner.AddStatusInstance(this, remaining - stacks);
+
+            SequenceManager.Instance.Append(new RefreshStatusAction(view.StatusFrameView, ctx.Owner.StatusInstances));
         }
     }
 }
