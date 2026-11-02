@@ -5,6 +5,7 @@
         Self,
         Opponent,
         AllAllies,
+        Ally,
         AllEnemies,
         Everyone
     }

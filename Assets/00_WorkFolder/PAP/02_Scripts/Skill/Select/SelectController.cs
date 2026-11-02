@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.Commands;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
@@ -109,7 +110,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             
             _currentView.CharacterUIOpen();
             
-            CursorManager.Instance.DeactiveTarget();
+            CursorManager.Instance.DeActiveTarget();
         }
 
         private void CancelUnit()
@@ -140,7 +141,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             _cancelStack.Clear();
             _currentSkill = null;
             
-            CursorManager.Instance.DeactiveTarget();
+            CursorManager.Instance.DeActiveTarget();
             if (_currentView != null)
             {
                 _currentView.CharacterScaleClose();
@@ -171,8 +172,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             {
                 List<Unit.Unit> targets = new List<Unit.Unit>();
                 if (!CheckIsTarget(unit)) return;
-                
-                targets.Add(unit);
+
+                switch (CheckSkillType())
+                {
+                    case TargetType.AllAllies:
+                    case TargetType.AllEnemies:
+                        targets = TurnManager.Instance.GetUnits(unit.CurrentTeam, true).ToList();
+                        break;
+                    
+                    case TargetType.Opponent:
+                    case TargetType.Self: 
+                        targets.Add(unit);
+                        break;
+                }
                 
                 PublicCostManager.Instance.HideDiscost();
 
@@ -234,15 +246,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
 
         #endregion
 
-        #region  CheckRegion
+        #region CheckRegion
         public bool CheckIsTarget(Unit.Unit unit)
         {
             if (_currentSkill == null) return false;
-            if (_currentSkill.data.TargetType == TargetType.AllAllies && 
+            if (_currentSkill.data.TargetType == TargetType.Self && _currentUnit != unit) return false;
+            if ((_currentSkill.data.TargetType == TargetType.AllAllies || _currentSkill.data.TargetType == TargetType.Ally) && 
                 _currentUnit.CurrentTeam != unit.CurrentTeam) return false;
-            if (_currentSkill.data.TargetType == TargetType.Opponent &&
+            if ((_currentSkill.data.TargetType == TargetType.Opponent || _currentSkill.data.TargetType == TargetType.AllEnemies) &&
                 _currentUnit.CurrentTeam == unit.CurrentTeam) return false;        
             return true;
+        }
+
+        public TargetType CheckSkillType()
+        {
+            return _currentSkill == null ? TargetType.Self : _currentSkill.data.TargetType;
         }
 
         public bool CurrentIsTarget(UnitView view)

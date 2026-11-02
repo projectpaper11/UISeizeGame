@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI;
@@ -130,10 +131,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             _unit.SetDead();
             Destroy(StatusFrameView);
             TurnManager.Instance.RemoveUnit(_unit);
-            UnitUI.ClearAllUI();
             foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
             {
-                sr.DOColor(new Color(0.6f, 0.6f, 0.6f, sr.color.a), 0.3f);
+                sr.DOColor(new Color(0.6f, 0.6f, 0.6f, sr.color.a), 0.5f).OnComplete(() => UnitUI.ClearAllUI());
             }
             deadEffect.DOKill();
             deadEffect.DOColor(new Color(1,1,1,1), 0.25f).SetEase(Ease.OutExpo);
@@ -301,14 +301,43 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             _hovered = true;
             
             if (SelectController.Instance.CheckIsTarget(_unit))
-                CursorManager.Instance.AnchorTarget(transform);
+                switch (SelectController.Instance.CheckSkillType())
+                {
+                    case TargetType.AllAllies:
+                    case TargetType.AllEnemies:
+                        List<Transform> targetTrms = new List<Transform>();
+                        foreach (Unit unit in TurnManager.Instance.GetUnits(_unit.CurrentTeam, true))
+                        {
+                            targetTrms.Add(SequenceManager.Instance.UnitViews[unit].transform);
+                        }
+                        CursorManager.Instance.AnchorTargets(targetTrms); 
+                        break;
+                    
+                    case TargetType.Opponent:
+                    case TargetType.Self: 
+                        CursorManager.Instance.AnchorTarget(transform); 
+                        break;
+                }
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
+            if (_unit.IsDead) return;
             _hovered = false;
-            
-            CursorManager.Instance.AnchorTarget(null);
+            if (SelectController.Instance.CheckIsTarget(_unit))
+                switch (SelectController.Instance.CheckSkillType())
+                {
+                    case TargetType.AllAllies:
+                    case TargetType.AllEnemies:
+                        CursorManager.Instance.AnchorTargets(null); 
+                        break;
+                    
+                    case TargetType.Opponent:
+                    case TargetType.Self: 
+                    case TargetType.Ally:
+                        CursorManager.Instance.AnchorTarget(null); 
+                        break;
+                }
         }
         #endregion
     }

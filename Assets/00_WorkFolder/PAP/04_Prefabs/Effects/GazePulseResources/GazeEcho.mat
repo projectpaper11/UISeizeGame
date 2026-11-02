@@ -24,8 +24,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _EmissionStrength: .75
-    - _Blur: .009
+    - _EmissionStrength: 0.55
+    - _Blur: 0.006
     m_Colors:
     - _SourceRegion: {r: 0.29, g: 0.34, b: 0.40, a: 0.42}
     - _EmissionColor: {r: 2.6, g: 0.01, b: 0.05, a: 1}

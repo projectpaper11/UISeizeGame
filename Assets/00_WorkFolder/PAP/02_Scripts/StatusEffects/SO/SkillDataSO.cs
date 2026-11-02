@@ -11,10 +11,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
     {
         public string skillName;
         [TextArea(10,10)]public string skillDescription;
-        public SkillType SkillType;
         public TargetType TargetType;
         public int Cost;
         public int skillCooldown;
+        [SerializeReference] public List<AbstractSkillEffect> beforeSoloEffects = new List<AbstractSkillEffect>();
         [SerializeReference] public List<AbstractSkillEffect> skillEffects;
+        [SerializeReference] public List<AbstractSkillEffect> afterSoloEffects = new List<AbstractSkillEffect>();
     }
 }

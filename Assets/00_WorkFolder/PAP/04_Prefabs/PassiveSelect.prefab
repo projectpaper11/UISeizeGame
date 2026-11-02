@@ -216,7 +216,6 @@ GameObject:
   - component: {fileID: 3063601532996022202}
   - component: {fileID: 6469893307634394721}
   - component: {fileID: 2994635704327739916}
-  - component: {fileID: 3839082161028104497}
   m_Layer: 5
   m_Name: PassiveListArea
   m_TagString: Untagged
@@ -352,16 +351,3 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &3839082161028104497
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4424334834269748378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 681e100652504e6bac10f0f483487437, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.UI.PassiveHoverSelector
-  listView: {fileID: 6469893307634394721}
