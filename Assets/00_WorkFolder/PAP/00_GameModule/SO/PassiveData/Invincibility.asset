@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: Invincibility
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
-  PassiveName: "\uAE30\uC0AC\uD68C\uC0DD"
+  PassiveName: "\uB9C8\uC74C\uC758 \uC790\uBB3C\uC1E0"
   Description: "<link=\"invincibility\"><color=#BBB>[\uBD88\uAD74]</color></link>
     5 \uC5BB\uC74C"
   Portrait: {fileID: 21300000, guid: 8d77bc5a4bbeee646a9a124a5cd4c222, type: 3}
@@ -26,5 +26,5 @@ MonoBehaviour:
     - rid: 4099939791583576151
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 11400000, guid: eb0e618a365a12a4e88314c4c44855b8, type: 2}
+        targetStatus: {fileID: 11400000, guid: ec880c217c72a6642b62938d383b04d3, type: 2}
         addCount: 5

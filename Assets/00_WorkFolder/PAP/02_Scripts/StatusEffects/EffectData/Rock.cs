@@ -1,4 +1,5 @@
-﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+﻿using System.Linq;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
@@ -25,6 +26,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
 
                     EffectContext effectCtx = new EffectContext();
                     unit.TakeDamage(20,effectCtx);
+                    
+                    foreach (StatusInstance instance in unit.StatusInstances.ToList())
+                    {
+                        StatusContext statusCtx = new()
+                        {
+                            Owner = unit,
+                            Damage = 20,
+                            Instance = instance
+                        };
+                        instance.Data.OnTakeDamage(statusCtx);
+                    }
                     
                     DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, 20, view.transform);
                     SequenceManager.Instance.Append(damageAction);

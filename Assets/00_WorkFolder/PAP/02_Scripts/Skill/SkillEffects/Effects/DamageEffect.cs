@@ -116,35 +116,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 #endregion
 
              
-                #region 패시브&상태효과 주고 받기 처리
-                PassiveContext onDamagedCtx = new PassiveContext(effectContext.target, finalDamage);
-                effectContext.caster.TriggerPassives(PassiveTrigger.OnDamaged, onDamagedCtx);
-                
-                PassiveContext onHitCtx = new PassiveContext(effectContext.caster, finalDamage);
-                effectContext.target.TriggerPassives(PassiveTrigger.OnHit, onHitCtx);
-                
-                foreach (StatusInstance instance in effectContext.caster.StatusInstances)
-                {
-                    StatusContext statusCtx = new()
-                    {
-                        Owner = effectContext.caster,
-                        Damage = finalDamage,
-                        Instance = instance
-                    };
-                    instance.Data.OnDamaged(statusCtx);
-                }
 
-                foreach (StatusInstance instance in effectContext.target.StatusInstances)
-                {
-                    StatusContext statusCtx = new()
-                    {
-                        Owner = effectContext.target,
-                        Damage = finalDamage,
-                        Instance = instance
-                    };
-                    instance.Data.OnHit(statusCtx);
-                }
-                #endregion
                 
                 //피드백 처리
                 
@@ -162,9 +134,53 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                    
                 int currentHealth = effectContext.target.TakeDamage(finalDamage, effectContext);
                 
-
-                
                 UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];
+                
+                DrawHealthAction drawHealthAction = new DrawHealthAction(view, currentHealth);
+                SequenceManager.Instance.Append(drawHealthAction);
+                
+                #region 패시브&상태효과 주고 받기 처리
+                PassiveContext onDamagedCtx = new PassiveContext(effectContext.target, finalDamage);
+                effectContext.caster.TriggerPassives(PassiveTrigger.OnDamaged, onDamagedCtx);
+                
+                PassiveContext onHitCtx = new PassiveContext(effectContext.caster, finalDamage);
+                effectContext.target.TriggerPassives(PassiveTrigger.OnHit, onHitCtx);
+                
+                foreach (StatusInstance instance in effectContext.caster.StatusInstances.ToList())
+                {
+                    StatusContext statusCtx = new()
+                    {
+                        Owner = effectContext.caster,
+                        Damage = finalDamage,
+                        Instance = instance
+                    };
+                    instance.Data.OnDamaged(statusCtx);
+                }
+                
+                foreach (StatusInstance instance in effectContext.target.StatusInstances.ToList())
+                {
+                    StatusContext statusCtx = new()
+                    {
+                        Owner = effectContext.target,
+                        Damage = finalDamage,
+                        Instance = instance
+                    };
+                    instance.Data.OnHit(statusCtx);
+                }
+                
+                                
+                foreach (StatusInstance instance in effectContext.target.StatusInstances.ToList())
+                {
+                    StatusContext statusCtx = new()
+                    {
+                        Owner = effectContext.target,
+                        Damage = finalDamage,
+                        Instance = instance
+                    };
+                    instance.Data.OnTakeDamage(statusCtx);
+                }
+                #endregion
+                
                 
                 Vector2 dir = (Vector2)view.transform.position - (Vector2)SequenceManager.Instance.UnitViews[effectContext.caster].transform.position;
                 dir.Normalize();
@@ -179,8 +195,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, finalDamage, view.transform);
                 SequenceManager.Instance.Append(damageAction);
 
-                DrawHealthAction drawHealthAction = new DrawHealthAction(view, currentHealth);
-                SequenceManager.Instance.Append(drawHealthAction);
                 
                 KnockbackProfileAction profileAction = new KnockbackProfileAction(view);
                 SequenceManager.Instance.Append(profileAction);

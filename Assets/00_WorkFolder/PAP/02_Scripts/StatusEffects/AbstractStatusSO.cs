@@ -19,6 +19,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
         public virtual void OnDamaged(StatusContext ctx) {}
         public virtual void OnSkillUsed(StatusContext ctx) {}
         public virtual void OnHit(StatusContext ctx) {}
+        public virtual void OnTakeDamage(StatusContext ctx) {}
         public virtual void OnBuffAdded(StatusContext ctx) {}
         public virtual void OnBuffRemoved(StatusContext ctx) {}
 

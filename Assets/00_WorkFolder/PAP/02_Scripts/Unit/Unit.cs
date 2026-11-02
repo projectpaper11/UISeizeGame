@@ -9,6 +9,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
+using NUnit.Framework;
 using UnityEngine;
 using TargetType = _00_WorkFolder.PAP._02_Scripts.Passive.TargetType;
 
@@ -65,7 +66,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public bool TryGetSkill(out SkillInstance instance)
         {
-
+            if (IsDead)
+            {
+                instance = null;
+                return false;
+            }
             if (IsStunt)
             {
                 instance = null;
@@ -191,7 +196,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public int TakeHeal(int heal, EffectContext context)
         {
+            Debug.Log(Health + heal);
             Health = Mathf.Min(MaxHealth, Health + heal);
+            Debug.Log(Health);
             return Health;
         }
     }

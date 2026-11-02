@@ -26,9 +26,9 @@ Material:
     m_Floats:
     - _ShapeMode: 0
     - _Opacity: 1
-    - _Blur: 0.006
+    - _Blur: 0.0015
     - _SoftEdge: 0
     - _UseSpriteColor: 1
-    - _DstBlend: 1
+    - _DstBlend: 10
     m_Colors:
-    - _EmissionColor: {r: 2.5, g: 0.50, b: 0.025, a: 1}
+    - _EmissionColor: {r: 1.8, g: 0.40, b: 0.02, a: 1}

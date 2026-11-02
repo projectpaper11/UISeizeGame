@@ -1,4 +1,5 @@
-﻿using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
+﻿using System.Linq;
+using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using UnityEngine;
 
@@ -22,6 +23,16 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
         public override void OnTurnEnd(StatusContext ctx)
         {
             ctx.Owner.TakeDamage(ctx.Instance.Stacks, new EffectContext());
+            foreach (StatusInstance instance in ctx.Instance.owner.StatusInstances.ToList())
+            {
+                StatusContext statusCtx = new()
+                {
+                    Owner = ctx.Instance.owner,
+                    Damage = ctx.Instance.Stacks,
+                    Instance = instance
+                };
+                instance.Data.OnTakeDamage(statusCtx);
+            }
             ctx.Owner.RemoveStatusInstance(ctx.Instance);
         }
     }

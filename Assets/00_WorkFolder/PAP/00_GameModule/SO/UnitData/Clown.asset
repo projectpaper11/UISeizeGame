@@ -22,9 +22,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 968c7c146c94e2f4bb9afccc8665714d, type: 2}
   - {fileID: 11400000, guid: 48e86750945c83d4fb76ae0aa4680273, type: 2}
   passiveDatas:
-  - {fileID: 11400000, guid: 877df74646f2b0b49a0dc1c707b0dcac, type: 2}
-  - {fileID: 11400000, guid: 0744bd6dc4775de469cba9b72064f74d, type: 2}
-  - {fileID: 11400000, guid: e8e603e12fe083f48866adf17fe399fd, type: 2}
+  - {fileID: 11400000, guid: aca0334730cfeff4a99e905193ccfc0d, type: 2}
   isMain: 0
   behindName: "\uAD11\uB300"
   behindDescription: "\uC9DC\uC794! \uAC00\uC2B4\uC774 \uD130\uC9C8 \uC815\uB3C4\uB85C
