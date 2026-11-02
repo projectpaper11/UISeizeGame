@@ -4,9 +4,9 @@ using UnityEngine;
 
 namespace _00_WorkFolder.KJS._00.Scripts.EffectData
 {
-    [CreateAssetMenu(fileName = "SwiftnessStatus", menuName = "StatusEffects/SwiftnessStatus", order = 0)]
+    [CreateAssetMenu(fileName = "Sin", menuName = "StatusEffects/Sin", order = 0)]
     
-    public class SwiftnessStatus : AbstractStatusSO
+    public class Sin : AbstractStatusSO
     {
         public override string GetDescription(StatusInstance inst) => $"받는 피해 + {inst.Stacks}";
         

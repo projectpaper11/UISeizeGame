@@ -17,7 +17,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
 
         public override void OnStackChanged(StatusContext ctx)
         {
-            if (ctx.Instance.Stacks == 2)
+            if (ctx.Instance.Stacks == 5)
             {
                 foreach (Unit.Unit unit in TurnManager.Instance.GetUnits(ctx.Owner.CurrentTeam,false))
                 {

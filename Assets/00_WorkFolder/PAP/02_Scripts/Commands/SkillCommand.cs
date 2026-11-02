@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
@@ -51,18 +52,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
                 else
                     _skill.usedThisTurn++;
             }
-            else
-                _skill.cooldownLeft = _skill.data.skillCooldown;
-            SequenceManager.Instance.UnitViews[_caster].DrawChargeCost();
-            EffectContext effectContext = new EffectContext(_caster, null);
-            foreach (Unit.Unit target in _targets)
-            {
-                foreach (AbstractSkillEffect effect in _skill.data.skillEffects)
-                {
-                    effectContext.target = target; 
-                    effect.Apply(effectContext);
-                }
-            }
+
+            // foreach (StatusInstance statusInstance in _caster.StatusInstances)
+            // {
+            //     StatusContext ctx = new()
+            //     {
+            //         Owner = _caster,
+            //         Instance = statusInstance
+            //     };
+            //     statusInstance.Data.OnSkillUsed(ctx);
+            // }
+            
 
             SequenceManager.Instance.Play().Forget();
         }
