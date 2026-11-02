@@ -14,6 +14,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
         public SkillType SkillType;
         public TargetType TargetType;
         public int Cost;
+        public int skillCooldown;
         [SerializeReference] public List<AbstractSkillEffect> skillEffects;
     }
 }

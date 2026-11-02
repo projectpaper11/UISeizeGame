@@ -6,6 +6,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
 {
     public interface IMonoSeize
     {
+        int MaxCount();
         void SelectSeize();
         void HoverEffect();
         void UnHoverEffect();
@@ -19,6 +20,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         protected Unit.Unit _targetUnit;
         protected RectTransform _rectTrm;
         protected int chainCount = 5;
+
+        public virtual int MaxCount()
+        {
+            return 0;
+        }
 
         protected virtual void Awake()
         {

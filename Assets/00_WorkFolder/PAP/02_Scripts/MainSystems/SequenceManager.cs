@@ -49,6 +49,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         {
             if (IsPlaying) return;
             IsPlaying = true;
+            
             OnPlayStart?.Invoke();
             try
             {

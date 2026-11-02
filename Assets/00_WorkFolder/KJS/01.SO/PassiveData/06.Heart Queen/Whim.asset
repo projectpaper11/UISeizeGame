@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: Whim
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uBCC0\uB355"
+  Description: "\uD134 \uC2DC\uC791 \uC2DC 50% \uD655\uB960\uB85C \uD798 3 \uB610\uB294
+    \uC57D\uD654 1 \uC5BB\uC74C"
+  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  Trigger: 1
+  targetType: 0
+  Effects:
+  - rid: 2875956994131624014
+  references:
+    version: 2
+    RefIds:
+    - rid: 2875956994131624014
+      type: {class: StatusImplantByRandomEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus1: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        value1: 3
+        targetStatus2: {fileID: 11400000, guid: faf452ee4a909b5429409bbf98ef4100, type: 2}
+        value2: 1

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
 {
@@ -10,7 +11,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
         public Sprite EffectIcon;
         public int MaxStack = 99;
         public bool Temp;
-        public bool IsDeBuff { get; private set; }
+        public bool IsDebuff;
 
         public virtual void OnBattleStart(StatusContext ctx) {}
         public virtual void OnTurnStart(StatusContext ctx) {}

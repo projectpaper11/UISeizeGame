@@ -16,3 +16,4 @@ MonoBehaviour:
   EffectIcon: {fileID: 21300000, guid: 4b70c328773eaa041985f3263925c31f, type: 3}
   MaxStack: 99
   Temp: 1
+  passiveData: {fileID: 11400000, guid: d6123400786af2d45aedbbf35bf43f16, type: 2}

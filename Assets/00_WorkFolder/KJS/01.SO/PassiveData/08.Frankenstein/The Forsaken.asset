@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: The Forsaken
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uBC84\uB9BC\uBC1B\uC740 \uC790"
+  Description: "\uCCB4\uB825 50% \uC774\uD558\uC77C \uB54C \uD55C\uBC88\uB9CC \uD798
+    +3 \uC99D\uAC00\n\n<size=20><color=#AAAAAA>\"\uC0DD\uBA85\uC758 \uC6D0\uC778\uC744
+    \uC54C\uB824\uBA74 \uBA3C\uC800 \uC8FD\uC74C\uC5D0 \uAD00\uD574 \uC5F0\uAD6C\uD574\uC57C
+    \uD560 \uAC83\uC774\uB2E4.</color></size>"
+  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  Trigger: 1
+  targetType: 0
+  Effects:
+  - rid: 1183677073123704911
+  references:
+    version: 2
+    RefIds:
+    - rid: 1183677073123704911
+      type: {class: IfHealthLowerThanPercentThenGiveAndRemoveDebuffsEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        addCount: 3
+        removeAllDebuffs: 0
+        percent: 0.5

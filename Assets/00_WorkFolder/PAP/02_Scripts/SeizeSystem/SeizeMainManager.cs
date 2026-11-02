@@ -48,7 +48,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         {
             Instance = this;
 
-            // 강탈 사슬은 연출용이라 클릭을 받을 필요가 없다. 켜져 있으면 사슬이 지나가는 자리를 막는다
             foreach (RectTransform chain in chainTransforms)
             {
                 if (chain.TryGetComponent(out Graphic graphic))
@@ -60,7 +59,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         {
             if (!_canInteract) return;
             if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
-            if(mainUnit.IsStunt)  return;
+            if(mainUnit.IsStunt) return;
             _canInteract = false;
             CurrentEnable = !CurrentEnable;
             if (CurrentEnable)
@@ -83,6 +82,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             if (!CurrentEnable) return;
             if (!_canInteract) return;
             if (SeizeMotion) return;
+            if (seize.MaxCount() != 0 && mainUnit.SkillInstances.Count >= seize.MaxCount()) return;
             _lastSeize.UnHoverEffect();
             InteractSkill().Forget();
             SelectController.Instance.DisableAll();

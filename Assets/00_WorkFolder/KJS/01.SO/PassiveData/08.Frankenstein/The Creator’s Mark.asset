@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: "The Creator\u2019s Mark"
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uCC3D\uC870\uC8FC\uC758 \uB099\uC778"
+  Description: "\uB514\uBC84\uD504\uB97C \uBD80\uC5EC \uBC1B\uC744 \uC2DC, \uBD80\uC5EC\uD55C
+    \uC0C1\uB300\uC5D0\uAC8C \uB611\uAC19\uC740 \uC885\uB958\uC758 \uB514\uBC84\uD504
+    + 1 \uBD80\uC5EC.\n\n<size=20><color=#AAAAAA>\"\uC0DD\uBA85\uC758 \uC6D0\uC778\uC744
+    \uC54C\uB824\uBA74 \uBA3C\uC800 \uC8FD\uC74C\uC5D0 \uAD00\uD574 \uC5F0\uAD6C\uD574\uC57C
+    \uD560 \uAC83\uC774\uB2E4.</color></size>"
+  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  Trigger: 7
+  targetType: 1
+  Effects:
+  - rid: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 1
+      type: {class: ReflectDebuffEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 

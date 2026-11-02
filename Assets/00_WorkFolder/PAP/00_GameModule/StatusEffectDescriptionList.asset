@@ -23,3 +23,5 @@ MonoBehaviour:
     Effect: {fileID: 11400000, guid: 181404068e3c4c743a51aef693d2980d, type: 2}
   - Key: record
     Effect: {fileID: 11400000, guid: b54d58d2d74f23147bc75f09ff019581, type: 2}
+  - Key: burn
+    Effect: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}

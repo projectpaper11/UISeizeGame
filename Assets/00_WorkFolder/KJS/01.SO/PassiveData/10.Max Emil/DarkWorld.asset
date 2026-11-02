@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: DarkWorld
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uC5B4\uB450\uC6B4 \uC138\uACC4"
+  Description: "\uD134 \uC2DC\uC791 \uC2DC \uD798 + 3\uC744 \uC5BB\uC74C.\n\n<size=20><color=#AAAAAA>\uD0DC\uC5B4\uB098\uB824\uB294
+    \uC790\uB294 \uD558\uB098\uC758 \uC138\uACC4\uB97C \uAE68\uB728\uB824\uC57C \uD55C\uB2E4.</color></size>\n\n\n"
+  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  Trigger: 1
+  targetType: 0
+  Effects:
+  - rid: 1183677073123704919
+  references:
+    version: 2
+    RefIds:
+    - rid: 1183677073123704919
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        addCount: 3

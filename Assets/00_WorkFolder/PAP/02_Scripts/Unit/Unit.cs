@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using _00_WorkFolder.KJS._00.Scripts.EffectData;
-using _00_WorkFolder.KJS._00.Scripts.Status;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
@@ -28,7 +27,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public bool IsStunt { get; private set; } = false;
 
-    public Team CurrentTeam { get; private set; }
+        public Team CurrentTeam { get; private set; }
         public List<SkillInstance> SkillInstances { get; private set; }
         public List<PassiveInstance> PassiveInstances { get; private set; }
         public List<StatusInstance> StatusInstances { get; private set; }
@@ -106,19 +105,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                                     targets.Add(unit);
                                 break;
                             case TargetType.Opponent:
-                                targets.Add(passiveContext.Other);
+                                if (passiveContext.Other != null) targets.Add(passiveContext.Other);
                                 break;
                         }
 
                         foreach (Unit target in targets)
                         {
-                            EffectContext effectContext = new EffectContext(this,target);
+                            EffectContext effectContext = new EffectContext(this,
+                                target,
+                                passiveContext.Status,
+                                passiveContext.AddCountStatus) { isReflection = passiveContext.IsReflection };
                             effect.Apply(effectContext);
                         }
                     }
         }
 
-        public void AddStatusInstance(AbstractStatusSO status, int count)
+        public StatusInstance AddStatusInstance(AbstractStatusSO status, int count, Unit sender = null, bool isReflection = false)
         {
             StatusInstance instance = StatusInstances.Find(x => x.Data == status);
             if (instance != null)
@@ -132,6 +134,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                     Stacks = count
                 };
                 StatusInstances.Add(instance);
+                if (instance.Stacks > 0)
+                {
+                    var received = new PassiveContext(sender, 0, instance, instance.Stacks) { IsReflection = isReflection };
+                    TriggerPassives(status.IsDebuff ? PassiveTrigger.OnDebuffImplanted : PassiveTrigger.OnStatusImplanted, received);
+                }
             }
 
             StatusContext ctx = new StatusContext()
@@ -143,6 +150,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             
             _ = SequenceManager.Instance.Play();
             OnStatusChanged?.Invoke();
+            return instance;
         }
 
         public void RemoveStatusInstance(StatusInstance instance)

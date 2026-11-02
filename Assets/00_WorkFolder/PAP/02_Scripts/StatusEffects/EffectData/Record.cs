@@ -21,7 +21,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
             EffectContext effectCtx = new EffectContext();
             ctx.Instance.owner.TakeHeal(ctx.Instance.Stacks,effectCtx);
             
-            HealNumberAction damageAction = new HealNumberAction(view.transform.position, ctx.Instance.Stacks, view.transform);
+            DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, ctx.Instance.Stacks, view.transform, new Color(0, 1, 0));
             SequenceManager.Instance.Append(damageAction);
             
             ctx.Instance.owner.AddStatusInstance(this, -ctx.Instance.Stacks);

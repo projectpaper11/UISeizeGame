@@ -13,26 +13,27 @@ MonoBehaviour:
   m_Name: FireSlash
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uD654\uC5FC\uCC38"
-  skillDescription: "100%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uD654\uC0C1\uC744
-    \uC785\uD788\uACE0\uC2F6\uC740\uB370 \uC544\uC9C1\uC740 \uBABB\uC785\uD798\n"
-  SkillAction:
-    motion: 0
-    targetting: 0
-    meleeVFX: {fileID: 0}
-    impactTime: 0
-    projectileVFX: {fileID: 0}
+  skillDescription: "100%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uD654\uC0C1
+    5 \uBD80\uC5EC"
   SkillType: 0
   TargetType: 1
   Cost: 3
+  skillCooldown: 0
   skillEffects:
   - rid: 4099939655845150731
   - rid: 4099939845563220063
   - rid: 4099939655845150732
+  - rid: 3456594103915774047
   - rid: 4099939655845150733
   - rid: 4099939655845150734
   references:
     version: 2
     RefIds:
+    - rid: 3456594103915774047
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+        addCount: 8
     - rid: 4099939655845150731
       type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
@@ -43,8 +44,10 @@ MonoBehaviour:
         hits:
         - percent: 100
           delay: 0
+          isDirection: 1
           vfx: {fileID: 4687373904486308234, guid: e3dad16ec07b1c049b865e28e1d2b9f8, type: 3}
           modifiers: []
+          lastModifiers: []
     - rid: 4099939655845150733
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:

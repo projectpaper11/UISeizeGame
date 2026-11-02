@@ -16,19 +16,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             switch (baseStance)
             {
                 case StanceEnum.HEALTH:
-                    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.Health);
+                    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.Health, effectContext.caster);
                     break;
                 case StanceEnum.MAX_HEALTH:
-                    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.MaxHealth);
+                    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.MaxHealth, effectContext.caster);
                     break;
                 case StanceEnum.DAMAGE:
-                    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.Damage);
+                    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.Damage, effectContext.caster);
                     break;
                 case StanceEnum.MAX_COST:
-                    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.MaxCost);
+                    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.MaxCost, effectContext.caster);
                     break;
                 case StanceEnum.COST:
-                    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.Cost);
+                    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.Cost, effectContext.caster);
                     break;
             }
             

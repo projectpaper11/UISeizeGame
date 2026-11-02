@@ -15,10 +15,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         [SerializeField] private CanvasGroup group;
         [SerializeField] private float closeDelay = 0.15f;
         [SerializeField] private float openX = -1000f;
-        // 닫혔을 때 목록 위치. 카드 옆으로 사진 조각만 얇게 보이도록 -1180에서 더 왼쪽으로 넣었다
         [SerializeField] private float closedX = -1210f;
         [SerializeField] private float dimAlpha = 0.4f;
-        // 접혀 있을 때 투명도
         [SerializeField] private float closedAlpha = 0.5f;
 
         private RectTransform _listArea;
@@ -70,14 +68,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             FadeGroup();
         }
 
-        // 다른 유닛의 UI가 열려 있을 때 이 유닛의 닫힌 사진 조각도 같이 어둡게
         public void SetDim(bool dim)
         {
             _isDim = dim;
             FadeGroup();
         }
 
-        // 접힘과 딤이 겹치면 더 낮은 쪽을 쓴다
         private void FadeGroup()
         {
             float alpha = Mathf.Min(_isOpen ? 1f : closedAlpha, _isDim ? dimAlpha : 1f);

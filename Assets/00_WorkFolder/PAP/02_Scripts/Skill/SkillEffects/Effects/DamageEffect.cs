@@ -59,6 +59,37 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     instance.Data.ModifierTakeDamage(statusCtx, finalDamage, out finalDamage);
                 }
 
+                foreach (PassiveInstance instance in effectContext.caster.PassiveInstances)
+                {
+                    foreach (AbstractSkillEffect effect in instance.data.Effects)
+                    {
+                        PassiveContext ctx = new()
+                        {
+                            Other = effectContext.target,
+                            Damage = damage,
+                            AddCountStatus = 0,
+                            Status = null,
+                        };
+                        effect.ApplyModifier(ctx, finalDamage, out finalDamage);
+                    }
+                }
+                
+                foreach (PassiveInstance instance in effectContext.target.PassiveInstances)
+                {
+                    foreach (AbstractSkillEffect effect in instance.data.Effects)
+                    {
+                        PassiveContext ctx = new()
+                        {
+                            Other = effectContext.caster,
+                            Damage = damage,
+                            AddCountStatus = 0,
+                            Status = null,
+                            Owner = effectContext.target,
+                        };
+                        effect.ApplyTakeModifier(ctx, finalDamage, out finalDamage);
+                    }
+                }
+
                 foreach (StatusInstance instance in effectContext.caster.StatusInstances)
                 {
                     StatusContext statusCtx = new()
@@ -74,7 +105,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 {
                     StatusContext statusCtx = new()
                     {
-                        Owner = effectContext.target,
+                        Owner = effectContext.caster,
                         Damage = damage,
                         Instance = instance
                     };

@@ -12,13 +12,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public AbstractStatusSO targetStatus;
         public override void Apply(EffectContext effectContext)
         {
-            // int chance = Random.Range(0, 10);
-            // if (chance < 1)
-            // {
-            //    effectContext.target.AddStatusInstance(targetStatus, effectContext.target.Damage);
-            // }int chance = Random.Range(0, 10);
-            effectContext.target.AddStatusInstance(targetStatus, effectContext.target.Damage);
-            
+            int chance = Random.Range(0, 10);
+            if (chance < 1)
+            {
+               effectContext.target.AddStatusInstance(targetStatus, effectContext.target.Damage, effectContext.caster);
+            }
             RefreshStatusAction action = new RefreshStatusAction(
                 SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                 effectContext.target.StatusInstances);
