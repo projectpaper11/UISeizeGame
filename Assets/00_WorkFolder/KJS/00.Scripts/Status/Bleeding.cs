@@ -1,4 +1,5 @@
 ﻿using System.Data;
+using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
@@ -25,6 +26,16 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
             
             int healthAfterBleed = ctx.Owner.TakeDamage(ctx.Instance.Stacks, new EffectContext(ctx.Owner, ctx.Owner));
             SequenceManager.Instance.Append(new DrawHealthAction(view, healthAfterBleed));
+            foreach (StatusInstance instance in ctx.Instance.owner.StatusInstances.ToList())
+            {
+                StatusContext statusCtx = new()
+                {
+                    Owner = ctx.Instance.owner,
+                    Damage = ctx.Instance.Stacks,
+                    Instance = instance
+                };
+                instance.Data.OnTakeDamage(statusCtx);
+            }
 
             int remaining = (int)(ctx.Instance.Stacks * 0.5f);
             if (remaining == 0)
