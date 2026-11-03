@@ -37,5 +37,5 @@ MonoBehaviour:
     - rid: 1183677073123704917
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 11400000, guid: cf65175db785a644e98a1efa60506b1a, type: 2}
+        targetStatus: {fileID: 11400000, guid: eb0e618a365a12a4e88314c4c44855b8, type: 2}
         addCount: 3
