@@ -25,6 +25,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 851a93e8158a613458e98774331ea229, type: 2}
   - {fileID: 11400000, guid: 0568d6dddf3028c4782a00f92a0a2fc0, type: 2}
   - {fileID: 11400000, guid: aca0334730cfeff4a99e905193ccfc0d, type: 2}
+  - {fileID: 11400000, guid: 9acdfe4900ca50b44ae11a483d30fa70, type: 2}
+  - {fileID: 11400000, guid: a4f6c6f541d8dc6499bf278dfc0940ec, type: 2}
   isMain: 1
   behindName: 
   behindDescription: 

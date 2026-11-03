@@ -22,6 +22,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
         public virtual void OnTakeDamage(StatusContext ctx) {}
         public virtual void OnBuffAdded(StatusContext ctx) {}
         public virtual void OnBuffRemoved(StatusContext ctx) {}
+        
 
         public virtual void ModifierTakeDamage(StatusContext ctx, int currentDamage, out int damage)
         {

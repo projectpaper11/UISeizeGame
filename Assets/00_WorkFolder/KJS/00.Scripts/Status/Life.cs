@@ -25,12 +25,10 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
             {
                 EffectContext effectCtx = new EffectContext();
                 int healAmount = ctx.Instance.Stacks * strength.Stacks;
-                ctx.Owner.TakeHeal(healAmount,effectCtx);
+                DrawHealthAction drawHealthAction = new DrawHealthAction(
+                    SequenceManager.Instance.UnitViews[ctx.Owner], ctx.Owner.TakeHeal(healAmount,effectCtx));
+                SequenceManager.Instance.Append(drawHealthAction);
             }
-            
-            RefreshStatusAction refreshStatusAction = new RefreshStatusAction(
-                SequenceManager.Instance.UnitViews[ctx.Owner].StatusFrameView, ctx.Owner.StatusInstances);
-            SequenceManager.Instance.Append(refreshStatusAction);
         }
     }
 }

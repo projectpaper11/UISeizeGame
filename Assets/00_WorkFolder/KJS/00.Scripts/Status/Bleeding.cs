@@ -1,8 +1,11 @@
-﻿using System.Data;
+﻿using System;
+using System.Data;
 using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
+using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using UnityEngine;
@@ -24,8 +27,10 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
             SequenceManager.Instance.Append
                 (new DamageNumberAction(view.transform.position, ctx.Instance.Stacks, view.transform, Color.red));
             
+            int bleedDamage = ctx.Instance.Stacks;
             int healthAfterBleed = ctx.Owner.TakeDamage(ctx.Instance.Stacks, new EffectContext(ctx.Owner, ctx.Owner));
             SequenceManager.Instance.Append(new DrawHealthAction(view, healthAfterBleed));
+            
             foreach (StatusInstance instance in ctx.Instance.owner.StatusInstances.ToList())
             {
                 StatusContext statusCtx = new()
@@ -41,7 +46,15 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
             if (remaining == 0)
                 ctx.Owner.RemoveStatusInstance(ctx.Instance);
             else
+            {
                 ctx.Owner.AddStatusInstance(this, remaining - ctx.Instance.Stacks);
+            }
+            
+            ctx.Owner.TriggerPassives(
+                PassiveTrigger.OnGotBleeding,
+                new PassiveContext(ctx.Owner, bleedDamage)
+            );
+            
 
             SequenceManager.Instance.Append(new RefreshStatusAction(view.StatusFrameView, ctx.Owner.StatusInstances));
         }
