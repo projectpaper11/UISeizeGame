@@ -6,7 +6,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
     [Serializable]
     public abstract class AbstractSkillEffect
     {
-        public abstract void Apply(EffectContext effectContext);
+        public abstract bool Apply(EffectContext effectContext);
 
         public virtual void ApplyModifier(PassiveContext passiveContext, int currentDamage, out int damage)
         {

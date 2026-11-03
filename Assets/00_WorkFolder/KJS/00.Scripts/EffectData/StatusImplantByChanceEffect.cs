@@ -10,7 +10,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     public class StatusImplantByChanceEffect : AbstractSkillEffect
     {
         public AbstractStatusSO targetStatus;
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             int chance = Random.Range(0, 10);
             if (chance < 1)
@@ -21,6 +21,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                 effectContext.target.StatusInstances);
             SequenceManager.Instance.Append(action);
+            return true;
         }
     }
 }

@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: 855752b7f69abed4293dab630c7482d5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4761244130673919156
+    second: JudgeImpactShards_0
+  - first:
+      213: 5484992513534852472
+    second: JudgeImpactShards_1
+  - first:
+      213: -2746252456776178595
+    second: JudgeImpactShards_2
+  - first:
+      213: 7164121437061454420
+    second: JudgeImpactShards_3
+  - first:
+      213: 940668011463286604
+    second: JudgeImpactShards_4
+  - first:
+      213: -5920969516398208084
+    second: JudgeImpactShards_5
+  - first:
+      213: 3817649274404024159
+    second: JudgeImpactShards_6
+  - first:
+      213: -4289490038990273961
+    second: JudgeImpactShards_7
+  - first:
+      213: -727738962777608779
+    second: JudgeImpactShards_8
+  - first:
+      213: 6269453776355526174
+    second: JudgeImpactShards_9
+  - first:
+      213: -5380831657422301179
+    second: JudgeImpactShards_10
+  - first:
+      213: -4037789732912700501
+    second: JudgeImpactShards_11
+  - first:
+      213: 5765800536104013475
+    second: JudgeImpactShards_12
+  - first:
+      213: 1913385505893083866
+    second: JudgeImpactShards_13
+  - first:
+      213: -5328015496606258259
+    second: JudgeImpactShards_14
+  - first:
+      213: -2728745287133123636
+    second: JudgeImpactShards_15
+  - first:
+      213: 358964297698418767
+    second: JudgeImpactShards_16
+  - first:
+      213: -2410077829307553938
+    second: JudgeImpactShards_17
+  - first:
+      213: -7322201612944748247
+    second: JudgeImpactShards_18
+  - first:
+      213: 8360263093882513592
+    second: JudgeImpactShards_19
+  - first:
+      213: -1794169067882059943
+    second: JudgeImpactShards_20
+  - first:
+      213: -662219369820027842
+    second: JudgeImpactShards_21
+  - first:
+      213: -7802440271887449821
+    second: JudgeImpactShards_22
+  - first:
+      213: 8455271021939027211
+    second: JudgeImpactShards_23
+  - first:
+      213: 4381292631199618857
+    second: JudgeImpactShards_24
+  - first:
+      213: -2387538810397453663
+    second: JudgeImpactShards_25
+  - first:
+      213: -4590032771854514641
+    second: JudgeImpactShards_26
+  - first:
+      213: 4960921725479058832
+    second: JudgeImpactShards_27
+  - first:
+      213: 8271998169218309442
+    second: JudgeImpactShards_28
+  - first:
+      213: 8194362842458443174
+    second: JudgeImpactShards_29
+  - first:
+      213: -3916235573238580547
+    second: JudgeImpactShards_30
+  - first:
+      213: -1559244608594494446
+    second: JudgeImpactShards_31
+  - first:
+      213: 6848846778036817860
+    second: JudgeImpactShards_32
+  - first:
+      213: 3404697296219313754
+    second: JudgeImpactShards_33
+  - first:
+      213: 5127450813079629824
+    second: JudgeImpactShards_34
+  - first:
+      213: 3514591103869420479
+    second: JudgeImpactShards_35
+  - first:
+      213: 6702172266588849238
+    second: JudgeImpactShards_36
+  - first:
+      213: -5582001818288467738
+    second: JudgeImpactShards_37
+  - first:
+      213: 3026918832661080764
+    second: JudgeImpactShards_38
+  - first:
+      213: 5345872888866972919
+    second: InkShard_00
+  - first:
+      213: -8180034361929799550
+    second: InkShard_01
+  - first:
+      213: 4840815443411153590
+    second: InkShard_02
+  - first:
+      213: 2442956152834514598
+    second: InkShard_03
+  - first:
+      213: -836041322079856055
+    second: InkShard_04
+  - first:
+      213: -7328809220585140813
+    second: InkShard_05
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: InkShard_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f4ae4b911b503a40800000000000000
+      internalID: 5345872888866972919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkShard_01
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2886fa6661eaa7e80800000000000000
+      internalID: -8180034361929799550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkShard_02
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b23fbf7ff70e2340800000000000000
+      internalID: 4840815443411153590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkShard_03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae5e8b7daf17e120800000000000000
+      internalID: 2442956152834514598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkShard_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ad1ebd8d8c564f0800000000000000
+      internalID: -836041322079856055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InkShard_05
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd4a64f7d6da4a90800000000000000
+      internalID: -7328809220585140813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      InkShard_00: 5345872888866972919
+      InkShard_01: -8180034361929799550
+      InkShard_02: 4840815443411153590
+      InkShard_03: 2442956152834514598
+      InkShard_04: -836041322079856055
+      InkShard_05: -7328809220585140813
+      JudgeImpactShards_0: -4761244130673919156
+      JudgeImpactShards_1: 5484992513534852472
+      JudgeImpactShards_10: -5380831657422301179
+      JudgeImpactShards_11: -4037789732912700501
+      JudgeImpactShards_12: 5765800536104013475
+      JudgeImpactShards_13: 1913385505893083866
+      JudgeImpactShards_14: -5328015496606258259
+      JudgeImpactShards_15: -2728745287133123636
+      JudgeImpactShards_16: 358964297698418767
+      JudgeImpactShards_17: -2410077829307553938
+      JudgeImpactShards_18: -7322201612944748247
+      JudgeImpactShards_19: 8360263093882513592
+      JudgeImpactShards_2: -2746252456776178595
+      JudgeImpactShards_20: -1794169067882059943
+      JudgeImpactShards_21: -662219369820027842
+      JudgeImpactShards_22: -7802440271887449821
+      JudgeImpactShards_23: 8455271021939027211
+      JudgeImpactShards_24: 4381292631199618857
+      JudgeImpactShards_25: -2387538810397453663
+      JudgeImpactShards_26: -4590032771854514641
+      JudgeImpactShards_27: 4960921725479058832
+      JudgeImpactShards_28: 8271998169218309442
+      JudgeImpactShards_29: 8194362842458443174
+      JudgeImpactShards_3: 7164121437061454420
+      JudgeImpactShards_30: -3916235573238580547
+      JudgeImpactShards_31: -1559244608594494446
+      JudgeImpactShards_32: 6848846778036817860
+      JudgeImpactShards_33: 3404697296219313754
+      JudgeImpactShards_34: 5127450813079629824
+      JudgeImpactShards_35: 3514591103869420479
+      JudgeImpactShards_36: 6702172266588849238
+      JudgeImpactShards_37: -5582001818288467738
+      JudgeImpactShards_38: 3026918832661080764
+      JudgeImpactShards_4: 940668011463286604
+      JudgeImpactShards_5: -5920969516398208084
+      JudgeImpactShards_6: 3817649274404024159
+      JudgeImpactShards_7: -4289490038990273961
+      JudgeImpactShards_8: -727738962777608779
+      JudgeImpactShards_9: 6269453776355526174
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

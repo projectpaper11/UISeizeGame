@@ -21,6 +21,9 @@ namespace _00_WorkFolder.KJS._00.Scripts
         private bool _isOpen;
         private readonly Vector3[] _corners = new Vector3[4];
         public bool IsEnable = true;
+        public bool IsOpen => _isOpen;
+        // 화면 오른쪽 끝이라 왼쪽(스킬 자리)으로 뒤집혀 배치됐는지
+        public bool IsLeft { get; private set; }
 
         private void Awake()
         {
@@ -33,7 +36,8 @@ namespace _00_WorkFolder.KJS._00.Scripts
 
             ((RectTransform)transform).GetWorldCorners(_corners);
             float screenRight = Camera.main.ViewportToWorldPoint(new Vector3(1f, 0.5f, 0f)).x;
-            if (_corners[2].x > screenRight)
+            IsLeft = _corners[2].x > screenRight;
+            if (IsLeft)
                 transform.position = pos + new Vector3(leftOffsetX, 0, 0);
         }
 
@@ -68,7 +72,8 @@ namespace _00_WorkFolder.KJS._00.Scripts
             Sequence seq = DOTween.Sequence();
             seq.Append(group.DOFade(1f, 0.2f).SetEase(Ease.OutExpo));
             seq.Play();
-            group.blocksRaycasts = true;
+            // 왼쪽으로 뒤집혔을 땐 밑에 깔린 스킬 클릭을 막지 않도록
+            group.blocksRaycasts = !IsLeft;
             nameText.StartShowingText();
             descriptionText.StartShowingText();
             descriptionFrame.EnableDescription();

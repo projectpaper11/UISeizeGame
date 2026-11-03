@@ -12,9 +12,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public float speed = 1;
         public float interval;
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             SequenceManager.Instance.AppendInterval(interval * 1/speed);
+            return true;
         }
     }
 }
