@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: BleedAll
+  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uD608\uD608\uB09C\uC790"
+  Description: "\uD134 \uC2DC\uC791\uC2DC \uC804\uCCB4\uC5D0\uAC8C <link=\"bleeding><color=#A00>[\uCD9C\uD608]</color></link>
+    15 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uC791\uC740 \uBD88\uC528\uAC00 \uB113\uC740
+    \uB4E4\uD310\uC744 \uD0DC\uC6B4\uB2E4</color></size>"
+  Portrait: {fileID: 21300000, guid: cd3ea585e7192b94e8888b5af36440d8, type: 3}
+  Trigger: 6
+  targetType: 1
+  Effects:
+  - rid: 3456594103915774072
+  - rid: 3456594103915774083
+  references:
+    version: 2
+    RefIds:
+    - rid: 3456594103915774072
+      type: {class: StatusPlusStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+        isProportional: 0
+        addCount: 2
+        percent: 100
+    - rid: 3456594103915774083
+      type: {class: FeedbackTargetEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        player: {fileID: 11400000, guid: a554cd2963d747bfa629be6589eeb2ef, type: 3}

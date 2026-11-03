@@ -11,7 +11,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public StanceEnum baseStance;
         public AbstractStatusSO targetStatus;
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             switch (baseStance)
             {
@@ -36,6 +36,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                 effectContext.target.StatusInstances);
             SequenceManager.Instance.Append(action);
+            return true;
         }
     }
 }

@@ -15,9 +15,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
         public int addCount = 0;
         public int percent = 100;
         
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
-            if (effectContext.statusEffect.Data != targetEffect) return;
+            if (effectContext.statusEffect.Data != targetEffect) return false;
 
             int targetCount = isProportional
                 ? (int)(effectContext.addCountStatus * percent / 100f)
@@ -28,6 +28,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
                 SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                 effectContext.target.StatusInstances);
             SequenceManager.Instance.Append(action);
+            return true;
         }
     }
 }

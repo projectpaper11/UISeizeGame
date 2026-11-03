@@ -8,11 +8,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     public class ReturnMoveEffect : AbstractSkillEffect
     {
         public float speed = 1;
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             ReturnMoveAction effect = new ReturnMoveAction(SequenceManager.Instance.UnitViews[effectContext.caster], 
                 SequenceManager.Instance.UnitViews[effectContext.caster].transform.position, speed);
             SequenceManager.Instance.Append(effect);
+            return true;
         }
     }
 }

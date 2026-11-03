@@ -27,3 +27,5 @@ MonoBehaviour:
     Effect: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
   - Key: invincibility
     Effect: {fileID: 11400000, guid: ec880c217c72a6642b62938d383b04d3, type: 2}
+  - Key: bleeding
+    Effect: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}

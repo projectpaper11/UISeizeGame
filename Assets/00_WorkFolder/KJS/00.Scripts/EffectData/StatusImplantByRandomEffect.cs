@@ -18,7 +18,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public AbstractStatusSO targetStatus2;
         public int value2 = 0;
         
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             int chance = Random.Range(0, 10);
             if (chance < 5)
@@ -30,6 +30,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     effectContext.target.StatusInstances);
                 SequenceManager.Instance.Append(action);
             }
+            return true;
             
         }
     }

@@ -42,7 +42,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             else
             {
                 targetCursor.transform.position = Vector3.Lerp(targetCursor.transform.position,  
-                    _anchorTarget ? _anchorTarget.position : (Vector2)Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()), 
+                    _anchorTarget ? _anchorTarget.position : (Vector2)Camera.main!.ScreenToWorldPoint(Mouse.current.position.ReadValue()), 
                     6f * Time.deltaTime);
             }
         }
@@ -79,8 +79,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         public void ActiveTarget()
         {
-            targetCursor.transform.position = (Vector2)Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            targetCursor.DOFade(1f, 0.2f);
+            targetCursor.transform.position = (Vector2)Camera.main!.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            _tweens = new List<Tween>()
+            {
+                targetCursor.DOFade(1f, 0.2f)
+            };
         }
 
         public void DeActiveTarget()
@@ -125,7 +128,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             else
             {
                 _tweens = new List<Tween>();
-                targetCursor.transform.position = (Vector2)Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+                targetCursor.transform.position = (Vector2)Camera.main!.ScreenToWorldPoint(Mouse.current.position.ReadValue());
                 for (int i = 0; i < targetCursors.Count; i++)
                 {
                     _tweens.Add(targetCursors[i].transform.DOMove(targetCursor.transform.position, 0.2f));

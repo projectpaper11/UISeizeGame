@@ -18,13 +18,14 @@ namespace _00_WorkFolder.KJS._00.Scripts.Passive
         public int ChangeCurrentCost = 0;
         public int ChangeDamage = 0;
         
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             effectContext.target.MaxCost +=  ChangeMaxCost;
             effectContext.target.Cost +=  ChangeCurrentCost;
             effectContext.target.MaxHealth+=  ChangeMaxHealth;
             effectContext.target.Damage+=  ChangeDamage;
             effectContext.target.TakeHeal(AddHealth, effectContext);
+            return true;
         }
     }
 }

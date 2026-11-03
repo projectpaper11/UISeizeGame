@@ -21,7 +21,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         private bool _isFirst = true;
             
         
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             if (effectContext.target.MaxHealth * percent > effectContext.target.Health && _isFirst)
             {
@@ -41,6 +41,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     effectContext.target.StatusInstances);
                 SequenceManager.Instance.Append(action);
             }
+            return true;
             
         }
     }

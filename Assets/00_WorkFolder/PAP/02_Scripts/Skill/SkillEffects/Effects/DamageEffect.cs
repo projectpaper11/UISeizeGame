@@ -16,7 +16,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     public class DamageEffect : AbstractSkillEffect
     {
         public List<HitData> hits = new List<HitData>();
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             foreach (HitData hit in hits)
             {
@@ -204,6 +204,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 
                 
             }
+            return true;
         }
     }
 }
