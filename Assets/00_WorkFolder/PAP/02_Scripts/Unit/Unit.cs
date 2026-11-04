@@ -113,7 +113,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                                 if (passiveContext.Other != null) targets.Add(passiveContext.Other);
                                 break;
                             case TargetType.Everyone:
-                                targets = TurnManager.Instance.GetUnits();
+                                targets = TurnManager.Instance.GetUnits().ToList();
                                 break;
                         }
 
