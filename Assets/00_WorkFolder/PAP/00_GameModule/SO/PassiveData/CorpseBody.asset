@@ -19,16 +19,19 @@ MonoBehaviour:
   Trigger: 8
   targetType: 0
   Effects:
-  - rid: 3456594159044919377
-  - rid: 4099939791583576151
+  - rid: 3456594159044919381
+  - rid: 3456594159044919383
   references:
     version: 2
     RefIds:
-    - rid: 3456594159044919377
+    - rid: 3456594159044919381
       type: {class: IsDebuffTrigger, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
-    - rid: 4099939791583576151
-      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+    - rid: 3456594159044919383
+      type: {class: StatusChangeEffect, ns: _00_WorkFolder.KJS._00.Scripts.Passive, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 11400000, guid: eb0e618a365a12a4e88314c4c44855b8, type: 2}
-        addCount: 5
+        ChangeMaxHealth: 5
+        AddHealth: 5
+        ChangeMaxCost: 0
+        ChangeCurrentCost: 0
+        ChangeDamage: 0

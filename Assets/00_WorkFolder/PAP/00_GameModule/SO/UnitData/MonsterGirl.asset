@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: MonsterGirl
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 300
+  damage: 1
+  cost: 7
+  unitName: "\uD504\uB791"
+  profile: {fileID: 0}
+  skillDatas: []
+  passiveDatas:
+  - {fileID: 11400000, guid: 9258b7eb3c5d94746baefbb63999f4f1, type: 2}
+  - {fileID: 11400000, guid: eb9da7ff343275447a29a70738af7f6c, type: 2}
+  isMain: 0
+  behindName: "\uAD34\uBB3C"
+  behindDescription: "\uADF8 \uAD34\uBB3C\uC740 \uCC3D\uC870\uC8FC\uB97C \uAC08\uB9DD
+    \uD588\uB2E4.\n\uAC08\uB9DD\uC758 \uB05D\uC740 \uD30C\uBA78 \uC774\uC5C8\uC744\uAE4C?"
