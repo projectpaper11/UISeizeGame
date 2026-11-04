@@ -86,8 +86,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             if (!_isOpen) return;
 
             Vector2 mousePos = Mouse.current.position.ReadValue();
-            RectTransform detail = (RectTransform)PassiveDescriptionManager.Instance.DetailPanel.transform;
-            bool inside = Contains(_listArea, mousePos) || Contains(detail, mousePos);
+            CharacterDetailPanel panel = PassiveDescriptionManager.Instance.DetailPanel;
+            // 상세 패널 영역은 열려 있고 오른쪽에 있을 때만 호버로 인정 (왼쪽이면 스킬 자리라 제외)
+            bool inDetail = panel.IsOpen && !panel.IsLeft && Contains((RectTransform)panel.transform, mousePos);
+            bool inside = Contains(_listArea, mousePos) || inDetail;
 
             if (inside)
             {

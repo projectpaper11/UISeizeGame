@@ -9,8 +9,6 @@
         OnDamaged,
         OnRemoveStack,
         OnInflictStatus,
-        OnDebuffImplanted = 7,
-        OnStatusImplanted = 8,
-        OnGotBleeding
+        OnChangeStatus = 8,
     }
 }

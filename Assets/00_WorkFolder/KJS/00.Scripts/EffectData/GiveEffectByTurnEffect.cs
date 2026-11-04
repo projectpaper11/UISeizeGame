@@ -19,7 +19,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Passive
         public AbstractStatusSO oddStatus;
         public int addOddCount = 0;
         
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             if (TurnManager.Instance.CurrentTurn % 2 == 0)
             {
@@ -37,6 +37,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Passive
                     effectContext.target.StatusInstances);
                 SequenceManager.Instance.Append(action);
             }
+            return true;
         }
     }
 }

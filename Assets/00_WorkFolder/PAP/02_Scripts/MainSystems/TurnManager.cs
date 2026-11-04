@@ -183,6 +183,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         
         public List<Unit.Unit> GetUnits(Team team, bool ally) => _units.Where(x => ally ? x.CurrentTeam == team : x.CurrentTeam != team).ToList();
 
+        public List<Unit.Unit> GetUnits() => _units.ToList();
         public bool Submit(ICommand command)
         {
             if (IsBusy) return false;

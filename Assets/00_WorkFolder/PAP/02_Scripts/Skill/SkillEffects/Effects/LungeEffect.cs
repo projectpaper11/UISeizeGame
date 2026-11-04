@@ -9,7 +9,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     public class LungeEffect : AbstractSkillEffect
     {
         public float speed = 1;
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             Vector2 position = SequenceManager.Instance.UnitPositions[effectContext.caster];
             Vector2 targetPos = SequenceManager.Instance.UnitPositions[effectContext.target];
@@ -18,6 +18,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             LungeAction effect = new LungeAction(SequenceManager.Instance.UnitViews[effectContext.caster], 
                 targetPos,speed);
             SequenceManager.Instance.Append(effect);
+            return true;
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Reflection;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
@@ -18,13 +19,19 @@ namespace _00_WorkFolder.KJS._00.Scripts.Passive
         public int ChangeCurrentCost = 0;
         public int ChangeDamage = 0;
         
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             effectContext.target.MaxCost +=  ChangeMaxCost;
             effectContext.target.Cost +=  ChangeCurrentCost;
             effectContext.target.MaxHealth+=  ChangeMaxHealth;
             effectContext.target.Damage+=  ChangeDamage;
             effectContext.target.TakeHeal(AddHealth, effectContext);
+            SequenceManager.Instance.Append(new DrawHealthAction(
+                SequenceManager.Instance.UnitViews[effectContext.target],
+                effectContext.target.Health));
+            SequenceManager.Instance.UnitViews[effectContext.target].DrawMaxCost();
+            SequenceManager.Instance.UnitViews[effectContext.target].DrawDamage(effectContext.target.Damage);
+            return true;
         }
     }
 }

@@ -17,13 +17,31 @@ MonoBehaviour:
   TargetType: 0
   Cost: 0
   skillCooldown: 2
-  beforeSoloEffects: []
+  beforeSoloEffects:
+  - rid: 3456594147921363025
+  - rid: 3456594147921363026
   skillEffects:
   - rid: 4099939655845150732
-  afterSoloEffects: []
+  afterSoloEffects:
+  - rid: 3456594147921363042
   references:
     version: 2
     RefIds:
+    - rid: 3456594147921363025
+      type: {class: FeedbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        player: {fileID: 11400000, guid: cf77adbd648e4159b0f038745242568d, type: 3}
+    - rid: 3456594147921363026
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.32
+    - rid: 3456594147921363042
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.5
     - rid: 4099939655845150732
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:

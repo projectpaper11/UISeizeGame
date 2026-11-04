@@ -21,8 +21,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
             damage = Mathf.Max(0,damage + (int)(effectContext.Damage * (percent/100f)));
         }
 
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
+            return true;
         }
     }
 }

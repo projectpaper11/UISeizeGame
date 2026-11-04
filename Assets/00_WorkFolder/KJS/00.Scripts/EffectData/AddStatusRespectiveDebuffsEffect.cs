@@ -16,7 +16,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         private int addCount = 0;
             
         
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             var debuffs = effectContext.target.StatusInstances.Where(x => x.Data.IsDebuff);
             foreach (var debuff in debuffs)
@@ -29,6 +29,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                 effectContext.target.StatusInstances);
             SequenceManager.Instance.Append(action);
+            return true;
         }
     }
 }

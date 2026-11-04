@@ -10,22 +10,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
-  m_Name: A Mended Body
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  m_Name: CorpseBody
+  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uAE30\uC6CC\uC9C4 \uBAB8"
-  Description: "\uB514\uBC84\uD504\uB97C \uBC1B\uC744 \uB54C\uB9C8\uB2E4 \uCD5C\uB300
-    \uCCB4\uB825\xB7\uCCB4\uB825 +5 \uC99D\uAC00\n\n<size=20><color=#AAAAAA>\uB098\uB294
-    \uC120\uD588\uC9C0\uB9CC, \uACE0\uD1B5\uC774 \uB098\uB97C \uC545\uB9C8\uB85C
-    \uB9CC\uB4E4\uC5C8\uC18C. </color></size>"
-  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
-  Trigger: 7
+  Description: "\uB514\uBC84\uD504\uB97C \uC5BB\uC744 \uC2DC \uCD5C\uB300 \uCCB4\uB825,\uCCB4\uB825
+    +5"
+  Portrait: {fileID: 21300000, guid: 8d77bc5a4bbeee646a9a124a5cd4c222, type: 3}
+  Trigger: 8
   targetType: 0
   Effects:
-  - rid: 1183677073123704832
+  - rid: 3456594159044919381
+  - rid: 3456594159044919383
   references:
     version: 2
     RefIds:
-    - rid: 1183677073123704832
+    - rid: 3456594159044919381
+      type: {class: IsDebuffTrigger, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+    - rid: 3456594159044919383
       type: {class: StatusChangeEffect, ns: _00_WorkFolder.KJS._00.Scripts.Passive, asm: Assembly-CSharp}
       data:
         ChangeMaxHealth: 5

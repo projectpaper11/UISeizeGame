@@ -112,6 +112,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                             case TargetType.Opponent:
                                 if (passiveContext.Other != null) targets.Add(passiveContext.Other);
                                 break;
+                            case TargetType.Everyone:
+                                targets = TurnManager.Instance.GetUnits();
+                                break;
                         }
 
                         foreach (Unit target in targets)
@@ -120,7 +123,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                                 target,
                                 passiveContext.Status,
                                 passiveContext.AddCountStatus) { isReflection = passiveContext.IsReflection };
-                            effect.Apply(effectContext);
+                            if (!effect.Apply(effectContext)) break;
                         }
                     }
         }
@@ -142,7 +145,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 if (instance.Stacks > 0)
                 {
                     var received = new PassiveContext(sender, 0, instance, instance.Stacks) { IsReflection = isReflection };
-                    TriggerPassives(status.IsDebuff ? PassiveTrigger.OnDebuffImplanted : PassiveTrigger.OnStatusImplanted, received);
+                    TriggerPassives(PassiveTrigger.OnChangeStatus, received);
                 }
             }
 
@@ -196,9 +199,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public int TakeHeal(int heal, EffectContext context)
         {
-            Debug.Log(Health + heal);
             Health = Mathf.Min(MaxHealth, Health + heal);
-            Debug.Log(Health);
             return Health;
         }
     }
