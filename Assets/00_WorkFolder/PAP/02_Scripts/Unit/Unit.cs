@@ -145,7 +145,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 if (instance.Stacks > 0)
                 {
                     var received = new PassiveContext(sender, 0, instance, instance.Stacks) { IsReflection = isReflection };
-                    TriggerPassives(PassiveTrigger.OnStatusImplanted, received);
+                    TriggerPassives(PassiveTrigger.OnChangeStatus, received);
                 }
             }
 
