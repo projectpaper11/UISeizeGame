@@ -180,15 +180,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     instance.Data.OnTakeDamage(statusCtx);
                 }
                 #endregion
-                
-                
-                Vector2 dir = (Vector2)view.transform.position - (Vector2)SequenceManager.Instance.UnitViews[effectContext.caster].transform.position;
-                dir.Normalize();
+
+                if (info.vfx != null)
+                {
+                    Vector2 dir = (Vector2)view.transform.position - (Vector2)SequenceManager.Instance.UnitViews[effectContext.caster].transform.position;
+                    dir.Normalize();
    
-                Quaternion rot = hit.isDirection ? Quaternion.Euler(new Vector3(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90)) : Quaternion.identity;
-                FeedbackAction feedbackAction = new FeedbackAction(info.vfx, view.transform.position, rot);
-                SequenceManager.Instance.Append(feedbackAction);
-                                                           
+                    Quaternion rot = hit.isDirection ? Quaternion.Euler(new Vector3(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90)) : Quaternion.identity;
+                    FeedbackAction feedbackAction = new FeedbackAction(info.vfx, view.transform.position, rot);
+                    SequenceManager.Instance.Append(feedbackAction);
+
+                }
                 if (hit.delay > 0)
                     SequenceManager.Instance.AppendInterval(hit.delay);
 
