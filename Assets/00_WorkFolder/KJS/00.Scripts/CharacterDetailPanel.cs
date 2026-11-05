@@ -72,8 +72,8 @@ namespace _00_WorkFolder.KJS._00.Scripts
             Sequence seq = DOTween.Sequence();
             seq.Append(group.DOFade(1f, 0.2f).SetEase(Ease.OutExpo));
             seq.Play();
-            // 왼쪽으로 뒤집혔을 땐 밑에 깔린 스킬 클릭을 막지 않도록
-            group.blocksRaycasts = !IsLeft;
+            // 패널 위에 마우스를 올려둔 동안 밑에 깔린 스킬이 반응하지 않도록 (닫히면 Close에서 해제)
+            group.blocksRaycasts = true;
             nameText.StartShowingText();
             descriptionText.StartShowingText();
             descriptionFrame.EnableDescription();

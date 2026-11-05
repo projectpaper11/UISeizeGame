@@ -19,7 +19,7 @@ MonoBehaviour:
   Trigger: 2
   targetType: 0
   Effects:
-  - rid: 3456594182379405435
+  - rid: 3456594197167210578
   - rid: 3456594182379405429
   references:
     version: 2
@@ -29,7 +29,7 @@ MonoBehaviour:
       data:
         damage: 50
         vfx: {fileID: 11400000, guid: 9a1bf6f766f240e097e3eff9c9669956, type: 3}
-    - rid: 3456594182379405435
-      type: {class: RequireOnlyHealthPercent, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+    - rid: 3456594197167210578
+      type: {class: RequireHealthPercent, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
       data:
         percent: 50

@@ -14,7 +14,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
 
         public override bool Apply(EffectContext effectContext)
         {
-            int amount = effectContext.target.MaxHealth - effectContext.target.Health;
+            int amount = effectContext.target.MaxHealth - (effectContext.target.Health * 2);
             int curHealth = effectContext.target.TakeHeal(amount,effectContext);
 
             UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];

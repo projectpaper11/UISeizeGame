@@ -19,15 +19,15 @@ MonoBehaviour:
   Trigger: 1
   targetType: 0
   Effects:
-  - rid: 3456594182379405450
+  - rid: 3456594197167210579
   - rid: 3456594182379405452
   references:
     version: 2
     RefIds:
-    - rid: 3456594182379405450
-      type: {class: RequireOnlyHealthPercent, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
-      data:
-        percent: 30
     - rid: 3456594182379405452
       type: {class: ReverseHealth, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
       data: 
+    - rid: 3456594197167210579
+      type: {class: RequireHealthPercent, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        percent: 30

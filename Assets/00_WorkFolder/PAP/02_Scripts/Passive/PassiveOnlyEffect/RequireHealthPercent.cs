@@ -5,7 +5,7 @@ using UnityEngine;
 namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
 {
     [Serializable]
-    public class RequireOnlyHealthPercent : AbstractSkillEffect
+    public class RequireHealthPercent : AbstractSkillEffect
     {
         public int percent;
 
