@@ -9,6 +9,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
     [Serializable]
     public class HitData
     {
+        public int fixedDamage = 0;
         public int percent = 100;
         public float delay;
         public bool isDirection = true;

@@ -34,8 +34,8 @@ Material:
     - _FlowSpeed: 1.4
     - _Monochrome: 0
     - _EmissionStrength: 0.9
-    - _VeinWidth: 0.0055
-    - _VeinSpread: 0.2
+    - _VeinWidth: 0.0028
+    - _VeinSpread: 0.03
     m_Colors:
     - _Tint: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 3.2, g: 0.09, b: 0.3, a: 1}

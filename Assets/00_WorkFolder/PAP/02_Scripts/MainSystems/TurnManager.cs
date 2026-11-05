@@ -114,7 +114,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                         case TargetType.Opponent:
                             target.Add(_units.Where(x => x.CurrentTeam == Team.Player).ToList()[0]);
                             break;
+                        case TargetType.AllEnemies:
+                            target = _units.Where(x => x.CurrentTeam != unit.CurrentTeam).ToList();
+                            break;
+                        case TargetType.Self:
+                            target.Add(unit);
+                            break;
+                        case TargetType.Ally:
+                            target.Add(_units.Where(x => x.CurrentTeam == Team.Player).ToList()[0]);
+                            break;
                     }
+                    
                     if (target.Count > 0)
                     {
                         SkillCommand command = new SkillCommand(unit, target, instance);
@@ -173,6 +183,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         
         public List<Unit.Unit> GetUnits(Team team, bool ally) => _units.Where(x => ally ? x.CurrentTeam == team : x.CurrentTeam != team).ToList();
 
+        public List<Unit.Unit> GetUnits() => _units.ToList();
         public bool Submit(ICommand command)
         {
             if (IsBusy) return false;

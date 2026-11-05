@@ -18,11 +18,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         
         
         
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             ProjectileAction action = new ProjectileAction(projectile, SequenceManager.Instance.UnitViews[effectContext.caster].transform.position,
                 SequenceManager.Instance.UnitViews[effectContext.target].transform.position,duration,easeType);
             SequenceManager.Instance.Append(action);
+            return true;
         }
     }
 }

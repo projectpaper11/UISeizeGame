@@ -7,6 +7,7 @@ using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.UI;
+using DG.Tweening;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Unit

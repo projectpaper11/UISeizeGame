@@ -1,10 +1,12 @@
 ﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace _00_WorkFolder.PAP._02_Scripts.UI
 {
-    public class TurnEndButton : MonoBehaviour
+    public class TurnEndButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         private bool isActive = true;
         public void PassTurnPlayer()
@@ -13,12 +15,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             TurnManager.Instance.EndTurn();
             CooldownAsync().Forget();
         }
-
+        
         private async UniTaskVoid CooldownAsync()
         {
             isActive = false;
             await UniTask.Delay(1000);
             isActive = true;
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            transform.DOScale(1.1f, 0.2f);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            transform.DOScale(1.0f, 0.2f);
         }
     }
 }

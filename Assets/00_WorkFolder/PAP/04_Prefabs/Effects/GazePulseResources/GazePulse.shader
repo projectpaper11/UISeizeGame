@@ -7,13 +7,16 @@ Shader "UISeize/GazePulse"
   [HDR] _EmissionColor("Eye Emission",Color)=(4,0.04,0.08,1)
   _EmissionStrength("Emission Strength",Float)=1
   _Blur("Glow Softness",Range(0,0.02))=0
+  _BaseColor("Eye Body Color",Color)=(0.62,0.16,0.20,1)
+  _SolidBody("Solid Eye Body",Range(0,1))=0
+  [HideInInspector] _DstBlend("Destination Blend",Float)=1
   [HideInInspector] _RendererColor("Renderer Color",Color)=(1,1,1,1)
  }
  SubShader
  {
   Tags {"RenderPipeline"="UniversalPipeline" "Queue"="Transparent" "RenderType"="Transparent"}
-  // Premultiplied additive emission: SpriteRenderer alpha scales actual HDR energy.
-  Blend One One
+  // Core uses premultiplied alpha; echoes keep additive blending.
+  Blend One [_DstBlend]
   Cull Off
   ZWrite Off
   Pass
@@ -28,6 +31,8 @@ Shader "UISeize/GazePulse"
    CBUFFER_START(UnityPerMaterial)
    float4 _SourceRegion;
    half4 _EmissionColor;
+   half4 _BaseColor;
+   float _SolidBody;
    float _EmissionStrength;
    float _Blur;
    CBUFFER_END
@@ -60,7 +65,12 @@ Shader "UISeize/GazePulse"
     half glyph=saturate((c.r-max(c.g,c.b)*1.6h-0.008h)*3.0h);
     half alpha=saturate(i.color.a);
     half energy=glyph*pow(alpha,1.4h);
-    return half4(_EmissionColor.rgb*_EmissionStrength*c.r*i.color.rgb*energy,glyph*alpha);
+    // Keep the original eye cutout, with opaque strokes and soft antialiased edges.
+    half bodyMask=smoothstep(0.02h,0.50h,glyph);
+    half coverage=lerp(glyph,bodyMask,_SolidBody)*alpha;
+    half3 bodyColor=_BaseColor.rgb*i.color.rgb*bodyMask*alpha*_SolidBody;
+    half3 emittedColor=_EmissionColor.rgb*_EmissionStrength*c.r*i.color.rgb*energy;
+    return half4(bodyColor+emittedColor,coverage);
    }
    ENDHLSL
   }

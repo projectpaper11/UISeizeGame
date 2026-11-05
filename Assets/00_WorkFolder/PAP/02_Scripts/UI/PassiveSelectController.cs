@@ -25,6 +25,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private bool _isDim;
         private bool _hovering;
         private float _outTime;
+        // 상세 패널은 하나를 같이 쓰므로, 지금 패널을 띄운 컨트롤러만 패널 영역/닫기를 다룬다
+        private static PassiveSelectController _detailOwner;
 
         private void Awake()
         {
@@ -63,7 +65,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             characterListView.SelectCell(0);
             characterListView.Close();
             characterListView.transform.DOLocalMoveX(closedX, 0.2f).SetEase(Ease.OutExpo);
-            PassiveDescriptionManager.Instance.DetailPanel.Close();
+            if (_detailOwner == this || _detailOwner == null)
+            {
+                PassiveDescriptionManager.Instance.DetailPanel.Close();
+                _detailOwner = null;
+            }
             group.blocksRaycasts = false;
             FadeGroup();
         }
@@ -86,13 +92,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             if (!_isOpen) return;
 
             Vector2 mousePos = Mouse.current.position.ReadValue();
-            RectTransform detail = (RectTransform)PassiveDescriptionManager.Instance.DetailPanel.transform;
-            bool inside = Contains(_listArea, mousePos) || Contains(detail, mousePos);
+            CharacterDetailPanel panel = PassiveDescriptionManager.Instance.DetailPanel;
+            // 상세 패널 영역은 열려 있고 오른쪽에 있을 때만 호버로 인정 (왼쪽이면 스킬 자리라 제외)
+            bool inDetail = _detailOwner == this && panel.IsOpen && !panel.IsLeft && Contains((RectTransform)panel.transform, mousePos);
+            bool inside = Contains(_listArea, mousePos) || inDetail;
 
             if (inside)
             {
+                _detailOwner = this;
                 _hovering = true;
                 _outTime = 0f;
+                PassiveInstance data = characterListView.GetCurrentData();
+                PassiveDescriptionManager.Instance.DetailPanel.Show(data, transform.position);
+                PassiveDescriptionManager.Instance.DetailPanel.Open(transform.position);
                 return;
             }
             if (!_hovering) return;
@@ -101,10 +113,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             if (_outTime < closeDelay) return;
 
             _hovering = false;
+            if (_detailOwner != this) return;
+            _detailOwner = null;
             PassiveDescriptionManager.Instance.DetailPanel.Close();
         }
         
-        private bool Contains(RectTransform area, Vector2 screenPos)
+        public static bool Contains(RectTransform area, Vector2 screenPos)
         {
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(area, screenPos, Camera.main, out Vector2 local))
                 return false;
@@ -114,6 +128,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         void OnDestroy()
         {
+            if (_detailOwner == this) _detailOwner = null;
             if (characterListView != null)
             {
                 characterListView.SelectionChanged -= PassiveDescriptionManager.Instance.DetailPanel.Show;

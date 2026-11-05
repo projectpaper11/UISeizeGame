@@ -16,4 +16,4 @@ MonoBehaviour:
   EffectIcon: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
   MaxStack: 99
   Temp: 0
-  IsDeBuff: 1
+  IsDebuff: 1

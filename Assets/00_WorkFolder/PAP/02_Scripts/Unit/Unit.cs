@@ -9,6 +9,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
+using NUnit.Framework;
 using UnityEngine;
 using TargetType = _00_WorkFolder.PAP._02_Scripts.Passive.TargetType;
 
@@ -65,16 +66,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public bool TryGetSkill(out SkillInstance instance)
         {
-
+            if (IsDead)
+            {
+                instance = null;
+                return false;
+            }
             if (IsStunt)
             {
                 instance = null;
                 return false;
             }
 
-            foreach (SkillInstance inst in SkillInstances.OrderBy(x => x.usedThisTurn).ThenByDescending(x => x.CurrentCost))
+            foreach (SkillInstance inst in SkillInstances.OrderByDescending(x => x.data.skillCooldown).ThenBy(x => x.usedThisTurn).ThenByDescending(x => x.CurrentCost))
             {
-                if (Cost + PublicCostManager.Instance.GetTeamCost(CurrentTeam)>= inst.CurrentCost)
+                if (Cost + PublicCostManager.Instance.GetTeamCost(CurrentTeam)>= inst.CurrentCost && !inst.OnCooldown())
                 {
                     instance = inst;
                     return true;
@@ -107,6 +112,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                             case TargetType.Opponent:
                                 if (passiveContext.Other != null) targets.Add(passiveContext.Other);
                                 break;
+                            case TargetType.Everyone:
+                                targets = TurnManager.Instance.GetUnits().ToList();
+                                break;
                         }
 
                         foreach (Unit target in targets)
@@ -115,7 +123,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                                 target,
                                 passiveContext.Status,
                                 passiveContext.AddCountStatus) { isReflection = passiveContext.IsReflection };
-                            effect.Apply(effectContext);
+                            if (!effect.Apply(effectContext)) break;
                         }
                     }
         }
@@ -137,7 +145,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 if (instance.Stacks > 0)
                 {
                     var received = new PassiveContext(sender, 0, instance, instance.Stacks) { IsReflection = isReflection };
-                    TriggerPassives(status.IsDebuff ? PassiveTrigger.OnDebuffImplanted : PassiveTrigger.OnStatusImplanted, received);
+                    TriggerPassives(PassiveTrigger.OnChangeStatus, received);
                 }
             }
 

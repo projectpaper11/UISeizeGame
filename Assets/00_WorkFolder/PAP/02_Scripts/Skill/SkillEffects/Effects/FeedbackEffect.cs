@@ -12,7 +12,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public float speed = 1;
         public MMF_Player player;
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             UnitView view = SequenceManager.Instance.UnitViews[effectContext.caster];
             Vector2 dir = SequenceManager.Instance.UnitViews[effectContext.target].transform.position - view.transform.position;
@@ -20,6 +20,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             FeedbackAction effect = new FeedbackAction(player, view.transform, 
                 Quaternion.Euler(new Vector3(0,0,Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f)));
             SequenceManager.Instance.Append(effect);
+            return true;
         }
     }
 }

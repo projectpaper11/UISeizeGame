@@ -11,7 +11,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public AbstractStatusSO targetStatus;
         public int addCount;
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             StatusInstance inst = effectContext.target.AddStatusInstance(targetStatus, addCount, effectContext.caster);
             RefreshStatusAction action = new RefreshStatusAction(
@@ -27,6 +27,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             
             
             effectContext.caster.TriggerPassives(PassiveTrigger.OnInflictStatus, passiveCtx);
+
+            passiveCtx.Other = effectContext.caster;
+            effectContext.target.TriggerPassives(PassiveTrigger.OnTakeInflictStatus, passiveCtx);
+            return true;
         }
     }
 }

@@ -9,7 +9,7 @@
         OnDamaged,
         OnRemoveStack,
         OnInflictStatus,
-        OnDebuffImplanted = 7,
-        OnStatusImplanted = 8,
+        OnTakeInflictStatus,
+        OnChangeStatus = 8,
     }
 }

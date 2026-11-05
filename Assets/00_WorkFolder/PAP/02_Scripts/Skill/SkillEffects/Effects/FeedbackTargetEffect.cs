@@ -12,11 +12,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public float speed = 1;
         public MMF_Player player;
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];
             FeedbackAction effect = new FeedbackAction(player, view.transform, view.transform.rotation);
             SequenceManager.Instance.Append(effect);
+            return true;
         }
     }
 }

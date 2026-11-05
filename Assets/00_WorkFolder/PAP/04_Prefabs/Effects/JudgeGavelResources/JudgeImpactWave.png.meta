@@ -1,0 +1,819 @@
+fileFormatVersion: 2
+guid: a45c0dbe114b037459aaf8bff3c22c7d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8873769681882266572
+    second: JudgeImpactWave_0
+  - first:
+      213: -8068492702092217408
+    second: JudgeImpactWave_1
+  - first:
+      213: 4007601569866626792
+    second: JudgeImpactWave_2
+  - first:
+      213: 7537906246643728339
+    second: JudgeImpactWave_3
+  - first:
+      213: 964026915822137762
+    second: JudgeImpactWave_4
+  - first:
+      213: -1864196360142269666
+    second: JudgeImpactWave_5
+  - first:
+      213: 2299472285077034220
+    second: JudgeImpactWave_6
+  - first:
+      213: 1085385130994642762
+    second: JudgeImpactWave_7
+  - first:
+      213: 6316957332269355682
+    second: JudgeImpactWave_8
+  - first:
+      213: 8312863455435869711
+    second: JudgeImpactWave_9
+  - first:
+      213: -6600667670765281647
+    second: JudgeImpactWave_10
+  - first:
+      213: -774246888189235764
+    second: JudgeImpactWave_11
+  - first:
+      213: -8198625827978537587
+    second: JudgeImpactWave_12
+  - first:
+      213: 8382617397840902427
+    second: JudgeImpactWave_13
+  - first:
+      213: -5656686980900861018
+    second: JudgeImpactWave_14
+  - first:
+      213: 3921165900155903135
+    second: JudgeImpactWave_15
+  - first:
+      213: -9078253726628709374
+    second: JudgeImpactWave_16
+  - first:
+      213: -8657546328461793933
+    second: JudgeImpactWave_17
+  - first:
+      213: -8655165826978833856
+    second: JudgeImpactWave_18
+  - first:
+      213: 8335515297313132705
+    second: JudgeImpactWave_19
+  - first:
+      213: -2810456130222492004
+    second: JudgeImpactWave_20
+  - first:
+      213: -2180076387848848131
+    second: JudgeImpactWave_21
+  - first:
+      213: 3624347159412012128
+    second: JudgeImpactWave_22
+  - first:
+      213: 228158277452320029
+    second: JudgeImpactWave_23
+  - first:
+      213: -404592954464766251
+    second: JudgeImpactWave_24
+  - first:
+      213: 6354324220350293591
+    second: JudgeImpactWave_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: JudgeImpactWave_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 144
+        width: 562
+        height: 524
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb393ba286f52b70800000000000000
+      internalID: 8873769681882266572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_1
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 675
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c336fad2a4f60090800000000000000
+      internalID: -8068492702092217408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_2
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 675
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6b235056cdd9730800000000000000
+      internalID: 4007601569866626792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_3
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 667
+        width: 113
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dfb5653bc50c9860800000000000000
+      internalID: 7537906246643728339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_4
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 673
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a17e7f4f59e06d00800000000000000
+      internalID: 964026915822137762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_5
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 632
+        width: 22
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e13d422994b0126e0800000000000000
+      internalID: -1864196360142269666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_6
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 81
+        width: 713
+        height: 621
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce45fd23cdd59ef10800000000000000
+      internalID: 2299472285077034220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_7
+      rect:
+        serializedVersion: 2
+        x: 2049
+        y: 644
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4f2d69a600101f00800000000000000
+      internalID: 1085385130994642762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_8
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 614
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2d63b99375aa750800000000000000
+      internalID: 6316957332269355682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_9
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 321
+        width: 508
+        height: 284
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ec49fe4493d5370800000000000000
+      internalID: 8312863455435869711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_10
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 337
+        width: 446
+        height: 268
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e51aba9b7b564a0800000000000000
+      internalID: -6600667670765281647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_11
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 595
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd670dae825145f0800000000000000
+      internalID: -774246888189235764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_12
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 377
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d851ff46f31a83e80800000000000000
+      internalID: -8198625827978537587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_13
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 373
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19f05e3c1a055470800000000000000
+      internalID: 8382617397840902427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_14
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 371
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6abc3d949296f71b0800000000000000
+      internalID: -5656686980900861018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_15
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 367
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9cda286c97ca6630800000000000000
+      internalID: 3921165900155903135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_16
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 385
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20cfd639550930280800000000000000
+      internalID: -9078253726628709374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_17
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 387
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3752c81eb773ad780800000000000000
+      internalID: -8657546328461793933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_18
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 361
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04a93d2998ca2e780800000000000000
+      internalID: -8655165826978833856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_19
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 367
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a01f2cdff2bda370800000000000000
+      internalID: 8335515297313132705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_20
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 353
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c96f44d3a014ff8d0800000000000000
+      internalID: -2810456130222492004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_21
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 0
+        width: 1588
+        height: 322
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfc7d076310deb1e0800000000000000
+      internalID: -2180076387848848131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_22
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 297
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 064f273f9844c4230800000000000000
+      internalID: 3624347159412012128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_23
+      rect:
+        serializedVersion: 2
+        x: 1961
+        y: 49
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d4c189eb49a2300800000000000000
+      internalID: 228158277452320029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_24
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 21
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d6708ef9d8926af0800000000000000
+      internalID: -404592954464766251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JudgeImpactWave_25
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 33
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 756e3a536381f2850800000000000000
+      internalID: 6354324220350293591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      JudgeImpactWave_0: 8873769681882266572
+      JudgeImpactWave_1: -8068492702092217408
+      JudgeImpactWave_10: -6600667670765281647
+      JudgeImpactWave_11: -774246888189235764
+      JudgeImpactWave_12: -8198625827978537587
+      JudgeImpactWave_13: 8382617397840902427
+      JudgeImpactWave_14: -5656686980900861018
+      JudgeImpactWave_15: 3921165900155903135
+      JudgeImpactWave_16: -9078253726628709374
+      JudgeImpactWave_17: -8657546328461793933
+      JudgeImpactWave_18: -8655165826978833856
+      JudgeImpactWave_19: 8335515297313132705
+      JudgeImpactWave_2: 4007601569866626792
+      JudgeImpactWave_20: -2810456130222492004
+      JudgeImpactWave_21: -2180076387848848131
+      JudgeImpactWave_22: 3624347159412012128
+      JudgeImpactWave_23: 228158277452320029
+      JudgeImpactWave_24: -404592954464766251
+      JudgeImpactWave_25: 6354324220350293591
+      JudgeImpactWave_3: 7537906246643728339
+      JudgeImpactWave_4: 964026915822137762
+      JudgeImpactWave_5: -1864196360142269666
+      JudgeImpactWave_6: 2299472285077034220
+      JudgeImpactWave_7: 1085385130994642762
+      JudgeImpactWave_8: 6316957332269355682
+      JudgeImpactWave_9: 8312863455435869711
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

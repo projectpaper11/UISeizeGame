@@ -11,7 +11,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public AbstractStatusSO statusEffect;
         public StanceEnum targetStance;
-        public override void Apply(EffectContext effectContext)
+        public override bool Apply(EffectContext effectContext)
         {
             var statusInstance = effectContext.target.StatusInstances.Find(x => x.Data == statusEffect);
             switch (targetStance)
@@ -37,6 +37,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                         effectContext.target.Cost += statusInstance.Stacks;
                     break;
             }
+            return true;
         }
     }
 }
