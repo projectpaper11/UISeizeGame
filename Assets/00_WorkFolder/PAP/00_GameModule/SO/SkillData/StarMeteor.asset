@@ -20,7 +20,8 @@ MonoBehaviour:
   beforeSoloEffects: []
   skillEffects:
   - rid: 4099939655845150732
-  afterSoloEffects: []
+  afterSoloEffects:
+  - rid: 3456594182379405419
   references:
     version: 2
     RefIds:
@@ -36,6 +37,11 @@ MonoBehaviour:
       type: {class: ManaDamage, ns: _00_WorkFolder.PAP._02_Scripts.DamageModifiers, asm: Assembly-CSharp}
       data:
         percent: 100
+    - rid: 3456594182379405419
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.5
     - rid: 4099939655845150732
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
