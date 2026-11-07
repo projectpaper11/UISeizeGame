@@ -6,8 +6,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive
     public class PassiveInstance : ISeizable
     {
         public PassiveDataSO data;
-        public int leftCount;
         public Unit.Unit _unit;
+        public bool enableValue = true;
         
         public PassiveInstance(Unit.Unit unit,PassiveDataSO data)
         {
@@ -17,6 +17,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive
 
         public void Attach(Unit.Unit unit)
         {
+            enableValue = true;
             unit.PassiveInstances.Add(this);
             _unit = unit;
         }

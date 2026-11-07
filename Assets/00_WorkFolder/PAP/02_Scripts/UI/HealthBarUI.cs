@@ -19,9 +19,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         [SerializeField] private TextMeshPro healthText;
         [SerializeField] private SpriteRenderer heartSprite;
         [SerializeField] private SpriteRenderer crackHeartSprite;
-        private Tween _shakeTween;
-        private Tween _shakeTextTween;
-        private Vector3 _originPos;
+        private Tween _fillTween;
 
         protected override void Awake()
         {
@@ -37,12 +35,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         public void ChangeFillBar(float value, int health)
         {
+            if (_fillTween != null)
+                _fillTween.Kill();
+            _fillTween = null;
             healthText.SetText(health.ToString());
-            healthFill.GetPropertyBlock(_mpb);
+            healthFade.GetPropertyBlock(_mpb);
             float targetValue = _mpb.GetFloat(_fillAmountHash);
+            healthFill.GetPropertyBlock(_mpb);
             _mpb.SetFloat(_fillAmountHash, value);
             healthFill.SetPropertyBlock(_mpb);
-            DOTween.To(() => targetValue, x =>
+            _fillTween = DOTween.To(() => targetValue, x =>
             {
                 targetValue = x;
                 healthFade.GetPropertyBlock(_mpb);
@@ -55,22 +57,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         {
             base.HoverEffect();
             if (_targetUnit.CurrentTeam == Team.Player) return;
-            _shakeTween = transform.DOShakePosition(1f,0.025f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart);
-            _shakeTextTween = transform.DOShakePosition(1f,0.025f, 30, 90f, false, false).SetLoops(-1, LoopType.Restart);
-            _originPos = transform.localPosition;
+            StartHoverShake(transform, () =>
+                transform.DOShakePosition(1f,0.025f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart));
         }
 
         public override void UnHoverEffect()
         {
             base.UnHoverEffect();
-            if (_targetUnit.CurrentTeam == Team.Player) return;
-            
-            if (_shakeTween != null)
-                _shakeTween.Kill();
-            if (_shakeTextTween != null)
-                _shakeTextTween.Kill();
-            
-            transform.localPosition = _originPos;
+            StopHoverShake();
         }
 
 

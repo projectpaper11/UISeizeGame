@@ -175,7 +175,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     {
                         Owner = effectContext.target,
                         Damage = finalDamage,
-                        Instance = instance
+                        Instance = instance,
                     };
                     instance.Data.OnTakeDamage(statusCtx);
                 }
@@ -197,7 +197,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, finalDamage, view.transform);
                 SequenceManager.Instance.Append(damageAction);
 
-                
                 KnockbackProfileAction profileAction = new KnockbackProfileAction(view);
                 SequenceManager.Instance.Append(profileAction);
                 

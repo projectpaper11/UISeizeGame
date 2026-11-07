@@ -117,14 +117,26 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                                 break;
                         }
 
+                        bool stop = false;
                         foreach (Unit target in targets)
                         {
                             EffectContext effectContext = new EffectContext(this,
                                 target,
                                 passiveContext.Status,
-                                passiveContext.AddCountStatus) { isReflection = passiveContext.IsReflection };
-                            if (!effect.Apply(effectContext)) break;
+                                passiveContext.AddCountStatus)
+                            {
+                                isReflection = passiveContext.IsReflection ,
+                                passiveInstance = inst
+                            };
+                            if (!effect.Apply(effectContext))
+                            {
+                                stop = true;
+                                break;
+                            }
                         }
+
+                        if (stop)
+                            break;
                     }
         }
 
