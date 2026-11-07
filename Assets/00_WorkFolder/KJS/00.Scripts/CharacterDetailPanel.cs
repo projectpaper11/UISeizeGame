@@ -3,6 +3,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.UI;
 using DG.Tweening;
 using Febucci.UI;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,8 +13,8 @@ namespace _00_WorkFolder.KJS._00.Scripts
     {
         [SerializeField] private CanvasGroup group;
         [SerializeField] Image portraitImage;
-        [SerializeField] TypewriterByCharacter nameText;
-        [SerializeField] TypewriterByCharacter descriptionText;
+        [SerializeField] TextMeshProUGUI nameText;
+        [SerializeField] TextMeshProUGUI descriptionText;
         [SerializeField] private DetailDescriptionFrame descriptionFrame;
         [SerializeField] private float rightOffsetX = -6.5f; 
         [SerializeField] private float leftOffsetX = -12.5f; 
@@ -22,7 +23,6 @@ namespace _00_WorkFolder.KJS._00.Scripts
         private readonly Vector3[] _corners = new Vector3[4];
         public bool IsEnable = true;
         public bool IsOpen => _isOpen;
-        // 화면 오른쪽 끝이라 왼쪽(스킬 자리)으로 뒤집혀 배치됐는지
         public bool IsLeft { get; private set; }
 
         private void Awake()
@@ -49,8 +49,8 @@ namespace _00_WorkFolder.KJS._00.Scripts
             if (_inst == inst) return;
 
             _inst = inst;
-            nameText.ShowText(inst.data.PassiveName);
-            descriptionText.ShowText(inst.data.Description);
+            nameText.SetText(inst.data.PassiveName);
+            descriptionText.SetText(inst.data.Description);
 
             bool hasPortrait = inst.data.Portrait != null;
             
@@ -72,10 +72,7 @@ namespace _00_WorkFolder.KJS._00.Scripts
             Sequence seq = DOTween.Sequence();
             seq.Append(group.DOFade(1f, 0.2f).SetEase(Ease.OutExpo));
             seq.Play();
-            // 패널 위에 마우스를 올려둔 동안 밑에 깔린 스킬이 반응하지 않도록 (닫히면 Close에서 해제)
             group.blocksRaycasts = true;
-            nameText.StartShowingText();
-            descriptionText.StartShowingText();
             descriptionFrame.EnableDescription();
         }
 
