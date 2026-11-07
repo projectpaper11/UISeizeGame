@@ -31,9 +31,26 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         private bool _isEnable;
         private bool _isDim;
         private ChainView _chainView;
-        private Tween _shakeTween;
 
         public override int MaxCount() => 4;
+
+        // 사슬은 오른쪽 25%를 빼고 꽂는다 (이미지가 보이는 프레임 안쪽)
+        private const float ChainHitRightInset = 0.25f;
+
+        // 적 스킬(Info)이고 주인공 스킬 칸이 남아 있을 때만. 아군 스킬은 base에서 걸러짐
+        // 닫혀 있어도 표시(박동)는 한다. 닫힌 건 raycast가 꺼져 있어 클릭·드롭은 원래 안 됨
+        public override bool CanSeizeNow() =>
+            viewType == CurrentViewType.Info && base.CanSeizeNow()
+            && SeizeMainManager.Instance.mainUnit.SkillInstances.Count < MaxCount();
+
+        public override Transform HighlightRoot => openImage.transform;
+
+        public override Rect ChainHitRect(RectTransform toTrm)
+        {
+            Rect r = toTrm.rect;
+            r.xMax -= r.width * ChainHitRightInset;
+            return r;
+        }
         public void Initialize(Unit.Unit unit ,SkillInstance skill)
         {
             _skill = skill;
@@ -174,20 +191,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         {
             base.HoverEffect();
             if (viewType == CurrentViewType.Use) return;
+            if (!CanSeizeNow()) return;   // 아군 스킬·칸이 꽉 찼을 때는 반응 X
             _chainView.Shake();
-            
-            _shakeTween = _rectTrm.DOShakeAnchorPos(1f,2f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart);
+
+            StartHoverShake(_rectTrm, () =>
+                _rectTrm.DOShakeAnchorPos(1f,2f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart));
         }
 
         public override void UnHoverEffect()
         {
             base.UnHoverEffect();
-            if (viewType == CurrentViewType.Use) return;
+            // 흔드는 사이 Use로 바뀌어도 멈추도록 viewType이 아니라 실제로 흔들던 중인지로 판단
+            if (!StopHoverShake()) return;
             _chainView.StopShake();
-            
-            if (_shakeTween != null)
-                _shakeTween.Kill();
-            _rectTrm.DOAnchorPos(new Vector2(70,0), 0.1f);
         }
     }
 }

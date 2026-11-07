@@ -2,6 +2,7 @@
 using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
+using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI;
@@ -17,7 +18,8 @@ using UnityEngine.Rendering;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Unit
 {
-    public class UnitView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
+    public class UnitView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler,
+        IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         [SerializeField] private SortingGroup group;
         [SerializeField] private Transform profileTrm;
@@ -173,6 +175,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public async UniTask KnockbackReturn(Vector3 pos, float speed)
         {
             await transform.DOMove(pos, 0.3f * 1/speed).SetEase(Ease.InQuart).AsyncWaitForCompletion();
+        }
+
+        // 뺏은 걸 받아낼 때 꾹 눌렸다 튀어 오른다
+        public void SeizeGain()
+        {
+            Vector3 baseScale = profileTrm.localScale;
+            profileTrm.DOPunchScale(new Vector3(0.12f, -0.1f, 0f), 0.3f, 7, 0.6f)
+                .SetLink(profileTrm.gameObject)
+                .OnKill(() => { if (profileTrm != null) profileTrm.localScale = baseScale; });
         }
         #endregion
         
@@ -335,10 +346,23 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                     case TargetType.Opponent:
                     case TargetType.Self: 
                     case TargetType.Ally:
-                        CursorManager.Instance.AnchorTarget(null); 
+                        CursorManager.Instance.AnchorTarget(null);
                         break;
                 }
         }
+
+        // 주인공을 누른 채 끌면 누른 지점에서 강탈 사슬이 나온다
+        public void OnBeginDrag(PointerEventData eventData)
+        {
+            if (eventData.button != PointerEventData.InputButton.Left) return;
+            if (_unit != SeizeMainManager.Instance.mainUnit || _unit.IsDead) return;
+            if (TurnManager.Instance.IsBusy) return;
+            SeizeMainManager.Instance.BeginDragSeize(transform, eventData);
+        }
+
+        public void OnDrag(PointerEventData eventData) => SeizeMainManager.Instance.DragSeize(eventData);
+
+        public void OnEndDrag(PointerEventData eventData) => SeizeMainManager.Instance.EndDragSeize(eventData);
         #endregion
     }
 }

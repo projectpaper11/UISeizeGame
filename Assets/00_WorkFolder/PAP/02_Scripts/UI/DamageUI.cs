@@ -9,9 +9,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 {
     public class DamageUI : MonoSeize, IPointerClickHandler
     {
-        private Tween _shakeTween;
-        private Vector3 _originPos;
-
         public void Initialize(Unit.Unit unit)
         {
             _targetUnit = unit;
@@ -26,16 +23,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         public override void HoverEffect()
         {
             base.HoverEffect();
-            _shakeTween = transform.DOShakePosition(1f,0.025f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart);
-            _originPos = transform.position;
+            if (!CanSeizeNow()) return; 
+            StartHoverShake(transform, () =>
+                transform.DOShakePosition(1f,0.025f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart));
         }
 
         public override void UnHoverEffect()
         {
             base.UnHoverEffect();
-            if (_shakeTween != null)
-                _shakeTween.Kill();
-            transform.position = _originPos;
+            StopHoverShake();
         }
 
         public override void SelectSeize()
@@ -55,8 +51,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             await UniTask.Delay(600);
             SeizeMainManager.Instance.SeizeMotion = false;
             SequenceManager.Instance.UnitViews[target].DrawDamage(target.Damage);
-            PublicCostManager.Instance.ChangeTeamCost(Team.Player, PublicCostManager.Instance.GetTeamCost(Team.Enemy));
-            PublicCostManager.Instance.ResetCost(Team.Enemy);
         }
 
         public void OnPointerClick(PointerEventData eventData)

@@ -19,8 +19,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
         [SerializeField] private Image profile;
         [SerializeField] private TextMeshProUGUI stackText;
         private StatusInstance _inst;
-        private Tween _shakeTween;
-        private Vector3 _originPos;
 
         public void Initialize(StatusInstance inst)
         {
@@ -35,8 +33,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
 
         private void OnDestroy()
         {
-            if (_shakeTween != null)
-                _shakeTween.Kill();
+            StopHoverShake();
         }
 
         private void OpenAnimation()
@@ -72,18 +69,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
         {
             base.HoverEffect();
             if (_inst.owner.CurrentTeam == Team.Player) return;
-            _shakeTween = _rectTrm.DOShakeAnchorPos(1f,2f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart);
-            _originPos = transform.position;
-            
+            StartHoverShake(_rectTrm, () =>
+                _rectTrm.DOShakeAnchorPos(1f,2f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart));
         }
 
         public override void UnHoverEffect()
         {
             base.UnHoverEffect();
-            if (_inst.owner.CurrentTeam == Team.Player) return;
-            if (_shakeTween != null)
-                _shakeTween.Kill();
-            transform.position = _originPos;
+            StopHoverShake();
         }
 
         public override void SelectSeize()
