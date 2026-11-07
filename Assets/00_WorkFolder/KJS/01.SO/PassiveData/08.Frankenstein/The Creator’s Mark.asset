@@ -13,11 +13,10 @@ MonoBehaviour:
   m_Name: "The Creator\u2019s Mark"
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uCC3D\uC870\uC8FC\uC758 \uB099\uC778"
-  Description: "\uB514\uBC84\uD504\uB97C \uBD80\uC5EC \uBC1B\uC744 \uC2DC, \uBD80\uC5EC\uD55C
-    \uC0C1\uB300\uC5D0\uAC8C \uB611\uAC19\uC740 \uC885\uB958\uC758 \uB514\uBC84\uD504
-    + 1 \uBD80\uC5EC.\n\n<size=20><color=#AAAAAA>\"\uC0DD\uBA85\uC758 \uC6D0\uC778\uC744
-    \uC54C\uB824\uBA74 \uBA3C\uC800 \uC8FD\uC74C\uC5D0 \uAD00\uD574 \uC5F0\uAD6C\uD574\uC57C
-    \uD560 \uAC83\uC774\uB2E4.</color></size>"
+  Description: "\uB514\uBC84\uD504 \uC5BB\uC744 \uC2DC, \uBD80\uC5EC\uD55C \uB300\uC0C1\uC5D0\uAC8C
+    \uAC19\uC740 \uB514\uBC84\uD504 \uBD80\uC5EC.\n\n<size=20><color=#AAAAAA>\"\uC0DD\uBA85\uC758
+    \uC6D0\uC778\uC744 \uC54C\uB824\uBA74 \uBA3C\uC800 \uC8FD\uC74C\uC5D0 \uAD00\uD574
+    \uC5F0\uAD6C\uD574\uC57C \uD560 \uAC83\uC774\uB2E4.</color></size>"
   Portrait: {fileID: 21300000, guid: ea835abb8e067a14985884af94bfe081, type: 3}
   Trigger: 7
   targetType: 1
