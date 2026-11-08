@@ -15,7 +15,7 @@ using UnityEngine.UI;
 
 namespace _00_WorkFolder.KJS._00.Scripts
 {
-    public class CharacterListCell : FancyCell<PassiveInstance, CharacterListContext>, IMonoSeize, IPointerEnterHandler, IPointerExitHandler
+    public class CharacterListCell : FancyCell<PassiveInstance, CharacterListContext>, IMonoSeize, IPointerEnterHandler, IPointerExitHandler, ISeizeHighlightTarget
     {
         [SerializeField] TMP_Text label;
         [SerializeField] Image backgroundImage;
@@ -47,6 +47,7 @@ namespace _00_WorkFolder.KJS._00.Scripts
 
         private void OnDestroy()
         {
+            SeizeHighlight.Unregister(this);
             Context.OnOpen -= Open;
             Context.OnClose -= Close;
         }
@@ -64,7 +65,14 @@ namespace _00_WorkFolder.KJS._00.Scripts
             _chainView = Instantiate(chainPrefab, SelectController.Instance.SkillSelectTrm);
             _chainView.Initialize(new Vector3(80,40,0), false);
             _chainView.transform.SetAsFirstSibling();
+            SeizeHighlight.Register(this);
         }
+
+        public Transform HighlightRoot => _rectTrm;
+
+        // 보이는 칸의 적 패시브만 (아군 패시브는 CanSeizePassive에서 걸러짐)
+        public bool CanSeizeNow() =>
+            _passive != null && gameObject.activeInHierarchy && SeizeMainManager.Instance.CanSeizePassive(_passive);
 
         public override void UpdateContent(PassiveInstance itemData)
         {
@@ -146,7 +154,8 @@ namespace _00_WorkFolder.KJS._00.Scripts
         {
             SeizeMainManager.Instance.SetLastSeize(this);
             _chainView.Shake();
-            
+
+            if (_shakeTween != null && _shakeTween.IsActive()) return;
             _shakeTween = _rectTrm.DOShakeAnchorPos(1f,2f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart);
         }
 

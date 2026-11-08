@@ -16,12 +16,14 @@ MonoBehaviour:
   damage: 6
   cost: 5
   unitName: "\uD608\uADC0"
-  profile: {fileID: 3799390159294738113, guid: c398a5940be20d047821c48de30131db, type: 3}
+  profile: {fileID: 8649286760248634703, guid: c75ddb228eeb99d498e05d223e54de98, type: 3}
   skillDatas:
   - {fileID: 11400000, guid: 9b365fb0ee202d84795d1fba8de863a0, type: 2}
   - {fileID: 11400000, guid: 28c72914bfd51e342ae9f6136f3b5ee1, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 4080e8d2f20671e46960c9611cca67bf, type: 2}
+  - {fileID: 11400000, guid: 2620b681a1db7c549b77313dd5a5d0c1, type: 2}
+  - {fileID: 11400000, guid: 5889d5ead90bd934d981cad937be9c21, type: 2}
   isMain: 0
   behindName: "\uADC0\uC871"
-  behindDescription: "\uAE54\uB054\uD55C \uB9CC\uCC2C \uC774\uC5C8\uB2E4."
+  behindDescription: "\uD5C8\uAE30\uC9C4 \uB9CC\uCC2C \uC774\uC5C8\uB2E4."

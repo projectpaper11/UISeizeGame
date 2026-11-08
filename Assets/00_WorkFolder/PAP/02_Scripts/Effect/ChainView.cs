@@ -48,14 +48,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
 
         public void Shake()
         {
+            // 이미 흔들고 있으면 트윈을 또 만들지 않는다 (쌓이면 StopShake로 못 멈춤)
+            if (_shakeTween != null && _shakeTween.IsActive()) return;
             _shakeTween = chain.DOShakeAnchorPos(1f,2f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart);
         }
-        
+
         public void StopShake()
         {
+            // 닫힌 상태여도 흔들림은 반드시 멈춘다
+            _shakeTween?.Kill();
+            _shakeTween = null;
             if (!isOpened) return;
-            if (_shakeTween != null)
-                _shakeTween.Kill();
             chain.DOAnchorPos(new Vector2(0,0), 0.1f);
         }
     }

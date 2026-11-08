@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: AxeKiller
+  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
+  health: 150
+  damage: 17
+  cost: 4
+  unitName: "\uB77C\uC2A4\uCF5C\uB2C8\uCF54\uD504"
+  profile: {fileID: 3637912841231627412, guid: b8f59303d2002ef4491ccfe47a5e97d6, type: 3}
+  skillDatas:
+  - {fileID: 11400000, guid: 41f33a6f8503ef24bac7f81a6551fe72, type: 2}
+  - {fileID: 11400000, guid: 41f33a6f8503ef24bac7f81a6551fe72, type: 2}
+  - {fileID: 11400000, guid: 41f33a6f8503ef24bac7f81a6551fe72, type: 2}
+  - {fileID: 11400000, guid: 41f33a6f8503ef24bac7f81a6551fe72, type: 2}
+  passiveDatas:
+  - {fileID: 11400000, guid: c356aab708696314d8e37d14aa2c99a3, type: 2}
+  - {fileID: 11400000, guid: a4f6c6f541d8dc6499bf278dfc0940ec, type: 2}
+  - {fileID: 11400000, guid: 637305d37e51ed645b219ceafd9aaadf, type: 2}
+  isMain: 0
+  behindName: "\uBC94\uC778"
+  behindDescription: "\uC778\uAC04\uC740 \uC790\uC5F0\uC758 \uBC95\uCE59\uC5D0 \uB530\uB77C
+    \uB300\uCCB4\uB85C \uB450 \uBD80\uB958\uB85C \uB098\uB269\uB2C8\uB2E4. \uD558\uB098\uB294
+    \uC885\uC871 \uBCF4\uC874\uC758 \uC7AC\uB8CC\uC5D0 \uBD88\uACFC\uD55C \uBD80\uB958\uC774\uACE0,
+    \uB2E4\uB978 \uD558\uB098\uB294 \uC790\uC2E0\uC758 \uD658\uACBD\uC5D0\uC11C '\uC0C8\uB85C\uC6B4
+    \uB9D0'\uC744 \uD560 \uC218 \uC788\uB294 \uC7AC\uB2A5\uC774\uB098 \uCC9C\uD488\uC744
+    \uC9C0\uB2CC \uBD80\uB958\uC785\uB2C8\uB2E4."

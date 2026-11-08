@@ -9,8 +9,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 {
     public class StealPublicCostUI : MonoSeize, IPointerClickHandler
     {
-        private Tween _shakeTween;
-
         protected override void Awake()
         {
             base.Awake();
@@ -32,15 +30,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         public override void HoverEffect()
         {
             base.HoverEffect();
-            _shakeTween = _rectTrm.DOShakeAnchorPos(1f,2f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart);
+            StartHoverShake(_rectTrm, () =>
+                _rectTrm.DOShakeAnchorPos(1f,2f, 30, 90f, false,false).SetLoops(-1, LoopType.Restart));
         }
 
         public override void UnHoverEffect()
         {
             base.UnHoverEffect();
-            if (_shakeTween != null)
-                _shakeTween.Kill();
+            StopHoverShake();
         }
+
+        public override bool CanSeizeNow() => PublicCostManager.Instance.GetTeamCost(Team.Enemy) > 0;
 
         public override void SelectSeize()
         {

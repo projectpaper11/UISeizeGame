@@ -15,12 +15,8 @@ MonoBehaviour:
   StatusEffectDictionary:
   - Key: onestrength
     Effect: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
-  - Key: strength
-    Effect: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
   - Key: onepatience
     Effect: {fileID: 11400000, guid: 459b1d8ef96ad614283355f477d9d70f, type: 2}
-  - Key: patience
-    Effect: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
   - Key: fragile
     Effect: {fileID: 11400000, guid: faf452ee4a909b5429409bbf98ef4100, type: 2}
   - Key: oneweakness
@@ -35,13 +31,3 @@ MonoBehaviour:
     Effect: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
   - Key: swift
     Effect: {fileID: 11400000, guid: eb0e618a365a12a4e88314c4c44855b8, type: 2}
-  - Key: stunt
-    Effect: {fileID: 11400000, guid: b342aaadb899c9e40897081c86ed10dc, type: 2}
-  - Key: indefinite
-    Effect: {fileID: 11400000, guid: 339a296cef6dc28458f62f4e7732c9eb, type: 2}
-  - Key: sin
-    Effect: {fileID: 11400000, guid: 0236cc08a69338c4f8f89d0ec8ccc003, type: 2}
-  - Key: rock
-    Effect: {fileID: 11400000, guid: 0fe4fd7f909a01e45b8d24083df92714, type: 2}
-  - Key: target
-    Effect: {fileID: 11400000, guid: e03935cf14d2e5d4ea09d3db0e6f2d27, type: 2}

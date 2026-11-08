@@ -19,9 +19,6 @@ MonoBehaviour:
   profile: {fileID: 455344693713083161, guid: fa5355e384b6a8949af8b8735f218925, type: 3}
   skillDatas:
   - {fileID: 11400000, guid: 48e86750945c83d4fb76ae0aa4680273, type: 2}
-  - {fileID: 11400000, guid: e29132c378abff6409accba87ab76555, type: 2}
-  - {fileID: 11400000, guid: 59d0e55b744452b438249a42e9e582cc, type: 2}
-  - {fileID: 11400000, guid: 77c9d8378b20b68458d8e3b96d74ffd0, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 851a93e8158a613458e98774331ea229, type: 2}
   - {fileID: 11400000, guid: 0568d6dddf3028c4782a00f92a0a2fc0, type: 2}

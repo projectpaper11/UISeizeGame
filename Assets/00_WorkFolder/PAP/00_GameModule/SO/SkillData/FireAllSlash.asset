@@ -25,7 +25,8 @@ MonoBehaviour:
   - rid: 4099939655845150732
   - rid: 3456594103915774047
   - rid: 4099939655845150733
-  afterSoloEffects: []
+  afterSoloEffects:
+  - rid: 3456594213518704760
   references:
     version: 2
     RefIds:
@@ -44,11 +45,17 @@ MonoBehaviour:
       data:
         speed: 1
         interval: 0.3
+    - rid: 3456594213518704760
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.5
     - rid: 4099939655845150732
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         hits:
-        - percent: 100
+        - fixedDamage: 0
+          percent: 100
           delay: 0
           isDirection: 1
           vfx: {fileID: 4687373904486308234, guid: e3dad16ec07b1c049b865e28e1d2b9f8, type: 3}

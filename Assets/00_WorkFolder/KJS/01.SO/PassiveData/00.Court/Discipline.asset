@@ -15,10 +15,11 @@ MonoBehaviour:
   PassiveName: "\uADDC\uC728"
   Description: "\uD134 \uC2DC\uC791 \uC2DC \uCD5C\uB300 \uB9C8\uB098 1 \uC99D\uAC00"
   Portrait: {fileID: 5921259577713138430, guid: c035b2b848089b54189e02a6fa1c45ac, type: 3}
-  Trigger: 1
-  targetType: 0
-  Effects:
-  - rid: 2875956746549723213
+  dataTrigger:
+  - Trigger: 1
+    targetType: 0
+    Effects:
+    - rid: 2875956746549723213
   references:
     version: 2
     RefIds:

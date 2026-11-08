@@ -23,14 +23,6 @@ MonoBehaviour:
   - rid: 4099939655845150732
   - rid: 4099939655845150733
   - rid: 4099939655845150734
-  - rid: 4099939655845150731
-  - rid: 4099939655845150732
-  - rid: 4099939655845150733
-  - rid: 4099939655845150734
-  - rid: 4099939655845150731
-  - rid: 4099939655845150732
-  - rid: 4099939655845150733
-  - rid: 4099939655845150734
   afterSoloEffects: []
   references:
     version: 2
@@ -38,7 +30,7 @@ MonoBehaviour:
     - rid: 4099939655845150731
       type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        speed: 2
+        speed: 1
     - rid: 4099939655845150732
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
@@ -53,8 +45,8 @@ MonoBehaviour:
     - rid: 4099939655845150733
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        speed: 1.5
+        speed: 1
     - rid: 4099939655845150734
       type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        speed: 2
+        speed: 1

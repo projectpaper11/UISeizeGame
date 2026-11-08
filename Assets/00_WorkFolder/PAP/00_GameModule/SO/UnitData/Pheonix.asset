@@ -20,6 +20,7 @@ MonoBehaviour:
   skillDatas:
   - {fileID: 11400000, guid: ca367296ef0f6af47ba0f70910d3537a, type: 2}
   - {fileID: 11400000, guid: 968c7c146c94e2f4bb9afccc8665714d, type: 2}
+  - {fileID: 11400000, guid: 5b78ed778f701ae42ab4f4ac2004a5df, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 877df74646f2b0b49a0dc1c707b0dcac, type: 2}
   - {fileID: 11400000, guid: 0744bd6dc4775de469cba9b72064f74d, type: 2}
