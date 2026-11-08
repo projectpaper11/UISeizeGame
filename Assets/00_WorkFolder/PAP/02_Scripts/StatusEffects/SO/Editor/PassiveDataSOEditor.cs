@@ -20,7 +20,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO.Editor
                 EditorUtility.SetDirty(data);
             }
 
-            // 트리거마다 이펙트 추가 버튼을 하나씩 둔다
             for (int i = 0; i < data.dataTrigger.Count; i++)
             {
                 PassiveDataTrigger trig = data.dataTrigger[i];
