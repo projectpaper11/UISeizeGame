@@ -10,16 +10,25 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
         private UnitView _unitView;
         private Vector3 _position;
         private float _speed;
+        private bool _timeTrack;
         
-        public ReturnMoveAction(UnitView view, Vector3 position, float speed)
+        public ReturnMoveAction(UnitView view, Vector3 position, float speed, bool timeTrack)
         {
             _unitView = view;
             _position = position;
             _speed = speed;
+            _timeTrack = timeTrack;
         }
         public override async UniTask Play(SequenceManager sequence)
         {
-            await _unitView.Return(_position, _speed);
+            if (_timeTrack)
+                await _unitView.Return(_position, _speed);
+            else
+            {
+                _unitView.Return(_position, _speed).Forget();
+                await UniTask.CompletedTask;
+
+            }
         }
     }
 }

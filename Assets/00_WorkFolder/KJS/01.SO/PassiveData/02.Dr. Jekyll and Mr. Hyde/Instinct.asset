@@ -17,10 +17,11 @@ MonoBehaviour:
     \uB9C8\uB098 \uC99D\uAC00\n\n<size=20><color=#AAAAAA>\uBCF8\uB2A5\uC801\uC778
     \uC0AC\uB78C\uC740 \uC9C4\uC815\uD55C \uC778\uAC04\uC758 \uD45C\uBCF8\uC77C\uAE4C?</color></size>"
   Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
-  Trigger: 1
-  targetType: 0
-  Effects:
-  - rid: 2875956971548966912
+  dataTrigger:
+  - Trigger: 1
+    targetType: 0
+    Effects:
+    - rid: 2875956971548966912
   references:
     version: 2
     RefIds:

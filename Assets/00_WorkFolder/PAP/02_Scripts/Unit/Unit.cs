@@ -22,8 +22,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public int Health { get; private set; }
         public int MaxHealth;
         public int Damage;
-        public int MaxCost;
-        public int Cost;
+        public const int MaxCostLimit = 10;
+        private int _maxCost;
+        private int _cost;
+        // 최대 마나·현재 마나 모두 어디서 늘려도 10을 넘지 않는다 (코스트 칸도 10개)
+        public int MaxCost
+        {
+            get => _maxCost;
+            set => _maxCost = Mathf.Min(value, MaxCostLimit);
+        }
+        public int Cost
+        {
+            get => _cost;
+            set => _cost = Mathf.Min(value, MaxCostLimit);
+        }
         public bool IsDead { get; private set; }
 
         public bool IsStunt { get; private set; } = false;
@@ -92,11 +104,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public void TriggerPassives(PassiveTrigger trigger, PassiveContext passiveContext)
         {
             foreach (PassiveInstance inst in PassiveInstances)
-                if (inst.data.Trigger == trigger)
-                    foreach (AbstractSkillEffect effect in inst.data.Effects)
+                foreach (PassiveDataTrigger trig in inst.data.dataTrigger)
+                if (trig.Trigger == trigger)
+                    foreach (AbstractSkillEffect effect in trig.Effects)
                     {
                         List<Unit> targets = new List<Unit>();
-                        switch (inst.data.targetType)
+                        switch (trig.targetType)
                         {
                             case TargetType.Self:
                                 targets.Add(this);

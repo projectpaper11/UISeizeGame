@@ -29,3 +29,5 @@ MonoBehaviour:
     Effect: {fileID: 11400000, guid: ec880c217c72a6642b62938d383b04d3, type: 2}
   - Key: bleeding
     Effect: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
+  - Key: swift
+    Effect: {fileID: 11400000, guid: eb0e618a365a12a4e88314c4c44855b8, type: 2}

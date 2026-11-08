@@ -17,11 +17,12 @@ MonoBehaviour:
     2 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uC791\uC740 \uBD88\uC528\uAC00 \uB113\uC740
     \uB4E4\uD310\uC744 \uD0DC\uC6B4\uB2E4</color></size>"
   Portrait: {fileID: 21300000, guid: 2a6cacd9c7056bf4f92c60765daa3b6a, type: 3}
-  Trigger: 4
-  targetType: 1
-  Effects:
-  - rid: 3456594159044919394
-  - rid: 3456594103915774083
+  dataTrigger:
+  - Trigger: 4
+    targetType: 1
+    Effects:
+    - rid: 3456594159044919394
+    - rid: 3456594103915774083
   references:
     version: 2
     RefIds:

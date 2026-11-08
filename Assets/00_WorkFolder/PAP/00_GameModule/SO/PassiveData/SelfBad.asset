@@ -16,11 +16,12 @@ MonoBehaviour:
   Description: "[\uD134 \uC885\uB8CC \uC2DC \uCCB4\uB825 50% \uC774\uD558] \uC801
     \uC804\uCCB4\uC5D0\uAC8C 50 \uD53C\uD574"
   Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
-  Trigger: 2
-  targetType: 0
-  Effects:
-  - rid: 3456594197167210578
-  - rid: 3456594182379405429
+  dataTrigger:
+  - Trigger: 2
+    targetType: 0
+    Effects:
+    - rid: 3456594197167210578
+    - rid: 3456594182379405429
   references:
     version: 2
     RefIds:

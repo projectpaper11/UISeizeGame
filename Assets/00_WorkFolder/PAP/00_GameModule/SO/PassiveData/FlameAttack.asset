@@ -17,11 +17,12 @@ MonoBehaviour:
     \uC788\uB2E4\uBA74 \uD53C\uD574\uB7C9 + 50%\n\n<size=20><color=#AAAAAA>\uB4E4\uD310\uC744
     \uD0DC\uC6B0\uB294 \uBD88\uAE38\uC758 \uAE30\uC138</color></size>"
   Portrait: {fileID: 21300000, guid: 362d95656fc3d114a9acdc4bc85f926b, type: 3}
-  Trigger: 4
-  targetType: 1
-  Effects:
-  - rid: 3456594112352354387
-  - rid: 3456594103915774083
+  dataTrigger:
+  - Trigger: 4
+    targetType: 1
+    Effects:
+    - rid: 3456594112352354387
+    - rid: 3456594103915774083
   references:
     version: 2
     RefIds:

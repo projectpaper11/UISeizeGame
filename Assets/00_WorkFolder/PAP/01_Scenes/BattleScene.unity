@@ -1685,9 +1685,11 @@ RectTransform:
   m_LocalScale: {x: 0.0097199995, y: 0.0097199995, z: 0.0097199995}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 694463109}
   - {fileID: 636787136}
   - {fileID: 484462737}
   - {fileID: 1805278657}
+  - {fileID: 933034282}
   - {fileID: 709026991}
   - {fileID: 1476434634}
   - {fileID: 1481642756}
@@ -3332,7 +3334,7 @@ GameObject:
   - component: {fileID: 636787138}
   - component: {fileID: 636787137}
   m_Layer: 0
-  m_Name: CostFrame
+  m_Name: EnemyCostFrame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3349,8 +3351,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 694463109}
+  m_Children: []
   m_Father: {fileID: 316748746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -3546,16 +3547,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 694463108}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 636787136}
+  m_Father: {fileID: 316748746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 1099.7, y: 109.59999}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &694463110
@@ -3608,7 +3609,7 @@ GameObject:
   - component: {fileID: 709026993}
   - component: {fileID: 709026992}
   m_Layer: 0
-  m_Name: CostFrame_1
+  m_Name: PlayerCostFrame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3625,8 +3626,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 933034282}
+  m_Children: []
   m_Father: {fileID: 316748746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -4504,16 +4504,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 933034281}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 709026991}
+  m_Father: {fileID: 316748746}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 1099.7, y: -100}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &933034283
@@ -8038,6 +8038,8 @@ MonoBehaviour:
   enemyCostText: {fileID: 484462740}
   playerDiscostText: {fileID: 1481642759}
   enemyDiscostText: {fileID: 1805278660}
+  playerCostFrame: {fileID: 709026992}
+  enemyCostFrame: {fileID: 636787137}
 --- !u!1 &1556062112
 GameObject:
   m_ObjectHideFlags: 0
@@ -11286,8 +11288,8 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1322117379
+  m_SortingOrder: 3
   m_TargetDisplay: 0
 --- !u!1 &2137704161
 GameObject:

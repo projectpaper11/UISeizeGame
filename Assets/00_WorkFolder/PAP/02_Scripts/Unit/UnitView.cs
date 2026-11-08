@@ -46,6 +46,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         private float _dimAmount;
         private Tween _dimTween;
 
+        // 정렬(Unit): 일반 유닛 0 < 스킬/패시브 사슬 1 < UI 연 유닛 2 < 드래그 사슬 3 < 주인공 4
+        private const int OpenSortOrder = 2;
+        private const int MainSortOrder = 4;
+        private const int LungeSortBoost = 5;
+        private int _sortBoost;
+
         private void Update()
         {
             if (!TurnManager.Instance.IsBusy && TurnManager.Instance.CurrentTeam != Team.Enemy && !_unit.IsDead)
@@ -64,6 +70,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             _unit = unit;
             SequenceManager.Instance.RegisterUnit(_unit, this);
+            RefreshSorting();
 
             if (unit.CurrentTeam == Team.Player)
             {
@@ -130,6 +137,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             _dimTween?.Kill();
             _dimAmount = 0f;
             _uiOpenViews.Remove(this);
+            RefreshSorting();
             _unit.SetDead();
             Destroy(StatusFrameView);
             TurnManager.Instance.RemoveUnit(_unit);
@@ -152,14 +160,23 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public async UniTask Lunge(Vector3 pos, float speed)
         {
-            group.sortingOrder = 1;
+            _sortBoost = LungeSortBoost;
+            RefreshSorting();
             await transform.DOMove(pos, 0.35f * 1/speed).SetEase(Ease.InQuart).AsyncWaitForCompletion();
         }
 
         public async UniTask Return(Vector3 pos, float speed)
         {
             await transform.DOMove(pos, 0.8f * 1/speed).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
-            group.sortingOrder = 0;
+            _sortBoost = 0;
+            RefreshSorting();
+        }
+
+        // 사슬이 이어지는 카드(주인공, UI 연 유닛)는 사슬보다 위에 와서 사슬 끝을 덮는다
+        private void RefreshSorting()
+        {
+            int order = _unit.Data.isMain ? MainSortOrder : _uiOpenViews.Contains(this) ? OpenSortOrder : 0;
+            group.sortingOrder = order + _sortBoost;
         }
 
         public void HurtProfile()
@@ -208,6 +225,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             {
                 UnitUI.Open();
                 _uiOpenViews.Add(this);
+                RefreshSorting();
                 RefreshDimAll();
             }
             
@@ -217,6 +235,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             UnitUI.Close();
             _uiOpenViews.Remove(this);
+            RefreshSorting();
             RefreshDimAll();
         }
 

@@ -18,10 +18,11 @@ MonoBehaviour:
     \uD798 2\uB97C \uC5BB\uB294\uB2E4.\n\n<size=20><color=#AAAAAA>\uC6B0\uB9AC\uB294
     \uBAA8\uB450 \uB450 \uC5BC\uAD74\uC744 \uC9C0\uD0A8\uB2E4.</color></size>\n"
   Portrait: {fileID: 2556773370931744522, guid: 59b170f7463bfcd408a29a796c75fa44, type: 3}
-  Trigger: 1
-  targetType: 0
-  Effects:
-  - rid: 1183677073123704909
+  dataTrigger:
+  - Trigger: 1
+    targetType: 0
+    Effects:
+    - rid: 1183677073123704909
   references:
     version: 2
     RefIds:

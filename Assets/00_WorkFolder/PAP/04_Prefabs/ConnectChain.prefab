@@ -287,6 +287,7 @@ GameObject:
   - component: {fileID: 3333654656088878888}
   - component: {fileID: 8758082389883549573}
   - component: {fileID: 3757520782093629464}
+  - component: {fileID: 6913570248815073342}
   m_Layer: 5
   m_Name: ConnectChain
   m_TagString: Untagged
@@ -343,3 +344,26 @@ MonoBehaviour:
   chain: {fileID: 3857963978796597129}
   effectPrefab: {fileID: 2433962663317796714, guid: 84362d87d7e8da44a97aa6da5d6da989, type: 3}
   chainGroup: {fileID: 5083542497117818227}
+--- !u!223 &6913570248815073342
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7143543915083127849}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 1322117379
+  m_SortingOrder: 1
+  m_TargetDisplay: 0
