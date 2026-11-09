@@ -27,6 +27,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             
             
             effectContext.caster.TriggerPassives(PassiveTrigger.OnInflictStatus, passiveCtx);
+
+            passiveCtx.Other = effectContext.caster;
+            effectContext.target.TriggerPassives(PassiveTrigger.OnTakeInflictStatus, passiveCtx);
             return true;
         }
     }

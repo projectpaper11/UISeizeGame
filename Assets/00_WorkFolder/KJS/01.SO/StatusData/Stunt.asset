@@ -15,3 +15,5 @@ MonoBehaviour:
   EffectName: "\uD589\uB3D9 \uBD88\uAC00"
   EffectIcon: {fileID: -7242113624083656407, guid: 9e77e0b11a3764849892d48bccad64be, type: 3}
   MaxStack: 99
+  Temp: 0
+  IsDebuff: 1

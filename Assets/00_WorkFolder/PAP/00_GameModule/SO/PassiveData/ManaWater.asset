@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: ManaWater
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uB9C8\uB098 \uC0D8"
+  Description: "\uCD5C\uB300 \uB9C8\uB098 x2"
+  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  dataTrigger:
+  - Trigger: 0
+    targetType: 0
+    Effects:
+    - rid: 3456594182379405417
+  references:
+    version: 2
+    RefIds:
+    - rid: 3456594182379405417
+      type: {class: StatusChangeForCurrent, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        ChangeMaxHealth: 0
+        AddHealth: 0
+        ChangeMaxCost: 100
+        ChangeCurrentCost: 0
+        ChangeDamage: 0

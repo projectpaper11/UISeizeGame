@@ -18,9 +18,10 @@ MonoBehaviour:
     \uC2DC\uC9C0\uD504\uAC00 \uD589\uBCF5\uD558\uB2E4\uACE0 \uBBFF\uC5B4\uC57C \uD55C\uB2E4.
     \uADF8\uB798\uC57C \uD558\uAE30 \uB54C\uBB38\uC774\uB2E4.</color></size>\n"
   Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
-  Trigger: 1
-  targetType: 0
-  Effects: []
+  dataTrigger:
+  - Trigger: 1
+    targetType: 0
+    Effects: []
   references:
     version: 2
     RefIds: []

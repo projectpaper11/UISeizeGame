@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: SelfBad
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uC790\uC544\uC0B4\uC778"
+  Description: "[\uD134 \uC885\uB8CC \uC2DC \uCCB4\uB825 50% \uC774\uD558] \uC801
+    \uC804\uCCB4\uC5D0\uAC8C 50 \uD53C\uD574"
+  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  dataTrigger:
+  - Trigger: 2
+    targetType: 0
+    Effects:
+    - rid: 3456594197167210578
+    - rid: 3456594182379405429
+  references:
+    version: 2
+    RefIds:
+    - rid: 3456594182379405429
+      type: {class: DamageOther, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        damage: 50
+        vfx: {fileID: 11400000, guid: 9a1bf6f766f240e097e3eff9c9669956, type: 3}
+    - rid: 3456594197167210578
+      type: {class: RequireHealthPercent, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        percent: 50

@@ -2,6 +2,7 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 {
@@ -14,6 +15,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         [SerializeField] private TextMeshProUGUI playerDiscostText;
         [SerializeField] private TextMeshProUGUI enemyDiscostText;
+        [SerializeField] private Image playerCostFrame;
+        [SerializeField] private Image enemyCostFrame;
         
 
         private void Awake() => Instance = this;
@@ -35,6 +38,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         public void ChangeTeamCost(Team targetTeam, int amount)
         {
+            int beforePlayerCost = PlayerCost;
+            int beforeEnemyCost = EnemyCost;
             switch (targetTeam)
             {
                 case Team.Player:
@@ -45,11 +50,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     break;
             }
             
-            ChangeCost();
+            ChangeCost(beforePlayerCost, beforeEnemyCost);
         }
 
         public void ResetCost(Team targetTeam)
         {
+            int beforePlayerCost = PlayerCost;
+            int beforeEnemyCost = EnemyCost;
             switch (targetTeam)
             {
                 case Team.Player:
@@ -60,13 +67,24 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     break;
             }
             
-            ChangeCost();
+            ChangeCost(beforePlayerCost, beforeEnemyCost);
         }
 
-        private void ChangeCost()
+        private void ChangeCost(int beforePlayerCost, int beforeEnemyCost)
         {
-            playerCostText.SetText(PlayerCost.ToString());
-            enemyCostText.SetText(EnemyCost.ToString());
+            if (beforePlayerCost != PlayerCost)
+            {
+                playerCostText.SetText(PlayerCost.ToString());
+                playerCostFrame.transform.DORotate(playerCostFrame.transform.eulerAngles + new Vector3(0, 0, 90), 0.5f, RotateMode.FastBeyond360)
+                    .SetEase(Ease.InCubic);
+            }
+
+            if (beforeEnemyCost != EnemyCost)
+            {
+                enemyCostText.SetText(EnemyCost.ToString());
+                enemyCostFrame.transform.DORotate(enemyCostFrame.transform.eulerAngles + new Vector3(0,0,90),0.5f,RotateMode.FastBeyond360)
+                    .SetEase(Ease.InCubic);
+            }
         }
 
         public void ShowDiscost(Team targetTeam, int amount)

@@ -16,10 +16,11 @@ MonoBehaviour:
   Description: "<link=\"invincibility\"><color=#BBB>[\uBD88\uAD74]</color></link>
     5 \uC5BB\uC74C"
   Portrait: {fileID: 21300000, guid: 8d77bc5a4bbeee646a9a124a5cd4c222, type: 3}
-  Trigger: 0
-  targetType: 0
-  Effects:
-  - rid: 4099939791583576151
+  dataTrigger:
+  - Trigger: 0
+    targetType: 0
+    Effects:
+    - rid: 4099939791583576151
   references:
     version: 2
     RefIds:

@@ -13,14 +13,16 @@ MonoBehaviour:
   m_Name: CorpseBody
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uAE30\uC6CC\uC9C4 \uBAB8"
-  Description: "\uB514\uBC84\uD504\uB97C \uC5BB\uC744 \uC2DC \uCD5C\uB300 \uCCB4\uB825,\uCCB4\uB825
-    +5"
-  Portrait: {fileID: 21300000, guid: 8d77bc5a4bbeee646a9a124a5cd4c222, type: 3}
-  Trigger: 8
-  targetType: 0
-  Effects:
-  - rid: 3456594159044919381
-  - rid: 3456594159044919383
+  Description: "\uB514\uBC84\uD504\uB97C \uC5BB\uC744 \uC2DC \uCCB4\uB825 + 5, <link=\"onestrength\"><color=#F82>[\uC77C\uC2DC
+    \uD798]</color></link> 1 \uC5BB\uC74C"
+  Portrait: {fileID: 21300000, guid: 09ad7190609d6c944b44aae1b91b80d4, type: 3}
+  dataTrigger:
+  - Trigger: 7
+    targetType: 0
+    Effects:
+    - rid: 3456594159044919381
+    - rid: 3456594159044919383
+    - rid: 3456594159044919410
   references:
     version: 2
     RefIds:
@@ -35,3 +37,8 @@ MonoBehaviour:
         ChangeMaxCost: 0
         ChangeCurrentCost: 0
         ChangeDamage: 0
+    - rid: 3456594159044919410
+      type: {class: StatusEffectNoResponse, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
+        addCount: 1
