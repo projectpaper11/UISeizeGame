@@ -11,5 +11,6 @@
         OnInflictStatus,
         OnTakeInflictStatus,
         OnChangeStatus = 8,
+        OnGotBleeding
     }
 }

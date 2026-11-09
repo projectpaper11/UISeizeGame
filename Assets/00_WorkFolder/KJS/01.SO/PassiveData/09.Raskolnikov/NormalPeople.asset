@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: NormalPeople
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uBC94\uC778"
-  Description: "\uBA85\uC911 \uC2DC <link=\"onestrength><color=#F99>[\uC77C\uC2DC
-    \uD798]</color></link> \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uBC94\uC778\uC740
+  Description: "\uBC30\uD2C0 \uC2DC\uC791\uC2DC \uCD5C\uB300 \uB9C8\uB098 - 1, \uBA85\uC911
+    \uC2DC <link=\"onestrength><color=#F99>[\uC77C\uC2DC \uD798]</color></link> \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uBC94\uC778\uC740
     \uD604\uC7AC\uC758 \uC8FC\uC778\uC774\uACE0, \uBCF5\uC885\uD574\uC57C \uD558\uBA70,
     \uBCF5\uC885\uD558\uB294 \uAC83 \uC678\uC5D0\uB294 \uB2E4\uB978 \uC0B6\uC758
     \uBAA9\uC801\uC744 \uAC00\uC9C0\uBA74 \uC548\uB41C\uB2E4.</color></size>\n\n"
@@ -24,6 +24,10 @@ MonoBehaviour:
     targetType: 0
     Effects:
     - rid: 1183677073123704918
+  - Trigger: 0
+    targetType: 0
+    Effects:
+    - rid: 1183677250224783442
   references:
     version: 2
     RefIds:
@@ -32,3 +36,11 @@ MonoBehaviour:
       data:
         targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
         addCount: 1
+    - rid: 1183677250224783442
+      type: {class: StatusChangeEffect, ns: _00_WorkFolder.KJS._00.Scripts.Passive, asm: Assembly-CSharp}
+      data:
+        ChangeMaxHealth: 0
+        AddHealth: 0
+        ChangeMaxCost: -1
+        ChangeCurrentCost: 0
+        ChangeDamage: 0
