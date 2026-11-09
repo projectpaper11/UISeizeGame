@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: WhiteFeather
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uAE43\uD138-\uBC31"
+  skillDescription: "70%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uC77C\uC2DC
+    \uCDE8\uC57D 1 \uBD80\uC5EC"
+  TargetType: 1
+  Cost: 1
+  skillCooldown: 0
+  beforeSoloEffects: []
+  skillEffects:
+  - rid: 3456594213518704744
+  - rid: 4099939655845150734
+  - rid: 4099939855706882162
+  - rid: 4099939655845150732
+  - rid: 3456594103915774048
+  - rid: 4099939655845150733
+  - rid: 3456594213518704793
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3456594103915774048
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 0cb451883a17f2e4eb279269520aaaba, type: 2}
+        addCount: 1
+    - rid: 3456594213518704744
+      type: {class: ThrowEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 3456594213518704793
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.4
+    - rid: 4099939655845150732
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 70
+          delay: 0
+          isDirection: 1
+          vfx: {fileID: 4687373904486308234, guid: c51b51faaf61e634dbc5bf6643eadd26, type: 3}
+          modifiers: []
+          lastModifiers: []
+    - rid: 4099939655845150733
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 4099939655845150734
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        timeTrack: 0
+    - rid: 4099939855706882162
+      type: {class: ProjectileEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        projectile: {fileID: 9099246808981278696, guid: 431f2980a7caba477f1a470a83449e8b, type: 3}
+        duration: 0.3
+        easeType: 2
