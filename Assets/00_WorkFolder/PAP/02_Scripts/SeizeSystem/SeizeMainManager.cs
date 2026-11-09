@@ -250,20 +250,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             Transform parent = trm.parent;
             Rect fromRect = fromTransform.rect;
             Rect toRect = _toRect;
-            float fromStep = fromRect.width / chainCount;
             float toStep = toRect.width / chainCount;
 
             Vector2 from;
             if (fromDrag)
             {
+                // 시작점은 전부 마우스로 누른 지점 하나, 끝점만 대상 위에서 벌린다
                 int side = (i + 1) / 2 * (i % 2 == 0 ? -1 : 1);
-                from = (Vector2)parent.InverseTransformPoint(DragAnchorWorld()) + new Vector2(fromStep * side, 0f);
+                from = parent.InverseTransformPoint(DragAnchorWorld());
                 toWorld = toTrm.TransformPoint(new Vector3(toRect.center.x + toStep * side, toRect.center.y));
             }
             else
             {
-                from = parent.InverseTransformPoint(fromTransform.TransformPoint(
-                    new Vector3(fromRect.xMin + fromStep * (i + 0.5f), fromRect.center.y)));
+                // 클릭도 시작점은 FromTransform 가운데 한 곳
+                from = parent.InverseTransformPoint(fromTransform.TransformPoint(fromRect.center));
                 toWorld = toTrm.TransformPoint(new Vector3(toRect.xMin + toStep * (i + 0.5f), toRect.center.y));
             }
 

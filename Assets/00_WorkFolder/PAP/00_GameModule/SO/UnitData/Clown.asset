@@ -18,10 +18,10 @@ MonoBehaviour:
   unitName: "\uCDA9\uB3D9"
   profile: {fileID: 262658003632093460, guid: 6a46220ed566fef499f39ada35800b7c, type: 3}
   skillDatas:
+  - {fileID: 11400000, guid: 48e86750945c83d4fb76ae0aa4680273, type: 2}
   - {fileID: 11400000, guid: 59d0e55b744452b438249a42e9e582cc, type: 2}
-  - {fileID: 11400000, guid: 48e86750945c83d4fb76ae0aa4680273, type: 2}
-  - {fileID: 11400000, guid: 48e86750945c83d4fb76ae0aa4680273, type: 2}
-  - {fileID: 11400000, guid: 48e86750945c83d4fb76ae0aa4680273, type: 2}
+  - {fileID: 11400000, guid: 59d0e55b744452b438249a42e9e582cc, type: 2}
+  - {fileID: 11400000, guid: 59d0e55b744452b438249a42e9e582cc, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: aca0334730cfeff4a99e905193ccfc0d, type: 2}
   - {fileID: 11400000, guid: dc12cb9d03dcdb24182c86676a01b191, type: 2}
