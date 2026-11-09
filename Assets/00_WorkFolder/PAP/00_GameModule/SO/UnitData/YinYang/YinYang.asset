@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: YinYang
+  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
+  health: 1
+  damage: 0
+  cost: 0
+  unitName: "\uC74C\uC591"
+  profile: {fileID: 8925402807127143545, guid: 7f1121f56ba488844813b9ced005b352, type: 3}
+  skillDatas: []
+  passiveDatas:
+  - {fileID: 11400000, guid: b892c76338bd95642a67e9425052150b, type: 2}
+  isMain: 0
+  behindName: "\uD751\uBC31"
+  behindDescription: 
