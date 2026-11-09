@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: BrightWorld
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uBC1D\uC740 \uC138\uACC4"
-  Description: "\uD134 \uC2DC\uC791 \uC2DC \uBCF4\uD638 + 3\uC744 \uC5BB\uC74C.\n\n<size=20><color=#AAAAAA>\uC0C8\uB294
+  Description: "\uD134 \uC2DC\uC791 \uC2DC \uBCF4\uD638 + 2\uC744 \uC5BB\uC74C.\n\n<size=20><color=#AAAAAA>\uC0C8\uB294
     \uC54C\uC5D0\uC11C \uB098\uC624\uB824\uACE0 \uD22C\uC7C1\uD55C\uB2E4.</color></size>\n\n\n"
-  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  Portrait: {fileID: 21300000, guid: 351e8ac2ef593b94189c53f57e4bc5fb, type: 3}
   dataTrigger:
   - Trigger: 1
     targetType: 0
@@ -28,4 +28,4 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
-        addCount: 3
+        addCount: 2

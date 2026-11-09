@@ -20,13 +20,12 @@ MonoBehaviour:
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects:
-  - rid: 3456594213518704779
-  - rid: 4099939655845150734
+  - rid: 3456594213518704786
   - rid: 3456594213518704778
   - rid: 4099939655845150732
   - rid: 3456594213518704772
   - rid: 4099939655845150733
-  - rid: 3456594213518704780
+  - rid: 4099939655845150734
   afterSoloEffects: []
   references:
     version: 2
@@ -41,15 +40,10 @@ MonoBehaviour:
       data:
         speed: 1
         player: {fileID: 11400000, guid: 3d4a5a8ca38c36ebfe6fc7660c1d1f8d, type: 3}
-    - rid: 3456594213518704779
-      type: {class: ThrowEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+    - rid: 3456594213518704786
+      type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
-    - rid: 3456594213518704780
-      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data:
-        speed: 1
-        interval: 0.5
     - rid: 4099939655845150732
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
@@ -69,4 +63,4 @@ MonoBehaviour:
       type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
-        timeTrack: 0
+        timeTrack: 1

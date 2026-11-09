@@ -93,7 +93,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
             Vector2 mousePos = Mouse.current.position.ReadValue();
             CharacterDetailPanel panel = PassiveDescriptionManager.Instance.DetailPanel;
-            // 상세 패널 영역은 열려 있을 때 호버로 인정 (왼쪽으로 뒤집혀도 마우스를 올려둘 수 있게)
             bool inDetail = _detailOwner == this && panel.IsOpen && Contains((RectTransform)panel.transform, mousePos);
             bool inside = Contains(_listArea, mousePos) || inDetail;
 

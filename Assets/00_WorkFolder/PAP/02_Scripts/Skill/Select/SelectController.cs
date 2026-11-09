@@ -111,6 +111,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             _currentView.CharacterUIOpen();
             
             CursorManager.Instance.DeActiveTarget();
+            PublicCostManager.Instance.HideDiscost();
         }
 
         private void CancelUnit()

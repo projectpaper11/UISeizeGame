@@ -7065,7 +7065,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.Factory.Skill.SkillViewFactory
   prefabs:
   - {fileID: 1581114681683902114, guid: a04d1801e2421054c8b3fe0c17c5c412, type: 3}
-  - {fileID: 1581114681683902114, guid: 69fa9359b91af5a439b6b4acd17513d4, type: 3}
+  - {fileID: 7886509655689289703, guid: 6795c8a824d7d7b488b3b6cf51910b23, type: 3}
 --- !u!4 &1344831904
 Transform:
   m_ObjectHideFlags: 0
