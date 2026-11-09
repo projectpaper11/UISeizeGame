@@ -24,7 +24,7 @@ public class SelectionManager : MonoBehaviour
     
     private Queue<FrameSelection> _randomQueue;
     private int index;
-    private UnitDataSO[] currentUnits;
+    private LevelUnitDataSO[] currentUnits;
     
     private void Start()
     {
@@ -49,11 +49,11 @@ public class SelectionManager : MonoBehaviour
         _rects.Add(item);
         ShowFrames().Forget();
         
-        currentUnits = new UnitDataSO[_rects.Count];
+        currentUnits = new LevelUnitDataSO[_rects.Count];
 
         for (int i = 0; i < _rects.Count; i++)
         {
-            List<UnitDataSO> targetUnits = new List<UnitDataSO>();
+            List<LevelUnitDataSO> targetUnits = new List<LevelUnitDataSO>();
             switch (currentGameDataSO.CurrentLevel)
             {
                 case 1:
@@ -72,7 +72,7 @@ public class SelectionManager : MonoBehaviour
 
             while (true)
             {
-                UnitDataSO targetUnit = targetUnits[Random.Range(0, targetUnits.Count)];
+                LevelUnitDataSO targetUnit = targetUnits[Random.Range(0, targetUnits.Count)];
                 if (!TargetUnitCanIn(targetUnit))
                 {
                     currentUnits[i] = targetUnit;
@@ -84,19 +84,17 @@ public class SelectionManager : MonoBehaviour
         }
     }
 
-    private void HandleSelect(UnitDataSO obj)
+    private void HandleSelect(LevelUnitDataSO obj)
     {
         currentGameDataSO.TargetUnitList.Clear();
-        currentGameDataSO.TargetUnitList.Add(obj);
+        currentGameDataSO.TargetUnitList = obj.units.ToList();
     }
 
-    private bool TargetUnitCanIn(UnitDataSO unit)
+    private bool TargetUnitCanIn(LevelUnitDataSO unit)
     {
         return currentUnits.Contains(unit);
     }
 
-    // 씬이 막 열린 첫 프레임들은 로딩 때문에 시간이 크게 튀어서, 실제 시간 기준(Task.Delay)으로 기다리면
-    // 앞의 프레임들이 붙어서 내려왔다. 몇 프레임 쉰 뒤 게임 시간 기준 시퀀스로 같은 간격을 맞춘다
     private async UniTaskVoid ShowFrames()
     {
         await UniTask.DelayFrame(2, cancellationToken: this.GetCancellationTokenOnDestroy());
