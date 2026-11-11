@@ -124,9 +124,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                             target.Add(_units.Where(x => x.CurrentTeam == Team.Player).ToList()[0]);
                             break;
                     }
+
+                    List<Transform> targetTrms =
+                        target.Select(x => SequenceManager.Instance.UnitViews[x].transform).ToList();
                     
                     if (target.Count > 0)
                     {
+                        
+                        SelectController.Instance.HoverSkillView(instance, CurrentViewType.Info);
+                        await EnemyTargetManager.Instance.AnchorTargets(SequenceManager.Instance.UnitViews[unit].transform, targetTrms);
+                        SelectController.Instance.UnHoverSkillView(CurrentViewType.Info);
+                        EnemyTargetManager.Instance.DeActiveTarget();
                         SkillCommand command = new SkillCommand(unit, target, instance);
                         Submit(command);
                     }

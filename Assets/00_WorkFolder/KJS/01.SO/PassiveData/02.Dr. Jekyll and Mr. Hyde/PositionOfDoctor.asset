@@ -16,10 +16,11 @@ MonoBehaviour:
   Description: "\uB9E4\uD134 \uC2DC\uC791 \uC2DC \uBC29\uC5B4 \uB9CC\uD07C \uCD5C\uB300
     \uB9C8\uB098 \uC99D\uAC00\n\n<size=20><color=#AAAAAA>.</color></size>"
   Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
-  Trigger: 1
-  targetType: 0
-  Effects:
-  - rid: 2875956971548966912
+  dataTrigger:
+  - Trigger: 1
+    targetType: 0
+    Effects:
+    - rid: 2875956971548966912
   references:
     version: 2
     RefIds:

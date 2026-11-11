@@ -110,7 +110,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             
             _currentView.CharacterUIOpen();
             
+            _currentView.ReturnCost();
+            
             CursorManager.Instance.DeActiveTarget();
+            PublicCostManager.Instance.HideDiscost();
         }
 
         private void CancelUnit()
@@ -186,6 +189,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
                         break;
                 }
                 
+                _currentView.ReturnCost();
+                
                 PublicCostManager.Instance.HideDiscost();
 
                 SkillCommand command = new SkillCommand(_currentUnit, targets, _currentSkill);
@@ -231,6 +236,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             if (!CheckCostSkill(instance)) return false;
             _currentSkill = instance;
             _currentView.CharacterUIClose();
+            _currentView.DrawNeedCost(instance.CurrentCost);
             CursorManager.Instance.ActiveTarget();
             
             PushCancel(CancelLayer.Skill, CancelSkill);

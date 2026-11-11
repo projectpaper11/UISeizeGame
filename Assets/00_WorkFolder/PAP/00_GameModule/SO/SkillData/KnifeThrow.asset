@@ -20,6 +20,8 @@ MonoBehaviour:
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects:
+  - rid: 3456594213518704756
+  - rid: 3456594213518704757
   - rid: 4099939855706882162
   - rid: 4099939655845150732
   - rid: 3456594103915774048
@@ -33,6 +35,15 @@ MonoBehaviour:
       data:
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
         addCount: 4
+    - rid: 3456594213518704756
+      type: {class: ThrowEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 3456594213518704757
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        timeTrack: 0
     - rid: 4099939655845150732
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:

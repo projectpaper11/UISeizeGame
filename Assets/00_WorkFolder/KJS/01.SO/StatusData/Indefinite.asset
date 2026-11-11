@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: Indefinite
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.EffectData.IndefiniteStatus
   EffectName: "\uBB34\uAE30\uD55C \uC5F0\uAE30"
-  EffectIcon: {fileID: 2860123440818387534, guid: 75206e2fb7c6c5f488326cbab4d7992b, type: 3}
+  EffectIcon: {fileID: 21300000, guid: 304195f6354fdc5439ce89677f3db520, type: 3}
   MaxStack: 99
+  Temp: 0
+  IsDebuff: 0

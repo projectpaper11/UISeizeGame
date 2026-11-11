@@ -21,7 +21,7 @@ namespace _00.Scripts.Select
         private Image _image;     // UI 프레임일 때만 있음
         private Shadow _shadow;   // UI 프레임일 때만 있음
         public event Action OnClicked;
-        public event Action<UnitDataSO> OnSelected;
+        public event Action<LevelUnitDataSO> OnSelected;
         public event Action OnShowDownStarted;   // 프레임이 내려오기 시작할 때
         public event Action OnShownDown;         // 프레임이 다 내려와 걸렸을 때
         public event Action OnHoverEnter;
@@ -37,7 +37,7 @@ namespace _00.Scripts.Select
         [SerializeField] private TextMeshPro nameText;
 
         private bool _canClick = true;
-        private UnitDataSO _data;
+        private LevelUnitDataSO _data;
         public bool CanClick
         {
             get => _canClick;
@@ -64,7 +64,7 @@ namespace _00.Scripts.Select
             _target.DOLocalRotate(new Vector3(0f, 0f, 5f), 0.1f);
             if (_image != null) _image.DOFade(1f, 0.1f).SetEase(Ease.OutCubic);
             if (_shadow != null) _shadow.enabled = true;
-            SelectDescriptionPanel.Instance.ShowDescription(_data);
+            SelectDescriptionPanel.Instance.ShowDescription(_data.units[0]);
             OnHoverEnter?.Invoke();
         }
 
@@ -89,12 +89,12 @@ namespace _00.Scripts.Select
             _canClick = false;
         }
     
-        public void MakeProfileAndInitialize(UnitDataSO data)
+        public void MakeProfileAndInitialize(LevelUnitDataSO data)
         {
-            UnitProfile profile = Instantiate(data.profile, profileParent);
+            UnitProfile profile = Instantiate(data.units[0].profile, profileParent);
             _data = data;
             profile.ShadowSprite();
-            nameText.SetText(data.behindName);
+            nameText.SetText(data.units[0].behindName);
         }
 
         // 사슬에 매달린 채 내려오다 살짝 지나쳤다가(OutBack) 걸리고, 걸린 반동으로 한 번 흔들린다

@@ -29,6 +29,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         [SerializeField] private DamageUI damageUI;
         [SerializeField] private List<CostVisual> costVisuals;
         [SerializeField] private SpriteRenderer deadEffect;
+        [SerializeField] private SpriteRenderer shadow;
         public AbstractUnitUI UnitUI { get; private set; }
         public StatusFrameView StatusFrameView { get; private set; }
 
@@ -39,12 +40,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         
         private const float DimBrightness = 0.4f;
         private static readonly HashSet<UnitView> _uiOpenViews = new HashSet<UnitView>();
+        private static readonly int MaterialColorProperty = Shader.PropertyToID("_Color");
         private SpriteRenderer[] _dimSprites;
         private TMP_Text[] _dimTexts;
         private Color[] _spriteBase;    
         private Color[] _textBase;
         private float _dimAmount;
         private Tween _dimTween;
+        private MaterialPropertyBlock _mpb;
+
+        private const int OpenSortOrder = 4;
+        private const int MainSortOrder = 4;
+        private const int LungeSortBoost = 5;
+        private const float ChainCloseTime = 0.3f;   // ChainView.CloseLeft/CloseRight 시간
+        private int _sortBoost;
 
         private void Update()
         {
@@ -63,16 +72,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public void Initialize(Unit unit, StatusFrameView view)
         {
             _unit = unit;
+            _mpb = new MaterialPropertyBlock();
             SequenceManager.Instance.RegisterUnit(_unit, this);
+            RefreshSorting();
 
             if (unit.CurrentTeam == Team.Player)
             {
                 UnitUI = transform.AddComponent<PlayerUnitUI>();
+                _mpb.SetColor(MaterialColorProperty,new Color(1, 1f, 1f));
             }
             else if (unit.CurrentTeam == Team.Enemy)
             {
                 UnitUI = transform.AddComponent<EnemyUnitUI>();
+                _mpb.SetColor(MaterialColorProperty,new Color(1, 0.5f, 0.5f));
             }
+            shadow.SetPropertyBlock(_mpb);
 
             UnitUI?.Initialize(_unit, this);
 
@@ -119,6 +133,23 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             }
         }
 
+        public void ReturnCost()
+        {
+            for (int i = 0; i < _unit.Cost; i++)
+            {
+                costVisuals[i].UnNeedCost();
+            }
+
+        }
+
+        public void DrawNeedCost(int cost)
+        {
+            for (int i = _unit.Cost; i > Mathf.Max(0, _unit.Cost - cost); i--)
+            {
+                costVisuals[i-1].NeedCost();
+            }
+        }
+
 
         public void DrawHealth(int health)
         {
@@ -130,6 +161,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             _dimTween?.Kill();
             _dimAmount = 0f;
             _uiOpenViews.Remove(this);
+            RefreshSorting();
             _unit.SetDead();
             Destroy(StatusFrameView);
             TurnManager.Instance.RemoveUnit(_unit);
@@ -152,14 +184,23 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public async UniTask Lunge(Vector3 pos, float speed)
         {
-            group.sortingOrder = 1;
+            _sortBoost = LungeSortBoost;
+            RefreshSorting();
             await transform.DOMove(pos, 0.35f * 1/speed).SetEase(Ease.InQuart).AsyncWaitForCompletion();
         }
 
         public async UniTask Return(Vector3 pos, float speed)
         {
             await transform.DOMove(pos, 0.8f * 1/speed).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
-            group.sortingOrder = 0;
+            _sortBoost = 0;
+            RefreshSorting();
+        }
+
+        // 사슬이 이어지는 카드(주인공, UI 연 유닛)는 사슬보다 위에 와서 사슬 끝을 덮는다
+        private void RefreshSorting()
+        {
+            int order = _unit.Data.isMain ? MainSortOrder : _uiOpenViews.Contains(this) ? OpenSortOrder : 0;
+            group.sortingOrder = order + _sortBoost;
         }
 
         public void HurtProfile()
@@ -208,6 +249,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             {
                 UnitUI.Open();
                 _uiOpenViews.Add(this);
+                RefreshSorting();
                 RefreshDimAll();
             }
             
@@ -217,6 +259,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             UnitUI.Close();
             _uiOpenViews.Remove(this);
+            // 스킬/패시브 사슬이 다 접혀 들어간 뒤에 내린다 (바로 내리면 접히는 사슬이 카드 위로 올라옴)
+            DOVirtual.DelayedCall(ChainCloseTime, RefreshSorting).SetLink(gameObject);
             RefreshDimAll();
         }
 

@@ -6,6 +6,7 @@ using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.DamageModifiers;
+using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using UnityEngine;
@@ -60,8 +61,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 }
 
                 foreach (PassiveInstance instance in effectContext.caster.PassiveInstances)
+                foreach (PassiveDataTrigger trig in instance.data.dataTrigger)
                 {
-                    foreach (AbstractSkillEffect effect in instance.data.Effects)
+                    foreach (AbstractSkillEffect effect in trig.Effects)
                     {
                         PassiveContext ctx = new()
                         {
@@ -75,8 +77,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 }
                 
                 foreach (PassiveInstance instance in effectContext.target.PassiveInstances)
+                foreach (PassiveDataTrigger trig in instance.data.dataTrigger)
                 {
-                    foreach (AbstractSkillEffect effect in instance.data.Effects)
+                    foreach (AbstractSkillEffect effect in trig.Effects)
                     {
                         PassiveContext ctx = new()
                         {
@@ -191,9 +194,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     SequenceManager.Instance.Append(feedbackAction);
 
                 }
-                if (hit.delay > 0)
-                    SequenceManager.Instance.AppendInterval(hit.delay);
-
+                
                 DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, finalDamage, view.transform);
                 SequenceManager.Instance.Append(damageAction);
 
@@ -202,6 +203,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 
                 RefreshStatusAction refreshStatusAction = new RefreshStatusAction(view.StatusFrameView, effectContext.target.StatusInstances);
                 SequenceManager.Instance.Append(refreshStatusAction);
+                if (hit.delay > 0)
+                    SequenceManager.Instance.AppendInterval(hit.delay);
+
 
                 
             }

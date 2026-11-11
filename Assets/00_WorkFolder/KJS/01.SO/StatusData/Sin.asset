@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sin
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.EffectData.SinStatus
   EffectName: "\uC8C4"
-  EffectIcon: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  EffectIcon: {fileID: 21300000, guid: ebdb5ceed80210e47832d86e942f2f21, type: 3}
   MaxStack: 99
   Temp: 0
   IsDebuff: 1

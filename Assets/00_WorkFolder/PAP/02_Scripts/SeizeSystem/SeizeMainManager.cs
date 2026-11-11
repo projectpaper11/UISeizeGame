@@ -85,6 +85,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             if (!_canInteract) return;
             if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
             if(mainUnit.IsStunt) return;
+            if (SelectController.Instance.IsEquipSkill()) return;
             _canInteract = false;
             CurrentEnable = !CurrentEnable;
             if (CurrentEnable)
@@ -250,20 +251,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             Transform parent = trm.parent;
             Rect fromRect = fromTransform.rect;
             Rect toRect = _toRect;
-            float fromStep = fromRect.width / chainCount;
             float toStep = toRect.width / chainCount;
 
             Vector2 from;
             if (fromDrag)
             {
                 int side = (i + 1) / 2 * (i % 2 == 0 ? -1 : 1);
-                from = (Vector2)parent.InverseTransformPoint(DragAnchorWorld()) + new Vector2(fromStep * side, 0f);
+                from = parent.InverseTransformPoint(DragAnchorWorld());
                 toWorld = toTrm.TransformPoint(new Vector3(toRect.center.x + toStep * side, toRect.center.y));
             }
             else
             {
-                from = parent.InverseTransformPoint(fromTransform.TransformPoint(
-                    new Vector3(fromRect.xMin + fromStep * (i + 0.5f), fromRect.center.y)));
+                from = parent.InverseTransformPoint(fromTransform.TransformPoint(fromRect.center));
                 toWorld = toTrm.TransformPoint(new Vector3(toRect.xMin + toStep * (i + 0.5f), toRect.center.y));
             }
 
@@ -356,6 +355,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             if (!_canInteract) return false;
             if (TurnManager.Instance.CurrentTeam == Team.Enemy) return false;
             if (mainUnit.IsStunt) return false;
+            if (SelectController.Instance.IsEquipSkill()) return false;
             CurrentEnable = true;
             SequenceManager.Instance.UnitViews[mainUnit].ChangeCharacter(1);
             startPlayer.PlayFeedbacks();

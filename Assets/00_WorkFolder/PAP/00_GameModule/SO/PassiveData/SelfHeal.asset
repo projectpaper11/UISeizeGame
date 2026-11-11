@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: SelfHeal
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC790\uC544\uC2E4\uD604"
-  Description: "[\uD134 \uC2DC\uC791 \uC2DC \uCCB4\uB825\uC774 30% \uC774\uD558]
+  Description: "[\uD134 \uC885\uB8CC \uC2DC \uCCB4\uB825\uC774 30% \uC774\uD558]
     \uD604\uC7AC \uCCB4\uB825\uACFC \uC783\uC740 \uCCB4\uB825 \uBC18\uC804"
-  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
-  Trigger: 1
-  targetType: 0
-  Effects:
-  - rid: 3456594197167210579
-  - rid: 3456594182379405452
+  Portrait: {fileID: 21300000, guid: 25e111561c3f0444a9b5365de23cce95, type: 3}
+  dataTrigger:
+  - Trigger: 2
+    targetType: 0
+    Effects:
+    - rid: 3456594197167210579
+    - rid: 3456594182379405452
   references:
     version: 2
     RefIds:

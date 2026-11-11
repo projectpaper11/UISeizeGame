@@ -49,6 +49,9 @@ namespace _00_WorkFolder.KJS._00.Scripts
             if (_inst == inst) return;
 
             _inst = inst;
+            if (inst == null)
+                return;
+
             nameText.SetText(inst.data.PassiveName);
             descriptionText.SetText(inst.data.Description);
 

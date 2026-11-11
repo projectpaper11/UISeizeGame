@@ -22,6 +22,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 317f1127114b86244adfe450040987de, type: 2}
+  - {fileID: 11400000, guid: 851a93e8158a613458e98774331ea229, type: 2}
+  - {fileID: 11400000, guid: 6bdef0d33e42b1341af0699a1f5feb45, type: 2}
+  - {fileID: 11400000, guid: de4930086bcd06845bdcddd6de706ec0, type: 2}
   isMain: 0
   behindName: "\uC2DC\uC120"
   behindDescription: "\uBE45 \uBE0C\uB77C\uB354\uAC00 \uB2F9\uC2E0\uC744 \uC9C0\uCF1C\uBCF4\uACE0

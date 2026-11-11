@@ -27,12 +27,12 @@ Material:
     - _Mode: 0
     - _EmissionStrength: 0.16
     - _Radius: 0.674
-    - _BandWidth: 0.4
+    - _BandWidth: 0.55
     - _StartAngle: -105
     - _EndAngle: 65
-    - _TailAngle: 125
+    - _TailAngle: 146
     - _DstBlend: 1
     m_Colors:
-    - _Tint: {r: 0.72, g: 0.82, b: 0.85, a: 0.3}
+    - _Tint: {r: 0.72, g: 0.82, b: 0.85, a: 0.38}
     - _ShadowColor: {r: 0.42, g: 0.49, b: 0.52, a: 1}
     - _EmissionColor: {r: 1.0, g: 1.08, b: 1.10, a: 1}
