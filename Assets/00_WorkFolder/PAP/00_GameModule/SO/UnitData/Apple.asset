@@ -20,7 +20,10 @@ MonoBehaviour:
   skillDatas:
   - {fileID: 11400000, guid: 7e9055efea51e274e820d0d2d0f78195, type: 2}
   - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
-  passiveDatas: []
+  passiveDatas:
+  - {fileID: 11400000, guid: 17b4b9ebef2590846880b2e52626bd98, type: 2}
+  - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
+  - {fileID: 11400000, guid: 99fe45675de8f95438db44082655994c, type: 2}
   isMain: 0
   behindName: "\uC0AC\uACFC"
   behindDescription: "\uC18C\uC6D0\uC744 \uB2F4\uC740 \uC0AC\uACFC\uB780\uB2E4, \uD55C

@@ -64,8 +64,8 @@ Shader "UISeize/SilverBladeSlash"
                 float sweep = saturate(age / sweepEnd);
                 float release = smoothstep(sweepEnd, 1.0, age);
 
-                float2 point = input.uv * 2.0 - 1.0;
-                float angle = atan2(point.x, point.y + 0.00001);
+                float2 arcPosition = input.uv * 2.0 - 1.0;
+                float angle = atan2(arcPosition.x, arcPosition.y + 0.00001);
                 float start = radians(_StartAngle);
                 float end = radians(_EndAngle);
                 float direction = sign(end - start);
@@ -77,11 +77,11 @@ Shader "UISeize/SilverBladeSlash"
                 float written = min(abs(head - start), trailLength);
                 float along = saturate(behind / trailLength);
                 float taper = smoothstep(0.0, 0.15, along) * pow(1.0 - along, 1.25);
-                float radius = _Radius * lerp(0.90, 1.0, smoothstep(0.0, 0.60, sweep))
-                    + 0.065 * cos(angle) - 0.085 * along;
+                float arcRadius = _Radius * lerp(0.90, 1.0, smoothstep(0.0, 0.60, sweep));
+                float radius = arcRadius + 0.065 * cos(angle) - 0.085 * along;
                 float width = _BladeWidth * taper * lerp(1.0, 0.50, release);
 
-                float offset = length(point) - radius;
+                float offset = length(arcPosition) - radius;
                 float outer = 0.26 * width;
                 float inner = -0.74 * width;
                 float aa = clamp(fwidth(offset), 0.002, 0.018);
@@ -92,10 +92,32 @@ Shader "UISeize/SilverBladeSlash"
                 float across = saturate((offset - inner) / max(width, 0.001));
                 float bevel = smoothstep(0.30, 0.88, across);
                 float frontGlint = (1.0 - smoothstep(0.07, 0.36, along)) * bevel;
-                half3 rgb = lerp(_SteelColor.rgb, _EdgeColor.rgb, bevel);
-                rgb += 0.15 * frontGlint * _EdgeColor.rgb;
-                float alpha = edgeMask * tipMask * (1.0 - release) * input.color.a;
-                return half4(rgb, alpha);
+                float3 bladeColor = lerp(_SteelColor.rgb, _EdgeColor.rgb, bevel);
+                bladeColor += 0.15 * frontGlint * _EdgeColor.rgb;
+                float bladeAlpha = edgeMask * tipMask * (1.0 - release);
+
+                // A short, tapered filament follows the outside of the cutting edge.
+                float threadSpan = smoothstep(0.20, 0.43, behind)
+                    * (1.0 - smoothstep(0.78, 1.23, behind))
+                    * smoothstep(0.04, 0.22, written - behind);
+                float threadDistance = abs(offset - outer - 0.046);
+                float threadMask = 1.0 - smoothstep(0.006, 0.015 + aa, threadDistance);
+                float thread = threadSpan * threadMask * (1.0 - smoothstep(0.49, 0.85, age));
+
+                // Flash on the moving tip near the end of each swing.
+                float sparkAngle = abs(behind + 0.012);
+                float sparkRadius = abs(length(arcPosition) - (arcRadius + 0.065 * cos(head) + 0.016));
+                float longRay = 1.0 - smoothstep(0.30, 1.0, sparkAngle / 0.15 + sparkRadius / 0.024);
+                float shortRay = 1.0 - smoothstep(0.22, 1.0, sparkAngle / 0.037 + sparkRadius / 0.069);
+                float sparkPulse = smoothstep(0.28, 0.43, age) * (1.0 - smoothstep(0.43, 0.68, age));
+                float spark = max(longRay, 0.72 * shortRay) * sparkPulse;
+
+                float accentAlpha = max(0.44 * thread, 0.86 * spark);
+                float3 accentColor = _EdgeColor.rgb * lerp(0.82, 1.28, spark);
+                float visibleBladeAlpha = bladeAlpha * (1.0 - accentAlpha);
+                float alpha = visibleBladeAlpha + accentAlpha;
+                float3 rgb = (bladeColor * visibleBladeAlpha + accentColor * accentAlpha) / max(alpha, 0.0001);
+                return half4(rgb, alpha * input.color.a);
             }
             ENDHLSL
         }

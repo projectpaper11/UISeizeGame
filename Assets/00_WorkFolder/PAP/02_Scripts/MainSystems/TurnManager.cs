@@ -130,7 +130,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     
                     if (target.Count > 0)
                     {
+                        
+                        SelectController.Instance.HoverSkillView(instance, CurrentViewType.Info);
                         await EnemyTargetManager.Instance.AnchorTargets(SequenceManager.Instance.UnitViews[unit].transform, targetTrms);
+                        SelectController.Instance.UnHoverSkillView(CurrentViewType.Info);
                         EnemyTargetManager.Instance.DeActiveTarget();
                         SkillCommand command = new SkillCommand(unit, target, instance);
                         Submit(command);
