@@ -85,6 +85,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             if (!_canInteract) return;
             if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
             if(mainUnit.IsStunt) return;
+            if (SelectController.Instance.IsEquipSkill()) return;
             _canInteract = false;
             CurrentEnable = !CurrentEnable;
             if (CurrentEnable)
@@ -255,14 +256,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             Vector2 from;
             if (fromDrag)
             {
-                // 시작점은 전부 마우스로 누른 지점 하나, 끝점만 대상 위에서 벌린다
                 int side = (i + 1) / 2 * (i % 2 == 0 ? -1 : 1);
                 from = parent.InverseTransformPoint(DragAnchorWorld());
                 toWorld = toTrm.TransformPoint(new Vector3(toRect.center.x + toStep * side, toRect.center.y));
             }
             else
             {
-                // 클릭도 시작점은 FromTransform 가운데 한 곳
                 from = parent.InverseTransformPoint(fromTransform.TransformPoint(fromRect.center));
                 toWorld = toTrm.TransformPoint(new Vector3(toRect.xMin + toStep * (i + 0.5f), toRect.center.y));
             }
@@ -356,6 +355,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             if (!_canInteract) return false;
             if (TurnManager.Instance.CurrentTeam == Team.Enemy) return false;
             if (mainUnit.IsStunt) return false;
+            if (SelectController.Instance.IsEquipSkill()) return false;
             CurrentEnable = true;
             SequenceManager.Instance.UnitViews[mainUnit].ChangeCharacter(1);
             startPlayer.PlayFeedbacks();

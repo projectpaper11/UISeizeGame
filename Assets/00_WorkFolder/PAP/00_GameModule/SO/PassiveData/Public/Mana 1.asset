@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: Mana 1
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uC21C\uD658 I"
+  Description: "\uCD5C\uB300 \uB9C8\uB098 +1\n"
+  Portrait: {fileID: 21300000, guid: 8deaaea9b4f54364aabef656287a2b8c, type: 3}
+  dataTrigger:
+  - Trigger: 0
+    targetType: 0
+    Effects:
+    - rid: 3456594293783265356
+  references:
+    version: 2
+    RefIds:
+    - rid: 3456594293783265356
+      type: {class: StatusChangeEffect, ns: _00_WorkFolder.KJS._00.Scripts.Passive, asm: Assembly-CSharp}
+      data:
+        ChangeMaxHealth: 0
+        AddHealth: 0
+        ChangeMaxCost: 1
+        ChangeCurrentCost: 0
+        ChangeDamage: 0

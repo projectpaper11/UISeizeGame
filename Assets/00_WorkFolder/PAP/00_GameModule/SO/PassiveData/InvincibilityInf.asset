@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: InvincibilityInf
+  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uC870\uD654"
+  Description: "<link=\"invincibility\"><color=#BBB>[\uBD88\uC0AC]</color></link>
+    999 \uC5BB\uC74C"
+  Portrait: {fileID: 21300000, guid: 8d77bc5a4bbeee646a9a124a5cd4c222, type: 3}
+  dataTrigger:
+  - Trigger: 0
+    targetType: 0
+    Effects:
+    - rid: 4099939791583576151
+  references:
+    version: 2
+    RefIds:
+    - rid: 4099939791583576151
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: ec880c217c72a6642b62938d383b04d3, type: 2}
+        addCount: 999
