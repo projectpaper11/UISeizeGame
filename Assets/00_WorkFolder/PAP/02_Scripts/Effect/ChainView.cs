@@ -40,6 +40,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             return chain.DOAnchorPosX(100, 0.3f).SetEase(Ease.InSine);
         }
 
+        // 스킬을 부술 때 사슬도 같이 Destroy 되는데, 닫힘/열림/흔들림 트윈이 남아 있으면 missing target 경고가 뜬다
+        private void OnDestroy()
+        {
+            _shakeTween?.Kill();
+            chain.DOKill();
+        }
+
         public void BrokenChain()
         {
             MMF_Player effect = Instantiate(effectPrefab, transform.position, transform.rotation);
