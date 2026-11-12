@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uBB34\uAE30\uD55C \uC5F0\uAE30"
   Description: "\uD134 \uC2DC\uC791 \uC2DC <u><link=\"patience\"><color=#99F>[\uBB34\uAE30
-    \uC5F0\uAE30]</color></link></u> 1 \uC5BB\uC74C\uC744 \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uC9C4\uC2E4\uC740
+    \uC5F0\uAE30]</color></link></u> + 1 \uC5BB\uC74C.\n\n<size=20><color=#AAAAAA>\uC9C4\uC2E4\uC740
     \uC810\uCC28 \uBB34\uAE30\uD55C \uC5F0\uAE30\uB41C\uB2E4.</color></size>\n\n"
   Portrait: {fileID: 2487377749281282901, guid: 63a248fc87871694886bf3bfbcef13a7, type: 3}
   dataTrigger:

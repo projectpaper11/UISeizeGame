@@ -2194,7 +2194,7 @@ GameObject:
   - component: {fileID: 5905435999481419478}
   - component: {fileID: 2706522322020729304}
   m_Layer: 0
-  m_Name: UnitView
+  m_Name: UnitVIew
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
