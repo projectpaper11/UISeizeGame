@@ -19,6 +19,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive
         {
             enableValue = true;
             unit.PassiveInstances.Add(this);
+            unit.Data.passiveDatas.Add(data);
             _unit = unit;
         }
 

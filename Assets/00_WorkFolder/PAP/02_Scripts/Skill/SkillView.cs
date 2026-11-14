@@ -190,7 +190,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             _chainView.BrokenChain();
         }
 
-        // 앞 칸이 빠졌을 때 한 칸 당기기 (MoveTargetPos 와 달리 사슬 열기·부서짐 연출 없이 위치만)
         public Vector3 SlotPos => pivotPos;
         public void ShiftTo(Vector3 pos)
         {
@@ -208,7 +207,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         {
             base.HoverEffect();
             if (viewType == CurrentViewType.Use) return;
-            if (!CanSeizeNow()) return;   // 아군 스킬·칸이 꽉 찼을 때는 반응 X
+            if (!CanSeizeNow()) return; 
             _chainView.Shake();
 
             StartHoverShake(_rectTrm, () =>
@@ -218,24 +217,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         public override void UnHoverEffect()
         {
             base.UnHoverEffect();
-            // 흔드는 사이 Use로 바뀌어도 멈추도록 viewType이 아니라 실제로 흔들던 중인지로 판단
             if (!StopHoverShake()) return;
             _chainView.StopShake();
         }
 
-        // 카드가 칸으로 날아가는 중(MoveTargetPos 0.5초, ShiftTo 0.3초)엔 부수지 못하게
         private float _movableTime;
 
-        // 부서져 사라질 때 이 카드에서 돌던 트윈(호버 DOScale, 페이드, 이동 등)을 같이 끝낸다.
-        // 안 끝내면 대상이 없어진 트윈을 DOTween safe mode 가 잡아서 'missing target' 경고가 뜬다
         private void OnDestroy()
         {
             foreach (Component c in GetComponentsInChildren<Component>(true))
                 DOTween.Kill(c);
+            if (_chainView != null) Destroy(_chainView.gameObject);
         }
 
         public void OnDrag(PointerEventData eventData)
         {
+            if (!_skill._unit.Data.isMain) return;
             if (Time.time < _movableTime) return;
             Vector3 mousePos = Camera.main!.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             mousePos.z = 0;
@@ -248,7 +245,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             if (dir.magnitude >= 10)
             {
                 shakePlayer.PlayFeedbacks();
-                // _targetUnit 은 처음 주인이라 훔친 스킬이면 적을 가리킨다. 지금 주인(_skill._unit)에서 떼야 개수가 준다
+                _skill._unit.Data.skillDatas.Remove(_skill.data);
                 _skill.Detach(_skill._unit);
                 _chainView.BrokenChain();
                 Destroy(_chainView.gameObject);
@@ -259,12 +256,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
 
         public void OnEndDrag(PointerEventData eventData)
         {
+            if (!_skill._unit.Data.isMain) return;
             _rectTrm.transform.localPosition = pastOriginPos;
             transform.position = pivotPos;
         }
 
         public void OnBeginDrag(PointerEventData eventData)
         {
+            if (!_skill._unit.Data.isMain) return;
             pastOriginPos = _rectTrm.transform.localPosition;
         }
     }

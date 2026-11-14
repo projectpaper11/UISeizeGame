@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: DragonYinYang
+  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
+  health: 618
+  damage: 22
+  cost: 9
+  unitName: "\uC74C\uC591"
+  profile: {fileID: 9061808645219865664, guid: 315520020242a9b40ad472eff5049b8e, type: 3}
+  skillDatas:
+  - {fileID: 11400000, guid: 65a2a67e1bc72c640ab15c171d763d46, type: 2}
+  - {fileID: 11400000, guid: 86bc5df8c44ec06478a300f01bf1bc9d, type: 2}
+  - {fileID: 11400000, guid: e8a75b1d407dd2a4fac8ef8edd675060, type: 2}
+  passiveDatas:
+  - {fileID: 11400000, guid: 06d2bb9bcbbb4b74299527b8047ba326, type: 2}
+  - {fileID: 11400000, guid: db73db2248cf0ce428f577954a05183f, type: 2}
+  - {fileID: 11400000, guid: 025b9be97dc888c4aacfcb8a8d297b7c, type: 2}
+  - {fileID: 11400000, guid: b4d741566b700fb41b2ce3837f6189ba, type: 2}
+  - {fileID: 11400000, guid: 320eb910b9ca34e4c8ffa5b62a507cee, type: 2}
+  - {fileID: 11400000, guid: 958068f29a8d3e04aa29f0bb13bfff21, type: 2}
+  isMain: 0
+  behindName: 
+  behindDescription: 

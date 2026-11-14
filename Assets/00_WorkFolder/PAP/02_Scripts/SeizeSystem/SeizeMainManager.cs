@@ -216,6 +216,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             target.Damage -= targetDamage;
             
             unit.Damage += targetDamage;
+            unit.Data.damage += targetDamage;
             
             SequenceManager.Instance.UnitViews[target].DrawDamage(target.Damage);
         }
@@ -231,6 +232,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             
             unit.MaxHealth += targetMaxHealth;
             unit.TakeHeal(targetMaxHealth, ctx);
+            unit.Data.health += targetHealth;
             
             SequenceManager.Instance.UnitViews[target].DrawHealth(targetHealth);
         }

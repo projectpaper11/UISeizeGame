@@ -128,8 +128,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         void OnDestroy()
         {
             if (_detailOwner == this) _detailOwner = null;
+            _tween?.Kill();
+            group.DOKill();
             if (characterListView != null)
             {
+                characterListView.transform.DOKill();
                 characterListView.SelectionChanged -= PassiveDescriptionManager.Instance.DetailPanel.Show;
             }
         }

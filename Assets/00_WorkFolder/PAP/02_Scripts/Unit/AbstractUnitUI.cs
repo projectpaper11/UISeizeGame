@@ -65,11 +65,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void ClearAllUI()
         {
+            // 죽을 때(DeadMotion) 한 번 지운 뒤 CleanupUnit 으로 또 불릴 수 있어서 이미 지운 건 건너뛴다
             foreach (SkillView view in SkillViews.Values)
             {
-                Destroy(view.gameObject);
+                if (view != null) Destroy(view.gameObject);
             }
-            Destroy(PassiveViewController.gameObject);
+            SkillViews.Clear();
+            if (PassiveViewController != null) Destroy(PassiveViewController.gameObject);
         }
 
         // 닫혀서 카드 옆에 보이는 스킬·패시브 조각도 유닛과 같이 어둡게

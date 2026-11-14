@@ -25,7 +25,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public const int MaxCostLimit = 10;
         private int _maxCost;
         private int _cost;
-        // 최대 마나·현재 마나 모두 어디서 늘려도 10을 넘지 않는다 (코스트 칸도 10개)
         public int MaxCost
         {
             get => _maxCost;

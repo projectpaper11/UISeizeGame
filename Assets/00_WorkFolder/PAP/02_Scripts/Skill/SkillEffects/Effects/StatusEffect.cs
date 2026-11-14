@@ -3,6 +3,7 @@ using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
+using _00_WorkFolder.PAP._02_Scripts.Unit;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 {
@@ -11,16 +12,29 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public AbstractStatusSO targetStatus;
         public int addCount;
+        public TargetType targetType = TargetType.Opponent;
         public override bool Apply(EffectContext effectContext)
         {
-            StatusInstance inst = effectContext.target.AddStatusInstance(targetStatus, addCount, effectContext.caster);
+            Unit.Unit target = null;
+            switch (targetType)
+            {
+                case TargetType.Self:
+                    target = effectContext.caster;
+                    break;
+                case TargetType.Opponent:
+                    target = effectContext.target;
+                    break;
+            }
+            
+            if (!SequenceManager.Instance.UnitViews.TryGetValue(target, out UnitView view)) return false;
+            StatusInstance inst = target.AddStatusInstance(targetStatus, addCount, effectContext.caster);
             RefreshStatusAction action = new RefreshStatusAction(
-                SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
-                effectContext.target.StatusInstances);
+                view.StatusFrameView,
+                target.StatusInstances);
             SequenceManager.Instance.Append(action);
 
             PassiveContext passiveCtx = new PassiveContext(
-                effectContext.target,
+                target,
             0,
                 inst,
                addCount);
@@ -29,7 +43,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             effectContext.caster.TriggerPassives(PassiveTrigger.OnInflictStatus, passiveCtx);
 
             passiveCtx.Other = effectContext.caster;
-            effectContext.target.TriggerPassives(PassiveTrigger.OnTakeInflictStatus, passiveCtx);
+            target.TriggerPassives(PassiveTrigger.OnTakeInflictStatus, passiveCtx);
             return true;
         }
     }
