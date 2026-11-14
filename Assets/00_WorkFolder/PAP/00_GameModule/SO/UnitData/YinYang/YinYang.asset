@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: YinYang
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 1
+  health: 100
   damage: 0
-  cost: 0
-  unitName: "\uC74C\uC591"
+  cost: 1
+  unitName: "\uC870\uD654"
   profile: {fileID: 8925402807127143545, guid: 7f1121f56ba488844813b9ced005b352, type: 3}
   skillDatas: []
-  passiveDatas:
-  - {fileID: 11400000, guid: b892c76338bd95642a67e9425052150b, type: 2}
+  passiveDatas: []
   isMain: 0
   behindName: "\uD751\uBC31"
-  behindDescription: 
+  behindDescription: "\uB9CC\uBB3C\uBD80\uC74C\uC774\uD3EC\uC591 \uCDA9\uAE30\uC774\uC704\uD654\n\uCD98\uD558\uC591\uC591
+    \uCD94\uB3D9\uC591\uC74C\n\uC74C\uADF9\uC0DD\uC591 \uC591\uADF9\uC0DD\uC74C"

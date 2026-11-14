@@ -46,24 +46,32 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void RemoveSkill(SkillInstance instance)
         {
-            SkillViews.Remove(instance);
-            count--;
+            if (!SkillViews.Remove(instance)) return;   // 이 유닛 스킬이 아니면 count 를 건드리지 않는다
+
+            // 빠진 칸 아래 카드들을 위로 당겨서 count 와 칸 위치를 맞춘다 (안 당기면 다음 스킬이 마지막 카드와 겹침)
+            count = 0;
+            foreach (SkillView view in SkillViews.Values.Where(v => v != null).OrderByDescending(v => v.SlotPos.y))
+                view.ShiftTo(SlotPos(count++));
         }
 
         public void AddSkill(SkillInstance instance, SkillView skillView)
         {
             SkillViews.Add(instance, skillView);
-            skillView.MoveTargetPos(_unitView.transform.position + new Vector3(-4.1f, 1.5f - count++));
+            skillView.MoveTargetPos(SlotPos(count++));
             skillView.ChangeViewType();
         }
 
+        private Vector3 SlotPos(int i) => _unitView.transform.position + new Vector3(-4.1f, 1.5f - i);
+
         public void ClearAllUI()
         {
+            // 죽을 때(DeadMotion) 한 번 지운 뒤 CleanupUnit 으로 또 불릴 수 있어서 이미 지운 건 건너뛴다
             foreach (SkillView view in SkillViews.Values)
             {
-                Destroy(view.gameObject);
+                if (view != null) Destroy(view.gameObject);
             }
-            Destroy(PassiveViewController.gameObject);
+            SkillViews.Clear();
+            if (PassiveViewController != null) Destroy(PassiveViewController.gameObject);
         }
 
         // 닫혀서 카드 옆에 보이는 스킬·패시브 조각도 유닛과 같이 어둡게

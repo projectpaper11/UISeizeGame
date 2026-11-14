@@ -8,6 +8,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers;
 using _00_WorkFolder.PAP._02_Scripts.UI;
+using _00_WorkFolder.PAP._02_Scripts.Unit;
 using Cysharp.Threading.Tasks;
 using Febucci.UI;
 using MoreMountains.Feedbacks;
@@ -30,6 +31,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public int CurrentTurn { get; private set; }
         
         private List<Unit.Unit> _units = new List<Unit.Unit>();
+        private List<Unit.Unit> _deadUnits = new List<Unit.Unit>();
 
         private void Awake() => Instance = this;
 
@@ -54,9 +56,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 }
                 
                 turnWriter.ShowText(CurrentTurn.ToString());
-                turnPass.PassTurnCount(CurrentTurn);
                 SelectController.Instance.ReturnAll();
             }
+            turnPass.PassTurnCount(CurrentTurn, team);
             PublicCostManager.Instance.ChangeTeamCost(CurrentTeam, CurrentTurn);
             
             foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == team).ToList())
@@ -155,6 +157,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
             foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == CurrentTeam).ToList())
             {
+                if (!SequenceManager.Instance.UnitViews.TryGetValue(unit, out UnitView view)) continue;
                 foreach (StatusInstance instance in unit.StatusInstances.ToList())
                 {
                     StatusContext ctx = new StatusContext();
@@ -172,17 +175,48 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 
                 PassiveContext ctx2 = new PassiveContext();
                 unit.TriggerPassives(PassiveTrigger.OnTurnEnd, ctx2);
-                SequenceManager.Instance.UnitViews[unit].StatusFrameView.Refresh(unit.StatusInstances);
+                view.StatusFrameView.Refresh(unit.StatusInstances);
             }
-            
-            CheckDead();
-            
-            BeginTurn(CurrentTeam == Team.Player ? Team.Enemy : Team.Player).Forget();
+
+            if (!CheckDead())
+            {
+                BeginTurn(CurrentTeam == Team.Player ? Team.Enemy : Team.Player).Forget();
+            }
         }
         
         public void RegisterUnit(Unit.Unit unit) => _units.Add(unit);
         
         public void RemoveUnit(Unit.Unit unit) => _units.Remove(unit);
+
+        public void MoveToDead(Unit.Unit unit)
+        {
+            _units.Remove(unit);
+            if (!_deadUnits.Contains(unit)) _deadUnits.Add(unit);
+        }
+
+        public List<Unit.Unit> GetDeadUnits() => _deadUnits.ToList();
+        public List<Unit.Unit> GetDeadUnits(Team team) => _deadUnits.Where(x => x.CurrentTeam == team).ToList();
+
+        public void CleanupDeadUnits(Team team)
+        {
+            foreach (Unit.Unit dead in GetDeadUnits(team))
+                CleanupUnit(dead);
+        }
+
+        public void CleanupUnit(Unit.Unit unit)
+        {
+            if (unit == null) return;
+            _units.Remove(unit);
+            _deadUnits.Remove(unit);
+
+            if (!SequenceManager.Instance.UnitViews.TryGetValue(unit, out Unit.UnitView view)) return;
+
+            SelectController.Instance.CloseAll();
+            if (!IsBusy && CurrentTeam == Team.Player) SelectController.Instance.ReturnAll();
+
+            SequenceManager.Instance.UnregisterUnit(unit);
+            if (view != null) view.Cleanup();
+        }
         
         public int UnitCount(Team team)
         {
@@ -220,7 +254,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             CheckDead();
         }
 
-        public void CheckDead()
+        public bool CheckDead()
         {
             foreach (Unit.Unit unit in _units.ToList())
             {
@@ -233,7 +267,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             {
                 IsBusy = true;
                 SelectController.Instance.CloseAll();
-                return;
+                return true ;
             }
 
             if (_units.Where(x => x.CurrentTeam == Team.Enemy).ToList().Count <= 0)
@@ -241,8 +275,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 IsBusy = true;
                 SelectController.Instance.CloseAll();
                 winSystem.OpenWinFrame();
-                return;
+                return true;
             }
+            return false;
         }
     }
 }

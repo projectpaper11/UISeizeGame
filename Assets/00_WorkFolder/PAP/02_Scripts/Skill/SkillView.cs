@@ -4,9 +4,11 @@ using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using DG.Tweening;
 using Febucci.UI;
+using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Skill
@@ -16,7 +18,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         Use,
         Info
     }
-    public class SkillView : MonoSeize
+    public class SkillView : MonoSeize,IDragHandler,IEndDragHandler, IBeginDragHandler
     {
         [SerializeField] private Image openImage;
         [SerializeField] private TextMeshProUGUI openText;
@@ -24,6 +26,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         [SerializeField] private CurrentViewType viewType;
         [SerializeField] private CanvasGroup group;
         [SerializeField] private ChainView chainPrefab;
+        [SerializeField] private MMF_Player shakePlayer;
         
         [SerializeField] private float closedAlpha = 0.5f;
         [SerializeField] private float dimAlpha = 0.4f;
@@ -36,12 +39,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
 
         // 사슬은 오른쪽 25%를 빼고 꽂는다 (이미지가 보이는 프레임 안쪽)
         private const float ChainHitRightInset = 0.25f;
+        private Vector3 pivotPos;
+        private Vector3 pastOriginPos;
+        private const float LerpStrength = 0.2f;
 
-        // 적 스킬(Info)이고 주인공 스킬 칸이 남아 있을 때만. 아군 스킬은 base에서 걸러짐
-        // 닫혀 있어도 표시(박동)는 한다. 닫힌 건 raycast가 꺼져 있어 클릭·드롭은 원래 안 됨
         public override bool CanSeizeNow() =>
-            viewType == CurrentViewType.Info && base.CanSeizeNow()
-            && SeizeMainManager.Instance.mainUnit.SkillInstances.Count < MaxCount();
+            viewType == CurrentViewType.Info && base.CanSeizeNow();
 
         public override Transform HighlightRoot => openImage.transform;
 
@@ -63,6 +66,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             group.blocksRaycasts = false;
             group.alpha = closedAlpha;
             chainCount = 4;
+            pivotPos = transform.position;
         }
 
         public void OpenView()
@@ -170,6 +174,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
 
         public void MoveTargetPos(Vector3 pos)
         {
+            _movableTime = Time.time + 0.5f;
             transform.DOMove(pos, 0.5f).SetEase(Ease.OutBack).OnComplete(() =>
             {
                 _chainView.Open();
@@ -177,11 +182,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
                 SeizeMainManager.Instance.SeizeMotion = false;
                 
             });
+            pivotPos = pos;
             _chainView.CloseRight().OnComplete(() =>
             {
                 _chainView.Initialize(pos + new Vector3(2.5f, 0, 0), true);
             });
             _chainView.BrokenChain();
+        }
+
+        public Vector3 SlotPos => pivotPos;
+        public void ShiftTo(Vector3 pos)
+        {
+            Vector3 delta = pos - pivotPos;
+            pivotPos = pos;
+            _movableTime = Mathf.Max(_movableTime, Time.time + 0.3f);
+            transform.DOMove(pos, 0.3f).SetEase(Ease.OutQuad);
+            _chainView.transform.DOMove(_chainView.transform.position + delta, 0.3f).SetEase(Ease.OutQuad);
         }
 
         public void ChangeViewType() =>
@@ -191,7 +207,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         {
             base.HoverEffect();
             if (viewType == CurrentViewType.Use) return;
-            if (!CanSeizeNow()) return;   // 아군 스킬·칸이 꽉 찼을 때는 반응 X
+            if (!CanSeizeNow()) return; 
             _chainView.Shake();
 
             StartHoverShake(_rectTrm, () =>
@@ -201,9 +217,54 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         public override void UnHoverEffect()
         {
             base.UnHoverEffect();
-            // 흔드는 사이 Use로 바뀌어도 멈추도록 viewType이 아니라 실제로 흔들던 중인지로 판단
             if (!StopHoverShake()) return;
             _chainView.StopShake();
+        }
+
+        private float _movableTime;
+
+        private void OnDestroy()
+        {
+            foreach (Component c in GetComponentsInChildren<Component>(true))
+                DOTween.Kill(c);
+            if (_chainView != null) Destroy(_chainView.gameObject);
+        }
+
+        public void OnDrag(PointerEventData eventData)
+        {
+            if (!_skill._unit.Data.isMain) return;
+            if (Time.time < _movableTime) return;
+            Vector3 mousePos = Camera.main!.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            mousePos.z = 0;
+            Vector3 dir = mousePos - pivotPos;
+            
+            transform.position = pivotPos + dir.normalized * (dir.magnitude <= LerpStrength ? dir.magnitude : LerpStrength);
+
+            _rectTrm.transform.localPosition = pastOriginPos + new Vector3(Random.Range(-1f,1f),
+                Random.Range(-1f,1f),0) * dir.magnitude * 5;
+            if (dir.magnitude >= 10)
+            {
+                shakePlayer.PlayFeedbacks();
+                _skill._unit.Data.skillDatas.Remove(_skill.data);
+                _skill.Detach(_skill._unit);
+                _chainView.BrokenChain();
+                Destroy(_chainView.gameObject);
+                Destroy(gameObject);
+            }
+        }
+
+
+        public void OnEndDrag(PointerEventData eventData)
+        {
+            if (!_skill._unit.Data.isMain) return;
+            _rectTrm.transform.localPosition = pastOriginPos;
+            transform.position = pivotPos;
+        }
+
+        public void OnBeginDrag(PointerEventData eventData)
+        {
+            if (!_skill._unit.Data.isMain) return;
+            pastOriginPos = _rectTrm.transform.localPosition;
         }
     }
 }

@@ -54,6 +54,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         private const int LungeSortBoost = 5;
         private const float ChainCloseTime = 0.3f;   // ChainView.CloseLeft/CloseRight 시간
         private int _sortBoost;
+        private GameObject _statusFrameObj;
 
         private void Update()
         {
@@ -91,6 +92,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             UnitUI?.Initialize(_unit, this);
 
             StatusFrameView = view;
+            _statusFrameObj = view.gameObject;
 
             StatusFrameView.Initialize(_unit);
 
@@ -164,7 +166,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             RefreshSorting();
             _unit.SetDead();
             Destroy(StatusFrameView);
-            TurnManager.Instance.RemoveUnit(_unit);
+            TurnManager.Instance.MoveToDead(_unit);
             foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
             {
                 sr.DOColor(new Color(0.6f, 0.6f, 0.6f, sr.color.a), 0.5f).OnComplete(() => UnitUI.ClearAllUI());
@@ -173,6 +175,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             deadEffect.DOColor(new Color(1,1,1,1), 0.25f).SetEase(Ease.OutExpo);
             deadEffect.transform.DOScale(1f, 0.25f).SetEase(Ease.OutExpo);
             DrawHealth(0);
+        }
+
+        public void Cleanup()
+        {
+            UnitUI?.ClearAllUI();
+            if (_statusFrameObj != null) Destroy(_statusFrameObj);
+            foreach (Component c in GetComponentsInChildren<Component>(true))
+                DOTween.Kill(c);
+            Destroy(gameObject);
         }
 
     public void DrawDamage(int damage)
@@ -196,11 +207,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             RefreshSorting();
         }
 
-        // 사슬이 이어지는 카드(주인공, UI 연 유닛)는 사슬보다 위에 와서 사슬 끝을 덮는다
         private void RefreshSorting()
         {
             int order = _unit.Data.isMain ? MainSortOrder : _uiOpenViews.Contains(this) ? OpenSortOrder : 0;
             group.sortingOrder = order + _sortBoost;
+        }
+
+        private Tween _scaleTween;
+
+        public async UniTask ScaleTo(float scale, float duration, Ease ease)
+        {
+            _scaleTween?.Kill();
+            _scaleTween = transform.DOScale(scale, duration).SetEase(ease).SetLink(gameObject);
+            await _scaleTween.AsyncWaitForCompletion();
         }
 
         public void HurtProfile()
@@ -218,7 +237,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             await transform.DOMove(pos, 0.3f * 1/speed).SetEase(Ease.InQuart).AsyncWaitForCompletion();
         }
 
-        // 뺏은 걸 받아낼 때 꾹 눌렸다 튀어 오른다
         public void SeizeGain()
         {
             Vector3 baseScale = profileTrm.localScale;
@@ -226,6 +244,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 .SetLink(profileTrm.gameObject)
                 .OnKill(() => { if (profileTrm != null) profileTrm.localScale = baseScale; });
         }
+
         #endregion
         
         #region UIFeedbacks
