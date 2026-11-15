@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: FireStamp
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uBD88\uC528\uAC01\uC778"
+  Description: "\uBA85\uC911 \uC2DC \uD654\uC0C1 3 \uBD80\uC5EC"
+  Portrait: {fileID: 21300000, guid: ca324f7f17d794a4588be7ae9022a65a, type: 3}
+  dataTrigger:
+  - Trigger: 4
+    targetType: 1
+    Effects:
+    - rid: 3456594362375078142
+  references:
+    version: 2
+    RefIds:
+    - rid: 3456594362375078142
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+        addCount: 3
+        targetType: 1

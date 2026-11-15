@@ -10,10 +10,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
     public class RequireStatusEffect : AbstractSkillEffect
     {
         public AbstractStatusSO targetEffect;
+        public int amount = 1;
 
         public override bool Apply(EffectContext effectContext)
         {
-            return effectContext.target.StatusInstances.Any(x => x.Data == targetEffect);
+            StatusInstance inst = effectContext.target.StatusInstances.Find(x => x.Data == targetEffect);
+            return inst.Stacks >= amount;
         }
     }
 }

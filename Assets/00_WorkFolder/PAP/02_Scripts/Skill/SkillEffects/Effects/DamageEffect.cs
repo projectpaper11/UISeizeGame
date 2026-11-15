@@ -138,9 +138,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 int currentHealth = effectContext.target.TakeDamage(finalDamage, effectContext);
                 
                 UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];
-                
-                DrawHealthAction drawHealthAction = new DrawHealthAction(view, currentHealth);
-                SequenceManager.Instance.Append(drawHealthAction);
+
                 
                 #region 패시브&상태효과 주고 받기 처리
                 PassiveContext onDamagedCtx = new PassiveContext(effectContext.target, finalDamage);
@@ -196,6 +194,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 }
                 if (hit.delay > 0)
                     SequenceManager.Instance.AppendInterval(hit.delay);
+                                
+                DrawHealthAction drawHealthAction = new DrawHealthAction(view, currentHealth);
+                SequenceManager.Instance.Append(drawHealthAction);
                 
                 DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, finalDamage, view.transform);
                 SequenceManager.Instance.Append(damageAction);

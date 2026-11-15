@@ -1,4 +1,4 @@
-﻿namespace _00_WorkFolder.PAP._02_Scripts.Passive
+namespace _00_WorkFolder.PAP._02_Scripts.Passive
 {
     public enum PassiveTrigger
     {
@@ -11,6 +11,6 @@
         OnInflictStatus,
         OnTakeInflictStatus,
         OnChangeStatus = 8,
-        OnGotBleeding
+        OnBleedingTriggered = 9,
     }
 }

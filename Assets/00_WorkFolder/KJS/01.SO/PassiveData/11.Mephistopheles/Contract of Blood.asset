@@ -13,19 +13,26 @@ MonoBehaviour:
   m_Name: Contract of Blood
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uD53C\uC758 \uACC4\uC57D"
-  Description: "\uB9E4\uD134 \uC2DC\uC791 \uC2DC <u><link=\"bleeding\"><color=#99F>[\uCD9C\uD608]</color></link></u>
-    + 15 \uC5BB\uC74C"
-  Portrait: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  Description: "\uD134 \uC2DC\uC791 \uC2DC \uCD9C\uD608 15\uC640 \uD798 1\uC744 \uC5BB\uC2B5\uB2C8\uB2E4."
+  Portrait: {fileID: 21300000, guid: 5f37c4c2b48c5c675a4f36da398e8117, type: 3}
   dataTrigger:
   - Trigger: 1
     targetType: 0
     Effects:
-    - rid: 1183677250224783438
+    - rid: 11
+    - rid: 12
   references:
     version: 2
     RefIds:
-    - rid: 1183677250224783438
+    - rid: 11
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
         addCount: 15
+        targetType: 0
+    - rid: 12
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        addCount: 1
+        targetType: 0

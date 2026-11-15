@@ -8,7 +8,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive
         public PassiveDataSO data;
         public Unit.Unit _unit;
         public bool enableValue = true;
-        
+        public int useCount;
+
         public PassiveInstance(Unit.Unit unit,PassiveDataSO data)
         {
             this.data = data;

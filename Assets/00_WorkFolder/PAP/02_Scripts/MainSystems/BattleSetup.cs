@@ -15,6 +15,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         [SerializeField] private Transform statusViewParent;
         [SerializeField] private StatusFrameView statusViewPrefab;
         [SerializeField] private UnitView viewPrefab;
+        [SerializeField] private AudioSource bgmSource;
+        [SerializeField] private AudioClip[] normalBattleThemes;
         
         public static BattleSetup Instance { get; private set; }
         
@@ -27,8 +29,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         private void SetUp()
         {
             SetupUnits();
+            SetupBgm();
         }
-        
+
+        private void SetupBgm()
+        {
+            AudioClip targetClip = null;
+            if (gameData.TargetUnitList[0].bgmClip != null)
+                targetClip = gameData.TargetUnitList[0].bgmClip;
+            else
+                targetClip  = normalBattleThemes[Random.Range(0, normalBattleThemes.Length)];
+            bgmSource.clip = targetClip;
+            bgmSource.loop = true;
+            bgmSource.Play();
+        }
+
         private void SetupUnits()
         {
             var dictionaryManager = DictionaryManager.Instance;
