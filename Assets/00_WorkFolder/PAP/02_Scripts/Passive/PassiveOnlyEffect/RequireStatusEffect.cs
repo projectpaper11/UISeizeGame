@@ -15,6 +15,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
         public override bool Apply(EffectContext effectContext)
         {
             StatusInstance inst = effectContext.target.StatusInstances.Find(x => x.Data == targetEffect);
+            if (inst == null) return false;
             return inst.Stacks >= amount;
         }
     }

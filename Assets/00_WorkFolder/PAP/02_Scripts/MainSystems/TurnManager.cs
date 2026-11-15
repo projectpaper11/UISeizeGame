@@ -114,6 +114,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     
                     switch (instance.data.TargetType)
                     {
+                        case TargetType.AllAllies:
+                            target = GetUnits(unit.CurrentTeam, true);
+                            break;
                         case TargetType.Opponent:
                             target.Add(_units.Where(x => x.CurrentTeam == Team.Player).ToList()[0]);
                             break;
