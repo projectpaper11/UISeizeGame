@@ -15,18 +15,13 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         [SerializeField]private RectTransform dictionary;
         
         [Header("Monster")]
-        [HideInInspector]
         public MonsterDictionaryData monsterDictionaryData;
         
         [Header("Passive")]
-        [HideInInspector]
         public PassiveDictionaryData passiveDictionaryData;
         
         [Header("Skill")]
-        [HideInInspector]
         public SkillDictionaryData skillDictionaryData;
-
-        
 
         private void Awake()
         {
@@ -39,10 +34,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                 Destroy(gameObject);
                 return;
             }
-        }
-
-        private void Start()
-        {
+            
             if (monsterDictionaryData == null)
                 monsterDictionaryData = ScriptableObject.CreateInstance<MonsterDictionaryData>();
             
@@ -65,6 +57,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                 Instance = null;
             }
         }
+        
+        #region System
         public void Save<T>(T data) where T : ScriptableObject
         {
             if (data == null)
@@ -116,7 +110,11 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                     return null;
             }
         }
-
+            
+        #endregion
+        
+        #region UI
+        
         public void OpenDictionary()
         {
             dictionary.gameObject.SetActive(true);
@@ -126,5 +124,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         {
             dictionary.gameObject.SetActive(false);
         }
+        
+        #endregion
     }
 }
