@@ -12,6 +12,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         public void PassTurnPlayer()
         {
             if (TurnManager.Instance.CurrentTeam == Team.Enemy || TurnManager.Instance.IsBusy || !isActive) return;
+            OnPointerExit(null);
             TurnManager.Instance.EndTurn();
             CooldownAsync().Forget();
         }
@@ -25,11 +26,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            if (TurnManager.Instance.CurrentTeam == Team.Enemy || TurnManager.Instance.IsBusy || !isActive) return;
             transform.DOScale(1.1f, 0.2f);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
+            if (TurnManager.Instance.CurrentTeam == Team.Enemy || TurnManager.Instance.IsBusy || !isActive) return;
             transform.DOScale(1.0f, 0.2f);
         }
     }

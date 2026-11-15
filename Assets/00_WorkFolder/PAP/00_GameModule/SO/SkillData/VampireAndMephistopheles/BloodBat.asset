@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: BloodBat
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uD53C\uC758 \uBC15\uC950"
+  skillDescription: "70%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608
+    3 \uBD80\uC5EC"
+  TargetType: 1
+  Cost: 2
+  skillCooldown: 0
+  beforeSoloEffects: []
+  skillEffects:
+  - rid: 3456594213518704754
+  - rid: 3456594213518704755
+  - rid: 4099939855706882162
+  - rid: 3456594362375078135
+  - rid: 4099939655845150732
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3456594213518704754
+      type: {class: ThrowEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 3456594213518704755
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        timeTrack: 0
+    - rid: 3456594362375078135
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
+        addCount: 3
+        targetType: 1
+    - rid: 4099939655845150732
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 70
+          delay: 0
+          isDirection: 0
+          vfx: {fileID: 11400000, guid: 575a7549f012ae0fcaa1271e0fe56cae, type: 3}
+          modifiers: []
+          lastModifiers: []
+    - rid: 4099939855706882162
+      type: {class: ProjectileEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        projectile: {fileID: 9099246808981278696, guid: e2c503229cf1245360df30948ef662ba, type: 3}
+        duration: 0.5
+        easeType: 2

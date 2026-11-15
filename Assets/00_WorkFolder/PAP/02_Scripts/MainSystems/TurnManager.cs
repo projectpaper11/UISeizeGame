@@ -23,6 +23,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         [SerializeField] private TypewriterByCharacter turnWriter;
         [SerializeField] private TurnPassUI turnPass;
         [SerializeField] private WinSystem winSystem;
+        [SerializeField] private DefeatSystem defeatSystem;
         [SerializeField] private MMF_Player deadPlayer;
         public Team CurrentTeam { get; private set; } = Team.Ready;
         
@@ -267,6 +268,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             {
                 IsBusy = true;
                 SelectController.Instance.CloseAll();
+                defeatSystem.OpenDefeatFrame();
                 return true ;
             }
 

@@ -15,6 +15,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
         public List<SkillDataSO> skillDatas = new();
         public List<PassiveDataSO> passiveDatas = new();
         public bool isMain = false;
+        public AudioClip bgmClip;
 
         [Header("Behind")] 
         public string behindName;

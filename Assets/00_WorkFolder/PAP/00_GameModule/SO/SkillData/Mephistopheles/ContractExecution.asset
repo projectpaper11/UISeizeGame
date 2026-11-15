@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: ContractExecution
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uACC4\uC57D \uC9D1\uD589"
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 120% \uD53C\uD574\uB97C \uC900 \uB4A4 \uC790\uC2E0\uC5D0\uAC8C \uD798 2\uB97C \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+  TargetType: 1
+  Cost: 4
+  skillCooldown: 0
+  beforeSoloEffects:
+  - rid: 19
+  - rid: 20
+  skillEffects:
+  - rid: 21
+  - rid: 22
+  afterSoloEffects:
+  - rid: 23
+  references:
+    version: 2
+    RefIds:
+    - rid: 19
+      type: {class: FeedbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        player: {fileID: 11400000, guid: d549d478ab766882c602bede77d5607a, type: 3}
+    - rid: 20
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.11
+    - rid: 21
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 120
+          delay: 0.064
+          isDirection: 0
+          vfx: {fileID: 11400000, guid: 8436c2d45993f5858bf4a6efc01351e5, type: 3}
+          modifiers: []
+          lastModifiers: []
+    - rid: 22
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        addCount: 2
+        targetType: 0
+    - rid: 23
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.25
