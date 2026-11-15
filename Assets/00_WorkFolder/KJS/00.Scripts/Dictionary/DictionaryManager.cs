@@ -1,14 +1,32 @@
 using System;
+using System.Diagnostics;
 using System.IO;
+using _00_WorkFolder.PAP._02_Scripts.SO;
 using Unity.VisualScripting;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {
     public class DictionaryManager : MonoBehaviour
     {
         public static DictionaryManager Instance { get; private set; }
-        public string FilePath { get; private set; }
+        
+        [SerializeField]private RectTransform dictionary;
+        
+        [Header("Monster")]
+        [HideInInspector]
+        public MonsterDictionaryData monsterDictionaryData;
+        
+        [Header("Passive")]
+        [HideInInspector]
+        public PassiveDictionaryData passiveDictionaryData;
+        
+        [Header("Skill")]
+        [HideInInspector]
+        public SkillDictionaryData skillDictionaryData;
+
+        
 
         private void Awake()
         {
@@ -21,8 +39,23 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                 Destroy(gameObject);
                 return;
             }
+        }
+
+        private void Start()
+        {
+            if (monsterDictionaryData == null)
+                monsterDictionaryData = ScriptableObject.CreateInstance<MonsterDictionaryData>();
             
-            FilePath = Path.Combine(Application.persistentDataPath,"dictionary.json");
+            if (passiveDictionaryData == null)
+                passiveDictionaryData = ScriptableObject.CreateInstance<PassiveDictionaryData>();
+            
+            if (skillDictionaryData == null)
+                skillDictionaryData = ScriptableObject.CreateInstance<SkillDictionaryData>();
+            
+            
+            monsterDictionaryData = Load(monsterDictionaryData);
+            passiveDictionaryData = Load(passiveDictionaryData);
+            skillDictionaryData = Load(skillDictionaryData);
         }
 
         private void OnDestroy()
@@ -32,29 +65,66 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                 Instance = null;
             }
         }
-        public void Save<T>(T data)
+        public void Save<T>(T data) where T : ScriptableObject
         {
             if (data == null)
             {
                 Debug.Log("IsNullValue");
                 return;
             }
+            string path = GetPilePath(data);
+
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                Debug.LogWarning("도감 저장 경로를 찾을 수 없습니다.");
+                return;
+            }
             
             string saveData = JsonUtility.ToJson(data, true);
-            File.WriteAllText(FilePath, saveData);
+            
+            File.WriteAllText(path, saveData);
         }
 
-        public T Load<T>(T data)
+        public T Load<T>(T data) where T : ScriptableObject
         {
-            if (!File.Exists(FilePath))
+            string path = GetPilePath(data);
+            
+            if (!File.Exists(path))
             {
                 Debug.Log("IsEmptyFilePath");
-                return default(T);
-            } 
-                
-            string json = File.ReadAllText(FilePath);
-            T loadedData = JsonUtility.FromJson<T>(json);
-            return loadedData;
+                return data;
+            }
+
+            string json = File.ReadAllText(path);
+
+            JsonUtility.FromJsonOverwrite(json,data);
+
+            return data;
+        }
+        
+        private string GetPilePath(ScriptableObject data)
+        {
+            switch (data)
+            {
+                case MonsterDictionaryData monster:
+                    return monster.PilePath;
+                case PassiveDictionaryData passive:
+                    return passive.PilePath;
+                case SkillDictionaryData skill:
+                    return skill.PilePath;
+                default:
+                    return null;
+            }
+        }
+
+        public void OpenDictionary()
+        {
+            dictionary.gameObject.SetActive(true);
+        }
+        
+        public void CloseDictionary()
+        {
+            dictionary.gameObject.SetActive(false);
         }
     }
 }
