@@ -29,6 +29,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             UnitPositions.Add(unit, view.transform.position);
         }
 
+        public void UnregisterUnit(Unit.Unit unit)
+        {
+            UnitViews.Remove(unit);
+            UnitPositions.Remove(unit);
+        }
+
         public SequenceManager Append(PresentAction action)
         {
             if (action == null) return this;

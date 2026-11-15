@@ -5,6 +5,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
+using _00_WorkFolder.PAP._02_Scripts.UI;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
@@ -116,7 +117,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             if (!CurrentEnable) return;
             if (!_canInteract) return;
             if (SeizeMotion) return;
-            if (seize.MaxCount() != 0 && mainUnit.SkillInstances.Count >= seize.MaxCount()) return;
+            if (seize.MaxCount() != 0 && mainUnit.SkillInstances.Count >= seize.MaxCount())
+            {
+                NotifyUI.Instance.ShowNotify(NotifyTexts.RandomRollStrings(NotifyTexts.MaxSkillNotify), SequenceManager.Instance.UnitViews[mainUnit].transform.position);
+                return;
+            }
             if (seize is ISeizeHighlightTarget t && !t.CanSeizeNow()) return;
             bool fromDrag = _fromDrag;
             _fromDrag = false;
@@ -211,6 +216,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             target.Damage -= targetDamage;
             
             unit.Damage += targetDamage;
+            unit.Data.damage += targetDamage;
             
             SequenceManager.Instance.UnitViews[target].DrawDamage(target.Damage);
         }
@@ -225,7 +231,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             int targetHealth = target.TakeDamage(targetMaxHealth,ctx);
             
             unit.MaxHealth += targetMaxHealth;
-            int unitHealth = unit.TakeHeal(targetMaxHealth, ctx);
+            unit.TakeHeal(targetMaxHealth, ctx);
+            unit.Data.health += targetHealth;
             
             SequenceManager.Instance.UnitViews[target].DrawHealth(targetHealth);
         }

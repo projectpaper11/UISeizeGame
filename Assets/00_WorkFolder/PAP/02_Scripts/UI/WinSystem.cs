@@ -50,6 +50,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             });
         }
 
+        private void OnDestroy()
+        {
+            _seq?.Kill();
+            circleGradient.transform.DOKill();
+            nextImage.transform.DOKill();
+            nextImage.DOKill();
+        }
+
         private void Update()
         {
             if (Mouse.current.leftButton.wasPressedThisFrame && _enableToSelectScene)

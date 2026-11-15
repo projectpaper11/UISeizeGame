@@ -1,0 +1,22 @@
+﻿
+using UnityEngine;
+
+namespace _00_WorkFolder.PAP._02_Scripts
+{
+    public static class NotifyTexts
+    {
+        public static string[] MaxSkillNotify =
+        {
+            "그렇게 할 수 없습니다.",
+            "이미 충분합니다.",
+            "하나를 가지려면 하나를 부숴야합니다.",
+            "가진 스킬중 하나를 없애야합니다.",
+            "욕심이 너무 많습니다."
+        };
+
+        public static string RandomRollStrings(string[] targetString)
+        {
+            return targetString[Random.Range(0, targetString.Length)];
+        }
+    }
+}

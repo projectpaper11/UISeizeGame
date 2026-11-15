@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
 {
-    [CreateAssetMenu(fileName = "Weakness", menuName = "StatusEffects/Weakness", order = 0)]
+    [CreateAssetMenu(fileName = "OneWeakness", menuName = "StatusEffects/OneWeakness", order = 0)]
     public class OneWeakness : AbstractStatusSO
     {
         public override void ModifierDamage(StatusContext ctx, int currentDamage, out int damage)

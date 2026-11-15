@@ -50,6 +50,11 @@ namespace _00_WorkFolder.KJS._00.Scripts
             SeizeHighlight.Unregister(this);
             Context.OnOpen -= Open;
             Context.OnClose -= Close;
+            _shakeTween?.Kill();
+            transform.DOKill();
+            selectImage.DOKill();
+            // 사슬은 SkillSelectTrm 밑에 따로 만들어져서 패시브 목록이 지워질 때 같이 지운다
+            if (_chainView != null) Destroy(_chainView.gameObject);
         }
 
         public override void Initialize()

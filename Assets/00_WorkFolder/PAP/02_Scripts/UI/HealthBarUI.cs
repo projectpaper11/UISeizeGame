@@ -33,6 +33,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             _targetUnit = owner;
         }
 
+        private void OnDestroy()
+        {
+            _fillTween?.Kill();
+        }
+
         public void ChangeFillBar(float value, int health)
         {
             if (_fillTween != null)

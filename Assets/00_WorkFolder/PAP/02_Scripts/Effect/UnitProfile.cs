@@ -53,7 +53,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         
         public void KnockbackProfile()
         {
-            Sequence seq =  DOTween.Sequence();
+            Sequence seq =  DOTween.Sequence().SetLink(gameObject);
             seq.Append(transform.DOLocalMove(localNewPos, 0.1f));
             seq.Join(transform.DOScale(new Vector3(1.06f, 0.88f,1f), 0.1f));
             seq.Append(transform.DOLocalMove(localOriginPos, 0.1f));

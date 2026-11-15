@@ -30,6 +30,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             descriptionView.localScale = Vector3.zero;
         }
 
+        private void OnDestroy()
+        {
+            _seq?.Kill();
+        }
+
         public void ShowSkill(SkillInstance skill)
         {
             _seq?.Kill();

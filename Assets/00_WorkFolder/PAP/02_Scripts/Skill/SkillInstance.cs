@@ -18,13 +18,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             _unit = unit;
         }
         
-        public int CurrentCost => Mathf.Max(1,data.Cost) * (usedThisTurn+1);
+        public int CurrentCost => data.Cost + usedThisTurn;
         
         public bool OnCooldown() => cooldownLeft > 0;
         
         public void Attach(Unit.Unit unit)
         {
             unit.SkillInstances.Add(this);
+            unit.Data.skillDatas.Add(data);
             SequenceManager.Instance.UnitViews[unit].UnitUI.AddSkill(this,
                 SequenceManager.Instance.UnitViews[_unit].UnitUI.SkillViews[this]);
             _unit = unit;
