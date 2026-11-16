@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: WorkHurry
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
-  skillName: "\uB2EC\uAD88\uC9C0\uB294 \uBB34\uB300,\uAC10\uC815,\uC2A4\uD3EC\uD2B8\uB77C\uC774\uD2B8!"
+  skillName: "\uD15C\uD3EC \uC5C5"
   skillDescription: "\uC790\uC2E0\uC744 \uD3EC\uD568\uD55C \uBAA8\uB4E0 \uC544\uAD70\uC5D0\uAC8C
-    \uD798 2\uB97C \uBD80\uC5EC"
+    \uC77C\uC2DC \uD798 1 \uBD80\uC5EC"
   TargetType: 2
   Cost: 2
   skillCooldown: 2
@@ -35,8 +35,8 @@ MonoBehaviour:
     - rid: 12
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
-        addCount: 2
+        targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
+        addCount: 1
         targetType: 1
     - rid: 13
       type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
