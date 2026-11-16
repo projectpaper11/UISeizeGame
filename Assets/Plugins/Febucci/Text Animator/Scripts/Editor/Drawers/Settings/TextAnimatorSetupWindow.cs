@@ -6,6 +6,9 @@ using System.Linq;
 using Febucci.UI.Actions;
 using Febucci.UI.Effects;
 using Febucci.UI.Styles;
+using Scriptables.Animations._Core;
+using Scriptables.Animations.Special;
+using Scriptables.Animations.Behaviors.Built_in;
 
 namespace Febucci.UI
 {

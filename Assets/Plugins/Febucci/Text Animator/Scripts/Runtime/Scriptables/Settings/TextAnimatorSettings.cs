@@ -2,8 +2,12 @@ using Febucci.UI.Actions;
 using Febucci.UI.Effects;
 using Febucci.UI.Styles;
 using UnityEngine;
+using Scriptables.Styles;
+using Febucci.UI;
+using Scriptables.Animations.Appearances._Core;
+using Scriptables.Animations.Appearances.Built_in;
 
-namespace Febucci.UI
+namespace Scriptables.Settings
 {
     /// <summary>
     /// Contains global settings for Text Animator, like effects enabled status and default databases. 

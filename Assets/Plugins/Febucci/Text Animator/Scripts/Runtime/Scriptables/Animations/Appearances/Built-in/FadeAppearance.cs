@@ -1,8 +1,14 @@
 ﻿using Febucci.UI.Core;
 using Febucci.UI.Effects;
 using UnityEngine;
+using Utilities;
+using Scriptables.Animations._Core;
+using Scriptables.Animations.Special;
+using Scriptables.Animations.Behaviors.Built_in;
+using Scriptables.Animations.Appearances.Built_in;
+using Febucci.UI;
 
-namespace Febucci.UI.Effects
+namespace Scriptables.Animations.Appearances.Built_in
 {
     [UnityEngine.Scripting.Preserve]
     [CreateAssetMenu(fileName = "Fade Appearance", menuName = "Text Animator/Animations/Appearances/Fade")]

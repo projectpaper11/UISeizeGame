@@ -1,8 +1,13 @@
 ﻿using Febucci.UI.Core;
 using Febucci.UI.Effects;
 using UnityEngine;
+using Utilities;
+using Scriptables.Animations._Core;
+using Scriptables.Animations.Special;
+using Scriptables.Animations.Behaviors.Built_in;
+using Febucci.UI;
 
-namespace Febucci.UI.Effects
+namespace Scriptables.Animations.Appearances.Built_in
 {
     [UnityEngine.Scripting.Preserve]
     [CreateAssetMenu(fileName = "Diagonal Expand Appearance", menuName = "Text Animator/Animations/Appearances/Diagonal Expand")]

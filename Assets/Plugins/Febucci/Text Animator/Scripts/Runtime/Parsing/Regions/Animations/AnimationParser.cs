@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Febucci.UI.Effects;
+using Scriptables.Animations._Core;
 
 namespace Febucci.UI.Core.Parsing
 {

@@ -1,5 +1,6 @@
 using Febucci.UI.Effects;
 using UnityEditor;
+using Scriptables.Animations._Core;
 
 namespace Febucci.UI.Core
 {

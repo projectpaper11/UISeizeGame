@@ -22,7 +22,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         public void ChangeSprite(int index)
         {
             sprites[_currentIndex]?.DOFade(0f, 0.3f);
-            _currentIndex = index;
+            _currentIndex = Mathf.Min(sprites.Count-1, index);
             sprites[_currentIndex]?.DOFade(1f, 0.3f);
         }
 

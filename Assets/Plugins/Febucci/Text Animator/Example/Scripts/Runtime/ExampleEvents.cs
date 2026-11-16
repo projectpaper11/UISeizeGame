@@ -2,6 +2,7 @@ using System.Collections;
 using Febucci.UI.Core;
 using Febucci.UI.Core.Parsing;
 using UnityEngine;
+using Utilities;
 
 namespace Febucci.UI.Examples
 {

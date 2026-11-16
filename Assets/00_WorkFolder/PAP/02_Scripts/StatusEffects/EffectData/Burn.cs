@@ -6,6 +6,8 @@ using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using MoreMountains.Feedbacks;
 using UnityEngine;
+using Scriptables.Styles;
+using Scriptables.Animations.Appearances.Built_in;
 
 namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
 {

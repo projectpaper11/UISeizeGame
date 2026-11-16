@@ -1,8 +1,15 @@
 ﻿using Febucci.UI.Core;
 using Febucci.UI.Effects;
 using UnityEngine;
+using Utilities;
+using Scriptables.Animations._Core;
+using Scriptables.Animations.Special;
+using Febucci.UI;
+using Scriptables.Animations.Special.Curves._Core;
+using Scriptables.Animations.Behaviors.Built_in;
+using Scriptables.Animations.Appearances.Built_in;
 
-namespace Febucci.UI.Effects
+namespace Scriptables.Animations.Special
 {
     /// <summary>
     /// Applies multiples animations, allowing user to use one tag for all of them
