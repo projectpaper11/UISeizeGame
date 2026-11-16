@@ -127,6 +127,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                             case TargetType.Everyone:
                                 targets = TurnManager.Instance.GetUnits().ToList();
                                 break;
+                            case TargetType.OtherAllies:
+                                foreach (Unit unit in TurnManager.Instance.GetUnits(CurrentTeam,true))
+                                    if (unit != this) targets.Add(unit);
+                                break;
                         }
 
                         bool stop = false;

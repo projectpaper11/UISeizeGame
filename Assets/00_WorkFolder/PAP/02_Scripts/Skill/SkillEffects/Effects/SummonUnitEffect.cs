@@ -14,6 +14,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public UnitDataSO unitData;
         public MMF_Player player;
+        public float entranceDelay;
+        public float entranceDuration;
+        public float entranceHeight;
 
         public override bool CanUse(Unit.Unit caster)
         {
@@ -36,6 +39,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             var view = sequence.UnitViews[unit];
             if (player)
                 sequence.Append(new FeedbackAction(player, view.transform.position, Quaternion.identity));
+            if (entranceDuration > 0f)
+                sequence.Append(view.PrepareSummonEntrance(entranceDelay, entranceDuration, entranceHeight));
 
             unit.TriggerPassives(PassiveTrigger.OnBattleStarted, new PassiveContext());
             if (sequence.UnitViews.TryGetValue(unit, out view))

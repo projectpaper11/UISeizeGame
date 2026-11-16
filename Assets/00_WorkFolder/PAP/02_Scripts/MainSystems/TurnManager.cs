@@ -260,11 +260,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         public bool CheckDead()
         {
+            List<Unit.Unit> newlyDead = new List<Unit.Unit>();
             foreach (Unit.Unit unit in _units.ToList())
             {
                 if (unit.Health > 0 || unit.IsDead) continue;
                 SequenceManager.Instance.UnitViews[unit].DeadMotion();
                 deadPlayer.PlayFeedbacks();
+                newlyDead.Add(unit);
             }
 
             if (_units.Where(x => x.CurrentTeam == Team.Player).ToList().Count <= 0)
@@ -282,6 +284,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 winSystem.OpenWinFrame();
                 return true;
             }
+
+            foreach (Unit.Unit dead in newlyDead.Where(x => !x.Data.isMain))
+                SequenceManager.Instance.UnitViews[dead].Vanish(() => CleanupUnit(dead));
             return false;
         }
     }

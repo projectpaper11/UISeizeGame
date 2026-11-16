@@ -62,9 +62,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public Unit.Unit CreateUnit(UnitDataSO data, Team team)
         {
             Transform spawn = GetSpawnPoint(team);
-            Vector3 offset = new Vector3(FormationOffset(TurnManager.Instance.UnitCount(team)), 0f, 0f);
-            return CreateUnit(data, team, spawn ? spawn.position + offset : viewPrefab.transform.position,
+            return CreateUnit(data, team, spawn ? FindFreeSlot(spawn.position) : viewPrefab.transform.position,
                 spawn ? spawn.rotation : viewPrefab.transform.rotation);
+        }
+
+        private static Vector3 FindFreeSlot(Vector3 origin)
+        {
+            var positions = SequenceManager.Instance.UnitPositions;
+            for (int slot = 0; slot < positions.Count; slot++)
+            {
+                Vector3 candidate = origin + Vector3.right * FormationOffset(slot);
+                if (!IsOccupied(positions, candidate))
+                    return candidate;
+            }
+
+            return origin + Vector3.right * FormationOffset(positions.Count);
         }
 
         public bool CanSummon(UnitDataSO data, Team team) => TryGetSummonPlacement(data, team, out _, out _);

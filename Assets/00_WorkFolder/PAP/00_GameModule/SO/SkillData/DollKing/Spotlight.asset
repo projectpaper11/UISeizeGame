@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
-  m_Name: RallyingResolve
+  m_Name: Spotlight
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
-  skillName: "\uC804\uC758 \uACE0\uC591"
-  skillDescription: "\uC790\uC2E0\uC744 \uD3EC\uD568\uD55C \uBAA8\uB4E0 \uC544\uAD70\uC5D0\uAC8C \uD798 2\uB97C \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+  skillName: "\uB2EC\uAD88\uC9C0\uB294 \uBB34\uB300,\uAC10\uC815,\uC2A4\uD3EC\uD2B8\uB77C\uC774\uD2B8!"
+  skillDescription: "\uC790\uC2E0\uC744 \uD3EC\uD568\uD55C \uBAA8\uB4E0 \uC544\uAD70\uC5D0\uAC8C
+    \uD798 2\uB97C \uBD80\uC5EC"
   TargetType: 2
   Cost: 2
   skillCooldown: 2

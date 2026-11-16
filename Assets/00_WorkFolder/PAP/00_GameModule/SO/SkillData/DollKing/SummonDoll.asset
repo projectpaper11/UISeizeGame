@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: SummonDoll
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
-  skillName: "\uC904\uC778\uD615 \uC18C\uD658"
-  skillDescription: "\uC804\uC7A5\uC758 \uBE48 \uC544\uAD70 \uC790\uB9AC\uC5D0 \uC904\uC778\uD615 1\uAE30\uB97C \uC18C\uD658\uD569\uB2C8\uB2E4."
+  skillName: "\uBC30\uC6B0\uAC00 \uD544\uC694\uD55C \uBB34\uB300"
+  skillDescription: "\uD544\uB4DC\uC758 \uBE48 \uC544\uAD70 \uC790\uB9AC\uC5D0 [\uC904\uC778\uD615]
+    1\uAE30 \uC18C\uD658."
   TargetType: 0
   Cost: 3
   skillCooldown: 2
@@ -30,8 +31,11 @@ MonoBehaviour:
       data:
         unitData: {fileID: 11400000, guid: e963f50ec3aea167f563df51d0060863, type: 2}
         player: {fileID: 11400000, guid: 019c8925ab1a1a1dc65f239c2dbf974c, type: 3}
+        entranceDelay: 0.105
+        entranceDuration: 0.28
+        entranceHeight: 1
     - rid: 12
       type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
-        interval: 0.21
+        interval: 0.04
