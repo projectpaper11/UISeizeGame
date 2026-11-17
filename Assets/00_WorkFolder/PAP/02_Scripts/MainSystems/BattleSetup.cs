@@ -51,7 +51,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             {
                 CreateUnit(data,Team.Enemy);
 
-                if (dictionaryManager != null && dictionaryManager.monsterDictionaryData.TryDiscover(data))
+                if (dictionaryManager != null && dictionaryManager.monsterDictionaryData.TryDiscover(data.unitName))
                     dictionaryManager.Save(dictionaryManager.monsterDictionaryData);
             }
             

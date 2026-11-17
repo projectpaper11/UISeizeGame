@@ -6,12 +6,18 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {
     public class DictionaryView : MonoBehaviour
     {
-        [SerializeField] private Image[] slots;
-        [SerializeField] private Sprite emptySlot;
+        [SerializeField] private MonsterItem[] slots;
         [SerializeField] private Button previousButton;
         [SerializeField] private Button nextButton;
+        [SerializeField] private GameObject itemPanel;
 
         private int pageIndex;
+        private MonsterDictionaryCatalog monsterCatalog;
+
+        private void Awake()
+        {
+            monsterCatalog = Resources.Load<MonsterDictionaryCatalog>("MonsterDictionaryCatalog");
+        }
 
         private void OnEnable()
         {
@@ -47,19 +53,29 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             for (int i = 0; i < slots.Length; i++)
             {
                 int monsterIndex = firstIndex + i;
-                Sprite portrait = null;
-                if (monsterIndex < monsters.Count)
+                var monster = monsterIndex < monsters.Count && monsterCatalog != null
+                    ? monsterCatalog.FindByName(monsters[monsterIndex])
+                    : null;
+
+                if (monster == null)
                 {
-                    var monster = monsters[monsterIndex];
-                    if (monster != null && monster.profile != null)
-                        portrait = monster.profile.PortraitSprite;
+                    slots[i].Reset(null, null, null, null);
+                    continue;
                 }
 
-                slots[i].sprite = portrait != null ? portrait : emptySlot;
+                var portrait = monster.profile != null ? monster.profile.PortraitSprite : null;
+                slots[i].Reset(monster.unitName, monster.behindDescription, portrait, itemPanel);
             }
 
             previousButton.interactable = pageIndex > 0;
             nextButton.interactable = firstIndex + slots.Length < monsters.Count;
         }
+        
+        public void CloseItem()
+        {
+            itemPanel.SetActive(false);
+        }
+        
+        
     }
 }

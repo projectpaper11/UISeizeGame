@@ -1,10 +1,7 @@
 using System;
-using System.Diagnostics;
+using System.Collections.Generic;
 using System.IO;
-using _00_WorkFolder.PAP._02_Scripts.SO;
-using Unity.VisualScripting;
 using UnityEngine;
-using Debug = UnityEngine.Debug;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {
@@ -45,9 +42,9 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                 skillDictionaryData = ScriptableObject.CreateInstance<SkillDictionaryData>();
             
             
-            monsterDictionaryData = Load(monsterDictionaryData);
-            passiveDictionaryData = Load(passiveDictionaryData);
-            skillDictionaryData = Load(skillDictionaryData);
+            Load(monsterDictionaryData);
+            Load(passiveDictionaryData);
+            Load(skillDictionaryData);
         }
 
         private void OnDestroy()
@@ -56,61 +53,50 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             {
                 Instance = null;
             }
+            Save(monsterDictionaryData);
+            Save(passiveDictionaryData);
+            Save(skillDictionaryData);
         }
         
         #region System
-        public void Save<T>(T data) where T : ScriptableObject
+        public void Save(AbstractDictionaryData data)
         {
             if (data == null)
+                return;
+
+            string path = data.SavePath;
+            try
             {
-                Debug.Log("IsNullValue");
+                File.WriteAllText(path, JsonUtility.ToJson(data, true));
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"도감을 저장할 수 없습니다 ({path}). {ex.Message}", this);
                 return;
             }
-            string path = GetPilePath(data);
-
-            if (string.IsNullOrWhiteSpace(path))
-            {
-                Debug.LogWarning("도감 저장 경로를 찾을 수 없습니다.");
-                return;
-            }
             
-            string saveData = JsonUtility.ToJson(data, true);
-            
-            File.WriteAllText(path, saveData);
+            Debug.Log($"Data Saved : {data}");
         }
 
-        public T Load<T>(T data) where T : ScriptableObject
+        private void Load(AbstractDictionaryData data)
         {
-            string path = GetPilePath(data);
-            
-            if (!File.Exists(path))
+            string path = data.SavePath;
+            if (File.Exists(path))
             {
-                Debug.Log("IsEmptyFilePath");
-                return data;
+                try
+                {
+                    JsonUtility.FromJsonOverwrite(File.ReadAllText(path), data);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"도감을 불러올 수 없습니다 ({path}). {ex.Message}", this);
+                }
             }
 
-            string json = File.ReadAllText(path);
-
-            JsonUtility.FromJsonOverwrite(json,data);
-
-            return data;
-        }
-        
-        private string GetPilePath(ScriptableObject data)
-        {
-            switch (data)
-            {
-                case MonsterDictionaryData monster:
-                    return monster.PilePath;
-                case PassiveDictionaryData passive:
-                    return passive.PilePath;
-                case SkillDictionaryData skill:
-                    return skill.PilePath;
-                default:
-                    return null;
-            }
-        }
+            data.Data ??= new List<string>();
             
+        }
+
         #endregion
         
         #region UI

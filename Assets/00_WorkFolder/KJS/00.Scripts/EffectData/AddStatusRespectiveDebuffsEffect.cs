@@ -4,7 +4,6 @@ using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 {

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using UnityEngine;
@@ -15,6 +16,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
         [FormerlySerializedAs("Target")] public TargetType targetType;
         [SerializeReference] public List<AbstractSkillEffect> Effects = new List<AbstractSkillEffect>();
     }
+    [Serializable]
     [CreateAssetMenu(fileName = "PassiveData", menuName = "SO/Passive/PassiveDataSO", order = 0)]
     public class PassiveDataSO : ScriptableObject
     {

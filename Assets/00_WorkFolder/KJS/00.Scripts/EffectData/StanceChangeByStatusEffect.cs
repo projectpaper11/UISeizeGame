@@ -1,10 +1,8 @@
 ﻿using System;
-using _00_WorkFolder.KJS._00.Scripts.EffectData;
-using _00_WorkFolder.PAP._02_Scripts.MainSystems;
-using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
+using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 
-namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
+namespace _00_WorkFolder.KJS._00.Scripts.EffectData
 {
     [Serializable]
     public class StanceChangeByStatusEffect : AbstractSkillEffect

@@ -257,11 +257,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             switch (seizable)
             {
                 case SkillInstance skill:
-                    if (dictionaryManager.skillDictionaryData.TryDiscover(skill.data))
+                    if (skill.data != null && dictionaryManager.skillDictionaryData.TryDiscover(skill.data.skillName))
                         dictionaryManager.Save(dictionaryManager.skillDictionaryData);
                     break;
                 case PassiveInstance passive:
-                    if (dictionaryManager.passiveDictionaryData.TryDiscover(passive.data))
+                    if (passive.data != null && dictionaryManager.passiveDictionaryData.TryDiscover(passive.data.PassiveName))
                         dictionaryManager.Save(dictionaryManager.passiveDictionaryData);
                     break;
             }

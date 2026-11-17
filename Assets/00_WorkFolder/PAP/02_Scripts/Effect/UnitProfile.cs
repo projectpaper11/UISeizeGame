@@ -9,8 +9,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
     {
         [SerializeField] private List<SpriteRenderer> sprites;
 
-        public Sprite PortraitSprite =>
-            sprites != null && sprites.Count > 0 && sprites[0] != null
+        public Sprite PortraitSprite => sprites != null && sprites.Count > 0 && sprites[0] != null
                 ? sprites[0].sprite
                 : null;
 

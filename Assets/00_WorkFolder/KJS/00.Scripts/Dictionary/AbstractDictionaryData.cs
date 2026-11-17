@@ -1,24 +1,26 @@
 ﻿using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {
-    public abstract class AbstractDictionaryData<T> : ScriptableObject
+    public abstract class AbstractDictionaryData : ScriptableObject
     {
-        [SerializeField]public List<T> Data;
-        public string PilePath { get; set; }
+        [SerializeField] public List<string> Data = new List<string>();
+
+        protected abstract string SaveFileName { get; }
+        public string SavePath => Path.Combine(Application.persistentDataPath, SaveFileName);
         
-        protected AbstractDictionaryData(string pilePath)
+        public bool TryDiscover(string assetName)
         {
-            PilePath = pilePath;
-        }
-        
-        public bool TryDiscover(T id)
-        {
-            if (Data.Contains(id))
+            if (string.IsNullOrWhiteSpace(assetName))
                 return false;
 
-            Data.Add(id);
+            Data ??= new List<string>();
+            if (Data.Contains(assetName))
+                return false;
+
+            Data.Add(assetName);
             return true;
         }
     }
