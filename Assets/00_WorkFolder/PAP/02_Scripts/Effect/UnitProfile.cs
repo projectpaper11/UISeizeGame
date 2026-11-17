@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -22,7 +21,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         public void ChangeSprite(int index)
         {
             sprites[_currentIndex]?.DOFade(0f, 0.3f);
-            _currentIndex = index;
+            _currentIndex = Mathf.Min(index, sprites.Count-1);
             sprites[_currentIndex]?.DOFade(1f, 0.3f);
         }
 

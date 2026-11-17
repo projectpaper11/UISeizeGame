@@ -16,11 +16,12 @@ MonoBehaviour:
   damage: 15
   cost: 7
   unitName: "\uB378\uD0C0"
-  profile: {fileID: 3785882417112685620, guid: 993b99589929823498a840f7ff3b66ea, type: 3}
+  profile: {fileID: 2276183041724743749, guid: 5ce9f38870b57aa4caad773c5cfe8a04, type: 3}
   skillDatas:
   - {fileID: 11400000, guid: b12bb2d93f7dace469b47226267de21b, type: 2}
   - {fileID: 11400000, guid: 34352c6133e93d24c89457e06bcf5b17, type: 2}
   - {fileID: 11400000, guid: 850c80f78a6466d48ad703b11c0987ec, type: 2}
+  - {fileID: 11400000, guid: c03bd767938cc414e84174c11c3f3395, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: a17286e743e7b054e819d454d134ef71, type: 2}
   - {fileID: 11400000, guid: 0ca61d79524dbbe42b3961d8ca918738, type: 2}

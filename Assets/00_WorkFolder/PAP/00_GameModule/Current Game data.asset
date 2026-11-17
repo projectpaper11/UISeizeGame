@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Current Game data
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.CurrentGameDataSO
   TargetUnitList:
-  - {fileID: 11400000, guid: d32e3324fc55a324abcec650f6978acc, type: 2}
+  - {fileID: 11400000, guid: c0ae01c5928b6cc41bd9d6c91072d836, type: 2}
   PlayerUnitList:
   - {fileID: 11400000, guid: e942997fb7ed2274182f502ddc69c318, type: 2}
   CurrentLevel: 1
