@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.Commands;
@@ -21,9 +21,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 
         public override bool Apply(EffectContext effectContext)
         {
-            foreach (HitData hit in hits)
-                ApplyHit(effectContext, hit, !suppressHitPassives);
+            ApplyWithHitResult(effectContext);
             return true;
+        }
+
+        internal bool ApplyWithHitResult(EffectContext effectContext)
+        {
+            bool landed = false;
+            foreach (HitData hit in hits)
+                landed |= ApplyHit(effectContext, hit, !suppressHitPassives);
+            return landed;
         }
 
         internal static void ApplyFollowUp(EffectContext effectContext, HitData hit)
@@ -31,17 +38,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             ApplyHit(effectContext, hit, false);
         }
 
-        private static void ApplyHit(EffectContext effectContext, HitData hit, bool triggerHitPassives)
+        private static bool ApplyHit(EffectContext effectContext, HitData hit, bool triggerHitPassives)
         {
-            bool isAttack = (hit.percent > 0 || hit.fixedDamage > 0) &&
-                effectContext.caster.CurrentTeam != effectContext.target.CurrentTeam;
+            bool opposingTarget = effectContext.caster.CurrentTeam != effectContext.target.CurrentTeam;
+            bool isAttack = opposingTarget && (hit.percent > 0 || hit.fixedDamage > 0);
             if (isAttack && (effectContext.caster.Health <= 0 || effectContext.target.Health <= 0))
-                return;
+                return false;
 
             if (isAttack && RollsMiss(effectContext))
             {
                 PlayMiss(effectContext, hit);
-                return;
+                return false;
             }
 
             int damage = Mathf.RoundToInt(effectContext.caster.Damage * (hit.percent / 100f));
@@ -154,7 +161,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 
             finalDamage = hit.fixedDamage != 0 ? hit.fixedDamage : finalDamage;
             if (!triggerHitPassives && finalDamage <= 0)
-                return;
+                return false;
 
             int previousHealth = effectContext.target.Health;
             int currentHealth = effectContext.target.TakeDamage(finalDamage, effectContext, deferHealthLost: true);
@@ -239,7 +246,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 effectContext.caster.Health > 0 && effectContext.caster.CurrentTeam != effectContext.target.CurrentTeam)
                 effectContext.target.TriggerPassives(PassiveTrigger.OnAfterBeingHit,
                     new PassiveContext(effectContext.caster, finalDamage));
+
+            return opposingTarget && (isAttack || finalDamage > 0);
         }
+
         private static bool RollsMiss(EffectContext context)
         {
             return context.caster.PassiveInstances.Any(passive => passive.enableValue &&

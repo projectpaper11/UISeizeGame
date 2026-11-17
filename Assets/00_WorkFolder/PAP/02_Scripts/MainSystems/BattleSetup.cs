@@ -3,6 +3,7 @@ using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using UnityEngine;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 
 namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 {

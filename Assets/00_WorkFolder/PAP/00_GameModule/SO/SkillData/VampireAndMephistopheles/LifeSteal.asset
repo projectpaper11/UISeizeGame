@@ -22,6 +22,7 @@ MonoBehaviour:
   skillEffects:
   - rid: 4099939928177901666
   - rid: 4099939655845150732
+  - rid: 8000
   afterSoloEffects:
   - rid: 3456594159044919425
   references:
@@ -53,3 +54,7 @@ MonoBehaviour:
       type: {class: HealModifier, ns: _00_WorkFolder.PAP._02_Scripts.DamageModifiers, asm: Assembly-CSharp}
       data:
         percent: 100
+    - rid: 8000
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1

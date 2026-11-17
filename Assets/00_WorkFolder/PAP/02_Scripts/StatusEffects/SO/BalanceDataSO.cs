@@ -1,6 +1,7 @@
 using UnityEngine;
+using _00_WorkFolder.PAP._02_Scripts.SO;
 
-namespace _00_WorkFolder.PAP._02_Scripts.SO
+namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
 {
     [CreateAssetMenu(fileName = "Balance data", menuName = "SO/Main/BalanceData", order = 0)]
     public class BalanceDataSO : ScriptableObject

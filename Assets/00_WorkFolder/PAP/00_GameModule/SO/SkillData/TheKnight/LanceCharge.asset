@@ -21,6 +21,7 @@ MonoBehaviour:
   skillEffects:
   - rid: 1101
   - rid: 1102
+  - rid: 8000
   - rid: 1103
   afterSoloEffects: []
   references:
@@ -49,3 +50,7 @@ MonoBehaviour:
       type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 2
+    - rid: 8000
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1.5

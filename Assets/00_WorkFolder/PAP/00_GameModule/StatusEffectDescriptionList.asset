@@ -57,3 +57,5 @@ MonoBehaviour:
     Effect: {fileID: 11400000, guid: 0236cc08a69338c4f8f89d0ec8ccc003, type: 2}
   - Key: stunt
     Effect: {fileID: 11400000, guid: b342aaadb899c9e40897081c86ed10dc, type: 2}
+  - Key: frost
+    Effect: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}

@@ -4,6 +4,7 @@ using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
+using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData;
@@ -108,10 +109,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
             }
             foreach (Unit.Unit target in targets)
             {
+                effectContext.target = target;
+                bool? lastAttackLanded = null;
                 foreach (AbstractSkillEffect effect in _skill.data.skillEffects)
                 {
-                    effectContext.target = target;
-                    effect.Apply(effectContext);
+                    if (effect is DamageEffect attack)
+                        lastAttackLanded = attack.ApplyWithHitResult(effectContext);
+                    else if (effect is not KnockbackEffect || lastAttackLanded != false)
+                        effect.Apply(effectContext);
                 }
             }
             foreach (AbstractSkillEffect effect in _skill.data.afterSoloEffects)
