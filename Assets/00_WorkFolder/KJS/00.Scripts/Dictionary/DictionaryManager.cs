@@ -10,10 +10,12 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         public static DictionaryManager Instance { get; private set; }
         
         [SerializeField]private RectTransform dictionary;
-        
+
         [Header("Monster")]
         public MonsterDictionaryData monsterDictionaryData;
-        
+        public MonsterDictionaryCatalog monsterCatalog;
+
+
         [Header("Passive")]
         public PassiveDictionaryData passiveDictionaryData;
         
@@ -31,7 +33,9 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                 Destroy(gameObject);
                 return;
             }
-            
+
+            monsterCatalog = Resources.Load<MonsterDictionaryCatalog>("MonsterDictionaryCatalog");
+
             if (monsterDictionaryData == null)
                 monsterDictionaryData = ScriptableObject.CreateInstance<MonsterDictionaryData>();
             

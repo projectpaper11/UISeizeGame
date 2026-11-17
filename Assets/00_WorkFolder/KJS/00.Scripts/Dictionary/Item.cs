@@ -1,6 +1,4 @@
-using System;
 using UnityEngine;
-using UnityEngine.UI;
 
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary

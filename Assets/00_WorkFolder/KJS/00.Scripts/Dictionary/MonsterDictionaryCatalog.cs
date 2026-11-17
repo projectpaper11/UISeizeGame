@@ -10,20 +10,20 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         public UnitDataSO FindByName(string savedName)
         {
-            UnitDataSO legacyMatch = null;
+            UnitDataSO target = null;
             foreach (var monster in monsters)
             {
                 if (monster == null)
                     continue;
 
                 if (monster.unitName == savedName)
-                    return monster;
-
-                if (monster.name == savedName)
-                    legacyMatch = monster;
+                {
+                    target = monster;
+                    break;
+                }
             }
 
-            return legacyMatch;
+            return target;
         }
     }
 }

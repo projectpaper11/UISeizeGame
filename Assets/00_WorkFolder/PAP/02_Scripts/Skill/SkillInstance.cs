@@ -1,7 +1,6 @@
 ﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.SO;
-using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Skill
 {

@@ -1,23 +1,18 @@
+
+using _00_WorkFolder.PAP._02_Scripts.SO;
 using UnityEngine;
 using UnityEngine.UI;
 
-
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {
-    public class DictionaryView : MonoBehaviour
+    public class MonsterDictionaryView : MonoBehaviour
     {
-        [SerializeField] private MonsterItem[] slots;
+        [SerializeField] private Item[] slots;
         [SerializeField] private Button previousButton;
         [SerializeField] private Button nextButton;
         [SerializeField] private GameObject itemPanel;
 
         private int pageIndex;
-        private MonsterDictionaryCatalog monsterCatalog;
-
-        private void Awake()
-        {
-            monsterCatalog = Resources.Load<MonsterDictionaryCatalog>("MonsterDictionaryCatalog");
-        }
 
         private void OnEnable()
         {
@@ -53,9 +48,11 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             for (int i = 0; i < slots.Length; i++)
             {
                 int monsterIndex = firstIndex + i;
-                var monster = monsterIndex < monsters.Count && monsterCatalog != null
-                    ? monsterCatalog.FindByName(monsters[monsterIndex])
-                    : null;
+                UnitDataSO monster = null;
+                if(monsterIndex < monsters.Count)
+                {
+                    monster = DictionaryManager.Instance.monsterCatalog.FindByName(monsters[monsterIndex]);
+                }
 
                 if (monster == null)
                 {

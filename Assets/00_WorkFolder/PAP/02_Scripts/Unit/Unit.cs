@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using _00_WorkFolder.KJS._00.Scripts.Dictionary;
-using _00_WorkFolder.KJS._00.Scripts.EffectData;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
@@ -10,7 +9,6 @@ using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
-using NUnit.Framework;
 using UnityEngine;
 using TargetType = _00_WorkFolder.PAP._02_Scripts.Passive.TargetType;
 
@@ -63,9 +61,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             foreach (SkillDataSO skill in data.skillDatas)
             {
                 SkillInstance instance = new(skill, this);
-                if(DictionaryManager.Instance != null && DictionaryManager.Instance.passiveDictionaryData.TryDiscover(skill.skillName));
+                if(DictionaryManager.Instance != null && team == Team.Player && DictionaryManager.Instance.skillDictionaryData.TryDiscover(skill.skillName) )
                 {
-                    DictionaryManager.Instance.Save(DictionaryManager.Instance.passiveDictionaryData);
+                    DictionaryManager.Instance.Save(DictionaryManager.Instance.skillDictionaryData);
                 }
                 SkillInstances.Add(instance);
             }
@@ -74,7 +72,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             foreach (PassiveDataSO passive in data.passiveDatas)
             {
                 PassiveInstance instance = new(this, passive);
-                if(DictionaryManager.Instance != null && DictionaryManager.Instance.passiveDictionaryData.TryDiscover(passive.PassiveName));
+                if(DictionaryManager.Instance != null && team == Team.Player && DictionaryManager.Instance.passiveDictionaryData.TryDiscover(passive.PassiveName) )
                 {
                     DictionaryManager.Instance.Save(DictionaryManager.Instance.passiveDictionaryData);
                 }
