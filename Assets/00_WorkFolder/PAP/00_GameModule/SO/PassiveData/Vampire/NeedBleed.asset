@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NeedBleed
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uD53C\uC758 \uAC08\uB9DD"
-  Description: "<link=\"bleeding><color=#A00>[\uCD9C\uD608]</color></link> \uBD80\uC5EC\uC2DC
+  Description: "<link=\"bleeding\"><color=#A00>[\uCD9C\uD608]</color></link> \uBD80\uC5EC\uC2DC
     +50% \uB9CC\uD07C \uCD94\uAC00 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uADF8\uB4E4\uC740
     \uC5B8\uC81C\uB098 \uD53C\uB97C \uAC08\uB9DD\uD588\uACE0\n\uAD74\uB808\uC5D0\uC11C
     \uBC97\uC5B4 \uB098\uC9C0 \uBABB\uD588\uB2E4.\n\uC601\uC6D0\uD788 \uCDA9\uC871\uB418\uC9C0

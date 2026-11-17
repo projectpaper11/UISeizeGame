@@ -229,7 +229,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             EffectContext ctx = new();
             
             target.MaxHealth -= targetMaxHealth;
-            int targetHealth = target.TakeDamage(targetMaxHealth,ctx);
+            int targetHealth = target.TakeDamage(targetMaxHealth, ctx, bypassShield: true);
             
             unit.MaxHealth += targetMaxHealth;
             unit.TakeHeal(targetMaxHealth, ctx);

@@ -13,16 +13,25 @@ MonoBehaviour:
   m_Name: Level Unit list
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.LevelUnitListData
   level1Units:
-  - {fileID: 11400000, guid: 11d0da19af83d0b40ac07d59a303956d, type: 2}
-  - {fileID: 11400000, guid: 042112a92e932a040bd28e057048feef, type: 2}
-  - {fileID: 11400000, guid: 2c9a3d2479b0cf2469700f498e0edb0e, type: 2}
-  - {fileID: 11400000, guid: d5afd46b7ca5de94a8ee511fb1cfb7c0, type: 2}
   - {fileID: 11400000, guid: 251edac4b5413e14484aff21173a010d, type: 2}
-  - {fileID: 11400000, guid: 814336065dd04ce43a13f4387dba6380, type: 2}
   - {fileID: 11400000, guid: 1edfb56012d3bb948a8587d60ff021f8, type: 2}
-  - {fileID: 11400000, guid: 8dd71dd534921cd41ad2e16608d89d80, type: 2}
-  - {fileID: 11400000, guid: f408a66ee9d7b6641844d0e5a29fa64f, type: 2}
+  - {fileID: 11400000, guid: 2fb814fcd1ce4491932fed1d690e3eeb, type: 2}
+  - {fileID: 11400000, guid: 3676dce5fe9d4b68baae3a31caaf4c0c, type: 2}
+  - {fileID: 11400000, guid: bc1ffa7eddf54db29b25ea4a8f25afdf, type: 2}
+  level2Units:
   - {fileID: 11400000, guid: 31aa2330f5b09a788ba4097044327236, type: 2}
-  level2Units: []
-  level3Units: []
+  - {fileID: 11400000, guid: 814336065dd04ce43a13f4387dba6380, type: 2}
+  - {fileID: 11400000, guid: 8dd71dd534921cd41ad2e16608d89d80, type: 2}
+  - {fileID: 11400000, guid: 11d0da19af83d0b40ac07d59a303956d, type: 2}
+  - {fileID: 11400000, guid: c7b5eaf8b59444d89e7ff6f1649c7185, type: 2}
+  level3Units:
+  - {fileID: 11400000, guid: d5afd46b7ca5de94a8ee511fb1cfb7c0, type: 2}
+  - {fileID: 11400000, guid: 5d13a0a504b54aedb4e1404d8a04b1e8, type: 2}
+  - {fileID: 11400000, guid: 800f70e22eab44bb90bedd9c72595326, type: 2}
   level4Units: []
+  level2Boss:
+  - {fileID: 11400000, guid: 042112a92e932a040bd28e057048feef, type: 2}
+  - {fileID: 11400000, guid: fedd7531228d46afbeae909f5989af6c, type: 2}
+  level3Boss:
+  - {fileID: 11400000, guid: f408a66ee9d7b6641844d0e5a29fa64f, type: 2}
+  - {fileID: 11400000, guid: 2c9a3d2479b0cf2469700f498e0edb0e, type: 2}

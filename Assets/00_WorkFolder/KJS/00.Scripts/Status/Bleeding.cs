@@ -25,7 +25,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
             SequenceManager.Instance.Append
                 (new DamageNumberAction(view.transform.position, damage, view.transform, Color.red));
             
-            int healthAfterBleed = ctx.Owner.TakeDamage(damage, new EffectContext(ctx.Owner, ctx.Owner));
+            int previousHealth = ctx.Owner.Health;
+            int healthAfterBleed = ctx.Owner.TakeDamage(damage, new EffectContext(ctx.Owner, ctx.Owner), deferHealthLost: true);
             SequenceManager.Instance.Append(new DrawHealthAction(view, healthAfterBleed));
             foreach (StatusInstance instance in ctx.Instance.owner.StatusInstances.ToList())
             {
@@ -48,6 +49,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.EffectData
                 new PassiveContext(null, damage, ctx.Instance, owner: ctx.Owner));
 
             SequenceManager.Instance.Append(new RefreshStatusAction(view.StatusFrameView, ctx.Owner.StatusInstances));
+            ctx.Owner.TriggerHealthLost(previousHealth, ctx.Owner);
         }
     }
 }

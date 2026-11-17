@@ -21,7 +21,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         {
             notifyText.DOFade(0f, 0f);
             notifyText.text = notify;
-            notifyText.transform.position = Camera.main.WorldToScreenPoint(worldPosition);
+            notifyText.transform.rotation = Quaternion.identity;
+            notifyText.transform.position = Camera.main!.WorldToScreenPoint(worldPosition);
             if (_notifySeq != null)
             {
                 _notifySeq.Kill();

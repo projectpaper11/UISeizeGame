@@ -24,6 +24,7 @@ MonoBehaviour:
   - rid: 3456594213518704755
   - rid: 4099939855706882162
   - rid: 4099939655845150732
+  - rid: 8000
   - rid: 3028497714086525272
   - rid: 3456594362375078136
   afterSoloEffects:
@@ -73,3 +74,7 @@ MonoBehaviour:
         projectile: {fileID: -1385805639774337181, guid: ed06b97056b24b33acd1860a3d41bb1f, type: 3}
         duration: 0.3
         easeType: 2
+    - rid: 8000
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1

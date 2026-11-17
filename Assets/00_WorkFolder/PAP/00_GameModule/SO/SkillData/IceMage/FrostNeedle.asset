@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: FrostNeedle
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uC11C\uB9AC \uC410\uAE30"
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 80% \uD53C\uD574\uB97C \uC8FC\uACE0 <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 2\uB97C \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+  TargetType: 1
+  Cost: 1
+  skillCooldown: 0
+  beforeSoloEffects:
+  - rid: 101
+  - rid: 102
+  skillEffects:
+  - rid: 103
+  - rid: 104
+  - rid: 105
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: FeedbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        player: {fileID: 11400000, guid: 824c810cab2d4633b7b8276b1cadae6e, type: 3}
+        playOnTarget: 0
+        aimFromCaster: 0
+        destroyDelay: 0
+    - rid: 102
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.095
+    - rid: 103
+      type: {class: ProjectileEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        projectile: {fileID: 9099246808981278696, guid: d11d415988294e0e8ed02d0205884532, type: 3}
+        duration: 0.28
+        easeType: 1
+    - rid: 104
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 80
+          delay: 0
+          isDirection: 1
+          vfx: {fileID: 11400000, guid: 1f7d29669b8043f3ad3c58b508bcda27, type: 3}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
+          onHitStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
+          onHitStacks: 2
+          modifiers: []
+          lastModifiers: []
+        suppressHitPassives: 0
+    - rid: 105
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1.5

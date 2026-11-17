@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: IvoryStitch
+  m_Shader: {fileID: 4800000, guid: f1c205ab90820ebcc94a1df6059c4179, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Mode: 0
+    - _Opacity: 1
+    m_Colors:
+    - _Ink: {r: 0.085, g: 0.063, b: 0.079, a: 1}
+    - _Tint: {r: 0.92, g: 0.85, b: 0.78, a: 1}
+    - _Accent: {r: 1.45, g: 1.25, b: 0.99, a: 1}

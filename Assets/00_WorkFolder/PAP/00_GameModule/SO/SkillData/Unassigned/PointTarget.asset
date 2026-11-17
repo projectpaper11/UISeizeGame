@@ -15,18 +15,25 @@ MonoBehaviour:
   skillName: "\uC9C0\uBAA9"
   skillDescription: "[\uD45C\uC801]\uC73C\uB85C \uC9C0\uC815\uD574 \uD53C\uD574\uB97C
     50% \uB354 \uBC1B\uAC8C \uD569\uB2C8\uB2E4."
-  SkillType: 0
   TargetType: 1
   Cost: 1
   skillCooldown: 1
+  beforeSoloEffects: []
   skillEffects:
   - rid: 4099939912480718943
   - rid: 4099939912480718944
   - rid: 4099939912480718946
   - rid: 4099939912480718952
+  - rid: 3456594449236754802
+  afterSoloEffects: []
   references:
     version: 2
     RefIds:
+    - rid: 3456594449236754802
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.5
     - rid: 4099939912480718943
       type: {class: FeedbackDirectionEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
@@ -47,3 +54,4 @@ MonoBehaviour:
       data:
         targetStatus: {fileID: 11400000, guid: e03935cf14d2e5d4ea09d3db0e6f2d27, type: 2}
         addCount: 1
+        targetType: 1

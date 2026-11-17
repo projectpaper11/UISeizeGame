@@ -1,4 +1,6 @@
-﻿using System;
+using _00_WorkFolder.PAP._02_Scripts.PresentActions;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using _00_WorkFolder.KJS._00.Scripts.Dictionary;
@@ -43,6 +45,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public List<PassiveInstance> PassiveInstances { get; private set; }
         public List<StatusInstance> StatusInstances { get; private set; }
         public event Action OnStatusChanged;
+
+        public void ScaleStats(float healthRate, float damageRate)
+        {
+            MaxHealth = Mathf.Max(1, Mathf.RoundToInt(MaxHealth * healthRate));
+            Health = MaxHealth;
+            Damage = Mathf.RoundToInt(Damage * damageRate);
+        }
 
         public Unit(UnitDataSO data, Team team)
         {
@@ -97,7 +106,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
             foreach (SkillInstance inst in SkillInstances.OrderByDescending(x => x.data.skillCooldown).ThenBy(x => x.usedThisTurn).ThenByDescending(x => x.CurrentCost))
             {
-                if (Cost + PublicCostManager.Instance.GetTeamCost(CurrentTeam)>= inst.CurrentCost && !inst.OnCooldown())
+                if (Cost + PublicCostManager.Instance.GetTeamCost(CurrentTeam)>= inst.CurrentCost && !inst.OnCooldown() && inst.CanUse())
                 {
                     instance = inst;
                     return true;
@@ -134,6 +143,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                             case TargetType.Everyone:
                                 targets = TurnManager.Instance.GetUnits().ToList();
                                 break;
+                            case TargetType.OtherAllies:
+                                foreach (Unit unit in TurnManager.Instance.GetUnits(CurrentTeam,true))
+                                    if (unit != this) targets.Add(unit);
+                                break;
                         }
 
                         bool stop = false;
@@ -145,7 +158,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                                 passiveContext.AddCountStatus)
                             {
                                 isReflection = passiveContext.IsReflection ,
-                                passiveInstance = inst
+                                passiveInstance = inst,
+                                skillUse = passiveContext.SkillUse,
                             };
                             if (!effect.Apply(effectContext))
                             {
@@ -221,11 +235,40 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         
 
 
-        public int TakeDamage(int damage, EffectContext context)
+        public int TakeDamage(int damage, EffectContext context, bool bypassShield = false, bool deferHealthLost = false)
         {
             if (Health <= 0) return 0;
+
+            int previousHealth = Health;
+            if (!bypassShield && damage > 0)
+                damage = AbsorbWithShield(damage);
+
             Health = Mathf.Max(0, Health - damage);
+            if (!deferHealthLost)
+                TriggerHealthLost(previousHealth, context.caster);
             return Health;
+        }
+
+        internal void TriggerHealthLost(int previousHealth, Unit attacker)
+        {
+            if (Health > 0 && Health < previousHealth)
+                TriggerPassives(PassiveTrigger.OnHealthLost, new PassiveContext(attacker, previousHealth - Health));
+        }
+
+        private int AbsorbWithShield(int damage)
+        {
+            var shield = StatusInstances.Find(status => status.Data is Shield && status.Stacks > 0);
+            if (shield == null) return damage;
+
+            int absorbed = Mathf.Min(damage, shield.Stacks);
+            shield.Stacks -= absorbed;
+            if (shield.Stacks == 0)
+                RemoveStatusInstance(shield);
+
+            var sequence = SequenceManager.Instance;
+            if (sequence != null && sequence.UnitViews.TryGetValue(this, out var view))
+                sequence.Append(new RefreshStatusAction(view.StatusFrameView, StatusInstances));
+            return damage - absorbed;
         }
 
         public int TakeHeal(int heal, EffectContext context)
