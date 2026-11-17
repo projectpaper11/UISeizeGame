@@ -10,5 +10,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
         public List<LevelUnitDataSO> level2Units;
         public List<LevelUnitDataSO> level3Units;
         public List<LevelUnitDataSO> level4Units;
+        public List<LevelUnitDataSO> level2Boss;
+        public List<LevelUnitDataSO> level3Boss;
     }
 }

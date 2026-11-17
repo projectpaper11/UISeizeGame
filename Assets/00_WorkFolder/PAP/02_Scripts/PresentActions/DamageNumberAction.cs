@@ -13,6 +13,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
         private readonly int damage;
         private readonly Transform targetTrm;
         private readonly Color color;
+        private readonly string text;
 
         public DamageNumberAction(Vector3 position, int damage, Transform targetTrm, Color color = default)
         {
@@ -25,9 +26,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
                 this.color = color;
         }
         
+        public DamageNumberAction(Transform target, string text, Color color)
+        {
+            targetTrm = target;
+            this.text = text;
+            this.color = color;
+        }
+
         public override UniTask Play(SequenceManager sequence)
         {
-            DamageNumberSpawnRequest request = new DamageNumberSpawnRequest(position + new Vector3(Random.Range(-1f,1f),0,0), damage);
+            if (text != null && !targetTrm)
+                return UniTask.CompletedTask;
+
+            DamageNumberSpawnRequest request = text == null
+                ? new DamageNumberSpawnRequest(position + new Vector3(Random.Range(-1f, 1f), 0, 0), damage)
+                : new DamageNumberSpawnRequest(targetTrm.position, text);
             DamageNumber inst = Factories.GetFactory<DamageNumber, DamageNumberSpawnRequest>().Create(request);
             inst.SetColor(color);
             return UniTask.CompletedTask;

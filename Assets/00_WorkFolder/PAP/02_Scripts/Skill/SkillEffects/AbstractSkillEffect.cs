@@ -10,6 +10,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
 
         public abstract bool Apply(EffectContext effectContext);
 
+        public virtual bool RollAttackMiss() => false;
+
         public virtual void ApplyModifier(PassiveContext passiveContext, int currentDamage, out int damage)
         {
             damage = currentDamage;

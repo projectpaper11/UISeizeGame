@@ -16,8 +16,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
             _view = view;
             _instances = instances.Select(item =>
             {
-                StatusInstance inst = new StatusInstance(item.Data, item.owner);
-                inst.Stacks = item.Stacks;
+                StatusInstance inst = new StatusInstance(item.Data, item.owner)
+                {
+                    Stacks = item.Stacks
+                };
                 return inst;
             }).ToList();
         }

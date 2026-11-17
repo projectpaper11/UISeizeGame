@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: LanceCharge
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uCC3D \uB3CC\uACA9"
+  skillDescription: "\uACF5\uACA9\uB825\uC758 120% \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4. \uBE57\uB098\uAC00\uBA74 \uB2E4\uC74C \uCC3D \uB3CC\uACA9\uC758 \uBE44\uC6A9\uC774 0\uC774 \uB429\uB2C8\uB2E4."
+  TargetType: 1
+  Cost: 2
+  skillCooldown: 0
+  beforeSoloEffects: []
+  skillEffects:
+  - rid: 1101
+  - rid: 1102
+  - rid: 1103
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1101
+      type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1.5
+    - rid: 1102
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 120
+          delay: 0.09
+          isDirection: 1
+          vfx: {fileID: 4687373904486308234, guid: f8a535bde3de4764a91ac3a5aa3ad460, type: 3}
+          missVfx: {fileID: 11400000, guid: bf45476a98053b91e30fd45aa17e412d, type: 3}
+          freeNextUseOnMiss: 1
+          onHitStatus: {fileID: 0}
+          onHitStacks: 0
+          modifiers: []
+          lastModifiers: []
+    - rid: 1103
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 2

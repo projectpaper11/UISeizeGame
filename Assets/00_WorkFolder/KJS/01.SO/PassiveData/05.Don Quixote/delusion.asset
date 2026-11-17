@@ -13,14 +13,25 @@ MonoBehaviour:
   m_Name: delusion
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uB9DD\uC0C1"
-  Description: "\uACF5\uACA9 \uC2DC 50% \uD655\uB960\uB85C \uBE57\uB098\uAC10. \uBE57\uB098\uAC00\uBA74
-    \uD798 2 \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uADF8\uB300\uB294 \uD48D\uCC28\uAC00
-    \uAD34\uC218\uB85C \uBCF4\uC774\uB294\uAC00?</color></size>"
-  Portrait: {fileID: 0}
+  Description: "\uACF5\uACA9 \uC2DC \uD0C0\uACA9\uB9C8\uB2E4 50% \uD655\uB960\uB85C
+    \uBE57\uB098\uAC11\uB2C8\uB2E4. \uBE57\uB098\uAC00\uBA74 \uD798 2\uB97C \uC5BB\uC2B5\uB2C8\uB2E4."
+  Portrait: {fileID: 21300000, guid: dd3037c9a97c7a8488bfe98f2e2c079f, type: 3}
   dataTrigger:
-  - Trigger: 4
+  - Trigger: 12
     targetType: 0
-    Effects: []
+    Effects:
+    - rid: 1101
+    - rid: 1102
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1101
+      type: {class: AttackMissChance, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        percent: 50
+    - rid: 1102
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        addCount: 2
+        targetType: 0

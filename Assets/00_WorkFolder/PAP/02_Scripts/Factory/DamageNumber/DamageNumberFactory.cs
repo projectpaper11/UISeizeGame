@@ -18,8 +18,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Factory.DamageNumber
 
         public DamageNumbersPro.DamageNumber Create(DamageNumberSpawnRequest request)
         {
-            DamageNumbersPro.DamageNumber number = prefab.Spawn(request.position, request.damage);
-            return number;
+            return request.text == null
+                ? prefab.Spawn(request.position, request.damage)
+                : prefab.Spawn(request.position, request.text);
         }
     }
 }
