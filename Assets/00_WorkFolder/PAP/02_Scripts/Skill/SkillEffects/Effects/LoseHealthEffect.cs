@@ -19,7 +19,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             int amount = Mathf.Min(target.Health - 1, Mathf.CeilToInt(target.Health * percent / 100f));
             if (amount <= 0) return true;
 
-            int currentHealth = target.TakeDamage(amount, effectContext);
+            int currentHealth = target.TakeDamage(amount, effectContext, bypassShield: true);
             UnitView view = SequenceManager.Instance.UnitViews[target];
 
             if (vfx != null)

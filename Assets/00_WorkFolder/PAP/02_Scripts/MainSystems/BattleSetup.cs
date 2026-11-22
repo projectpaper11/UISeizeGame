@@ -3,6 +3,7 @@ using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using UnityEngine;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 
 namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 {
@@ -21,6 +22,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         [SerializeField] private AudioClip[] normalBattleThemes;
         
         public static BattleSetup Instance { get; private set; }
+        public CurrentGameDataSO GameData => gameData;
         
         private void Start()
         {
@@ -154,6 +156,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         private Unit.Unit CreateUnit(UnitDataSO data, Team team, Vector3 position, Quaternion rotation)
         {
             var unit = new Unit.Unit(data, team);
+            BalanceDataSO balance = gameData.Balance;
+            if (team == Team.Enemy && balance)
+                unit.ScaleStats(balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage),
+                    balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage));
             var view = Instantiate(viewPrefab, position, rotation);
             StatusFrameView statusView = null;
             TurnManager.Instance.RegisterUnit(unit);

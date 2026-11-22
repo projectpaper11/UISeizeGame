@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ContractSealFlecks
+  m_Shader: {fileID: 4800000, guid: e452d4e1839d275ae80c340a0504f974, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Mode: 1
+    - _Opacity: 0.83
+    m_Colors:
+    - _Ink: {r: 0.10, g: 0.025, b: 0.04, a: 1}
+    - _Wax: {r: 0.65, g: 0.19, b: 0.25, a: 1}
+    - _Ivory: {r: 1.17, g: 0.99, b: 0.89, a: 1}

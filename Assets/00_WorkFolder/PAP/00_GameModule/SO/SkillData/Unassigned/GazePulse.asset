@@ -19,6 +19,7 @@ MonoBehaviour:
   Cost: 1
   skillEffects:
   - rid: 4099939655845150732
+  - rid: 8000
   references:
     version: 2
     RefIds:
@@ -31,3 +32,7 @@ MonoBehaviour:
           isDirection: 0
           vfx: {fileID: 11400000, guid: bd0da65f772c42c785bc60745cd988d4, type: 3}
           modifiers: []
+    - rid: 8000
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1

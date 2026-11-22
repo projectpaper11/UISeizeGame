@@ -1,3 +1,4 @@
+using _00_WorkFolder.PAP._02_Scripts.Commands;
 ﻿using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
@@ -12,6 +13,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
         public int addCountStatus;
         public bool isReflection;
         public PassiveInstance passiveInstance;
+        public SkillCommand skillUse;
         
         public EffectContext(Unit.Unit c, Unit.Unit t, StatusInstance s = null, int addCounts = 0, PassiveInstance passive = null)
         {
@@ -21,6 +23,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
             addCountStatus = addCounts;
             isReflection = false;
             passiveInstance = passive;
+            skillUse = null;
         }
     }
 }

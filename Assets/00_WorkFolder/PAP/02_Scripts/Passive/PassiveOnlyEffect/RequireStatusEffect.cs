@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
-using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
 {
@@ -11,12 +9,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
     {
         public AbstractStatusSO targetEffect;
         public int amount = 1;
+        public bool checkCaster;
+        public bool exactAmount;
 
         public override bool Apply(EffectContext effectContext)
         {
-            StatusInstance inst = effectContext.target.StatusInstances.Find(x => x.Data == targetEffect);
-            if (inst == null) return false;
-            return inst.Stacks >= amount;
+            var unit = checkCaster ? effectContext.caster : effectContext.target;
+            StatusInstance instance = unit.StatusInstances.Find(status => status.Data == targetEffect);
+            return instance != null && (exactAmount ? instance.Stacks == amount : instance.Stacks >= amount);
         }
     }
 }

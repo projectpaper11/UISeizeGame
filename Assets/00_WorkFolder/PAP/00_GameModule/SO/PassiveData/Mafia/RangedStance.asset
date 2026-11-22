@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: RangedStance
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uC6D0\uAC70\uB9AC \uC790\uC138"
+  Description: "\uD604\uC7AC \uC790\uC138\uAC00 \"\uC6D0\uAC70\uB9AC\"\n\uC2A4\uD0AC \uC0AC\uC6A9 \uD6C4 50% \uCD94\uAC00 \uD53C\uD574\n\n<size=20><color=#AAAAAA>\"\uCD1D\uC740 \uB0B4\uAC00 \uC801\uC5D0\uAC8C\uC11C \uC0B4\uC758\uB97C \uC228\uAE30\uAE30 \uAC00\uC7A5 \uC88B\uC740 \uB3C4\uAD6C\uC57C, \uC5B4\uB514\uB4E0 \uC228\uACBC\uB2E4 \uC5B4\uB5A4 \uD45C\uC801\uB3C4 \uB9DE\uCD9C \uC218 \uC788\uC5C8\uC9C0.\"</color></size>"
+  Portrait: {fileID: 21300000, guid: 119d540031d0b4549841b42c8338c09d, type: 3}
+  dataTrigger:
+  - Trigger: 10
+    targetType: 1
+    Effects:
+    - rid: 1101
+    - rid: 1103
+    - rid: 3456594449236754797
+    - rid: 1104
+    - rid: 1105
+  references:
+    version: 2
+    RefIds:
+    - rid: 1101
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: 01cfa14cd9778ae40a32130026f3f520, type: 2}
+        amount: 1
+        checkCaster: 1
+        exactAmount: 1
+    - rid: 1103
+      type: {class: FeedbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        player: {fileID: 11400000, guid: e28265cf726a4be8bd1088fdd740d08e, type: 3}
+        playOnTarget: 1
+        aimFromCaster: 0
+        destroyDelay: 0.75
+    - rid: 1104
+      type: {class: ProjectileEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        projectile: {fileID: 9099246808981278696, guid: 1d70ae7630d2a8a18c0f9c804f8e57e9, type: 3}
+        duration: 0.2
+        easeType: 1
+    - rid: 1105
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 50
+          delay: 0
+          isDirection: 1
+          vfx: {fileID: 11400000, guid: fb895cefbb5bb19c8d0707a5fc97044b, type: 3}
+          modifiers: []
+          lastModifiers: []
+        suppressHitPassives: 0
+    - rid: 3456594449236754797
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.5

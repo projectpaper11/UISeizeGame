@@ -23,6 +23,7 @@ MonoBehaviour:
   - rid: 20
   skillEffects:
   - rid: 21
+  - rid: 8000
   - rid: 22
   afterSoloEffects:
   - rid: 23
@@ -61,3 +62,7 @@ MonoBehaviour:
       data:
         speed: 1
         interval: 0.25
+    - rid: 8000
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: Rocinante
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uB85C\uC2DC\uB09C\uD14C"
+  skillDescription: "\uCCB4\uB825 15\uB97C \uD68C\uBCF5\uD569\uB2C8\uB2E4. \uCCB4\uB825\uC774 \uAC00\uB4DD\uD558\uBA74 \uB300\uC2E0 \uBCF4\uD638\uB9C9 15\uB97C \uC5BB\uC2B5\uB2C8\uB2E4."
+  TargetType: 0
+  Cost: 1
+  skillCooldown: 3
+  beforeSoloEffects: []
+  skillEffects:
+  - rid: 1101
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1101
+      type: {class: HealOrShieldEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        amount: 15
+        shield: {fileID: 11400000, guid: da7f7c2635e89137cb96f1db40cd8fd9, type: 2}
+        healFeedback: {fileID: 11400000, guid: 36a5ff4ada5968e5b84d67143f9b5b1d, type: 3}
+        shieldFeedback: {fileID: 11400000, guid: fa09dd36a41f88b24b681681eb213446, type: 3}

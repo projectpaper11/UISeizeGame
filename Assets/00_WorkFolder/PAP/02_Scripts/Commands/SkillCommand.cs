@@ -1,8 +1,11 @@
 using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
+using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects;
+using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData;
 using Cysharp.Threading.Tasks;
@@ -15,6 +18,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
         private readonly Unit.Unit _caster;
         private readonly List<Unit.Unit> _targets;
         private readonly SkillInstance _skill;
+        private bool _repeated;
+
+        internal SkillDataSO SkillData => _skill.data;
+        internal void MakeNextUseFree() => _skill.MakeNextUseFree();
         
         public SkillCommand(Unit.Unit caster, List<Unit.Unit> targets, SkillInstance skill)
         {
@@ -27,7 +34,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
 
         public void Execute()
         {
-            int needCost = _skill.CurrentCost;
+            int needCost = _skill.ConsumeCurrentCost();
             int publicCost = Mathf.Max(0,needCost - _caster.Cost);
             _caster.Cost -= (needCost - publicCost);
             PublicCostManager.Instance.ChangeTeamCost(_caster.CurrentTeam, -publicCost);
@@ -63,27 +70,60 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
                 });
             }
             
-            EffectContext effectContext = new EffectContext(_caster, null);
+            ApplySkillEffects(_targets);
+
+            if (_caster.Health > 0)
+            {
+                var survivingEnemy = _targets.Find(target => target != null &&
+                    target.CurrentTeam != _caster.CurrentTeam && target.Health > 0);
+                _caster.TriggerPassives(PassiveTrigger.OnAfterSkillUsed, new PassiveContext(survivingEnemy, 0)
+                {
+                    SkillUse = this,
+                });
+            }
+
+            SequenceManager.Instance.Play().Forget();
+        }
+
+        internal bool TryRepeat()
+        {
+            if (_repeated || _caster.Health <= 0)
+                return false;
+
+            var livingTargets = _targets.FindAll(target => target != null && target.Health > 0 && !target.IsDead);
+            if (livingTargets.Count == 0 || !_skill.CanUse())
+                return false;
+
+            _repeated = true;
+            ApplySkillEffects(livingTargets);
+            return true;
+        }
+
+        private void ApplySkillEffects(IReadOnlyList<Unit.Unit> targets)
+        {
+            EffectContext effectContext = new EffectContext(_caster, null) { skillUse = this };
             foreach (AbstractSkillEffect effect in _skill.data.beforeSoloEffects)
             {
-                effectContext.target = _targets[0]; 
+                effectContext.target = targets[0];
                 effect.Apply(effectContext);
             }
-            foreach (Unit.Unit target in _targets)
+            foreach (Unit.Unit target in targets)
             {
+                effectContext.target = target;
+                bool? lastAttackLanded = null;
                 foreach (AbstractSkillEffect effect in _skill.data.skillEffects)
                 {
-                    effectContext.target = target; 
-                    effect.Apply(effectContext);
+                    if (effect is DamageEffect attack)
+                        lastAttackLanded = attack.ApplyWithHitResult(effectContext);
+                    else if (effect is not KnockbackEffect || lastAttackLanded != false)
+                        effect.Apply(effectContext);
                 }
             }
             foreach (AbstractSkillEffect effect in _skill.data.afterSoloEffects)
             {
-                effectContext.target = _targets[0]; 
+                effectContext.target = targets[0];
                 effect.Apply(effectContext);
             }
-
-            SequenceManager.Instance.Play().Forget();
         }
     }
 }

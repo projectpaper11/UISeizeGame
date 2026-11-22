@@ -13,18 +13,19 @@ MonoBehaviour:
   m_Name: Mafia
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
   health: 170
-  damage: 15
+  damage: 8
   cost: 7
   unitName: "\uB378\uD0C0"
-  profile: {fileID: 3785882417112685620, guid: 993b99589929823498a840f7ff3b66ea, type: 3}
+  profile: {fileID: 2276183041724743749, guid: 5ce9f38870b57aa4caad773c5cfe8a04, type: 3}
   skillDatas:
-  - {fileID: 11400000, guid: b12bb2d93f7dace469b47226267de21b, type: 2}
-  - {fileID: 11400000, guid: 34352c6133e93d24c89457e06bcf5b17, type: 2}
-  - {fileID: 11400000, guid: 850c80f78a6466d48ad703b11c0987ec, type: 2}
+  - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
+  - {fileID: 11400000, guid: c03bd767938cc414e84174c11c3f3395, type: 2}
+  - {fileID: 11400000, guid: dc2a5af567af79c48bd305abcd75436e, type: 2}
   passiveDatas:
-  - {fileID: 11400000, guid: a17286e743e7b054e819d454d134ef71, type: 2}
-  - {fileID: 11400000, guid: 0ca61d79524dbbe42b3961d8ca918738, type: 2}
-  - {fileID: 11400000, guid: 8b6b57fb0c8cb4647bfbf477a2cbde26, type: 2}
+  - {fileID: 11400000, guid: 14147b94f43c9879bd09006492bd1b05, type: 2}
+  - {fileID: 11400000, guid: c4f7cd2adccc8bcb51a52a3929402073, type: 2}
+  - {fileID: 11400000, guid: aa02bb7d4ca1df624190a3c0617a7d4b, type: 2}
+  - {fileID: 11400000, guid: 4c479511dce800b429eb7f5f1ac29668, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uC0C8"
