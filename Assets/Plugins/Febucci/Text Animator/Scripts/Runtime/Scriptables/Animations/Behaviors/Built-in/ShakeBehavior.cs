@@ -1,7 +1,13 @@
 ﻿using Febucci.UI.Core;
 using UnityEngine;
+using Utilities;
+using Scriptables.Animations._Core;
+using Scriptables.Animations.Special;
+using Febucci.UI.Effects;
+using Febucci.UI;
+using Scriptables.Animations.Appearances.Built_in;
 
-namespace Febucci.UI.Effects
+namespace Scriptables.Animations.Behaviors.Built_in
 {
     [UnityEngine.Scripting.Preserve]
     [CreateAssetMenu(menuName = "Text Animator/Animations/Behaviors/Shake", fileName = "Shake Behavior")]

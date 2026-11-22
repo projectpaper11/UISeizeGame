@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
@@ -23,10 +23,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
             _skill = skill;
         }
         
-        public bool CanExecute()
-        {
-            return true;
-        }
+        public bool CanExecute() => _skill.CanUse();
 
         public void Execute()
         {

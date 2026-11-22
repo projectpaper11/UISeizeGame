@@ -12,8 +12,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public float speed = 1;
         public MMF_Player player;
+        public bool playOnTarget;
+
         public override bool Apply(EffectContext effectContext)
         {
+            if (playOnTarget)
+            {
+                var sequence = SequenceManager.Instance;
+                if (sequence.UnitViews.TryGetValue(effectContext.target, out var targetView))
+                    sequence.Append(new FeedbackAction(player, targetView.transform, Quaternion.identity));
+                return true;
+            }
+
             UnitView view = SequenceManager.Instance.UnitViews[effectContext.caster];
             Vector2 dir = SequenceManager.Instance.UnitViews[effectContext.target].transform.position - view.transform.position;
             dir.Normalize();

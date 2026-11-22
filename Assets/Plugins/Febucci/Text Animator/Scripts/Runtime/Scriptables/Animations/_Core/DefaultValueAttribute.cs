@@ -1,6 +1,8 @@
 using System;
+using Febucci.UI.Core;
+using Febucci.UI;
 
-namespace Febucci.UI.Core
+namespace Scriptables.Animations._Core
 {
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
     public class DefaultValueAttribute : Attribute

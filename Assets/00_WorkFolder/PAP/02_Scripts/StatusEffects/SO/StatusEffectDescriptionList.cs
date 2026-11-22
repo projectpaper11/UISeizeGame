@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using UnityEngine;
+using Scriptables.Styles;
+using Scriptables.Animations.Appearances._Core;
+using Scriptables.Animations.Appearances.Built_in;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SO
 {

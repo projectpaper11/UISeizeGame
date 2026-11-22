@@ -6,6 +6,8 @@ using Febucci.UI.Effects;
 using Febucci.UI.Styles;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Utilities;
+using Scriptables.Animations._Core;
 
 namespace Febucci.UI.Core
 {

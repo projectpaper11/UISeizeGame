@@ -1,5 +1,7 @@
-﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using System.Collections.Generic;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
+using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using UnityEngine;
 
@@ -21,6 +23,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         public int CurrentCost => data.Cost + usedThisTurn;
         
         public bool OnCooldown() => cooldownLeft > 0;
+
+        public bool CanUse() => CanUseEffects(data.beforeSoloEffects)
+            && CanUseEffects(data.skillEffects) && CanUseEffects(data.afterSoloEffects);
+
+        private bool CanUseEffects(List<AbstractSkillEffect> effects)
+        {
+            return effects == null || effects.TrueForAll(effect => effect == null || effect.CanUse(_unit));
+        }
         
         public void Attach(Unit.Unit unit)
         {

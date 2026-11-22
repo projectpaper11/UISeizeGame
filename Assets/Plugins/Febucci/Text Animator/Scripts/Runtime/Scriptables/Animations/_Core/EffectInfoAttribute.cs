@@ -1,6 +1,10 @@
 using System;
+using Febucci.UI.Core;
+using Febucci.UI;
+using Scriptables.Animations.Special;
+using Scriptables.Animations.Behaviors.Built_in;
 
-namespace Febucci.UI.Core
+namespace Scriptables.Animations._Core
 {
     [Flags]
     public enum EffectCategory

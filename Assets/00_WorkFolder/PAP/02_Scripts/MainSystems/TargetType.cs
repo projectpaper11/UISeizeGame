@@ -7,6 +7,7 @@
         AllAllies,
         Ally,
         AllEnemies,
-        Everyone
+        Everyone,
+        OtherAllies
     }
 }

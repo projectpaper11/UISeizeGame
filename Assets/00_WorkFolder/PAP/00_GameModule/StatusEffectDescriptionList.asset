@@ -31,3 +31,5 @@ MonoBehaviour:
     Effect: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
   - Key: swift
     Effect: {fileID: 11400000, guid: eb0e618a365a12a4e88314c4c44855b8, type: 2}
+  - Key: life
+    Effect: {fileID: 11400000, guid: d875e3ff1e221f5ef9d082ef784e1681, type: 2}

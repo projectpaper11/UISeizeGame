@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using _00_WorkFolder.KJS._00.Scripts.EffectData;
@@ -90,7 +90,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
             foreach (SkillInstance inst in SkillInstances.OrderByDescending(x => x.data.skillCooldown).ThenBy(x => x.usedThisTurn).ThenByDescending(x => x.CurrentCost))
             {
-                if (Cost + PublicCostManager.Instance.GetTeamCost(CurrentTeam)>= inst.CurrentCost && !inst.OnCooldown())
+                if (Cost + PublicCostManager.Instance.GetTeamCost(CurrentTeam)>= inst.CurrentCost && !inst.OnCooldown() && inst.CanUse())
                 {
                     instance = inst;
                     return true;
@@ -126,6 +126,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                                 break;
                             case TargetType.Everyone:
                                 targets = TurnManager.Instance.GetUnits().ToList();
+                                break;
+                            case TargetType.OtherAllies:
+                                foreach (Unit unit in TurnManager.Instance.GetUnits(CurrentTeam,true))
+                                    if (unit != this) targets.Add(unit);
                                 break;
                         }
 

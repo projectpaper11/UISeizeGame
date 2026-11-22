@@ -24,9 +24,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 41f33a6f8503ef24bac7f81a6551fe72, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: c356aab708696314d8e37d14aa2c99a3, type: 2}
-  - {fileID: 11400000, guid: a4f6c6f541d8dc6499bf278dfc0940ec, type: 2}
+  - {fileID: 11400000, guid: 07f58e9ada777df4f92fb17c91718cc3, type: 2}
   - {fileID: 11400000, guid: 637305d37e51ed645b219ceafd9aaadf, type: 2}
   isMain: 0
+  bgmClip: {fileID: 0}
   behindName: "\uBC94\uC778"
   behindDescription: "\uC778\uAC04\uC740 \uC790\uC5F0\uC758 \uBC95\uCE59\uC5D0 \uB530\uB77C
     \uB300\uCCB4\uB85C \uB450 \uBD80\uB958\uB85C \uB098\uB269\uB2C8\uB2E4. \uD558\uB098\uB294

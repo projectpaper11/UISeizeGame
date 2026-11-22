@@ -1,4 +1,7 @@
 using Febucci.UI.Core;
+using Scriptables.Styles;
+using Scriptables.Animations.Appearances._Core;
+using Scriptables.Animations.Appearances.Built_in;
 
 namespace Febucci.UI.Actions
 {
