@@ -1,6 +1,8 @@
 ﻿using UnityEngine;
+using Febucci.UI.Effects;
+using Febucci.UI;
 
-namespace Febucci.UI.Effects
+namespace Utilities
 {
     //TODO Docs
 

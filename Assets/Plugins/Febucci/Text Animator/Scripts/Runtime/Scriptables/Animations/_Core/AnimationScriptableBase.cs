@@ -1,7 +1,9 @@
 using Febucci.UI.Core;
 using UnityEngine;
+using Febucci.UI.Effects;
+using Febucci.UI;
 
-namespace Febucci.UI.Effects
+namespace Scriptables.Animations._Core
 {
     /// <summary>
     /// Base class for animating letters in Text Animator

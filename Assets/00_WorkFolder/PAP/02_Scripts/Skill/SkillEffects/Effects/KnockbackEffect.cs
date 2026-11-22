@@ -2,6 +2,7 @@
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using UnityEngine;
+using Scriptables.Animations.Appearances._Core;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 {
@@ -17,7 +18,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             targetPos += dir * 1f;
             KnockbackAction effect = new KnockbackAction(SequenceManager.Instance.UnitViews[effectContext.target], 
                 targetPos, SequenceManager.Instance.UnitPositions[effectContext.target], speed);
-            
+
             SequenceManager.Instance.Append(effect);
             return true;
         }

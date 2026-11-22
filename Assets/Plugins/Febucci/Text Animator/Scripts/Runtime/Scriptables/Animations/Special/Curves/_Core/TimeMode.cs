@@ -1,4 +1,8 @@
-namespace Febucci.UI.Effects
+using Febucci.UI.Effects;
+using Febucci.UI;
+using Scriptables.Animations.Appearances._Core;
+
+namespace Scriptables.Animations.Special.Curves._Core
 {
     [System.Serializable]
     public struct TimeMode

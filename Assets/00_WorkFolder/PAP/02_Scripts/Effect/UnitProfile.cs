@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -7,10 +8,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
     public class UnitProfile : MonoBehaviour
     {
         [SerializeField] private List<SpriteRenderer> sprites;
-
-        public Sprite PortraitSprite => sprites != null && sprites.Count > 0 && sprites[0] != null
-                ? sprites[0].sprite
-                : null;
 
         private int _currentIndex = 0;
         private Vector3 localOriginPos;
@@ -25,7 +22,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         public void ChangeSprite(int index)
         {
             sprites[_currentIndex]?.DOFade(0f, 0.3f);
-            _currentIndex = Mathf.Min(index, sprites.Count-1);
+            _currentIndex = Mathf.Min(sprites.Count-1, index);
             sprites[_currentIndex]?.DOFade(1f, 0.3f);
         }
 

@@ -9,11 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2fbc5e25febc0984b9028241f0cb6783, type: 3}
+  m_Script: {fileID: 11500000, guid: 5123b3d6437781149a7dc79f0227e601, type: 3}
   m_Name: Form
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData.Form
   EffectName: "\uC790\uC138"
-  EffectIcon: {fileID: 21300000, guid: fce30caa2dd3d1541a89f5e32acaa2eb, type: 3}
-  MaxStack: 9
+  EffectIcon: {fileID: 0}
+  MaxStack: 99
   Temp: 0
   IsDebuff: 0
+  burnEffect: {fileID: 0}
