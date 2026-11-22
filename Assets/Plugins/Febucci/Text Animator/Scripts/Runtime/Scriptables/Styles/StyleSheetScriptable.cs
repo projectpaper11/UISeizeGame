@@ -1,13 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Scriptables.Styles;
-using Febucci.UI.Styles;
-using Febucci.UI;
-using Scriptables.Animations.Appearances._Core;
-using Scriptables.Animations.Appearances.Built_in;
 
-namespace Scriptables.Styles
+namespace Febucci.UI.Styles
 {
     /// <summary>
     /// Contains a list of styles that can be used in the text

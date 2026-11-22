@@ -1,9 +1,6 @@
 using UnityEngine;
-using Febucci.UI.Styles;
-using Febucci.UI;
-using Scriptables.Animations.Appearances._Core;
 
-namespace Scriptables.Styles
+namespace Febucci.UI.Styles
 {
     [System.Serializable]
     public struct Style

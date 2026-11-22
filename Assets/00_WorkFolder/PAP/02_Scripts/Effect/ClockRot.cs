@@ -1,5 +1,4 @@
 ﻿using System;
-using _00_WorkFolder.PAP._02_Scripts.SO;
 using DG.Tweening;
 using UnityEngine;
 using Random = UnityEngine.Random;

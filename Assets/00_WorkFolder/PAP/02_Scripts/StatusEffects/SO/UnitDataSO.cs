@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Effect;
 using UnityEngine;
-using Scriptables.Styles;
-using Scriptables.Animations.Appearances.Built_in;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SO
 {

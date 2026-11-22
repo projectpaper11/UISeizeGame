@@ -1,9 +1,6 @@
 using Febucci.UI.Core;
-using Febucci.UI.Effects;
-using Febucci.UI;
-using Scriptables.Animations.Behaviors.Built_in;
 
-namespace Scriptables.Animations.Behaviors._Core
+namespace Febucci.UI.Effects
 {
     public abstract class BehaviorScriptableSine : BehaviorScriptableBase
     {

@@ -4,9 +4,6 @@ using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using UnityEngine;
 using UnityEngine.Serialization;
-using Scriptables.Styles;
-using Scriptables.Animations.Appearances._Core;
-using Scriptables.Animations.Appearances.Built_in;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SO
 {

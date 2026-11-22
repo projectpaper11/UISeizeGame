@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using DamageNumbersPro;
-using Scriptables.Styles;
-using Scriptables.Animations.Appearances.Built_in;
 
 namespace DamageNumbersPro.Internal
 {

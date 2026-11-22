@@ -1,12 +1,6 @@
 using Febucci.UI.Core;
-using Scriptables.Styles;
-using Scriptables.Animations._Core;
-using Febucci.UI.Effects;
-using Febucci.UI;
-using Scriptables.Animations.Appearances._Core;
-using Scriptables.Animations.Appearances.Built_in;
 
-namespace Scriptables.Animations._Core
+namespace Febucci.UI.Effects
 {
     /// <summary>
     /// Contains animations that will be recognized and used by Text Animator

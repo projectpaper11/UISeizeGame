@@ -2,8 +2,6 @@
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using UnityEngine;
-using Scriptables.Styles;
-using Scriptables.Animations.Appearances.Built_in;
 
 namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
 {

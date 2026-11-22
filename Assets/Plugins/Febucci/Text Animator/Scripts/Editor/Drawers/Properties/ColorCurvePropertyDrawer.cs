@@ -1,7 +1,6 @@
 using Febucci.UI.Effects;
 using UnityEditor;
 using UnityEngine;
-using Scriptables.Animations.Special.Curves._Core;
 
 namespace Febucci.UI.Core
 {

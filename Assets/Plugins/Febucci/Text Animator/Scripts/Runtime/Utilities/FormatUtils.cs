@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
-using Febucci.UI.Core;
-using Febucci.UI;
 
-namespace Utilities
+namespace Febucci.UI.Core
 {
     /// <summary>
     /// Helper class. Contains methods to parse attributes/values from strings.

@@ -1,11 +1,6 @@
 ﻿using Febucci.UI.Core;
 using Febucci.UI.Effects;
 using UnityEngine;
-using Utilities;
-using Scriptables.Animations._Core;
-using Scriptables.Animations.Special;
-using Scriptables.Animations.Behaviors.Built_in;
-using Scriptables.Animations.Appearances.Built_in;
 namespace Febucci.UI.Effects
 {
     [UnityEngine.Scripting.Preserve]

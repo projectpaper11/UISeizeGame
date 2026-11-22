@@ -1,8 +1,6 @@
 ﻿using UnityEngine;
-using Febucci.UI.Core;
-using Febucci.UI;
 
-namespace Utilities
+namespace Febucci.UI.Core
 {
     /// <summary>
     /// Helper class. Contains methods (including extensions) that modify your letters positions and colors.

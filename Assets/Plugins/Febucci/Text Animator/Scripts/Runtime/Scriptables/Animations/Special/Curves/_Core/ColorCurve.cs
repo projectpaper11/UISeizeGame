@@ -1,9 +1,6 @@
 using UnityEngine;
-using Febucci.UI.Effects;
-using Febucci.UI;
-using Scriptables.Animations.Appearances._Core;
 
-namespace Scriptables.Animations.Special.Curves._Core
+namespace Febucci.UI.Effects
 {
     public class ColorCurveProperty : PropertyAttribute
     {

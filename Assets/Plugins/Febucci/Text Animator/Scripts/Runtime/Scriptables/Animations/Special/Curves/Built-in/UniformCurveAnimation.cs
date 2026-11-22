@@ -2,15 +2,8 @@
 using Febucci.UI.Effects;
 using UnityEngine;
 using UnityEngine.Serialization;
-using Utilities;
-using Scriptables.Animations._Core;
-using Scriptables.Animations.Special;
-using Scriptables.Animations.Special.Curves._Core;
-using Febucci.UI;
-using Scriptables.Animations.Behaviors.Built_in;
-using Scriptables.Animations.Appearances.Built_in;
 
-namespace Scriptables.Animations.Special.Curves.Built_in
+namespace Febucci.UI.Effects
 {
     [UnityEngine.Scripting.Preserve]
     [CreateAssetMenu(fileName = "Uniform Curve Animation", menuName = "Text Animator/Animations/Special/Uniform Curve")]
