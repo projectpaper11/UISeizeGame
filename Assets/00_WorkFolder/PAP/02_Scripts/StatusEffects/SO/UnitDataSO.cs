@@ -1,9 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Effect;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SO
 {
+    [Serializable]
     [CreateAssetMenu(fileName = "UnitData", menuName = "SO/Data/UnitData", order = 0)]
     public class UnitDataSO : ScriptableObject
     {
@@ -15,6 +17,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
         public List<SkillDataSO> skillDatas = new();
         public List<PassiveDataSO> passiveDatas = new();
         public bool isMain = false;
+        public AudioClip bgmClip;
 
         [Header("Behind")] 
         public string behindName;

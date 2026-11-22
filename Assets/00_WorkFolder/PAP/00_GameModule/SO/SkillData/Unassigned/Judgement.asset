@@ -19,6 +19,7 @@ MonoBehaviour:
   Cost: 1
   skillEffects:
   - rid: 4099939655845150732
+  - rid: 8000
   - rid: 7856207519406058278
   references:
     version: 2
@@ -37,3 +38,7 @@ MonoBehaviour:
       data:
         speed: 1
         interval: 0.2
+    - rid: 8000
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1

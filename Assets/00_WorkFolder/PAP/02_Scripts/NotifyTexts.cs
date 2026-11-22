@@ -13,6 +13,12 @@ namespace _00_WorkFolder.PAP._02_Scripts
             "가진 스킬중 하나를 없애야합니다.",
             "욕심이 너무 많습니다."
         };
+        
+        public static string[] MaxUnitNotify =
+        {
+            "그렇게 할 수 없습니다.",
+            "필드에 자리가 없습니다."
+        };
 
         public static string RandomRollStrings(string[] targetString)
         {

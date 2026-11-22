@@ -18,15 +18,13 @@ MonoBehaviour:
   unitName: "\uBA54\uD53C\uC2A4\uD1A0\uD3A0\uB808\uC2A4"
   profile: {fileID: 8043580552160361708, guid: ba34b211671d721438d14bc58eac77d8, type: 3}
   skillDatas:
-  - {fileID: 11400000, guid: 9b365fb0ee202d84795d1fba8de863a0, type: 2}
-  - {fileID: 11400000, guid: 28c72914bfd51e342ae9f6136f3b5ee1, type: 2}
+  - {fileID: 11400000, guid: b899ae989ab21bccef8f705aca435a19, type: 2}
+  - {fileID: 11400000, guid: 57405dbe66eeff6e36d6b2e5653d98c8, type: 2}
+  - {fileID: 11400000, guid: 690d759a039420625b02ca09042420f0, type: 2}
   passiveDatas:
-  - {fileID: 11400000, guid: 4080e8d2f20671e46960c9611cca67bf, type: 2}
+  - {fileID: 11400000, guid: 761dcc462b48f1346a7d905f4fef32ac, type: 2}
+  - {fileID: 11400000, guid: 29609b31e4e06b3459315be74114c433, type: 2}
+  - {fileID: 11400000, guid: cf916eaf65a738891b7e836569752cd0, type: 2}
   isMain: 0
-  behindName: "\uBC94\uC778"
-  behindDescription: "\uC778\uAC04\uC740 \uC790\uC5F0\uC758 \uBC95\uCE59\uC5D0 \uB530\uB77C
-    \uB300\uCCB4\uB85C \uB450 \uBD80\uB958\uB85C \uB098\uB269\uB2C8\uB2E4. \uD558\uB098\uB294
-    \uC885\uC871 \uBCF4\uC874\uC758 \uC7AC\uB8CC\uC5D0 \uBD88\uACFC\uD55C \uBD80\uB958\uC774\uACE0,
-    \uB2E4\uB978 \uD558\uB098\uB294 \uC790\uC2E0\uC758 \uD658\uACBD\uC5D0\uC11C '\uC0C8\uB85C\uC6B4
-    \uB9D0'\uC744 \uD560 \uC218 \uC788\uB294 \uC7AC\uB2A5\uC774\uB098 \uCC9C\uD488\uC744
-    \uC9C0\uB2CC \uBD80\uB958\uC785\uB2C8\uB2E4."
+  behindName: "\uD30C\uC6B0\uC2A4\uD2B8"
+  behindDescription: "\u300A\uD30C\uC6B0\uC2A4\uD2B8\u300B\uC758 \uBA54\uD53C\uC2A4\uD1A0\uD3A0\uB808\uC2A4. \uAC80\uC740 \uD478\uB4E4\uC758 \uBAA8\uC2B5\uC73C\uB85C \uCC3E\uC544\uC640 \uD30C\uC6B0\uC2A4\uD2B8\uC640 \uACC4\uC57D\uC744 \uB9FA\uC740 \uC545\uB9C8\uC785\uB2C8\uB2E4."

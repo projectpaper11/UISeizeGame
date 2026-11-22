@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Current Game data
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.CurrentGameDataSO
   TargetUnitList:
-  - {fileID: 11400000, guid: f1157a7956f4cf547ad368900d6cde7c, type: 2}
+  - {fileID: 11400000, guid: 4207c77030608614ba1ee2d75dcf8855, type: 2}
   PlayerUnitList:
   - {fileID: 11400000, guid: e942997fb7ed2274182f502ddc69c318, type: 2}
-  - {fileID: 11400000, guid: 512131042c1a28249a29e0f40146e155, type: 2}
-  CurrentLevel: 1
+  CurrentLevel: 2
+  CurrentStage: 3
+  Balance: {fileID: 11400000, guid: a9d32468829b4e8ea2e0861629028b06, type: 2}

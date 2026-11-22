@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Greed
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uD0D0\uC695"
-  Description: "\uD134 \uC2DC\uC791\uC2DC \uACF5\uACA9\uB825 \uB9CC\uD07C \uC77C\uC2DC
-    \uD798\uC744 \uC5BB\uC74C\n\n<size=20><color=#1AAA1A\uBCF4\uC774\uB294 \uAC83\uB9CC\uC744
-    \uCD94\uAD6C\uD558\uB294 \uC790\uB294 \uC5B8\uC820\uAC04 \uD0D0\uC695\uC758 \uB2AA\uC5D0
-    \uBE60\uC9C0\uAC8C \uB420 \uAC83\uC774\uB2E4.</color>\n\t"
+  Description: "\uD134 \uC2DC\uC791\uC2DC \uACF5\uACA9\uB825 \uB9CC\uD07C <u><link=\"patience\"><color=#99F>[\uC77C\uC2DC
+    \uD798]</color></link></u> \uC744 \uC5BB\uC74C\n\n<size=20><color=#1AAA1A\uBCF4\uC774\uB294
+    \uAC83\uB9CC\uC744 \uCD94\uAD6C\uD558\uB294 \uC790\uB294 \uC5B8\uC820\uAC04 \uD0D0\uC695\uC758
+    \uB2AA\uC5D0 \uBE60\uC9C0\uAC8C \uB420 \uAC83\uC774\uB2E4.</color>\n\t"
   Portrait: {fileID: 5921259577713138430, guid: c035b2b848089b54189e02a6fa1c45ac, type: 3}
   dataTrigger:
   - Trigger: 1

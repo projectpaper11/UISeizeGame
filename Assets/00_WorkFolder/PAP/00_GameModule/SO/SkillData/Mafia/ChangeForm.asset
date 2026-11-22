@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: ChangeForm
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uC790\uC138 \uBCC0\uACBD"
+  skillDescription: "\uB2E4\uC74C \uC790\uC138\uB85C \uBCC0\uACBD\uD569\uB2C8\uB2E4.
+    [\uC6D0\uAC70\uB9AC -> \uADFC\uAC70\uB9AC -> \uC554\uC0B4]"
+  TargetType: 0
+  Cost: 1
+  skillCooldown: 1
+  beforeSoloEffects: []
+  skillEffects:
+  - rid: 3456594449236754551
+  - rid: 3456594449236754550
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3456594449236754550
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 01cfa14cd9778ae40a32130026f3f520, type: 2}
+        addCount: 1
+        targetType: 1
+    - rid: 3456594449236754551
+      type: {class: FeedbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        player: {fileID: 11400000, guid: 7b35241cd5d3d161d41a978112b4a890, type: 3}
+        playOnTarget: 1
+        aimFromCaster: 0
+        destroyDelay: 0

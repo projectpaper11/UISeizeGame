@@ -31,3 +31,31 @@ MonoBehaviour:
     Effect: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
   - Key: swift
     Effect: {fileID: 11400000, guid: eb0e618a365a12a4e88314c4c44855b8, type: 2}
+  - Key: life
+    Effect: {fileID: 11400000, guid: d875e3ff1e221f5ef9d082ef784e1681, type: 2}
+  - Key: patience
+    Effect: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
+  - Key: strength
+    Effect: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+  - Key: weakness
+    Effect: {fileID: 11400000, guid: 34a777d33eb91494ea663c54bf75fd56, type: 2}
+  - Key: onefragile
+    Effect: {fileID: 11400000, guid: 0cb451883a17f2e4eb279269520aaaba, type: 2}
+  - Key: rock
+    Effect: {fileID: 11400000, guid: 0fe4fd7f909a01e45b8d24083df92714, type: 2}
+  - Key: target
+    Effect: {fileID: 11400000, guid: e03935cf14d2e5d4ea09d3db0e6f2d27, type: 2}
+  - Key: form
+    Effect: {fileID: 11400000, guid: 01cfa14cd9778ae40a32130026f3f520, type: 2}
+  - Key: fusionyin
+    Effect: {fileID: 11400000, guid: 8fbfe8f49b60d4b47b245f77884af483, type: 2}
+  - Key: fusionyan
+    Effect: {fileID: 11400000, guid: f4c279df213c8b140b792c493c04cbca, type: 2}
+  - Key: indefinite
+    Effect: {fileID: 11400000, guid: 339a296cef6dc28458f62f4e7732c9eb, type: 2}
+  - Key: sin
+    Effect: {fileID: 11400000, guid: 0236cc08a69338c4f8f89d0ec8ccc003, type: 2}
+  - Key: stunt
+    Effect: {fileID: 11400000, guid: b342aaadb899c9e40897081c86ed10dc, type: 2}
+  - Key: frost
+    Effect: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}

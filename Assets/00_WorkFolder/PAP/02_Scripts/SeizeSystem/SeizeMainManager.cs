@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using _00_WorkFolder.KJS._00.Scripts.Dictionary;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
@@ -228,7 +229,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             EffectContext ctx = new();
             
             target.MaxHealth -= targetMaxHealth;
-            int targetHealth = target.TakeDamage(targetMaxHealth,ctx);
+            int targetHealth = target.TakeDamage(targetMaxHealth, ctx, bypassShield: true);
             
             unit.MaxHealth += targetMaxHealth;
             unit.TakeHeal(targetMaxHealth, ctx);
@@ -244,8 +245,28 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             SelectController.Instance.UnHoverSkillView(CurrentViewType.Use);
             seizable.Attach(mainUnit);
             seizable.Detach(target);
+            RegisterSeizedDiscovery(seizable);
         }
-        
+
+        private void RegisterSeizedDiscovery(ISeizable seizable)
+        {
+            var dictionaryManager = DictionaryManager.Instance;
+            if (dictionaryManager == null)
+                return;
+
+            switch (seizable)
+            {
+                case SkillInstance skill:
+                    if (skill.data != null && dictionaryManager.skillDictionaryData.TryDiscover(skill.data.skillName) && skill._unit.CurrentTeam == Team.Player)
+                        dictionaryManager.Save(dictionaryManager.skillDictionaryData);
+                    break;
+                case PassiveInstance passive:
+                    if (passive.data != null && dictionaryManager.passiveDictionaryData.TryDiscover(passive.data.PassiveName)&& passive._unit.CurrentTeam == Team.Player)
+                        dictionaryManager.Save(dictionaryManager.passiveDictionaryData);
+                    break;
+            }
+        }
+
         private void SeizeWithoutOpen(ISeizable seizable, Unit.Unit target)
         {
             seizable.Attach(mainUnit);

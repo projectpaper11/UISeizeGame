@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Swifty
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uBE60\uB978 \uD589\uB3D9"
-  Description: "<link=\"swift\"><color=#BBB>[\uC2E0\uC18D]</color></link> 5 \uC5BB\uC74C"
+  Description: "<link=\"swift\"><color=#FF8>[\uC2E0\uC18D]</color></link> 5 \uC5BB\uC74C"
   Portrait: {fileID: 21300000, guid: 8d77bc5a4bbeee646a9a124a5cd4c222, type: 3}
   dataTrigger:
   - Trigger: 0

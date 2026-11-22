@@ -14,32 +14,37 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
     public class DamageOther : AbstractSkillEffect
     {
         public int damage;
+        public int lostHealthPercent;
         public MMF_Player vfx;
 
         public override bool Apply(EffectContext effectContext)
         {
-            foreach (Unit.Unit unit in TurnManager.Instance.GetUnits(effectContext.caster.CurrentTeam, false))
+            Unit.Unit caster = effectContext.caster;
+            int amount = damage + (caster.MaxHealth - caster.Health) * lostHealthPercent / 100;
+            if (amount <= 0) return true;
+
+            foreach (Unit.Unit unit in TurnManager.Instance.GetUnits(caster.CurrentTeam, false))
             {
-                int currentHealth = unit.TakeDamage(damage, effectContext);
+                unit.TakeDamage(amount, effectContext);
 
                 UnitView view = SequenceManager.Instance.UnitViews[unit];
-                DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, damage, view.transform, Color.red);
+                DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, amount, view.transform, Color.red);
                 SequenceManager.Instance.Append(damageAction);
-                
-                                
-                                
-                foreach (StatusInstance instance in effectContext.target.StatusInstances.ToList())
+
+
+
+                foreach (StatusInstance instance in unit.StatusInstances.ToList())
                 {
                     StatusContext statusCtx = new()
                     {
-                        Owner = effectContext.target,
-                        Damage = damage,
+                        Owner = unit,
+                        Damage = amount,
                         Instance = instance,
                     };
                     instance.Data.OnTakeDamage(statusCtx);
                 }
-                
-                DrawHealthAction drawHealthAction = new DrawHealthAction(view, currentHealth);
+
+                DrawHealthAction drawHealthAction = new DrawHealthAction(view, unit.Health);
                 SequenceManager.Instance.Append(drawHealthAction);
                 
                 

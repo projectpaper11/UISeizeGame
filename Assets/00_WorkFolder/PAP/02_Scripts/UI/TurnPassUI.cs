@@ -33,7 +33,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         {
             Color tone = team == Team.Enemy ? EnemyColor : PlayerColor;
             turnCountText.SetText(currentTurn.ToString());
-            whoText.SetText(team == Team.Enemy ? "적의 차례" : "당신의 차례");
+            whoText.SetText(team == Team.Enemy ? "적의 차례" : "나의 차례");
             turnCountText.color = tone;
             whoText.color = tone;
             labelText.color = new Color(tone.r, tone.g, tone.b, 0.8f);

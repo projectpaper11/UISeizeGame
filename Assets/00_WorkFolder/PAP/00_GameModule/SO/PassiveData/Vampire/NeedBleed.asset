@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: NeedBleed
+  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uD53C\uC758 \uAC08\uB9DD"
+  Description: "<link=\"bleeding\"><color=#A00>[\uCD9C\uD608]</color></link> \uBD80\uC5EC\uC2DC
+    +50% \uB9CC\uD07C \uCD94\uAC00 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uADF8\uB4E4\uC740
+    \uC5B8\uC81C\uB098 \uD53C\uB97C \uAC08\uB9DD\uD588\uACE0\n\uAD74\uB808\uC5D0\uC11C
+    \uBC97\uC5B4 \uB098\uC9C0 \uBABB\uD588\uB2E4.\n\uC601\uC6D0\uD788 \uCDA9\uC871\uB418\uC9C0
+    \uC54A\uB294 \uC695\uB9DD\uC5D0\uAC90 \uBB34\uC5C7\uC774 \uB0A8\uB294\uAC00?</color></size>"
+  Portrait: {fileID: 21300000, guid: 5b9af10e9dd206f408559b8c3b02cc56, type: 3}
+  dataTrigger:
+  - Trigger: 6
+    targetType: 1
+    Effects:
+    - rid: 3456594362375078141
+  references:
+    version: 2
+    RefIds:
+    - rid: 3456594362375078141
+      type: {class: StatusPlusStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
+        isProportional: 1
+        addCount: 0
+        percent: 50

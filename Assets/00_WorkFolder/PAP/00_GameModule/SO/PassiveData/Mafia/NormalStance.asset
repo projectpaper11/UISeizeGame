@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: NormalStance
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "\uC804\uD22C \uD0DC\uC138"
+  Description: "<link=\"form\"><color=#FF7>[\uC790\uC138]</color></link> \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\"\uB204\uAD70\uAC00\uC640
+    \uB300\uD654\uB97C \uB098\uB20C \uB54C\uC5D0\uB3C4 \uC5EC\uAC00 \uC0DD\uD65C\uC744
+    \uD560\uB54C\uB3C4 \uB098\uB9CC \uC788\uB2E4\uACE0 \uC0DD\uAC01\uD558\uB294 \uACF5\uAC04\uC5D0\uC11C
+    \uC870\uCC28\uB3C4 \uAE34\uC7A5\uC744 \uB193\uC73C\uBA74 \uC548\uB418\uAC70\uB4E0.\"</color></size>"
+  Portrait: {fileID: 21300000, guid: 1ddc4b9a1f85bdc488ff833d3075aded, type: 3}
+  dataTrigger:
+  - Trigger: 0
+    targetType: 0
+    Effects:
+    - rid: 3456594449236754821
+  references:
+    version: 2
+    RefIds:
+    - rid: 3456594449236754821
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 01cfa14cd9778ae40a32130026f3f520, type: 2}
+        addCount: 1
+        targetType: 1

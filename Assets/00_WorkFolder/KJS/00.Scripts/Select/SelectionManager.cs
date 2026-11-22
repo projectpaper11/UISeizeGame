@@ -25,18 +25,34 @@ public class SelectionManager : MonoBehaviour
     private Queue<FrameSelection> _randomQueue;
     private int index;
     private LevelUnitDataSO[] currentUnits;
-    
+    private static bool _runStarted;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => _runStarted = false;
+
     private void Start()
     {
+        if (!_runStarted)
+        {
+            _runStarted = true;
+            currentGameDataSO.ResetRun();
+        }
+
         _randomQueue = new Queue<FrameSelection>();
         index = Random.Range(0, _rects.Count);
-        
+
         foreach (var frame in _rects)
         {
             frame.OnClicked += ActiveFalse;
             frame.OnSelected += HandleSelect;
         }
-        
+
+        if (currentGameDataSO.IsBossStage)
+        {
+            SetupBossStage();
+            return;
+        }
+
         _randomQueue.Enqueue(_rects[index]);
         var item = _rects[index];
         _rects.RemoveAt(index);
@@ -82,6 +98,27 @@ public class SelectionManager : MonoBehaviour
             
             _rects[i].MakeProfileAndInitialize(currentUnits[i]);
         }
+    }
+
+    private void SetupBossStage()
+    {
+        List<LevelUnitDataSO> pool = currentGameDataSO.CurrentLevel switch
+        {
+            2 => levelUnitData.level2Boss,
+            3 => levelUnitData.level3Boss,
+            _ => levelUnitData.level4Units,
+        };
+        currentUnits = Array.Empty<LevelUnitDataSO>();
+        if (pool == null || pool.Count == 0)
+        {
+            Debug.LogWarning($"레벨 {currentGameDataSO.CurrentLevel} 보스 목록이 비어 있습니다.");
+            return;
+        }
+
+        FrameSelection frame = _rects.OrderBy(x => x.DropTarget.position.x).ElementAt(_rects.Count / 2);
+        frame.MakeProfileAndInitialize(pool[Random.Range(0, pool.Count)]);
+        _randomQueue.Enqueue(frame);
+        ShowFrames().Forget();
     }
 
     private void HandleSelect(LevelUnitDataSO obj)

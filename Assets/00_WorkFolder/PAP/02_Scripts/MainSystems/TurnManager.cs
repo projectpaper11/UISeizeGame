@@ -23,6 +23,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         [SerializeField] private TypewriterByCharacter turnWriter;
         [SerializeField] private TurnPassUI turnPass;
         [SerializeField] private WinSystem winSystem;
+        [SerializeField] private DefeatSystem defeatSystem;
         [SerializeField] private MMF_Player deadPlayer;
         public Team CurrentTeam { get; private set; } = Team.Ready;
         
@@ -32,6 +33,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         
         private List<Unit.Unit> _units = new List<Unit.Unit>();
         private List<Unit.Unit> _deadUnits = new List<Unit.Unit>();
+        private bool _battleEnded;
 
         private void Awake() => Instance = this;
 
@@ -113,6 +115,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     
                     switch (instance.data.TargetType)
                     {
+                        case TargetType.AllAllies:
+                            target = GetUnits(unit.CurrentTeam, true);
+                            break;
                         case TargetType.Opponent:
                             target.Add(_units.Where(x => x.CurrentTeam == Team.Player).ToList()[0]);
                             break;
@@ -256,27 +261,37 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         public bool CheckDead()
         {
+            if (_battleEnded) return true;
+            List<Unit.Unit> newlyDead = new List<Unit.Unit>();
             foreach (Unit.Unit unit in _units.ToList())
             {
                 if (unit.Health > 0 || unit.IsDead) continue;
                 SequenceManager.Instance.UnitViews[unit].DeadMotion();
                 deadPlayer.PlayFeedbacks();
+                newlyDead.Add(unit);
             }
 
             if (_units.Where(x => x.CurrentTeam == Team.Player).ToList().Count <= 0)
             {
                 IsBusy = true;
+                _battleEnded = true;
                 SelectController.Instance.CloseAll();
+                defeatSystem.OpenDefeatFrame();
                 return true ;
             }
 
             if (_units.Where(x => x.CurrentTeam == Team.Enemy).ToList().Count <= 0)
             {
                 IsBusy = true;
+                _battleEnded = true;
                 SelectController.Instance.CloseAll();
+                BattleSetup.Instance.GameData.AdvanceStage();
                 winSystem.OpenWinFrame();
                 return true;
             }
+
+            foreach (Unit.Unit dead in newlyDead.Where(x => !x.Data.isMain))
+                SequenceManager.Instance.UnitViews[dead].Vanish(() => CleanupUnit(dead));
             return false;
         }
     }

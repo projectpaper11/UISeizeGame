@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5514af6190a84d2eb66421fa26c3a8ce, type: 3}
+  m_Name: Life
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.EffectData.Life
+  EffectName: "\uC0DD\uBA85\uCCB4"
+  EffectIcon: {fileID: 21300000, guid: bc859368539e0edd5495e9ef37a9326b, type: 3}
+  MaxStack: 99
+  Temp: 0
+  IsDebuff: 0
+  targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}

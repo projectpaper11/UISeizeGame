@@ -1,7 +1,8 @@
-﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using System.Collections.Generic;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
+using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
-using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Skill
 {
@@ -11,16 +12,34 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         public Unit.Unit _unit;
         public int usedThisTurn;
         public int cooldownLeft;
-
+        private bool _freeNextUse;
+        
         public SkillInstance(SkillDataSO data, Unit.Unit unit)
         {
             this.data = data;
             _unit = unit;
         }
         
-        public int CurrentCost => data.Cost + usedThisTurn;
+        public int CurrentCost => _freeNextUse ? 0 : data.Cost + usedThisTurn;
+
+        internal void MakeNextUseFree() => _freeNextUse = true;
+
+        internal int ConsumeCurrentCost()
+        {
+            int cost = CurrentCost;
+            _freeNextUse = false;
+            return cost;
+        }
         
         public bool OnCooldown() => cooldownLeft > 0;
+
+        public bool CanUse() => CanUseEffects(data.beforeSoloEffects)
+            && CanUseEffects(data.skillEffects) && CanUseEffects(data.afterSoloEffects);
+
+        private bool CanUseEffects(List<AbstractSkillEffect> effects)
+        {
+            return effects == null || effects.TrueForAll(effect => effect == null || effect.CanUse(_unit));
+        }
         
         public void Attach(Unit.Unit unit)
         {

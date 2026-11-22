@@ -2,6 +2,7 @@
 using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
+using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.SO;
@@ -39,6 +40,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         private static readonly int _fillAmountHash = Shader.PropertyToID("_FillAmount");
         
         private const float DimBrightness = 0.4f;
+        private const float VanishDelay = 0.6f;
+        private const float VanishDuration = 0.3f;
         private static readonly HashSet<UnitView> _uiOpenViews = new HashSet<UnitView>();
         private static readonly int MaterialColorProperty = Shader.PropertyToID("_Color");
         private SpriteRenderer[] _dimSprites;
@@ -109,6 +112,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             DrawMaxCost();
             DrawChargeCost();
         }
+
+        public PresentAction PrepareSummonEntrance(float delay, float duration, float height)
+        {
+            return new SummonEntranceAction(_profile.gameObject, profileTrm, delay, duration, height);
+        }
+
         public void DrawMaxCost()
         {
             for (int i = 0; i < _unit.MaxCost; i++)
@@ -175,6 +184,23 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             deadEffect.DOColor(new Color(1,1,1,1), 0.25f).SetEase(Ease.OutExpo);
             deadEffect.transform.DOScale(1f, 0.25f).SetEase(Ease.OutExpo);
             DrawHealth(0);
+        }
+
+        public void Vanish(System.Action onComplete)
+        {
+            DG.Tweening.Sequence seq = DOTween.Sequence().SetLink(gameObject);
+            foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
+                seq.Insert(VanishDelay, sr.DOFade(0f, VanishDuration));
+            foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>())
+                seq.Insert(VanishDelay, DOTween.To(() => text.alpha, a => text.alpha = a, 0f, VanishDuration));
+            Color shadowColor = _mpb.GetColor(MaterialColorProperty);
+            seq.Insert(VanishDelay, DOTween.To(() => shadowColor.a, a =>
+            {
+                shadowColor.a = a;
+                _mpb.SetColor(MaterialColorProperty, shadowColor);
+                shadow.SetPropertyBlock(_mpb);
+            }, 0f, VanishDuration));
+            seq.InsertCallback(VanishDelay + VanishDuration, () => onComplete?.Invoke());
         }
 
         public void Cleanup()
