@@ -18,6 +18,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             Description = description;
             Image = image;
             this.itemPanel = itemPanel;
+            RefreshSlotName();
 
             if (TryGetComponent<Button>(out var button))
                 button.interactable = itemPanel != null;

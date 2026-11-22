@@ -18,9 +18,19 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         [Header("Passive")]
         public PassiveDictionaryData passiveDictionaryData;
-        
+
         [Header("Skill")]
         public SkillDictionaryData skillDictionaryData;
+
+
+        [Header("UI")]
+        [SerializeField] private RectTransform title;
+        [SerializeField] private RectTransform bar;
+        
+        private void OnEnable()
+        {
+            
+        }
 
         private void Awake()
         {
