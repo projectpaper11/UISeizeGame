@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Black Poodle
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uAC80\uC740 \uD478\uB4E4"
-  Description: "\uC790\uC2E0\uC758 \uCD9C\uD608\uC774 \uBC1C\uB3D9\uD560 \uB54C \uD798 2\uB97C \uC5BB\uC2B5\uB2C8\uB2E4."
+  Description: "\uC790\uC2E0\uC758 \uCD9C\uD608\uC774 \uBC1C\uB3D9\uD560 \uB54C \uD798 1\uC744 \uC5BB\uC2B5\uB2C8\uB2E4."
   Portrait: {fileID: 21300000, guid: 64c2960f4b4861c969acab3ed06cac1f, type: 3}
   dataTrigger:
   - Trigger: 9
@@ -27,5 +27,5 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
-        addCount: 2
+        addCount: 1
         targetType: 0

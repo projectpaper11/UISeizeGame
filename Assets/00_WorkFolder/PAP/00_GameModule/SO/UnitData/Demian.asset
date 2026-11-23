@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Demian
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 150
-  damage: 11
-  cost: 7
+  health: 170
+  damage: 8
+  cost: 5
   unitName: "\uB370\uBBF8\uC548"
   profile: {fileID: 3785882417112685620, guid: 993b99589929823498a840f7ff3b66ea, type: 3}
   skillDatas:

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
@@ -13,6 +15,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     public class SummonUnitEffect : AbstractSkillEffect
     {
         public UnitDataSO unitData;
+        [Min(0)] public int maxActivePerCaster;
         public MMF_Player player;
         public float entranceDelay;
         public float entranceDuration;
@@ -21,20 +24,26 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public override bool CanUse(Unit.Unit caster)
         {
             var battle = BattleSetup.Instance;
-            if (caster != null && battle && battle.CanSummon(unitData, caster.CurrentTeam))
-            {
+            if (caster == null || !battle || !HasRoomUnderLimit(caster))
+                return false;
+
+            if (battle.CanSummon(unitData, caster.CurrentTeam))
                 return true;
-            }
-            NotifyUI.Instance.ShowNotify(NotifyTexts.RandomRollStrings(NotifyTexts.MaxUnitNotify), SequenceManager.Instance.UnitViews[caster!].transform.position);
+
+            NotifyUI.Instance.ShowNotify(NotifyTexts.RandomRollStrings(NotifyTexts.MaxUnitNotify), SequenceManager.Instance.UnitViews[caster].transform.position);
             return false;
         }
 
         public override bool Apply(EffectContext effectContext)
         {
+            var caster = effectContext.caster;
             var battle = BattleSetup.Instance;
-            if (!battle || !battle.TrySummon(unitData, effectContext.caster.CurrentTeam, out var unit))
+            if (caster == null || !battle || !HasRoomUnderLimit(caster) ||
+                !battle.TrySummon(unitData, caster.CurrentTeam, out var unit))
                 return false;
 
+            unit.Summoner = caster;
+            unit.SummonedOnTurn = TurnManager.Instance.CurrentTurn;
             var sequence = SequenceManager.Instance;
             var view = sequence.UnitViews[unit];
             if (player)
@@ -46,6 +55,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             if (sequence.UnitViews.TryGetValue(unit, out view))
                 view.StatusFrameView.Refresh(unit.StatusInstances);
             return true;
+        }
+
+        private bool HasRoomUnderLimit(Unit.Unit caster) =>
+            maxActivePerCaster == 0 || GetLivingSummons(caster, unitData).Count() < maxActivePerCaster;
+
+        internal static IEnumerable<Unit.Unit> GetLivingSummons(Unit.Unit caster, UnitDataSO data) =>
+            GetLivingAlliedSummons(caster).Where(unit => unit.Summoner == caster && unit.Data == data);
+
+        internal static IEnumerable<Unit.Unit> GetLivingAlliedSummons(Unit.Unit caster)
+        {
+            var turn = TurnManager.Instance;
+            if (caster == null || !turn)
+                return Enumerable.Empty<Unit.Unit>();
+
+            return turn.GetUnits(caster.CurrentTeam, true).Where(unit =>
+                unit.Summoner != null && unit.Health > 0 && !unit.IsDead);
         }
     }
 }

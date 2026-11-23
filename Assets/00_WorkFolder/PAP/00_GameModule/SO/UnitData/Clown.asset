@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Clown
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 150
-  damage: 10
-  cost: 6
+  health: 130
+  damage: 6
+  cost: 5
   unitName: "\uCDA9\uB3D9"
   profile: {fileID: 262658003632093460, guid: 6a46220ed566fef499f39ada35800b7c, type: 3}
   skillDatas:

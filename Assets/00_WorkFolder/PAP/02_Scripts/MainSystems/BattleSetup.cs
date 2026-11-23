@@ -158,8 +158,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             var unit = new Unit.Unit(data, team);
             BalanceDataSO balance = gameData.Balance;
             if (team == Team.Enemy && balance)
-                unit.ScaleStats(balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage),
-                    balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage));
+                unit.ScaleStats(balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, gameData.IsBossStage),
+                    balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage, gameData.IsBossStage));
             var view = Instantiate(viewPrefab, position, rotation);
             StatusFrameView statusView = null;
             TurnManager.Instance.RegisterUnit(unit);

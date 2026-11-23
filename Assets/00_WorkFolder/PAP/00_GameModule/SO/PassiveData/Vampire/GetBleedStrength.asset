@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uD53C\uC758\uB9CC\uCC2C"
   Description: "\uD134 \uC2DC\uC791\uC2DC \uCD9C\uD608\uC774 \uC788\uB2E4\uBA74 <link=\"onestrength\"><color=#F99>[\uC77C\uC2DC
-    \uD798]</color></link> 5 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uD48D\uC871\uD55C
+    \uD798]</color></link> 3 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uD48D\uC871\uD55C
     \uC2DD\uC0AC \uC600\uB2E4.</color></size>"
   Portrait: {fileID: 21300000, guid: a1e56d83e2405fc4ab8348adedd446dc, type: 3}
   dataTrigger:
@@ -34,4 +34,4 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
-        addCount: 5
+        addCount: 3

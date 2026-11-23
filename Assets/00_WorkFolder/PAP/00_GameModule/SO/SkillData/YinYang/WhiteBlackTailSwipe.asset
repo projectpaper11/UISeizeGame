@@ -22,13 +22,11 @@ MonoBehaviour:
   skillEffects:
   - rid: 3456594362375078063
   - rid: 3456594362375078064
-  - rid: 3456594362375078069
   - rid: 3456594362375078067
   - rid: 3456594362375078070
   - rid: 3456594362375078063
   - rid: 3456594362375078108
   - rid: 3456594362375078107
-  - rid: 3456594362375078069
   - rid: 3456594362375078070
   afterSoloEffects: []
   references:
@@ -55,10 +53,6 @@ MonoBehaviour:
         targetStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
         addCount: 1
         targetType: 0
-    - rid: 3456594362375078069
-      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data:
-        speed: 1.5
     - rid: 3456594362375078070
       type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:

@@ -34,6 +34,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             StopHoverShake();
         }
 
+        public override bool CanSeizeNow() => base.CanSeizeNow() && !_targetUnit.DamageSeized;
+
         public override void SelectSeize()
         {
             if (SeizeMainManager.Instance.CurrentEnable)

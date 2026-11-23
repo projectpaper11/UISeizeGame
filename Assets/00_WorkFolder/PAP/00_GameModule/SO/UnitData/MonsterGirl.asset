@@ -12,13 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: MonsterGirl
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 300
-  damage: 1
-  cost: 7
+  health: 170
+  damage: 3
+  cost: 5
   unitName: "\uD504\uB791"
   profile: {fileID: 6777210574069456079, guid: 46a6678436009c74295d921e29a26338, type: 3}
   skillDatas:
-  - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
+  - {fileID: 11400000, guid: 5167bae1fdb84052af4e5a421666ec53, type: 2}
+  - {fileID: 11400000, guid: 71c34942755c468097bf6a1c722ca8a5, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 9258b7eb3c5d94746baefbb63999f4f1, type: 2}
   - {fileID: 11400000, guid: eb9da7ff343275447a29a70738af7f6c, type: 2}
