@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 100
   damage: 5
-  cost: 4
+  cost: 3
   unitName: "\uC11C\uB9AC"
   profile: {fileID: 6121299697807078342, guid: 73229da8803221c4ab126e175f31a08c, type: 3}
   skillDatas:
@@ -26,6 +26,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 14372878a2cf8cf6ebc268093b6f9417, type: 2}
   - {fileID: 11400000, guid: 52386443e6147a70d417486c22c5f21b, type: 2}
   - {fileID: 11400000, guid: e9f83a19e31df5f96cd860d51a5bae09, type: 2}
+  - {fileID: 11400000, guid: 67a6410f6679f844bba5b13974c2163f, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uBC43\uC0AC\uACF5"

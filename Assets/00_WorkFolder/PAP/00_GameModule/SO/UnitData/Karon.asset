@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Karon
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 70
+  health: 47
   damage: 5
   cost: 4
   unitName: "\uCE74\uB860"
@@ -22,6 +22,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1a19e95b3eb9400d85dd731c5ef36d9c, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 93783e7d1c6b4031b5ee1ec62f8b6876, type: 2}
+  - {fileID: 11400000, guid: 1cfda32b2feff8c429115cf607180642, type: 2}
   isMain: 0
   behindName: "\uBC43\uC0AC\uACF5"
   behindDescription: "\uB098\uB294 \uB108\uD76C\uB97C \uAC15 \uAC74\uB108\uD3B8\uC758

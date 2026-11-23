@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Demian
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 170
-  damage: 8
+  health: 109
+  damage: 1
   cost: 5
   unitName: "\uB370\uBBF8\uC548"
   profile: {fileID: 3785882417112685620, guid: 993b99589929823498a840f7ff3b66ea, type: 3}
@@ -25,6 +25,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a17286e743e7b054e819d454d134ef71, type: 2}
   - {fileID: 11400000, guid: 0ca61d79524dbbe42b3961d8ca918738, type: 2}
   - {fileID: 11400000, guid: 8b6b57fb0c8cb4647bfbf477a2cbde26, type: 2}
+  - {fileID: 11400000, guid: 38b17f7ab5aae0c489d1c8caee581bbf, type: 2}
+  - {fileID: 11400000, guid: 6693ff4c5309a734895ddac6b08a3f9f, type: 2}
   isMain: 0
   behindName: "\uC0C8"
   behindDescription: "\uC0C8\uB294 \uC2E0\uC5D0\uAC8C\uB85C \uB0A0\uC544\uAC04\uB2E4.
