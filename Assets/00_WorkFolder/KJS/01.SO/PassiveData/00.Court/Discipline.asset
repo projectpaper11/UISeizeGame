@@ -27,6 +27,7 @@ MonoBehaviour:
       type: {class: StatusChangeEffect, ns: _00_WorkFolder.KJS._00.Scripts.Passive, asm: Assembly-CSharp}
       data:
         ChangeMaxHealth: 0
+        AddHealth: 0
         ChangeMaxCost: 1
         ChangeCurrentCost: 0
         ChangeDamage: 0

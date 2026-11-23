@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
-using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
-using _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using Cysharp.Threading.Tasks;
 using UnityEngine;

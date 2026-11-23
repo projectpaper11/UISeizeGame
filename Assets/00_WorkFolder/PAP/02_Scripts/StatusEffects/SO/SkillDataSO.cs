@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
@@ -6,6 +7,7 @@ using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SO
 {
+    [Serializable]
     [CreateAssetMenu(fileName = "SkillData", menuName = "SO/Skill/SkillDataSO", order = 0)]
     public class SkillDataSO : ScriptableObject
     {
