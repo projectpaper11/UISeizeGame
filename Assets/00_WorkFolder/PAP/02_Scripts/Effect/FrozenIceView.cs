@@ -23,11 +23,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             var overlay = new GameObject("Frozen Ice", typeof(SpriteRenderer), typeof(FrozenIceView));
             overlay.layer = portrait.gameObject.layer;
             overlay.transform.SetParent(parent, false);
-            overlay.transform.localPosition = parent.InverseTransformPoint(bounds.center);
+            overlay.transform.localPosition = parent.InverseTransformPoint(bounds.center + Vector3.up * (bounds.size.y * 0.04f));
 
             var finalScale = new Vector3(
-                bounds.size.x * 1.10f / (Mathf.Abs(worldScale.x) * shellSize.x),
-                bounds.size.y * 1.12f / (Mathf.Abs(worldScale.y) * shellSize.y), 1f);
+                bounds.size.x * 1.16f / (Mathf.Abs(worldScale.x) * shellSize.x),
+                bounds.size.y * 1.25f / (Mathf.Abs(worldScale.y) * shellSize.y), 1f);
             overlay.GetComponent<FrozenIceView>().Initialize(portrait, shell, finalScale, actionBlock);
         }
 

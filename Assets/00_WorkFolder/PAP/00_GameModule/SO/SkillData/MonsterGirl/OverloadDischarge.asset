@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: OverloadDischarge
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uACFC\uBD80\uD558 \uBC29\uC804"
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 85% \uD53C\uD574\uB97C 2\uD68C \uC785\uD799\uB2C8\uB2E4.\n\uB300\uC0C1\uC5D0\uAC8C \uB514\uBC84\uD504\uAC00 \uC788\uC73C\uBA74 \uD53C\uD574\uB7C9 +30%"
+  TargetType: 1
+  Cost: 3
+  skillCooldown: 2
+  beforeSoloEffects: []
+  skillEffects:
+  - rid: 101
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 85
+          delay: 0.25
+          isDirection: 0
+          vfx: {fileID: 2891218201209856422, guid: aca1b24908662c7458d4e6224988754f, type: 3}
+          onHitStatus: {fileID: 0}
+          onHitStacks: 0
+          modifiers: []
+          lastModifiers:
+          - rid: 110
+        - fixedDamage: 0
+          percent: 85
+          delay: 0.2
+          isDirection: 0
+          vfx: {fileID: 2891218201209856422, guid: aca1b24908662c7458d4e6224988754f, type: 3}
+          onHitStatus: {fileID: 0}
+          onHitStacks: 0
+          modifiers: []
+          lastModifiers:
+          - rid: 110
+        suppressHitPassives: 0
+    - rid: 110
+      type: {class: TargetStatusDamageMultiplier, ns: _00_WorkFolder.PAP._02_Scripts.DamageModifiers, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 0}
+        minimumStacks: 1
+        damagePercent: 130

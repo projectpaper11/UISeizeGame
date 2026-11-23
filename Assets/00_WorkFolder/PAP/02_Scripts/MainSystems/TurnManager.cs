@@ -275,6 +275,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 newlyDead.Add(unit);
             }
 
+            foreach (Unit.Unit dead in newlyDead)
+            {
+                if (dead.Summoner == null) continue;
+
+                foreach (Unit.Unit ally in GetUnits(dead.CurrentTeam, true))
+                {
+                    if (ally.Health > 0 && !ally.IsDead)
+                        ally.TriggerPassives(PassiveTrigger.OnAlliedSummonLost, new PassiveContext(dead, 0));
+                }
+            }
+
             if (_units.Where(x => x.CurrentTeam == Team.Player).ToList().Count <= 0)
             {
                 IsBusy = true;

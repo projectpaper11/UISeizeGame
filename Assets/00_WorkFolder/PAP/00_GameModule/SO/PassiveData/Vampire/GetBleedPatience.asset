@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GetBleedPatience
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uD53C\uC758 \uBCF4\uD638"
-  Description: "\uD134 \uC2DC\uC791\uC2DC \uCD9C\uD608\uC774 \uC788\uB2E4\uBA74 <link=\"patience\"><color=#99F>[\uBCF4\uD638]</color></link> 2 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uD5C8\uAE30\uC9C4 \uC2DD\uC0AC \uC600\uB2E4.</color></size>"
+  Description: "\uD134 \uC2DC\uC791\uC2DC \uCD9C\uD608\uC774 \uC788\uB2E4\uBA74 <link=\"patience\"><color=#99F>[\uBCF4\uD638]</color></link> 1 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uD5C8\uAE30\uC9C4 \uC2DD\uC0AC \uC600\uB2E4.</color></size>"
   Portrait: {fileID: 21300000, guid: 985af40d6861e514cb3b08865b0f9c02, type: 3}
   dataTrigger:
   - Trigger: 1
@@ -32,4 +32,4 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
-        addCount: 2
+        addCount: 1

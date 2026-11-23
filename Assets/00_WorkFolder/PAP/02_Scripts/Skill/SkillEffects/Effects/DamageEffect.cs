@@ -33,9 +33,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             return landed;
         }
 
-        internal static void ApplyFollowUp(EffectContext effectContext, HitData hit)
+        internal static bool ApplyFollowUp(EffectContext effectContext, HitData hit)
         {
-            ApplyHit(effectContext, hit, false);
+            return ApplyHit(effectContext, hit, false);
         }
 
         private static bool ApplyHit(EffectContext effectContext, HitData hit, bool triggerHitPassives)
@@ -165,6 +165,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 
             int previousHealth = effectContext.target.Health;
             int currentHealth = effectContext.target.TakeDamage(finalDamage, effectContext, deferHealthLost: true);
+            if (opposingTarget && finalDamage > 0)
+                effectContext.skillUse?.RecordLandedHit(effectContext.caster, effectContext.target);
 
             UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];
 

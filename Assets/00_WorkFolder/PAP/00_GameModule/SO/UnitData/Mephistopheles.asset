@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Mephistopheles
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 60
+  health: 90
   damage: 6
   cost: 5
   unitName: "\uBA54\uD53C\uC2A4\uD1A0\uD3A0\uB808\uC2A4"
