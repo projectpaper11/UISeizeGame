@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: Beast_REO
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 38
-  damage: 5
+  damage: 2
   cost: 3
   unitName: "\uD45C\uBC94"
   profile: {fileID: 694146797180984909, guid: 21b13ba1ae46ea44d8c614f6aecb8f0d, type: 3}
   skillDatas:
   - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
   - {fileID: 11400000, guid: 376695af8e1713f41a62963b02a8ab8a, type: 2}
-  passiveDatas: []
+  passiveDatas:
+  - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
   isMain: 0
   behindName: "\uC57C\uC131"
   behindDescription: "\uB098\uB97C \uAC70\uCCD0\uC11C \uAE38\uC740 \uD669\uB7C9\uC758

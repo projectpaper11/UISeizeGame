@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: TheKnight
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 60
+  health: 37
   damage: 6
   cost: 4
   unitName: "\uC11C\uAE00\uD508 \uBAA8\uC2B5\uC758 \uAE30\uC0AC"
@@ -21,11 +21,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 207e3826d33a14f20a9c69359746fc5f, type: 2}
   - {fileID: 11400000, guid: 030f4f71a1076a2840073ab468763c51, type: 2}
   - {fileID: 11400000, guid: 536a70edecbd71c2182fcdc861c23718, type: 2}
-  - {fileID: 11400000, guid: ebbc9d4ae9ca95d4e8a9abe4a5c5b69c, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 88a1488c8c4147248be0c266d6e8a701, type: 2}
   - {fileID: 11400000, guid: 6e7ba91cb09184744199ebc86efedb5d, type: 2}
   - {fileID: 11400000, guid: 6ee247e62d66f26a7000fac500a663fd, type: 2}
+  - {fileID: 11400000, guid: 1cfda32b2feff8c429115cf607180642, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uB3C8\uD0A4\uD638\uD14C"

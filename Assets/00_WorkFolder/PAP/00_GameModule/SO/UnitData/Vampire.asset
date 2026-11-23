@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Vampire
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 110
+  health: 71
   damage: 7
   cost: 5
   unitName: "\uD608\uADC0"
@@ -26,6 +26,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2620b681a1db7c549b77313dd5a5d0c1, type: 2}
   - {fileID: 11400000, guid: 5889d5ead90bd934d981cad937be9c21, type: 2}
   - {fileID: 11400000, guid: 7f144bb499a9b2a468100c8f527cc45f, type: 2}
+  - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uADC0\uC871"

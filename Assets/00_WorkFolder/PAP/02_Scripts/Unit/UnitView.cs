@@ -106,7 +106,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             
 
             nameText.SetText(_unit.Data.unitName);
-            attackWriter.ShowText(_unit.Data.damage.ToString());
+            attackWriter.ShowText(_unit.Damage.ToString());
             healthBar.Initialize(unit);
             DrawHealth(_unit.MaxHealth);
             _profile = Instantiate(_unit.Data.profile, profileTrm);
