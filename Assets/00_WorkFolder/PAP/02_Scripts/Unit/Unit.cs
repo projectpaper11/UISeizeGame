@@ -3,6 +3,10 @@ using _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+<<<<<<< Updated upstream
+=======
+using _00_WorkFolder.KJS._00.Scripts.Dictionary;
+>>>>>>> Stashed changes
 using _00_WorkFolder.KJS._00.Scripts.EffectData;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
@@ -39,7 +43,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         }
         public bool IsDead { get; private set; }
 
-        public bool IsStunt { get; private set; } = false;
+        private int _frostImmunityTurns;
+
+        public bool IsStunt => StatusInstances.Exists(instance => instance.Data is Stunt);
 
         public Team CurrentTeam { get; private set; }
         public List<SkillInstance> SkillInstances { get; private set; }
@@ -168,6 +174,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public StatusInstance AddStatusInstance(AbstractStatusSO status, int count, Unit sender = null, bool isReflection = false)
         {
+            if (status is Frost && _frostImmunityTurns > 0)
+                return null;
+
             StatusInstance instance = StatusInstances.Find(x => x.Data == status);
             if (instance != null)
             {
@@ -191,6 +200,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             {
                 Instance = instance,
                 Owner = this,
+                Sender = sender,
             };
             instance.Data.OnStackChanged(ctx);
             
@@ -222,9 +232,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         
         public void SetDead() => IsDead = true;
         
-        public void EnableStunt() => IsStunt = true;
-        
-        public void DisEnableStunt() => IsStunt = false;
+        internal bool TryStartFrostImmunity()
+        {
+            if (_frostImmunityTurns > 0) return false;
+
+            // Count the turn lost to Stunt and one recovery turn for this unit.
+            _frostImmunityTurns = 2;
+            return true;
+        }
+
+        internal void AdvanceFrostImmunity()
+        {
+            if (_frostImmunityTurns > 0)
+                _frostImmunityTurns--;
+        }
         
 
 

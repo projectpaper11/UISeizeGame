@@ -160,7 +160,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 BeginTurn(Team.Player).Forget();
                 return;
             }
-            foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == CurrentTeam).ToList())
+            var endingUnits = _units.Where(x => x.CurrentTeam == CurrentTeam).ToList();
+            foreach (Unit.Unit unit in endingUnits)
             {
                 if (!SequenceManager.Instance.UnitViews.TryGetValue(unit, out UnitView view)) continue;
                 foreach (StatusInstance instance in unit.StatusInstances.ToList())
@@ -182,6 +183,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 unit.TriggerPassives(PassiveTrigger.OnTurnEnd, ctx2);
                 view.StatusFrameView.Refresh(unit.StatusInstances);
             }
+
+            foreach (Unit.Unit unit in endingUnits)
+                unit.AdvanceFrostImmunity();
 
             if (!CheckDead())
             {
