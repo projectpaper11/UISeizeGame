@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Doll
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 20
+  health: 50
   damage: 4
   cost: 2
   unitName: "\uC904\uC778\uD615"
@@ -23,4 +23,5 @@ MonoBehaviour:
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uC904\uC778\uD615"
-  behindDescription: "\uC778\uD615\uC0AC\uAC00 \uC2E4\uB85C \uC6C0\uC9C1\uC774\uB294 \uC778\uD615\uC785\uB2C8\uB2E4."
+  behindDescription: "\uC778\uD615\uC0AC\uAC00 \uC2E4\uB85C \uC6C0\uC9C1\uC774\uB294
+    \uC778\uD615\uC785\uB2C8\uB2E4."
