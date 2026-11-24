@@ -16,7 +16,7 @@ MonoBehaviour:
   skillDescription: "\uD544\uB4DC\uC758 \uBE48 \uC544\uAD70 \uC790\uB9AC\uC5D0 [\uC904\uC778\uD615]
     1\uAE30 \uC18C\uD658."
   TargetType: 0
-  Cost: 1
+  Cost: 2
   skillCooldown: 1
   beforeSoloEffects: []
   skillEffects:

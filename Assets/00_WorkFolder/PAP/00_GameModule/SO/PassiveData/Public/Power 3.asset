@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Power 3
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uAC15\uB825\uD568 III"
-  Description: "\uACF5\uACA9\uB825 + 7"
+  Description: "\uACF5\uACA9\uB825 + 3"
   Portrait: {fileID: 21300000, guid: 36c96fff77627d041b03012007fadf41, type: 3}
   dataTrigger:
   - Trigger: 0
@@ -30,4 +30,4 @@ MonoBehaviour:
         AddHealth: 0
         ChangeMaxCost: 0
         ChangeCurrentCost: 0
-        ChangeDamage: 7
+        ChangeDamage: 3

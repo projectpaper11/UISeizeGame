@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BloodBat
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uD53C\uC758 \uBC15\uC950"
-  skillDescription: "70%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608
+  skillDescription: "50%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608
     3 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
@@ -50,7 +50,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 70
+          percent: 50
           delay: 0
           isDirection: 0
           vfx: {fileID: 11400000, guid: 575a7549f012ae0fcaa1271e0fe56cae, type: 3}
