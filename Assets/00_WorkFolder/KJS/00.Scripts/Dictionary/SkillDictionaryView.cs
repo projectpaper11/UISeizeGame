@@ -12,12 +12,17 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         internal IReadOnlyList<SkillDataSO> Entries => entries;
         [SerializeField] private TextMeshProUGUI previewName;
         [SerializeField] private TextMeshProUGUI previewCost;
+        [SerializeField] private TextMeshProUGUI previewCooldown;
         [SerializeField] private TextMeshProUGUI previewDescription;
 
         private SkillItem hoveredSlot;
 
         protected override void OnEnable()
         {
+            if (previewCooldown == null)
+                previewCooldown = Array.Find(GetComponentsInChildren<TextMeshProUGUI>(true),
+                    text => string.Equals(text.gameObject.name, "SkillCooltime", StringComparison.OrdinalIgnoreCase));
+
             hoveredSlot = null;
             SetPreview(null);
             base.OnEnable();
@@ -25,7 +30,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         internal void ShowPreview(SkillItem slot, string skillName)
         {
-            if (previewName == null && previewCost == null && previewDescription == null)
+            if (previewName == null && previewCost == null && previewCooldown == null && previewDescription == null)
                 return;
 
             hoveredSlot = slot;
@@ -48,6 +53,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                 previewName.text = skill != null ? skill.skillName : string.Empty;
             if (previewCost != null)
                 previewCost.text = skill != null ? $"Cost {skill.Cost}" : string.Empty;
+            if (previewCooldown != null)
+                previewCooldown.text = skill != null ? $"Cooldown {skill.skillCooldown}" : string.Empty;
             if (previewDescription != null)
                 previewDescription.text = skill != null ? skill.skillDescription ?? string.Empty : string.Empty;
         }
