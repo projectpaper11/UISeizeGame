@@ -13,11 +13,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         public override void Reset(string id, string description, Sprite image, GameObject itemPanel)
         {
-            Id = id;
-            Description = description;
-            Image = image;
-            this.itemPanel = itemPanel;
-            RefreshSlotName();
+            base.Reset(id, description, image, itemPanel);
 
             if (slotPortrait != null)
             {

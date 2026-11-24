@@ -1,41 +1,86 @@
 ﻿using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {
-    public  class DictionaryButton : MonoBehaviour , IPointerEnterHandler , IPointerExitHandler
+    public class DictionaryButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        [SerializeField] private Image image;
+        [SerializeField] private TextMeshProUGUI text;
         [SerializeField] private RectTransform dictionary;
+        [SerializeField] private DictionaryPaintTransition paintTransition;
+        [SerializeField] private DictionaryHoverAnimation hoverAnimation;
+        [SerializeField] private string[] hoverCategories = System.Array.Empty<string>();
+        [SerializeField] private PassiveHoverAnimation passiveHoverAnimation;
+        [SerializeField] private SkillHoverAnimation skillHoverAnimation;
+
+        private const float HoverDuration = 0.1f;
+
         private RectTransform rect;
-
-        public void OnPointerEnter(PointerEventData eventData)
-        {
-            image.DOFade(1f, 0.1f);
-            rect.DOScale(1.05f, 0.1f);
-        }
-
-        public void Open()
-        {
-            dictionary.gameObject.SetActive(true);
-        }
-
-        public void Close()
-        {
-            dictionary.gameObject.SetActive(false);
-        }
-
-        public void OnPointerExit(PointerEventData eventData)
-        {
-            image.DOFade(0f, 0.1f);
-            rect.DOScale(1f, 0.1f);
-        }
+        private Vector3 normalScale;
+        private Sequence hoverTween;
 
         private void Awake()
         {
             rect = GetComponent<RectTransform>();
+            normalScale = rect.localScale;
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            AnimateHover(true);
+            hoverAnimation?.Show(this, hoverCategories);
+            passiveHoverAnimation?.Show();
+            skillHoverAnimation?.Show();
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            AnimateHover(false);
+            hoverAnimation?.Hide(this);
+            passiveHoverAnimation?.Hide();
+            skillHoverAnimation?.Hide();
+        }
+
+        private void AnimateHover(bool show)
+        {
+            Vector3 scale = show ? normalScale * 1.05f : normalScale;
+            Color color = show ? Color.black : Color.white;
+            hoverTween?.Kill();
+            hoverTween = DOTween.Sequence().SetUpdate(true)
+                .Append(rect.DOScale(scale, HoverDuration))
+                .Join(text.DOColor(color, HoverDuration));
+        }
+
+        private void OnDisable()
+        {
+            hoverAnimation?.Hide(this);
+            passiveHoverAnimation?.Hide();
+            skillHoverAnimation?.Hide();
+            hoverTween?.Kill();
+            hoverTween = null;
+            rect.localScale = normalScale;
+            text.DOColor(Color.white, HoverDuration);
+        }
+
+        public void Open()
+        {
+            hoverAnimation?.Hide();
+            passiveHoverAnimation?.Hide();
+            skillHoverAnimation?.Hide();
+            if (paintTransition != null && paintTransition.isActiveAndEnabled)
+                paintTransition.Open(dictionary.gameObject);
+            else
+                dictionary.gameObject.SetActive(true);
+        }
+
+        public void Close()
+        {
+            if (paintTransition != null && paintTransition.isActiveAndEnabled)
+                paintTransition.Close(dictionary.gameObject);
+            else
+                dictionary.gameObject.SetActive(false);
         }
     }
 }

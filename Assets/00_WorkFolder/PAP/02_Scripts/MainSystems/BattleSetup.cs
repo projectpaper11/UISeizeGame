@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using _00_WorkFolder.KJS._00.Scripts.Dictionary;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
@@ -50,9 +51,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private void SetupUnits()
         {
+            var dictionaryManager = DictionaryManager.Instance;
             foreach (UnitDataSO data in gameData.TargetUnitList)
             {
                 CreateUnit(data,Team.Enemy);
+
+                if (dictionaryManager != null && dictionaryManager.monsterDictionaryData.TryDiscover(data.unitName))
+                    dictionaryManager.Save(dictionaryManager.monsterDictionaryData);
             }
             
             foreach (UnitDataSO data in gameData.PlayerUnitList)

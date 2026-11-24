@@ -8,10 +8,13 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
     {
         [SerializeField] private UnitDataSO[] monsters;
 
+        public System.Collections.Generic.IReadOnlyList<UnitDataSO> Monsters =>
+            monsters ?? System.Array.Empty<UnitDataSO>();
+
         public UnitDataSO FindByName(string savedName)
         {
             UnitDataSO target = null;
-            foreach (var monster in monsters)
+            foreach (var monster in Monsters)
             {
                 if (monster == null)
                     continue;

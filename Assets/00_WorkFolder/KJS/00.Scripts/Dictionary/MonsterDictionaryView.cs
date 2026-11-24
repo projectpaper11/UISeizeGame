@@ -1,78 +1,41 @@
-
+using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {
-    public class MonsterDictionaryView : MonoBehaviour
+    public class MonsterDictionaryView : PagedDictionaryView
     {
-        [SerializeField] private Item[] slots;
-        [SerializeField] private Button previousButton;
-        [SerializeField] private Button nextButton;
-        [SerializeField] private GameObject itemPanel;
+        private readonly List<UnitDataSO> monsters = new List<UnitDataSO>();
 
-        private int pageIndex;
-
-        private void OnEnable()
+        protected override AbstractDictionaryData GetDiscoveries(DictionaryManager manager)
         {
-            pageIndex = 0;
-            RefreshPage();
+            return manager.monsterDictionaryData;
         }
 
-        public void NextPage()
+        protected override IEnumerable<(string Name, string Description, Sprite Portrait)> GetEntries(DictionaryManager manager)
         {
-            var monsters = DictionaryManager.Instance.monsterDictionaryData.Data;
+            monsters.Clear();
+            if (manager == null || manager.monsterCatalog == null)
+                yield break;
 
-            if ((pageIndex + 1) * slots.Length >= monsters.Count)
-                return;
-
-            pageIndex++;
-            RefreshPage();
-        }
-
-        public void PreviousPage()
-        {
-            if (pageIndex == 0)
-                return;
-
-            pageIndex--;
-            RefreshPage();
-        }
-
-        private void RefreshPage()
-        {
-            var monsters = DictionaryManager.Instance.monsterDictionaryData.Data;
-            int firstIndex = pageIndex * slots.Length;
-
-            for (int i = 0; i < slots.Length; i++)
+            foreach (var monster in manager.monsterCatalog.Monsters)
             {
-                int monsterIndex = firstIndex + i;
-                UnitDataSO monster = null;
-                if(monsterIndex < monsters.Count)
-                {
-                    monster = DictionaryManager.Instance.monsterCatalog.FindByName(monsters[monsterIndex]);
-                }
-
-                if (monster == null)
-                {
-                    slots[i].Reset(null, null, null, null);
+                if (monster == null || string.IsNullOrWhiteSpace(monster.unitName))
                     continue;
-                }
 
                 var portrait = monster.profile != null ? monster.profile.PortraitSprite : null;
-                slots[i].Reset(monster.unitName, monster.behindDescription, portrait, itemPanel);
+                monsters.Add(monster);
+                yield return (monster.unitName, monster.behindDescription, portrait);
             }
+        }
 
-            previousButton.interactable = pageIndex > 0;
-            nextButton.interactable = firstIndex + slots.Length < monsters.Count;
-        }
-        
-        public void CloseItem()
+        protected override void BindSlot(Item slot, int index,
+            (string Name, string Description, Sprite Portrait) entry, bool unlocked, GameObject detailPanel)
         {
-            itemPanel.SetActive(false);
+            base.BindSlot(slot, index, entry, unlocked, detailPanel);
+            if (slot is MonsterItem monsterSlot)
+                monsterSlot.BindMonster(index < monsters.Count ? monsters[index] : null, entry.Portrait, unlocked);
         }
-        
-        
     }
 }
