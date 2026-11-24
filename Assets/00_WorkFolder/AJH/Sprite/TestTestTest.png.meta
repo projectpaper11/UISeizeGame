@@ -518,7 +518,29 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1700
+        width: 711
+        height: 925
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ab94b4a7d1aaf94f9a09daa3f9b4305
+      internalID: -1574865931445704421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TestTestTest_1
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 0
+        width: 642
         height: 925
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -528,8 +550,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ab94b4a7d1aaf94f9a09daa3f9b4305
-      internalID: -1574865931445704421
+      spriteID: 820efd2f781504b4287f1616603af7a2
+      internalID: 3900180854185922283
       vertices: []
       indices: 
       edges: []
