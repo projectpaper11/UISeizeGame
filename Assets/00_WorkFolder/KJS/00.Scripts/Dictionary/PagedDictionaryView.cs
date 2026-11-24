@@ -14,6 +14,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         [SerializeField] private Button previousButton;
         [SerializeField] private Button nextButton;
         [SerializeField] private TextMeshProUGUI pageCounter;
+        [SerializeField] private RectTransform movePosition;
 
         private (string Name, string Description, Sprite Portrait)[] catalogEntries = Array.Empty<(string, string, Sprite)>();
         private AbstractDictionaryData discoveries;

@@ -6,8 +6,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
     internal sealed class DictionaryHoverBurst
     {
         private const int SparkCount = 22;
-        private static readonly System.Random SparkRandom = new System.Random();
-        private static readonly Color32[] SparkColors =
+        private readonly System.Random SparkRandom = new System.Random();
+        private readonly Color32[] SparkColors =
         {
             new Color32(238, 255, 184, 205),
             new Color32(182, 255, 95, 180),
@@ -96,7 +96,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             uiParticle.Clear();
         }
 
-        private static float Range(float min, float max)
+        private float Range(float min, float max)
         {
             return Mathf.Lerp(min, max, (float)SparkRandom.NextDouble());
         }
