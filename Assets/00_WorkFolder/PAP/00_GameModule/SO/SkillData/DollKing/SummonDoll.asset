@@ -16,8 +16,8 @@ MonoBehaviour:
   skillDescription: "\uD544\uB4DC\uC758 \uBE48 \uC544\uAD70 \uC790\uB9AC\uC5D0 [\uC904\uC778\uD615]
     1\uAE30 \uC18C\uD658."
   TargetType: 0
-  Cost: 3
-  skillCooldown: 2
+  Cost: 1
+  skillCooldown: 1
   beforeSoloEffects: []
   skillEffects:
   - rid: 11
@@ -30,6 +30,7 @@ MonoBehaviour:
       type: {class: SummonUnitEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         unitData: {fileID: 11400000, guid: e963f50ec3aea167f563df51d0060863, type: 2}
+        maxActivePerCaster: 0
         player: {fileID: 11400000, guid: 019c8925ab1a1a1dc65f239c2dbf974c, type: 3}
         entranceDelay: 0.105
         entranceDuration: 0.28

@@ -9,6 +9,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive
         public Unit.Unit _unit;
         public bool enableValue = true;
         public int useCount;
+        internal int LastActivatedRound { get; set; } = -1;
 
         public PassiveInstance(Unit.Unit unit,PassiveDataSO data)
         {

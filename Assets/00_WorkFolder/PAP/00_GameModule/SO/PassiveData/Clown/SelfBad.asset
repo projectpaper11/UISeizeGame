@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SelfBad
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC790\uC544\uC0B4\uC778"
-  Description: "[\ud134 \uc885\ub8cc \uc2dc] \uc783\uc740 \uccb4\ub825\ub9cc\ud07c \uc801 \uc804\uccb4\uc5d0\uac8c \ud53c\ud574"
+  Description: "[\ud134 \uc885\ub8cc \uc2dc] \uC783\uC740 \uCCB4\uB825\uC758 15%\uB9CC\uD07C \uc801 \uc804\uccb4\uc5d0\uac8c \ud53c\ud574"
   Portrait: {fileID: 21300000, guid: c6b8f9dba12d06245a4f6e2bcac44c0e, type: 3}
   dataTrigger:
   - Trigger: 2
@@ -27,5 +27,5 @@ MonoBehaviour:
       type: {class: DamageOther, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
       data:
         damage: 0
-        lostHealthPercent: 100
+        lostHealthPercent: 15
         vfx: {fileID: 11400000, guid: 9a1bf6f766f240e097e3eff9c9669956, type: 3}

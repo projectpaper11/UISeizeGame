@@ -6,6 +6,7 @@ using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.SO;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using Cysharp.Threading.Tasks;
@@ -105,12 +106,33 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             
 
             nameText.SetText(_unit.Data.unitName);
-            attackWriter.ShowText(_unit.Data.damage.ToString());
+            attackWriter.ShowText(_unit.Damage.ToString());
             healthBar.Initialize(unit);
             DrawHealth(_unit.MaxHealth);
             _profile = Instantiate(_unit.Data.profile, profileTrm);
             DrawMaxCost();
             DrawChargeCost();
+        }
+
+        internal Vector3 ShowFrozenIce(Sprite shell, StatusInstance actionBlock)
+        {
+            if (!_profile) return transform.position;
+
+            var portrait = _profile.GetComponentInChildren<SpriteRenderer>();
+            if (!portrait || !portrait.sprite) return _profile.transform.position;
+
+            Bounds bounds = portrait.bounds;
+            if (portrait.maskInteraction == SpriteMaskInteraction.VisibleInsideMask)
+            {
+                var mask = _profile.GetComponentInChildren<SpriteMask>();
+                if (mask && mask.enabled && mask.sprite)
+                    bounds = mask.bounds;
+            }
+
+            if (shell && bounds.size.x > 0f && bounds.size.y > 0f)
+                FrozenIceView.Show(_profile.transform, portrait, bounds, shell, actionBlock);
+
+            return bounds.center;
         }
 
         public PresentAction PrepareSummonEntrance(float delay, float duration, float height)

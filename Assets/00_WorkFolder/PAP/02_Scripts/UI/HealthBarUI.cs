@@ -78,6 +78,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             SelectSeize();
         }
 
+        public override bool CanSeizeNow() => base.CanSeizeNow() && !_targetUnit.HealthSeized;
+
         public override void SelectSeize()
         {
             if (_targetUnit.CurrentTeam == Team.Player) return;

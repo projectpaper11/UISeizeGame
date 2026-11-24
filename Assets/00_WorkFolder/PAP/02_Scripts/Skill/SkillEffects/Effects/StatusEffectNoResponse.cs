@@ -14,6 +14,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public override bool Apply(EffectContext effectContext)
         {
             StatusInstance inst = effectContext.target.AddStatusInstance(targetStatus, addCount, effectContext.caster);
+            if (inst == null) return true;
+
             RefreshStatusAction action = new RefreshStatusAction(
                 SequenceManager.Instance.UnitViews[effectContext.target].StatusFrameView,
                 effectContext.target.StatusInstances);

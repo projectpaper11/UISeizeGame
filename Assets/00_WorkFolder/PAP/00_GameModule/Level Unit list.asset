@@ -24,11 +24,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8dd71dd534921cd41ad2e16608d89d80, type: 2}
   - {fileID: 11400000, guid: 11d0da19af83d0b40ac07d59a303956d, type: 2}
   - {fileID: 11400000, guid: c7b5eaf8b59444d89e7ff6f1649c7185, type: 2}
+  - {fileID: 11400000, guid: 9a744fa5a0befb16db24c88661ba1d3f, type: 2}
+  - {fileID: 11400000, guid: 042112a92e932a040bd28e057048feef, type: 2}
+  - {fileID: 11400000, guid: fedd7531228d46afbeae909f5989af6c, type: 2}
+  - {fileID: 11400000, guid: b75127a40ee7311ec5967b30f1c49119, type: 2}
   level3Units:
   - {fileID: 11400000, guid: d5afd46b7ca5de94a8ee511fb1cfb7c0, type: 2}
   - {fileID: 11400000, guid: 5d13a0a504b54aedb4e1404d8a04b1e8, type: 2}
   - {fileID: 11400000, guid: 800f70e22eab44bb90bedd9c72595326, type: 2}
-  level4Units: []
+  - {fileID: 11400000, guid: f408a66ee9d7b6641844d0e5a29fa64f, type: 2}
+  - {fileID: 11400000, guid: 2c9a3d2479b0cf2469700f498e0edb0e, type: 2}
+  - {fileID: 11400000, guid: 0ad383265a79cf03ae93f26ff8824b74, type: 2}
+  level4Units:
+  - {fileID: 11400000, guid: 0ad383265a79cf03ae93f26ff8824b74, type: 2}
   level2Boss:
   - {fileID: 11400000, guid: 042112a92e932a040bd28e057048feef, type: 2}
   - {fileID: 11400000, guid: fedd7531228d46afbeae909f5989af6c, type: 2}

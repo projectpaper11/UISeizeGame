@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Mephistopheles
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 60
+  health: 51
   damage: 6
   cost: 5
   unitName: "\uBA54\uD53C\uC2A4\uD1A0\uD3A0\uB808\uC2A4"
@@ -25,6 +25,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 761dcc462b48f1346a7d905f4fef32ac, type: 2}
   - {fileID: 11400000, guid: 29609b31e4e06b3459315be74114c433, type: 2}
   - {fileID: 11400000, guid: cf916eaf65a738891b7e836569752cd0, type: 2}
+  - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
   isMain: 0
   behindName: "\uD30C\uC6B0\uC2A4\uD2B8"
   behindDescription: "\u300A\uD30C\uC6B0\uC2A4\uD2B8\u300B\uC758 \uBA54\uD53C\uC2A4\uD1A0\uD3A0\uB808\uC2A4. \uAC80\uC740 \uD478\uB4E4\uC758 \uBAA8\uC2B5\uC73C\uB85C \uCC3E\uC544\uC640 \uD30C\uC6B0\uC2A4\uD2B8\uC640 \uACC4\uC57D\uC744 \uB9FA\uC740 \uC545\uB9C8\uC785\uB2C8\uB2E4."

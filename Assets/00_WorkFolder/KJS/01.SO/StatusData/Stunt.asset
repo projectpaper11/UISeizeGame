@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5f633bed7d34c13a943686d5ca26c8d, type: 3}
   m_Name: Stunt
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.EffectData.StuntStatus
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.EffectData.Stunt
   EffectName: "\uD589\uB3D9 \uBD88\uAC00"
-  EffectIcon: {fileID: -7242113624083656407, guid: 9e77e0b11a3764849892d48bccad64be, type: 3}
+  EffectIcon: {fileID: 21300000, guid: f454d7814d3ac759e787e54b62f270ba, type: 3}
   MaxStack: 99
   Temp: 0
   IsDebuff: 1

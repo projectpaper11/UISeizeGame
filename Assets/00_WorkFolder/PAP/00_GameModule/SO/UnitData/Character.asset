@@ -21,6 +21,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: fbf0ee7901a90a54daed4e859d54458b, type: 2}
+  - {fileID: 11400000, guid: 17b4b9ebef2590846880b2e52626bd98, type: 2}
   isMain: 1
   bgmClip: {fileID: 0}
   behindName: 

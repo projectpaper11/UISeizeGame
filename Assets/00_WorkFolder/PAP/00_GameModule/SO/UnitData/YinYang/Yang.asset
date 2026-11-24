@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Yang
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 222
+  health: 90
   damage: 6
-  cost: 4
+  cost: 2
   unitName: "\uC591"
   profile: {fileID: 1159821133127141450, guid: 74b4bdd40fefd8e4c92ec86a1809fd2a, type: 3}
   skillDatas:
@@ -22,6 +22,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 64b6f909807465240a14fe90b8ea9a34, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 7999f9c282196bc4e87b26c58f862fd4, type: 2}
+  - {fileID: 11400000, guid: 364d808a0a425694da861a03cd474587, type: 2}
   isMain: 0
   behindName: 
   behindDescription: 
