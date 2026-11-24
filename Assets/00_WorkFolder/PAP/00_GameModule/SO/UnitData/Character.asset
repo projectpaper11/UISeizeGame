@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Character
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 60
+  health: 1000
   damage: 5
   cost: 3
   unitName: "\uC2DC\uC988"
@@ -21,7 +21,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: fbf0ee7901a90a54daed4e859d54458b, type: 2}
-  - {fileID: 11400000, guid: 17b4b9ebef2590846880b2e52626bd98, type: 2}
   isMain: 1
   bgmClip: {fileID: 0}
   behindName: 

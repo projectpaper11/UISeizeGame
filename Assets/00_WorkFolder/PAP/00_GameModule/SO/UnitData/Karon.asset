@@ -20,11 +20,14 @@ MonoBehaviour:
   skillDatas:
   - {fileID: 11400000, guid: d6868120da4a4108b8cc154ee139594b, type: 2}
   - {fileID: 11400000, guid: 1a19e95b3eb9400d85dd731c5ef36d9c, type: 2}
+  - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 93783e7d1c6b4031b5ee1ec62f8b6876, type: 2}
   - {fileID: 11400000, guid: 1cfda32b2feff8c429115cf607180642, type: 2}
   isMain: 0
+  bgmClip: {fileID: 0}
   behindName: "\uBC43\uC0AC\uACF5"
   behindDescription: "\uB098\uB294 \uB108\uD76C\uB97C \uAC15 \uAC74\uB108\uD3B8\uC758
     \uC601\uC6D0\uD55C \uC5B4\uB460 \uC18D\uC73C\uB85C, \uBD88\uACFC \uC5BC\uC74C
     \uC18D\uC73C\uB85C \uB370\uB824\uAC00\uAE30 \uC704\uD574 \uC654\uB178\uB77C."
+  OpenEffect: {fileID: 0}

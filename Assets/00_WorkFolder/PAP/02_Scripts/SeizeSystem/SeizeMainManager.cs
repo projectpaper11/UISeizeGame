@@ -211,7 +211,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             }
         }
 
-        // 이번 전투에서 강탈로 영구히 얻은 양 (전투 씬마다 새 매니저라 자동 초기화)
         private int _permanentHealthGained;
         private int _permanentDamageGained;
 
@@ -252,11 +251,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             target.MaxHealth = Mathf.Max(1, target.MaxHealth - stolen);
             int targetHealth = target.TakeDamage(stolen, ctx, bypassShield: true);
 
-            // 이번 전투: 빼앗은 만큼 최대 체력 증가 + 회복
             unit.MaxHealth += stolen;
             unit.TakeHeal(stolen, ctx);
 
-            // 다음 전투부터: 일부만 영구 최대 체력으로 남김 (전투당 상한)
             int permanent = Mathf.Min(Mathf.RoundToInt(stolen * permanentRate), Mathf.Max(0, cap - _permanentHealthGained));
             unit.Data.health += permanent;
             _permanentHealthGained += permanent;

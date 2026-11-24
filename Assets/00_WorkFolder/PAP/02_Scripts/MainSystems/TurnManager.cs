@@ -65,6 +65,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             
             foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == team).ToList())
             {
+                if (SequenceManager.Instance.UnitViews[unit] == null) continue;
                 PassiveContext ctx = new PassiveContext();
                 unit.TriggerPassives(PassiveTrigger.OnTurnStarted, ctx);
 

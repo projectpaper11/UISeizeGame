@@ -27,6 +27,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e8e603e12fe083f48866adf17fe399fd, type: 2}
   - {fileID: 11400000, guid: 72d7d4070f4f6b8438db85e3220b9322, type: 2}
   isMain: 0
+  bgmClip: {fileID: 0}
   behindName: "\uBD88\uC528"
   behindDescription: "\uADF8 \uB0A0, \uB0B4 \uB208 \uC55E\uC5D0 \uC788\uB294 \uBAA8\uB4E0
     \uAC83\uC740 \uC7AC\uAC00 \uB418\uC5C8\uB2E4. "
+  OpenEffect: {fileID: 0}

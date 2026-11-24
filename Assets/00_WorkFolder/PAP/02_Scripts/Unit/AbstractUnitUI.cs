@@ -7,7 +7,6 @@ using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.UI;
-using DG.Tweening;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Unit
@@ -16,11 +15,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
     {
 
         protected int index;
-        public Dictionary<SkillInstance, SkillView> SkillViews { get; private set; } = new Dictionary<SkillInstance, SkillView>();
-        public PassiveSelectController PassiveViewController { get; private set; }
-        
-        private int count = 0;
-        private UnitView _unitView;
+        public Dictionary<SkillInstance, SkillView> SkillViews { get; protected set; } = new Dictionary<SkillInstance, SkillView>();
+        public PassiveSelectController PassiveViewController { get; protected set; }
+
+        protected int count = 0;
+        protected UnitView _unitView;
 
         public virtual void Initialize(Unit unit, UnitView unitView)
         {
@@ -46,9 +45,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void RemoveSkill(SkillInstance instance)
         {
-            if (!SkillViews.Remove(instance)) return;   // 이 유닛 스킬이 아니면 count 를 건드리지 않는다
+            if (!SkillViews.Remove(instance)) return;
 
-            // 빠진 칸 아래 카드들을 위로 당겨서 count 와 칸 위치를 맞춘다 (안 당기면 다음 스킬이 마지막 카드와 겹침)
             count = 0;
             foreach (SkillView view in SkillViews.Values.Where(v => v != null).OrderByDescending(v => v.SlotPos.y))
                 view.ShiftTo(SlotPos(count++));
@@ -65,7 +63,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void ClearAllUI()
         {
-            // 죽을 때(DeadMotion) 한 번 지운 뒤 CleanupUnit 으로 또 불릴 수 있어서 이미 지운 건 건너뛴다
             foreach (SkillView view in SkillViews.Values)
             {
                 if (view != null) Destroy(view.gameObject);
@@ -74,7 +71,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             if (PassiveViewController != null) Destroy(PassiveViewController.gameObject);
         }
 
-        // 닫혀서 카드 옆에 보이는 스킬·패시브 조각도 유닛과 같이 어둡게
         public void SetDim(bool dim)
         {
             foreach (SkillView view in SkillViews.Values)

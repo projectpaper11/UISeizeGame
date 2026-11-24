@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Factory.DamageNumber

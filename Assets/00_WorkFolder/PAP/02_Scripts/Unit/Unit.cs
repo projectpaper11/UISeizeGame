@@ -39,7 +39,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         }
         public bool IsDead { get; private set; }
 
-        // 체력/공격력 강탈은 적 하나당 전투 중 한 번만
         public bool HealthSeized { get; set; }
         public bool DamageSeized { get; set; }
 
