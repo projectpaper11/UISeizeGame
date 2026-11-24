@@ -8185,6 +8185,7 @@ GameObject:
   - component: {fileID: 678216888}
   - component: {fileID: 678216887}
   - component: {fileID: 678216886}
+  - component: {fileID: 2000081000}
   m_Layer: 5
   m_Name: Skill
   m_TagString: Untagged
@@ -8228,14 +8229,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.DictionaryButton
   text: {fileID: 117303752}
   dictionary: {fileID: 1345349945}
-  backgroundStains:
-  - {fileID: 21300000, guid: befb39a0701f4b078aec14a9fd16947d, type: 3}
-  - {fileID: 21300000, guid: 611feca8d5c7428fab43d52b915d4731, type: 3}
-  - {fileID: 21300000, guid: bb7efdf6611a418cb52b494cdd43b3cb, type: 3}
-  - {fileID: 21300000, guid: 9db5a8308c684a21b894277e3fadec68, type: 3}
-  - {fileID: 21300000, guid: 842e673a538843b494ee5b0655c6460b, type: 3}
-  background: {fileID: 487336520}
-  frameInterval: 0.12
 --- !u!114 &678216887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19872,6 +19865,7 @@ GameObject:
   - component: {fileID: 1673447207}
   - component: {fileID: 1673447206}
   - component: {fileID: 1673447205}
+  - component: {fileID: 2000081001}
   m_Layer: 5
   m_Name: Monster
   m_TagString: Untagged
@@ -19915,14 +19909,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.DictionaryButton
   text: {fileID: 758775638}
   dictionary: {fileID: 191433889}
-  backgroundStains:
-  - {fileID: 21300000, guid: befb39a0701f4b078aec14a9fd16947d, type: 3}
-  - {fileID: 21300000, guid: 611feca8d5c7428fab43d52b915d4731, type: 3}
-  - {fileID: 21300000, guid: bb7efdf6611a418cb52b494cdd43b3cb, type: 3}
-  - {fileID: 21300000, guid: 9db5a8308c684a21b894277e3fadec68, type: 3}
-  - {fileID: 21300000, guid: 842e673a538843b494ee5b0655c6460b, type: 3}
-  background: {fileID: 1147379145}
-  frameInterval: 0.12
 --- !u!114 &1673447206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24236,6 +24222,7 @@ GameObject:
   - component: {fileID: 2037050051}
   - component: {fileID: 2037050050}
   - component: {fileID: 2037050049}
+  - component: {fileID: 2000081002}
   m_Layer: 5
   m_Name: Passive
   m_TagString: Untagged
@@ -24279,14 +24266,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.DictionaryButton
   text: {fileID: 1215984141}
   dictionary: {fileID: 1802302925}
-  backgroundStains:
-  - {fileID: 21300000, guid: befb39a0701f4b078aec14a9fd16947d, type: 3}
-  - {fileID: 21300000, guid: 611feca8d5c7428fab43d52b915d4731, type: 3}
-  - {fileID: 21300000, guid: bb7efdf6611a418cb52b494cdd43b3cb, type: 3}
-  - {fileID: 21300000, guid: 9db5a8308c684a21b894277e3fadec68, type: 3}
-  - {fileID: 21300000, guid: 842e673a538843b494ee5b0655c6460b, type: 3}
-  background: {fileID: 1562605597}
-  frameInterval: 0.12
 --- !u!114 &2037050050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26265,6 +26244,66 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2000081000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678216884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0d230f0c794e624d977fce99be0789b, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.PaintHoverBackground
+  backgroundStains:
+  - {fileID: 21300000, guid: befb39a0701f4b078aec14a9fd16947d, type: 3}
+  - {fileID: 21300000, guid: 611feca8d5c7428fab43d52b915d4731, type: 3}
+  - {fileID: 21300000, guid: bb7efdf6611a418cb52b494cdd43b3cb, type: 3}
+  - {fileID: 21300000, guid: 9db5a8308c684a21b894277e3fadec68, type: 3}
+  - {fileID: 21300000, guid: 842e673a538843b494ee5b0655c6460b, type: 3}
+  background: {fileID: 487336520}
+  frameInterval: 0.12
+--- !u!114 &2000081001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1673447203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0d230f0c794e624d977fce99be0789b, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.PaintHoverBackground
+  backgroundStains:
+  - {fileID: 21300000, guid: befb39a0701f4b078aec14a9fd16947d, type: 3}
+  - {fileID: 21300000, guid: 611feca8d5c7428fab43d52b915d4731, type: 3}
+  - {fileID: 21300000, guid: bb7efdf6611a418cb52b494cdd43b3cb, type: 3}
+  - {fileID: 21300000, guid: 9db5a8308c684a21b894277e3fadec68, type: 3}
+  - {fileID: 21300000, guid: 842e673a538843b494ee5b0655c6460b, type: 3}
+  background: {fileID: 1147379145}
+  frameInterval: 0.12
+--- !u!114 &2000081002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2037050047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0d230f0c794e624d977fce99be0789b, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.PaintHoverBackground
+  backgroundStains:
+  - {fileID: 21300000, guid: befb39a0701f4b078aec14a9fd16947d, type: 3}
+  - {fileID: 21300000, guid: 611feca8d5c7428fab43d52b915d4731, type: 3}
+  - {fileID: 21300000, guid: bb7efdf6611a418cb52b494cdd43b3cb, type: 3}
+  - {fileID: 21300000, guid: 9db5a8308c684a21b894277e3fadec68, type: 3}
+  - {fileID: 21300000, guid: 842e673a538843b494ee5b0655c6460b, type: 3}
+  background: {fileID: 1562605597}
+  frameInterval: 0.12
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
