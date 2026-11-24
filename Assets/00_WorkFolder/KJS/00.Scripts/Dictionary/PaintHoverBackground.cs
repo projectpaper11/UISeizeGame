@@ -73,7 +73,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             if (background == null)
                 return;
 
-            var color = background.color;
+            Color color = background.color;
             color.a = 0f;
             background.color = color;
         }

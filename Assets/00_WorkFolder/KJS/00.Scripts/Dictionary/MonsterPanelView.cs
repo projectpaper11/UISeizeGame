@@ -1,9 +1,10 @@
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
@@ -13,22 +14,40 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         [SerializeField] private Image profile;
         [SerializeField] private Image profileShadow;
         [SerializeField] private TextMeshProUGUI monsterName;
-        [SerializeField] private TextMeshProUGUI passiveList;
-        [SerializeField] private TextMeshProUGUI skillList;
+        [SerializeField] private TextMeshProUGUI passiveHeading;
+        [SerializeField] private ScrollRect passiveScroll;
+        [SerializeField] private TextMeshProUGUI passiveEntryTemplate;
+        [SerializeField] private TextMeshProUGUI skillHeading;
+        [SerializeField] private ScrollRect skillScroll;
+        [SerializeField] private TextMeshProUGUI skillEntryTemplate;
         [SerializeField] private TextMeshProUGUI description;
         [SerializeField] private Material entranceParticleMaterial;
+        [SerializeField] private CanvasGroup passiveDetails;
+        [SerializeField] private Image passiveImage;
+        [SerializeField] private TextMeshProUGUI passiveDescription;
+        [SerializeField] private CanvasGroup skillDetails;
+        [SerializeField] private TextMeshProUGUI skillName;
+        [SerializeField] private TextMeshProUGUI skillDescription;
 
         private TextMeshProUGUI[] textFields;
         private Vector2[] textPositions;
+        private RectTransform panelRect;
+        private Vector2 panelPosition;
+        private Tween exitMotion;
         private Vector2 profilePosition;
         private Quaternion profileRotation;
         private DictionaryHoverBurst entranceBurst;
         private Sequence motion;
-        private int lastShadowColor = -1;
+        private readonly List<TextMeshProUGUI> entries = new List<TextMeshProUGUI>();
+        private CanvasGroup visibleDetails;
+        private Vector2 detailsPosition;
+        private Sequence detailMotion;
 
         private void Awake()
         {
-            textFields = new[] { monsterName, passiveList, skillList, description };
+            panelRect = (RectTransform)transform;
+            panelPosition = panelRect.anchoredPosition;
+            textFields = new[] { monsterName, passiveHeading, skillHeading, description };
             textPositions = new Vector2[textFields.Length];
             for (int i = 0; i < textFields.Length; i++)
                 if (textFields[i] != null)
@@ -49,25 +68,188 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             gameObject.SetActive(true);
             motion?.Kill();
             ResetPositions();
+            HideDetails();
+            ClearEntries();
+
+            if (monsterName != null)
+                monsterName.text = monster.unitName ?? string.Empty;
+            if (description != null)
+                description.text = monster.behindDescription ?? string.Empty;
+            ResetScroll(passiveScroll);
+            ResetScroll(skillScroll);
 
             motion = AnimateProfile(portrait).OnKill(() => motion = null);
-            var text = new[]
-            {
-                monster.unitName,
-                FormatList("패시브 종류", monster.passiveDatas?.Where(p => p != null).Select(p => p.PassiveName)),
-                FormatList("스킬 종류", monster.skillDatas?.Where(s => s != null).Select(s => s.skillName)),
-                monster.behindDescription
-            };
-
             for (int i = 0; i < textFields.Length; i++)
             {
                 var field = textFields[i];
-                if (field == null)
+                if (field != null)
+                    DictionaryPanelReveal.Insert(motion, field, textPositions[i], i);
+            }
+
+            PopulateEntries(passiveEntryTemplate, monster.passiveDatas, passive => passive.PassiveName, ShowPassiveDetails, 0.095f);
+            PopulateEntries(skillEntryTemplate, monster.skillDatas, skill => skill.skillName, ShowSkillDetails, 0.15f);
+            AnimateDescription();
+        }
+
+        public void Close()
+        {
+            if (!isActiveAndEnabled || exitMotion != null)
+                return;
+
+            var viewport = (RectTransform)panelRect.parent;
+            float exitX = DictionaryPreviewEntrance.OffscreenPosition(panelRect, viewport, fromLeft: true).x;
+            exitMotion = panelRect.DOAnchorPosX(exitX, 0.34f)
+                .SetEase(Ease.InOutCubic)
+                .SetUpdate(true)
+                .OnComplete(() =>
+                {
+                    exitMotion = null;
+                    gameObject.SetActive(false);
+                })
+                .OnKill(() => exitMotion = null);
+        }
+
+        private static void ResetScroll(ScrollRect scroll)
+        {
+            if (scroll == null || scroll.content == null)
+                return;
+
+            scroll.StopMovement();
+            scroll.content.anchoredPosition = Vector2.zero;
+        }
+
+        private void PopulateEntries<T>(TextMeshProUGUI template, IEnumerable<T> data, Func<T, string> getName,
+            Action<T> showDetails, float delay) where T : ScriptableObject
+        {
+            if (template == null)
+                return;
+
+            int previousCount = entries.Count;
+            if (data != null)
+            {
+                foreach (var entry in data)
+                {
+                    if (entry == null)
+                        continue;
+
+                    string entryName = getName(entry);
+                    if (string.IsNullOrWhiteSpace(entryName))
+                        continue;
+
+                    CreateEntry(template, entryName, delay, () => showDetails(entry));
+                }
+            }
+
+            if (entries.Count == previousCount)
+                CreateEntry(template, "없음", delay, null);
+        }
+
+        private void CreateEntry(TextMeshProUGUI template, string entryName, float delay, UnityAction onClick)
+        {
+            var row = Instantiate(template, template.transform.parent, false);
+            row.gameObject.name = entryName;
+            row.text = onClick != null ? $"- <u>{entryName}</u>" : $"- {entryName}";
+            row.raycastTarget = onClick != null;
+
+            if (onClick != null)
+            {
+                var button = row.gameObject.AddComponent<Button>();
+                button.targetGraphic = row;
+                button.navigation = new Navigation { mode = Navigation.Mode.None };
+
+                var colors = button.colors;
+                colors.highlightedColor = Color.grey;
+                colors.pressedColor = Color.black;
+                colors.fadeDuration = 0.1f;
+                button.colors = colors;
+                button.onClick.AddListener(onClick);
+            }
+
+            entries.Add(row);
+            var color = row.color;
+            float opacity = color.a;
+            color.a = 0f;
+            row.color = color;
+            row.gameObject.SetActive(true);
+            motion.Insert(delay, row.DOFade(opacity, 0.18f));
+        }
+
+        private void ClearEntries()
+        {
+            foreach (var row in entries)
+            {
+                if (row == null)
                     continue;
 
-                field.text = text[i] ?? string.Empty;
-                DictionaryPanelReveal.Insert(motion, field, textPositions[i], i);
+                row.gameObject.SetActive(false);
+                Destroy(row.gameObject);
             }
+
+            entries.Clear();
+        }
+
+        private void AnimateDescription()
+        {
+            if (description == null || string.IsNullOrEmpty(description.text))
+                return;
+
+            description.ForceMeshUpdate();
+            int characterCount = description.textInfo.characterCount;
+            if (characterCount == 0)
+                return;
+
+            description.maxVisibleCharacters = 0;
+            float duration = Mathf.Min(characterCount / 60f, 1.4f);
+            motion.Insert(0.25f, DOTween.To(() => description.maxVisibleCharacters,
+                count => description.maxVisibleCharacters = count, characterCount, duration).SetEase(Ease.Linear));
+        }
+
+        private void ShowPassiveDetails(PassiveDataSO passive)
+        {
+            if (exitMotion != null || passiveDetails == null)
+                return;
+
+            passiveImage.sprite = passive.Portrait;
+            passiveImage.enabled = passive.Portrait != null;
+            passiveDescription.text = passive.Description;
+            RevealDetails(passiveDetails);
+        }
+
+        private void ShowSkillDetails(SkillDataSO skill)
+        {
+            if (exitMotion != null || skillDetails == null)
+                return;
+
+            skillName.text = skill.skillName;
+            skillDescription.text = skill.skillDescription;
+            RevealDetails(skillDetails);
+        }
+
+        private void RevealDetails(CanvasGroup details)
+        {
+            HideDetails();
+            visibleDetails = details;
+            var rect = (RectTransform)details.transform;
+            detailsPosition = rect.anchoredPosition;
+            rect.anchoredPosition = detailsPosition + Vector2.up * 34f;
+            details.alpha = 0f;
+            details.gameObject.SetActive(true);
+
+            detailMotion = DOTween.Sequence().SetUpdate(true)
+                .Append(rect.DOAnchorPos(detailsPosition, 0.24f).SetEase(Ease.OutCubic))
+                .Join(details.DOFade(1f, 0.18f))
+                .OnKill(() => detailMotion = null);
+        }
+
+        private void HideDetails()
+        {
+            detailMotion?.Kill();
+            if (visibleDetails == null)
+                return;
+
+            ((RectTransform)visibleDetails.transform).anchoredPosition = detailsPosition;
+            visibleDetails.gameObject.SetActive(false);
+            visibleDetails = null;
         }
 
         private Sequence AnimateProfile(Sprite portrait)
@@ -91,26 +273,26 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             color = profileShadow.color;
             color.a = 0f;
             profileShadow.color = color;
-            DictionaryPreviewEntrance.TintShadow(profileShadow, ref lastShadowColor);
             return DictionaryPreviewEntrance.Play(profileShadow, profile, (RectTransform)transform, entranceBurst,
                 tilt: 5f, shadowOpacity: 0.42f, fromLeft: true);
-        }
-
-        private static string FormatList(string heading, IEnumerable<string> names)
-        {
-            var items = names == null ? string.Empty : string.Join("\n- ", names.Where(n => !string.IsNullOrWhiteSpace(n)));
-            return heading + "\n- " + (items.Length > 0 ? items : "없음");
         }
 
         private void OnDisable()
         {
             motion?.Kill();
+            HideDetails();
+            ClearEntries();
             ResetPositions();
         }
 
         private void ResetPositions()
         {
+            exitMotion?.Kill();
+            panelRect.anchoredPosition = panelPosition;
             entranceBurst?.Clear();
+            if (description != null)
+                description.maxVisibleCharacters = int.MaxValue;
+
             if (profileShadow != null)
             {
                 profileShadow.rectTransform.anchoredPosition = profilePosition;

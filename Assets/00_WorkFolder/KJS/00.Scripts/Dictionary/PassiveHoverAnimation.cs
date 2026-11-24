@@ -94,9 +94,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                 motion.Insert(delay, rect.DOAnchorPos(position, EnterDuration).SetEase(Ease.OutBack, 0.8f))
                     .Insert(delay, rect.DOLocalRotateQuaternion(rotation, EnterDuration).SetEase(Ease.OutCubic))
                     .Insert(delay, icon.image.DOFade(1f, 0.22f))
-                    .Insert(delay, DOTween.Sequence()
-                        .Append(icon.shadow.DOFade(0.76f, 0.13f))
-                        .Append(icon.shadow.DOFade(0.42f, 0.27f)));
+                    .Insert(delay, icon.shadow.DOFade(1f, 0.13f));
 
                 if (burst != null)
                     motion.InsertCallback(delay + 0.13f, burst.Play);

@@ -1,9 +1,7 @@
 ﻿using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
-using _00_WorkFolder.PAP._02_Scripts.SO;
 using DG.Tweening;
-using Febucci.UI;
 using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
@@ -29,7 +27,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         [SerializeField] private MMF_Player shakePlayer;
         
         [SerializeField] private float closedAlpha = 0.5f;
-        [SerializeField] private float dimAlpha = 0.4f;
+        [SerializeField] private bool isUnChained = false;
         private SkillInstance _skill;
         private bool _isEnable;
         private bool _isDim;
@@ -37,7 +35,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
 
         public override int MaxCount() => 4;
 
-        // 사슬은 오른쪽 25%를 빼고 꽂는다 (이미지가 보이는 프레임 안쪽)
         private const float ChainHitRightInset = 0.25f;
         private Vector3 pivotPos;
         private Vector3 pastOriginPos;
@@ -60,6 +57,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             _rectTrm = openImage.GetComponent<RectTransform>();
             _chainView = Instantiate(chainPrefab, transform.parent);
             _chainView.Initialize(transform.position + new Vector3(2.5f, 0, 0), true);
+
             transform.SetAsLastSibling();
             _seizable = _skill;
             _targetUnit = unit;
@@ -67,6 +65,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             group.alpha = closedAlpha;
             chainCount = 4;
             pivotPos = transform.position;
+            if (isUnChained)
+            {
+                _chainView.DisableChain();
+                group.alpha = 0;
+            }
         }
 
         public void OpenView()
@@ -78,7 +81,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             
             _isEnable = true;
             group.blocksRaycasts = true;
-            FadeGroup();
+            group.DOFade(1f, 0.3f);
             transform.SetAsLastSibling();
         }
 
@@ -110,10 +113,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             openText.DOFade(0f, 0.35f);
             openImage.transform.DOLocalMoveX(370, 0.5f).SetEase(Ease.OutExpo);
             _chainView.CloseRight();
-                
+            if (isUnChained)
+                group.DOFade(0f, 0.3f);
+
             _isEnable = false;
             group.blocksRaycasts = false;
-            FadeGroup();
         }
 
         public void SetCool(bool isCooldown)
@@ -133,14 +137,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         public void SetDim(bool dim)
         {
             _isDim = dim;
-            FadeGroup();
-        }
-
-        private void FadeGroup()
-        {
-            float alpha = Mathf.Min(_isEnable ? 1f : closedAlpha, _isDim ? dimAlpha : 1f);
-            group.DOKill();
-            group.DOFade(alpha, 0.2f);
         }
 
         public override void OnPointerEnter(PointerEventData eventData)

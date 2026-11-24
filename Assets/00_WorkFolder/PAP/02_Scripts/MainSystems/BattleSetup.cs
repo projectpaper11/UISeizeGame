@@ -18,7 +18,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         [SerializeField] private Transform enemySpawnPoint;
         [SerializeField] private Transform statusViewParent;
         [SerializeField] private StatusFrameView statusViewPrefab;
+        [SerializeField] private StatusFrameView bossStatusViewPrefab;
         [SerializeField] private UnitView viewPrefab;
+        [SerializeField] private UnitView bossViewPrefab;
         [SerializeField] private AudioSource bgmSource;
         [SerializeField] private AudioClip[] normalBattleThemes;
         
@@ -184,6 +186,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 view.Cleanup();
                 throw;
             }
+        }
+        
+        public Unit.Unit CreateBoss(UnitDataSO data, Team team)
+        {
+            Unit.Unit unit = new Unit.Unit(data, team);
+            UnitView view = Instantiate(bossViewPrefab, new Vector3(0,1,0), Quaternion.identity);
+            TurnManager.Instance.RegisterUnit(unit);
+            StatusFrameView statusView = Instantiate(bossStatusViewPrefab, statusViewParent);
+            view.Initialize(unit, statusView);
+
+            return unit;
         }
     }
 }
