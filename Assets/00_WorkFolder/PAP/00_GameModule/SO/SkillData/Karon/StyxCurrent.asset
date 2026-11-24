@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StyxCurrent
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uC0BC\uB3C4\uCC9C\uC758 \uBB3C\uC0B4"
-  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 100% \uD53C\uD574.\n<link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link>\uAC00 5 \uC774\uC0C1\uC778 \uC801\uC5D0\uAC8C \uD53C\uD574\uB7C9 +50%\n\uBA85\uC911 \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 1 \uBD80\uC5EC"
+  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 80% \uD53C\uD574.\n<link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link>\uAC00 5 \uC774\uC0C1\uC778 \uC801\uC5D0\uAC8C \uD53C\uD574\uB7C9 +50%\n\uBA85\uC911 \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 1 \uBD80\uC5EC"
   TargetType: 4
   Cost: 3
   skillCooldown: 2
@@ -45,7 +45,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 100
+          percent: 80
           delay: 0
           isDirection: 1
           vfx: {fileID: 11400000, guid: f828d0ae843f449eb68c83ab1cb3b045, type: 3}
