@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
@@ -16,7 +17,17 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
        
        protected GameObject itemPanel;
 
-       public abstract void Reset(string id, string description, Sprite image, GameObject itemPanel);
+       public virtual void Reset(string id, string description, Sprite image, GameObject itemPanel)
+       {
+           Id = id;
+           Description = description;
+           Image = image;
+           this.itemPanel = itemPanel;
+           RefreshSlotName();
+
+           if (TryGetComponent<Button>(out var button))
+               button.interactable = itemPanel != null;
+       }
        
        public abstract void OpenItem();
 
