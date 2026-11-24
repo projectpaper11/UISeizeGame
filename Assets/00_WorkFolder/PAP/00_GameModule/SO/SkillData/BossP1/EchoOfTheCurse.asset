@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: EchoOfTheCurse
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uC800\uC8FC\uC758 \uC794\uD5A5"
+  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 40% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"oneweakness\"><color=#F11>[\uC77C\uC2DC \uC57D\uD654]</color></link> 2 \uBD80\uC5EC"
+  TargetType: 4
+  Cost: 3
+  skillCooldown: 3
+  beforeSoloEffects:
+  - rid: 101
+  skillEffects:
+  - rid: 103
+  afterSoloEffects:
+  - rid: 104
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: MariaVfxCueEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        cue: 4
+        material: {fileID: 2100000, guid: 7a49da38f02742f4af9d9a4cab6cc197, type: 2}
+        artwork: {fileID: 2800000, guid: ec8cb4217ac14cc79a6e65d4c1c9d94c, type: 3}
+        brushBurst: {fileID: 2800000, guid: 3db032508215407185fa623cacb60acf, type: 3}
+        reverse: 0
+        wait: 0.78
+    - rid: 103
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 40
+          delay: 0.12
+          isDirection: 0
+          vfx: {fileID: 11400000, guid: e9846f51d7e449c78020449df7de569e, type: 3}
+          onHitStatus: {fileID: 11400000, guid: 181404068e3c4c743a51aef693d2980d, type: 2}
+          onHitStacks: 2
+          modifiers: []
+          lastModifiers: []
+        suppressHitPassives: 0
+    - rid: 104
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.23

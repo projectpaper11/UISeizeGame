@@ -18,8 +18,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         {
             transform.position = position;
             chain.anchoredPosition = new Vector2(isRight ? 100 : -100, 0);
-            chain.eulerAngles = new Vector3(0,0,isRight ? 0 : 180);
+            chain.eulerAngles = new Vector3(0, 0, isRight ? 0 : 180);
             isOpened = false;
+        }
+        
+        public void DisableChain()
+        {
+            chainGroup.alpha = 0;
         }
         
         public void Open()

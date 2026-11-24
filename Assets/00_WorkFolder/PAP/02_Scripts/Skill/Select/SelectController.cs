@@ -5,6 +5,7 @@ using _00_WorkFolder.PAP._02_Scripts.Commands;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.SO;
+using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using DG.Tweening;
 using UnityEngine;
@@ -232,6 +233,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
 
         public bool SkillSelect(SkillInstance instance)
         {
+            if (_currentUnit == null) return false;
+            if (_currentUnit.IsStunt)
+            {
+                if (_currentView != null)
+                    NotifyUI.Instance.ShowNotify(NotifyTexts.RandomRollStrings(NotifyTexts.StuntNotify), _currentView.transform.position);
+                return false;
+            }
             if (instance.OnCooldown() || !instance.CanUse()) return false;
             if (!CheckCostSkill(instance)) return false;
             _currentSkill = instance;

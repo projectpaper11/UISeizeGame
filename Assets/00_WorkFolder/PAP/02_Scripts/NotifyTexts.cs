@@ -20,6 +20,12 @@ namespace _00_WorkFolder.PAP._02_Scripts
             "필드에 자리가 없습니다."
         };
 
+        public static string[] StuntNotify =
+        {
+            "몸이 움직이지 않습니다.",
+            "지금은 행동할 수 없습니다."
+        };
+
         public static string RandomRollStrings(string[] targetString)
         {
             return targetString[Random.Range(0, targetString.Length)];
