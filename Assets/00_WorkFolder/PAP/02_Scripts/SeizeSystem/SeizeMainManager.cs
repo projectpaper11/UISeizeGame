@@ -6,6 +6,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -210,31 +211,53 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             }
         }
 
+        private int _permanentHealthGained;
+        private int _permanentDamageGained;
+
+        private static BalanceDataSO Balance =>
+            BattleSetup.Instance != null && BattleSetup.Instance.GameData != null ? BattleSetup.Instance.GameData.Balance : null;
+
         private void DamageSeize(Unit.Unit unit, Unit.Unit target)
         {
-            int targetDamage = target.Damage / 3;
-            
-            target.Damage -= targetDamage;
-            
-            unit.Damage += targetDamage;
-            unit.Data.damage += targetDamage;
-            
+            BalanceDataSO balance = Balance;
+            float rate = balance ? balance.damageStealRate : 0.25f;
+            int cap = balance ? balance.damageStealPermanentCapPerBattle : 2;
+
+            int stolen = target.Damage > 0 ? Mathf.Clamp(Mathf.RoundToInt(target.Damage * rate), 1, target.Damage) : 0;
+            target.DamageSeized = true;
+
+            target.Damage -= stolen;
+            unit.Damage += stolen;
+
+            int permanent = Mathf.Min(stolen, Mathf.Max(0, cap - _permanentDamageGained));
+            unit.Data.damage += permanent;
+            _permanentDamageGained += permanent;
+
             SequenceManager.Instance.UnitViews[target].DrawDamage(target.Damage);
         }
 
         private void HealthSeize(Unit.Unit unit, Unit.Unit target)
         {
-            int targetMaxHealth = target.MaxHealth / 3;
-            
+            BalanceDataSO balance = Balance;
+            float rate = balance ? balance.healthStealRate : 0.2f;
+            float permanentRate = balance ? balance.healthStealPermanentRate : 0.5f;
+            int cap = balance ? balance.healthStealPermanentCapPerBattle : 12;
+
+            int stolen = Mathf.Clamp(Mathf.RoundToInt(target.MaxHealth * rate), 1, Mathf.Max(1, target.Health));
+            target.HealthSeized = true;
+
             EffectContext ctx = new();
-            
-            target.MaxHealth -= targetMaxHealth;
-            int targetHealth = target.TakeDamage(targetMaxHealth, ctx, bypassShield: true);
-            
-            unit.MaxHealth += targetMaxHealth;
-            unit.TakeHeal(targetMaxHealth, ctx);
-            unit.Data.health += targetHealth;
-            
+
+            target.MaxHealth = Mathf.Max(1, target.MaxHealth - stolen);
+            int targetHealth = target.TakeDamage(stolen, ctx, bypassShield: true);
+
+            unit.MaxHealth += stolen;
+            unit.TakeHeal(stolen, ctx);
+
+            int permanent = Mathf.Min(Mathf.RoundToInt(stolen * permanentRate), Mathf.Max(0, cap - _permanentHealthGained));
+            unit.Data.health += permanent;
+            _permanentHealthGained += permanent;
+
             SequenceManager.Instance.UnitViews[target].DrawHealth(targetHealth);
         }
 
@@ -257,11 +280,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             switch (seizable)
             {
                 case SkillInstance skill:
-                    if (skill.data != null && dictionaryManager.skillDictionaryData.TryDiscover(skill.data.skillName) && skill._unit.CurrentTeam == Team.Player)
+                    if (skill.data != null && skill._unit.CurrentTeam == Team.Player &&
+                        dictionaryManager.skillDictionaryData.TryDiscover(skill.data.skillName))
                         dictionaryManager.Save(dictionaryManager.skillDictionaryData);
                     break;
                 case PassiveInstance passive:
-                    if (passive.data != null && dictionaryManager.passiveDictionaryData.TryDiscover(passive.data.PassiveName)&& passive._unit.CurrentTeam == Team.Player)
+                    if (passive.data != null && passive._unit.CurrentTeam == Team.Player &&
+                        dictionaryManager.passiveDictionaryData.TryDiscover(passive.data.PassiveName))
                         dictionaryManager.Save(dictionaryManager.passiveDictionaryData);
                     break;
             }

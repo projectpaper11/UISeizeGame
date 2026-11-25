@@ -16,5 +16,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive
         OnAfterBeingHit = 11,
         OnAttackMiss = 12,
         OnHealthLost = 13,
+        OnAlliedSummonLost = 14,
     }
 }

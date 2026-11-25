@@ -17,7 +17,7 @@ MonoBehaviour:
     \uC77C\uC2DC \uD798 1 \uBD80\uC5EC"
   TargetType: 2
   Cost: 2
-  skillCooldown: 2
+  skillCooldown: 0
   beforeSoloEffects: []
   skillEffects:
   - rid: 11

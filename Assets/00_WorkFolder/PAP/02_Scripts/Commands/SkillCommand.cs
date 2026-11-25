@@ -18,10 +18,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
         private readonly Unit.Unit _caster;
         private readonly List<Unit.Unit> _targets;
         private readonly SkillInstance _skill;
+        private readonly List<Unit.Unit> _landedTargets = new();
         private bool _repeated;
 
         internal SkillDataSO SkillData => _skill.data;
         internal void MakeNextUseFree() => _skill.MakeNextUseFree();
+
+        internal Unit.Unit FirstLivingHitTarget =>
+            _landedTargets.Find(target => target.Health > 0 && !target.IsDead);
+
+        internal void RecordLandedHit(Unit.Unit caster, Unit.Unit target)
+        {
+            if (caster == _caster && !_landedTargets.Contains(target))
+                _landedTargets.Add(target);
+        }
         
         public SkillCommand(Unit.Unit caster, List<Unit.Unit> targets, SkillInstance skill)
         {

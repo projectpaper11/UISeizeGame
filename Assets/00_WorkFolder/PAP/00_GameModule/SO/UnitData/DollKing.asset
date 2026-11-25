@@ -12,20 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: DollKing
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 444
+  health: 173
   damage: 0
-  cost: 7
+  cost: 5
   unitName: "\uC778\uD615\uC0AC"
   profile: {fileID: 8459918486342135947, guid: e908c8e0ab304a046b65bed9bcea1b47, type: 3}
   skillDatas:
+  - {fileID: 11400000, guid: 85e580b0cfee33b68f5189f6091dcbbd, type: 2}
   - {fileID: 11400000, guid: d30b9d7186fa9f9138c7482c37259d9d, type: 2}
   - {fileID: 11400000, guid: dc2a5af567af79c48bd305abcd75436e, type: 2}
-  - {fileID: 11400000, guid: 85e580b0cfee33b68f5189f6091dcbbd, type: 2}
+  - {fileID: 11400000, guid: a6522499331e88442b83cc79e7054833, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: b78ddd704fdc4594acaa85c0d31d24e3, type: 2}
   - {fileID: 11400000, guid: 0ab75015d66643ff8bce60fcc638bcc6, type: 2}
+  - {fileID: 11400000, guid: 958068f29a8d3e04aa29f0bb13bfff21, type: 2}
+  - {fileID: 11400000, guid: b4d741566b700fb41b2ce3837f6189ba, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uADF9\uBCF8\uAC00"
   behindDescription: "\uADF9\uBCF8\uAC00\uB294 \uADF9\uBCF8\uC744 \uC9E0\uB2E4 \uBAA8\uB4E0
     \uAC83\uC774 \uADF8\uC758 \uBC14\uB78C\uB300\uB85C \uB9DE\uCDB0 \uD758\uB7EC\uAC04\uB2E4"
+  OpenEffect: {fileID: 0}

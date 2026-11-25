@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: IceLily
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uC5BC\uC74C\uAF43"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 110% \uD53C\uD574\uB97C \uC8FC\uACE0 <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 4\uB97C \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 110% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 3 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
   skillCooldown: 2
@@ -52,7 +52,7 @@ MonoBehaviour:
           missVfx: {fileID: 0}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
-          onHitStacks: 4
+          onHitStacks: 3
           modifiers: []
           lastModifiers: []
         suppressHitPassives: 0

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Effect;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SO
@@ -21,6 +22,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
 
         [Header("Behind")] 
         public string behindName;
-        [TextArea(10,10)]public string behindDescription;
+        [TextArea(10, 10)] public string behindDescription;
+        public MMF_Player OpenEffect;
     }
 }

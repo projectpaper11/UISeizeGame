@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: BoneCut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uBF08\uCE7C \uBCA0\uAE30"
+  skillDescription: "130% \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
+  TargetType: 1
+  Cost: 2
+  skillCooldown: 1
+  beforeSoloEffects: []
+  skillEffects:
+  - rid: 101
+  - rid: 102
+  - rid: 104
+  - rid: 103
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 102
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 130
+          delay: 0.06
+          isDirection: 1
+          vfx: {fileID: 5366762785407360876, guid: 198bc914dbf768d418d21a06ad443efd, type: 3}
+          modifiers: []
+          lastModifiers: []
+        suppressHitPassives: 0
+    - rid: 103
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        timeTrack: 1
+    - rid: 104
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1

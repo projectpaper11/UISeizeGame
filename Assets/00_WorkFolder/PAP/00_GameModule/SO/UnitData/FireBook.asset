@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: FireBook
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 60
-  damage: 6
+  health: 55
+  damage: 3
   cost: 3
   unitName: "\uBD88\uD0C4 \uAE08\uC11C"
   profile: {fileID: 6274111813241970874, guid: eed5446a022a3a846888c47e564fbe69, type: 3}
@@ -24,6 +24,7 @@ MonoBehaviour:
   passiveDatas:
   - {fileID: 11400000, guid: d194a49147fab6f40970a8caf6eee074, type: 2}
   - {fileID: 11400000, guid: 08507f2f90c4de048b8a7428c68210d9, type: 2}
+  - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uD654\uC528 451"

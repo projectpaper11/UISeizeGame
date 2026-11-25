@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: TheTruth
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  PassiveName: "T\u0309\u0307\u0309\u0300\u031B\u033D\u031D\u032E\u0317\u0355\u0362\u031C\u0317\u0337H\u0304\u031A\u0310\u035E\u0342\u0301\u030C\u0341\u031A\u0311\u0339\u032D\u0317\u0362\u031E\u0320\u0319\u0334E\u0361\u0340\u0310\u0310\u030B\u0343\u0312\u034D\u0339\u0329\u0319\u0329\u035C\u0319\u035C\u032E\u0335
+    T\u0301\u033F\u0360\u0307\u035D\u035B\u0343\u0342\u0362\u0319\u0324\u031E\u0328\u0323\u0336R\u034B\u033D\u0307\u031A\u030D\u034D\u035F\u0320\u032E\u0320\u032D\u031D\u0317\u0359U\u0305\u033E\u035D\u034A\u0309\u0340\u035B\u030F\u0361\u0353\u0329\u0328\u0347\u0325\u033C\u0323\u032AT\u030F\u0304\u0300\u0342\u0311\u0343\u032F\u0323\u032A\u0356\u0331\u032D\u0319\u0330\u0334H\u0300\u0344\u033D\u035B\u0361\u0345\u0325\u0332\u034E\u0354\u0345\u0331\u0328\u032A\u0349"
+  Description: "\uCCB4\uB825 0\uC774 \uB41C\uB2E4\uBA74...\n\n<size=20><color=#AAAAAA>\uC78A\uC5B4\uBC84\uB9AC\uB294
+    \uAC83\uC774 \uB098\uC740 \uAC83\uB4E4\uC774 \uC788\uB2E4</color></size>\n\n<size=20><color=#FFA>...</color></size>"
+  Portrait: {fileID: 21300000, guid: 0ef17a19efb7d3a4e8c5ed0a95f052b3, type: 3}
+  dataTrigger:
+  - Trigger: 0
+    targetType: 0
+    Effects:
+    - rid: 8438284972341067874
+  references:
+    version: 2
+    RefIds:
+    - rid: 8438284972341067874
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 67188f65e02a7ce41b7f9962c914372a, type: 2}
+        addCount: 1
+        targetType: 1

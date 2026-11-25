@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Mafia
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 170
-  damage: 8
-  cost: 7
+  health: 77
+  damage: 7
+  cost: 3
   unitName: "\uB378\uD0C0"
   profile: {fileID: 2276183041724743749, guid: 5ce9f38870b57aa4caad773c5cfe8a04, type: 3}
   skillDatas:
+  - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
   - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
   - {fileID: 11400000, guid: c03bd767938cc414e84174c11c3f3395, type: 2}
   - {fileID: 11400000, guid: dc2a5af567af79c48bd305abcd75436e, type: 2}
@@ -26,8 +27,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c4f7cd2adccc8bcb51a52a3929402073, type: 2}
   - {fileID: 11400000, guid: aa02bb7d4ca1df624190a3c0617a7d4b, type: 2}
   - {fileID: 11400000, guid: 4c479511dce800b429eb7f5f1ac29668, type: 2}
+  - {fileID: 11400000, guid: ab948bb243e16f740ad96a82fad183c0, type: 2}
+  - {fileID: 11400000, guid: 883be7cd013dc584d92e1090e75fffb5, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uC0C8"
   behindDescription: "\uC0C8\uB294 \uC2E0\uC5D0\uAC8C\uB85C \uB0A0\uC544\uAC04\uB2E4.
     \uADF8 \uC2E0\uC758 \uC774\uB984\uC740 \uC544\uBE0C\uB77D\uC0AC\uC2A4\uB2E4."
+  OpenEffect: {fileID: 0}

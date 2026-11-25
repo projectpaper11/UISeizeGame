@@ -5,12 +5,13 @@ using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
-using _00_WorkFolder.PAP._02_Scripts.SO;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Febucci.UI;
+using MoreMountains.Feedbacks;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -31,7 +32,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         [SerializeField] private List<CostVisual> costVisuals;
         [SerializeField] private SpriteRenderer deadEffect;
         [SerializeField] private SpriteRenderer shadow;
-        public AbstractUnitUI UnitUI { get; private set; }
+        public AbstractUnitUI UnitUI { get; protected set; }
         public StatusFrameView StatusFrameView { get; private set; }
 
         private UnitProfile _profile;
@@ -55,11 +56,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         private const int OpenSortOrder = 4;
         private const int MainSortOrder = 4;
         private const int LungeSortBoost = 5;
-        private const float ChainCloseTime = 0.3f;   // ChainView.CloseLeft/CloseRight 시간
+        private const float ChainCloseTime = 0.3f;  
         private int _sortBoost;
         private GameObject _statusFrameObj;
 
-        private void Update()
+        protected virtual void Update()
         {
             if (!TurnManager.Instance.IsBusy && TurnManager.Instance.CurrentTeam != Team.Enemy && !_unit.IsDead)
             {
@@ -87,8 +88,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             }
             else if (unit.CurrentTeam == Team.Enemy)
             {
-                UnitUI = transform.AddComponent<EnemyUnitUI>();
-                _mpb.SetColor(MaterialColorProperty,new Color(1, 0.5f, 0.5f));
+                InitEnemyUI();
             }
             shadow.SetPropertyBlock(_mpb);
 
@@ -105,12 +105,45 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             
 
             nameText.SetText(_unit.Data.unitName);
-            attackWriter.ShowText(_unit.Data.damage.ToString());
+            attackWriter.ShowText(_unit.Damage.ToString());
             healthBar.Initialize(unit);
             DrawHealth(_unit.MaxHealth);
             _profile = Instantiate(_unit.Data.profile, profileTrm);
             DrawMaxCost();
             DrawChargeCost();
+
+            if (unit.Data.OpenEffect != null)
+            {
+                MMF_Player player = Instantiate(unit.Data.OpenEffect, transform.position, Quaternion.identity);
+                player.PlayFeedbacks();
+            }
+        }
+
+        protected virtual void InitEnemyUI()
+        {
+            UnitUI = transform.AddComponent<EnemyUnitUI>();
+            _mpb.SetColor(MaterialColorProperty, new Color(1, 0.5f, 0.5f));
+        }
+
+        internal Vector3 ShowFrozenIce(Sprite shell, StatusInstance actionBlock)
+        {
+            if (!_profile) return transform.position;
+
+            var portrait = _profile.GetComponentInChildren<SpriteRenderer>();
+            if (!portrait || !portrait.sprite) return _profile.transform.position;
+
+            Bounds bounds = portrait.bounds;
+            if (portrait.maskInteraction == SpriteMaskInteraction.VisibleInsideMask)
+            {
+                var mask = _profile.GetComponentInChildren<SpriteMask>();
+                if (mask && mask.enabled && mask.sprite)
+                    bounds = mask.bounds;
+            }
+
+            if (shell && bounds.size.x > 0f && bounds.size.y > 0f)
+                FrozenIceView.Show(_profile.transform, portrait, bounds, shell, actionBlock);
+
+            return bounds.center;
         }
 
         public PresentAction PrepareSummonEntrance(float delay, float duration, float height)
@@ -290,21 +323,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void CharacterUIOpen()
         {
-            if (!_unit.IsStunt)
-            {
-                UnitUI.Open();
-                _uiOpenViews.Add(this);
-                RefreshSorting();
-                RefreshDimAll();
-            }
-            
+            UnitUI.Open();
+            _uiOpenViews.Add(this);
+            RefreshSorting();
+            RefreshDimAll();
         }
 
         public void CharacterUIClose()
         {
             UnitUI.Close();
             _uiOpenViews.Remove(this);
-            // 스킬/패시브 사슬이 다 접혀 들어간 뒤에 내린다 (바로 내리면 접히는 사슬이 카드 위로 올라옴)
             DOVirtual.DelayedCall(ChainCloseTime, RefreshSorting).SetLink(gameObject);
             RefreshDimAll();
         }
@@ -395,7 +423,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             }
         }
 
-        public void OnPointerEnter(PointerEventData eventData)
+        public virtual void OnPointerEnter(PointerEventData eventData)
         {
             if (_unit.IsDead) return;
             _hovered = true;
@@ -420,7 +448,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 }
         }
 
-        public void OnPointerExit(PointerEventData eventData)
+        public virtual void OnPointerExit(PointerEventData eventData)
         {
             if (_unit.IsDead) return;
             _hovered = false;
@@ -440,7 +468,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 }
         }
 
-        // 주인공을 누른 채 끌면 누른 지점에서 강탈 사슬이 나온다
         public void OnBeginDrag(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;

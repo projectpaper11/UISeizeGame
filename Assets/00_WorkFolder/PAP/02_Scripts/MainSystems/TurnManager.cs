@@ -65,6 +65,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             
             foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == team).ToList())
             {
+                if (SequenceManager.Instance.UnitViews[unit] == null) continue;
                 PassiveContext ctx = new PassiveContext();
                 unit.TriggerPassives(PassiveTrigger.OnTurnStarted, ctx);
 
@@ -160,7 +161,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 BeginTurn(Team.Player).Forget();
                 return;
             }
-            foreach (Unit.Unit unit in _units.Where(x => x.CurrentTeam == CurrentTeam).ToList())
+            var endingUnits = _units.Where(x => x.CurrentTeam == CurrentTeam).ToList();
+            foreach (Unit.Unit unit in endingUnits)
             {
                 if (!SequenceManager.Instance.UnitViews.TryGetValue(unit, out UnitView view)) continue;
                 foreach (StatusInstance instance in unit.StatusInstances.ToList())
@@ -182,6 +184,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 unit.TriggerPassives(PassiveTrigger.OnTurnEnd, ctx2);
                 view.StatusFrameView.Refresh(unit.StatusInstances);
             }
+
+            foreach (Unit.Unit unit in endingUnits)
+                unit.AdvanceFrostImmunity();
 
             if (!CheckDead())
             {
@@ -269,6 +274,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 SequenceManager.Instance.UnitViews[unit].DeadMotion();
                 deadPlayer.PlayFeedbacks();
                 newlyDead.Add(unit);
+            }
+
+            foreach (Unit.Unit dead in newlyDead)
+            {
+                if (dead.Summoner == null) continue;
+
+                foreach (Unit.Unit ally in GetUnits(dead.CurrentTeam, true))
+                {
+                    if (ally.Health > 0 && !ally.IsDead)
+                        ally.TriggerPassives(PassiveTrigger.OnAlliedSummonLost, new PassiveContext(dead, 0));
+                }
             }
 
             if (_units.Where(x => x.CurrentTeam == Team.Player).ToList().Count <= 0)

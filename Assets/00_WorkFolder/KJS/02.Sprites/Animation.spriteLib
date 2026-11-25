@@ -1,0 +1,288 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e6fedc2472449cead18ef23b5cb30d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteLibrarySourceAsset
+  m_Library:
+  - m_Name: Grim Reaper
+    m_Hash: 866481449
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Idle
+      m_Hash: 1008081451
+      m_Sprite: {fileID: 4438370541146361172, guid: 9794a4cf2a5144840a7f261a29464c08, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 4438370541146361172, guid: 9794a4cf2a5144840a7f261a29464c08, type: 3}
+    - m_Name: Idle 1
+      m_Hash: 244403810
+      m_Sprite: {fileID: -6096036898902950371, guid: 2858de7454910594dbf4dfda7c6e5c09, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -6096036898902950371, guid: 2858de7454910594dbf4dfda7c6e5c09, type: 3}
+    - m_Name: Idle 2
+      m_Hash: 395845592
+      m_Sprite: {fileID: -4206182029356070008, guid: 893259577c819d3439a4aa66e0a5b6c1, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -4206182029356070008, guid: 893259577c819d3439a4aa66e0a5b6c1, type: 3}
+    - m_Name: Idle 3
+      m_Hash: 547303246
+      m_Sprite: {fileID: 4944743354378293129, guid: 04c796adbfd212146862e91d2d440281, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 4944743354378293129, guid: 04c796adbfd212146862e91d2d440281, type: 3}
+    - m_Name: Idle 4
+      m_Hash: 1056684781
+      m_Sprite: {fileID: -8462434610811941584, guid: 39d53c3e5ca9ecd4e81bd3d248a68056, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -8462434610811941584, guid: 39d53c3e5ca9ecd4e81bd3d248a68056, type: 3}
+    - m_Name: Idle 5
+      m_Hash: 167545467
+      m_Sprite: {fileID: -2080136208065249657, guid: c660260d8208b1648946e1ef432821fa, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -2080136208065249657, guid: c660260d8208b1648946e1ef432821fa, type: 3}
+    - m_Name: Idle 6
+      m_Hash: 284548033
+      m_Sprite: {fileID: -8261512090229365159, guid: c86c25c152b370b4baf743d149056c49, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -8261512090229365159, guid: c86c25c152b370b4baf743d149056c49, type: 3}
+    - m_Name: Idle 7
+      m_Hash: 670231383
+      m_Sprite: {fileID: 4244029886194320059, guid: 90bccd0172664644ea8f932f0022060c, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 4244029886194320059, guid: 90bccd0172664644ea8f932f0022060c, type: 3}
+    - m_Name: Idle 8
+      m_Hash: 927856326
+      m_Sprite: {fileID: 8233046673318364659, guid: f5f69c35d2278c448b5060e58cb2fd8b, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 8233046673318364659, guid: f5f69c35d2278c448b5060e58cb2fd8b, type: 3}
+    - m_Name: Idle 9
+      m_Hash: 4900432
+      m_Sprite: {fileID: 8241334727800068076, guid: 093c40a0b4e2cd545a898e6f831d4b01, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 8241334727800068076, guid: 093c40a0b4e2cd545a898e6f831d4b01, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 10
+  - m_Name: Seize
+    m_Hash: 443003187
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Idle 01
+      m_Hash: 963989452
+      m_Sprite: {fileID: 21300000, guid: bc52584458784fb08899c11860d167fa, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: bc52584458784fb08899c11860d167fa, type: 3}
+    - m_Name: Idle 02
+      m_Hash: 545005174
+      m_Sprite: {fileID: 21300000, guid: 3829ca87081f4b64b723a3f5f9cce86a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 3829ca87081f4b64b723a3f5f9cce86a, type: 3}
+    - m_Name: Idle 03
+      m_Hash: 393948896
+      m_Sprite: {fileID: 21300000, guid: ebf35dea581d494cbfda08005093add1, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: ebf35dea581d494cbfda08005093add1, type: 3}
+    - m_Name: Idle 04
+      m_Hash: 153074499
+      m_Sprite: {fileID: 21300000, guid: 5d36b9824e7a4d43b60f14b34c33dff4, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 5d36b9824e7a4d43b60f14b34c33dff4, type: 3}
+    - m_Name: Idle 05
+      m_Hash: 1041796053
+      m_Sprite: {fileID: 21300000, guid: 799661ae63a74bf29cd246e652fec8d1, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 799661ae63a74bf29cd246e652fec8d1, type: 3}
+    - m_Name: Idle 06
+      m_Hash: 655481455
+      m_Sprite: {fileID: 21300000, guid: 1937215cbcb14a0d8e80d091a507de12, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 1937215cbcb14a0d8e80d091a507de12, type: 3}
+    - m_Name: Idle 07
+      m_Hash: 269937401
+      m_Sprite: {fileID: 21300000, guid: 72eb23733b2a4d3d89d49be56fb15471, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 72eb23733b2a4d3d89d49be56fb15471, type: 3}
+    - m_Name: Idle 08
+      m_Hash: 11138920
+      m_Sprite: {fileID: 21300000, guid: ddb2e3eff7214ef2a17757157c4e99f8, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: ddb2e3eff7214ef2a17757157c4e99f8, type: 3}
+    - m_Name: Idle 09
+      m_Hash: 934201342
+      m_Sprite: {fileID: 21300000, guid: a9cb04f1a4da4e16a50d3945a16d209a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: a9cb04f1a4da4e16a50d3945a16d209a, type: 3}
+    - m_Name: Idle 10
+      m_Hash: 392777243
+      m_Sprite: {fileID: 21300000, guid: b067ab8c29df46ffb0e7aa165bd056c1, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: b067ab8c29df46ffb0e7aa165bd056c1, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 10
+  - m_Name: Mafia Girl
+    m_Hash: 299730012
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Idle 01
+      m_Hash: 963989452
+      m_Sprite: {fileID: 21300000, guid: cd8e727d77b64f2cb1a0c928f468952e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: cd8e727d77b64f2cb1a0c928f468952e, type: 3}
+    - m_Name: Idle 02
+      m_Hash: 545005174
+      m_Sprite: {fileID: 21300000, guid: 4f3e638823fe405e987c5ecd84351944, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 4f3e638823fe405e987c5ecd84351944, type: 3}
+    - m_Name: Idle 03
+      m_Hash: 393948896
+      m_Sprite: {fileID: 21300000, guid: bf084df2e505458abe6c0642d05b7f05, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: bf084df2e505458abe6c0642d05b7f05, type: 3}
+    - m_Name: Idle 04
+      m_Hash: 153074499
+      m_Sprite: {fileID: 21300000, guid: db421e64146c4ccb9ccb7359cfbc4f86, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: db421e64146c4ccb9ccb7359cfbc4f86, type: 3}
+    - m_Name: Idle 05
+      m_Hash: 1041796053
+      m_Sprite: {fileID: 21300000, guid: f833195596d3468d9f07029284b8a08f, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: f833195596d3468d9f07029284b8a08f, type: 3}
+    - m_Name: Idle 06
+      m_Hash: 655481455
+      m_Sprite: {fileID: 21300000, guid: 4af138702cfc499197e04f0a348cd95d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 4af138702cfc499197e04f0a348cd95d, type: 3}
+    - m_Name: Idle 07
+      m_Hash: 269937401
+      m_Sprite: {fileID: 21300000, guid: c9995b8427d7405d8e008d9ceca23011, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: c9995b8427d7405d8e008d9ceca23011, type: 3}
+    - m_Name: Idle 08
+      m_Hash: 11138920
+      m_Sprite: {fileID: 21300000, guid: f275badf91d6440caac58b1e8254f2ca, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: f275badf91d6440caac58b1e8254f2ca, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 8
+  - m_Name: Apple Monster
+    m_Hash: 668057598
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Idle 01
+      m_Hash: 963989452
+      m_Sprite: {fileID: 21300000, guid: 36b9a6e0ed284ac4be607b9b577c00f1, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 36b9a6e0ed284ac4be607b9b577c00f1, type: 3}
+    - m_Name: Idle 02
+      m_Hash: 545005174
+      m_Sprite: {fileID: 21300000, guid: 384d062b830f4adebbe15c93156dc1d2, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 384d062b830f4adebbe15c93156dc1d2, type: 3}
+    - m_Name: Idle 03
+      m_Hash: 393948896
+      m_Sprite: {fileID: 21300000, guid: a4d3523ee9f94e1a8aed30da80a7da04, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: a4d3523ee9f94e1a8aed30da80a7da04, type: 3}
+    - m_Name: Idle 04
+      m_Hash: 153074499
+      m_Sprite: {fileID: 21300000, guid: 15d58a3fbf134ccd9e0b9169a7206c80, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 15d58a3fbf134ccd9e0b9169a7206c80, type: 3}
+    - m_Name: Idle 05
+      m_Hash: 1041796053
+      m_Sprite: {fileID: 21300000, guid: 3b8b73591ddb4918b658850dfa851083, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 3b8b73591ddb4918b658850dfa851083, type: 3}
+    - m_Name: Idle 06
+      m_Hash: 655481455
+      m_Sprite: {fileID: 21300000, guid: 529a522a50fd4a0fafb5055fa26d05de, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 529a522a50fd4a0fafb5055fa26d05de, type: 3}
+    - m_Name: Idle 07
+      m_Hash: 269937401
+      m_Sprite: {fileID: 21300000, guid: d2838947aeba4c3aafcdb816e87d029a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: d2838947aeba4c3aafcdb816e87d029a, type: 3}
+    - m_Name: Idle 08
+      m_Hash: 11138920
+      m_Sprite: {fileID: 21300000, guid: 4448f812d0ea46b88194a12d745bda09, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 4448f812d0ea46b88194a12d745bda09, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 8
+  - m_Name: Yin Yang Koi
+    m_Hash: 150188399
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Idle 01
+      m_Hash: 963989452
+      m_Sprite: {fileID: 21300000, guid: 4fa9a2e9a6364d4c8c8931ba6960af8a, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 4fa9a2e9a6364d4c8c8931ba6960af8a, type: 3}
+    - m_Name: Idle 02
+      m_Hash: 545005174
+      m_Sprite: {fileID: 21300000, guid: c0da8e0dc60040469ec702c6e0569e37, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: c0da8e0dc60040469ec702c6e0569e37, type: 3}
+    - m_Name: Idle 03
+      m_Hash: 393948896
+      m_Sprite: {fileID: 21300000, guid: fea94a82e75a4fdda47a2318a87e65bf, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: fea94a82e75a4fdda47a2318a87e65bf, type: 3}
+    - m_Name: Idle 04
+      m_Hash: 153074499
+      m_Sprite: {fileID: 21300000, guid: 72dc65afdd674abebc855f159014c700, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 72dc65afdd674abebc855f159014c700, type: 3}
+    - m_Name: Idle 05
+      m_Hash: 1041796053
+      m_Sprite: {fileID: 21300000, guid: 75d8cb0872114fe9a68536fad2b60022, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 75d8cb0872114fe9a68536fad2b60022, type: 3}
+    - m_Name: Idle 06
+      m_Hash: 655481455
+      m_Sprite: {fileID: 21300000, guid: 54e5bd0f61b544d5a8a3b233c6bd860d, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 54e5bd0f61b544d5a8a3b233c6bd860d, type: 3}
+    - m_Name: Idle 07
+      m_Hash: 269937401
+      m_Sprite: {fileID: 21300000, guid: 535050187d2147739b8e4078ef206010, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 535050187d2147739b8e4078ef206010, type: 3}
+    - m_Name: Idle 08
+      m_Hash: 11138920
+      m_Sprite: {fileID: 21300000, guid: bdb295682acb4f858f60c1b94e089e80, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: bdb295682acb4f858f60c1b94e089e80, type: 3}
+    - m_Name: Idle 09
+      m_Hash: 934201342
+      m_Sprite: {fileID: 21300000, guid: 47f4f1c30a3a42e39e4ffda5005068f4, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 47f4f1c30a3a42e39e4ffda5005068f4, type: 3}
+    - m_Name: Idle 10
+      m_Hash: 392777243
+      m_Sprite: {fileID: 21300000, guid: b7dd82948f8141f7a0b547cf09bd941e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: b7dd82948f8141f7a0b547cf09bd941e, type: 3}
+    - m_Name: Idle 11
+      m_Hash: 544112269
+      m_Sprite: {fileID: 21300000, guid: 3048303e307049adaa7ea60338d2044e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: 3048303e307049adaa7ea60338d2044e, type: 3}
+    - m_Name: Idle 12
+      m_Hash: 963063607
+      m_Sprite: {fileID: 21300000, guid: bec80b9c879745f5a6f6bc0435892e8f, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 21300000, guid: bec80b9c879745f5a6f6bc0435892e8f, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 12
+  m_PrimaryLibraryGUID: 
+  m_ModificationHash: 639310732104767090
+  m_Version: 1

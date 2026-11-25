@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: CurtainOfFallingWings
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uB099\uC775\uC758 \uC7A5\uB9C9"
+  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 34% \uD53C\uD574\uB97C 2\uBC88
+    \uC785\uD799\uB2C8\uB2E4."
+  TargetType: 4
+  Cost: 3
+  skillCooldown: 1
+  beforeSoloEffects:
+  - rid: 101
+  skillEffects:
+  - rid: 102
+  afterSoloEffects:
+  - rid: 104
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: MariaVfxCueEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        cue: 12
+        material: {fileID: 2100000, guid: 7a49da38f02742f4af9d9a4cab6cc197, type: 2}
+        artwork: {fileID: 2800000, guid: fe91a1e026004db35d6177ab9cbc665b, type: 3}
+        brushBurst: {fileID: 2800000, guid: a7b35dfb2e548ddae024b9397abf81e2, type: 3}
+        reverse: 0
+        wait: 0.62
+    - rid: 102
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 34
+          delay: 0.26
+          isDirection: 0
+          vfx: {fileID: 11400000, guid: 879dd0e0c5c9d62e9cce2212ddf04e2a, type: 3}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
+          onHitStatus: {fileID: 0}
+          onHitStacks: 0
+          modifiers: []
+          lastModifiers: []
+        - fixedDamage: 0
+          percent: 34
+          delay: 0.16
+          isDirection: 0
+          vfx: {fileID: 11400000, guid: 18bdcbe949b1c5dba04136a0dccb36de, type: 3}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
+          onHitStatus: {fileID: 0}
+          onHitStacks: 0
+          modifiers: []
+          lastModifiers: []
+        suppressHitPassives: 0
+    - rid: 104
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.28

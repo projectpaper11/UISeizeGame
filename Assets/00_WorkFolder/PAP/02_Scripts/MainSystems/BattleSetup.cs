@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using _00_WorkFolder.KJS._00.Scripts.Dictionary;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
@@ -17,7 +18,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         [SerializeField] private Transform enemySpawnPoint;
         [SerializeField] private Transform statusViewParent;
         [SerializeField] private StatusFrameView statusViewPrefab;
+        [SerializeField] private StatusFrameView bossStatusViewPrefab;
         [SerializeField] private UnitView viewPrefab;
+        [SerializeField] private UnitView bossViewPrefab;
         [SerializeField] private AudioSource bgmSource;
         [SerializeField] private AudioClip[] normalBattleThemes;
         
@@ -50,9 +53,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private void SetupUnits()
         {
+            var dictionaryManager = DictionaryManager.Instance;
             foreach (UnitDataSO data in gameData.TargetUnitList)
             {
                 CreateUnit(data,Team.Enemy);
+
+                if (dictionaryManager != null && dictionaryManager.monsterDictionaryData.TryDiscover(data.unitName))
+                    dictionaryManager.Save(dictionaryManager.monsterDictionaryData);
             }
             
             foreach (UnitDataSO data in gameData.PlayerUnitList)
@@ -158,8 +165,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             var unit = new Unit.Unit(data, team);
             BalanceDataSO balance = gameData.Balance;
             if (team == Team.Enemy && balance)
-                unit.ScaleStats(balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage),
-                    balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage));
+                unit.ScaleStats(balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, gameData.IsBossStage),
+                    balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage, gameData.IsBossStage));
             var view = Instantiate(viewPrefab, position, rotation);
             StatusFrameView statusView = null;
             TurnManager.Instance.RegisterUnit(unit);
@@ -179,6 +186,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 view.Cleanup();
                 throw;
             }
+        }
+        
+        public Unit.Unit CreateBoss(UnitDataSO data, Team team)
+        {
+            Unit.Unit unit = new Unit.Unit(data, team);
+            UnitView view = Instantiate(bossViewPrefab, new Vector3(0,1,0), Quaternion.identity);
+            TurnManager.Instance.RegisterUnit(unit);
+            StatusFrameView statusView = Instantiate(bossStatusViewPrefab, statusViewParent);
+            view.Initialize(unit, statusView);
+
+            return unit;
         }
     }
 }

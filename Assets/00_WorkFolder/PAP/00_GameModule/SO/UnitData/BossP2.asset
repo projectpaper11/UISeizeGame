@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: BossP2
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 2
+  damage: 15
+  cost: 7
+  unitName: "\uC5B4\uBA38\uB2C8"
+  profile: {fileID: 455344693713083161, guid: fa5355e384b6a8949af8b8735f218925, type: 3}
+  skillDatas:
+  - {fileID: 11400000, guid: 069cb0f6318b86b2b5693a645be6ae01, type: 2}
+  - {fileID: 11400000, guid: 9557ae70b811791026c3fbc1c1ca8ba1, type: 2}
+  - {fileID: 11400000, guid: 6377f0e76f2598c87b99edb12ed9ec25, type: 2}
+  - {fileID: 11400000, guid: 54d96168fcf9654a0e64999d9161f706, type: 2}
+  passiveDatas: []
+  isMain: 0
+  bgmClip: {fileID: 0}
+  behindName: "\uD0DC\uB3D9"
+  behindDescription: "\uC18C\uB9AC\uAC00 \uB4E4\uB824\uC628\uB2E4. \uC774 \uC18C\uB9AC\uB294
+    \uC5B4\uB5A4 \uAC83\uC744 \uB098\uD0C0\uB0B4\uACE0 \uC788\uB294\uAC00?\n\uC2EC\uC7A5\uC5D0\uC11C
+    \uB4E4\uB824\uC624\uB294 \uACE0\uB3D9\uC870\uCC28 \uACE0\uD1B5\uC744 \uB2F4\uC544\uB0B4\uB294
+    \uC774 \uD658\uACBD\uC5D0\uC11C\n\uC774 \uD0DC\uB3D9\uC740 \uC5B4\uB5A4 \uC18C\uB9AC\uB97C
+    \uC790\uC544\uB0B4\uB294\uAC00?"
+  OpenEffect: {fileID: 0}

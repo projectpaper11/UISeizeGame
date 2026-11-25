@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Apple
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 50
-  damage: 7
+  damage: 4
   cost: 3
   unitName: "\uBC31\uC124\uACF5\uC8FC"
   profile: {fileID: 4325912785009605711, guid: 614b147e5f425f241a70abc8ee659556, type: 3}

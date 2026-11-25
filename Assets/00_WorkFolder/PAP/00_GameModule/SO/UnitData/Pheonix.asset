@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Pheonix
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 60
-  damage: 10
-  cost: 6
+  health: 95
+  damage: 2
+  cost: 5
   unitName: "\uD558\uB098\uBE44"
   profile: {fileID: 7241311089054546472, guid: beb6cc08eb4d16347ad158d8e6a3f25d, type: 3}
   skillDatas:
@@ -25,7 +25,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 877df74646f2b0b49a0dc1c707b0dcac, type: 2}
   - {fileID: 11400000, guid: 0744bd6dc4775de469cba9b72064f74d, type: 2}
   - {fileID: 11400000, guid: e8e603e12fe083f48866adf17fe399fd, type: 2}
+  - {fileID: 11400000, guid: 72d7d4070f4f6b8438db85e3220b9322, type: 2}
   isMain: 0
+  bgmClip: {fileID: 0}
   behindName: "\uBD88\uC528"
   behindDescription: "\uADF8 \uB0A0, \uB0B4 \uB208 \uC55E\uC5D0 \uC788\uB294 \uBAA8\uB4E0
     \uAC83\uC740 \uC7AC\uAC00 \uB418\uC5C8\uB2E4. "
+  OpenEffect: {fileID: 0}

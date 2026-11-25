@@ -24,7 +24,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers
             group.DOFade(1f, 0.2f);
             profile.sprite = data.Data.EffectIcon;
             nameWriter.SetText($"{data.Data.EffectName} {data.Stacks.ToString()}");
-            descriptionWriter.SetText($"{data.Data.GetDescription(data)}\n최대:{data.Data.MaxStack}");
+            string description = data.Data.GetDescription(data);
+            if (data.Data.ShowMaxStackInDescription)
+                description += $"\n최대:{data.Data.MaxStack}";
+
+            descriptionWriter.SetText(description);
         }
 
         public void Hide()

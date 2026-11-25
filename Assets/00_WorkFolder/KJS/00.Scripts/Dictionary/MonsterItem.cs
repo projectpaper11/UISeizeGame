@@ -1,3 +1,4 @@
+using _00_WorkFolder.PAP._02_Scripts.SO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,17 +12,24 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         [SerializeField] private TextMeshProUGUI monsterName;
         [SerializeField] private TextMeshProUGUI monsterDescription;
         [SerializeField] private Image monsterImage;
+        [SerializeField] private Image enemyImage;
 
-        public override void Reset(string id, string description, Sprite image, GameObject itemPanel)
+        private UnitDataSO monster;
+        private Material silhouetteMaterial;
+
+        internal void BindMonster(UnitDataSO entry, Sprite portrait, bool unlocked)
         {
-            Id = id;
-            Description = description;
-            Image = image;
-            this.itemPanel = itemPanel;
-            RefreshSlotName();
+            monster = unlocked ? entry : null;
+            if (enemyImage == null)
+                return;
 
-            if (TryGetComponent<Button>(out var button))
-                button.interactable = itemPanel != null;
+            if (silhouetteMaterial == null)
+                silhouetteMaterial = enemyImage.material;
+
+            enemyImage.sprite = portrait;
+            enemyImage.material = unlocked ? null : silhouetteMaterial;
+            enemyImage.color = unlocked ? Color.white : Color.black;
+            enemyImage.enabled = portrait != null;
         }
 
         public override void OpenItem()
@@ -29,13 +37,20 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             if (itemPanel == null)
                 return;
 
-            monsterName.text = Id;
-            monsterDescription.text = Description;
-            monsterImage.sprite = Image;
+            if (monster != null && itemPanel.TryGetComponent<MonsterPanelView>(out var panel))
+            {
+                panel.Show(monster, Image);
+                return;
+            }
+
+            if (monsterName != null)
+                monsterName.text = Id;
+            if (monsterDescription != null)
+                monsterDescription.text = Description;
+            if (monsterImage != null)
+                monsterImage.sprite = Image;
             itemPanel.SetActive(true);
         }
-
-       
 
     }
 }

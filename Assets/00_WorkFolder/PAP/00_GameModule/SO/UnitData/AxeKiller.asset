@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AxeKiller
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
   health: 150
-  damage: 17
+  damage: 6
   cost: 4
   unitName: "\uB77C\uC2A4\uCF5C\uB2C8\uCF54\uD504"
   profile: {fileID: 3637912841231627412, guid: b8f59303d2002ef4491ccfe47a5e97d6, type: 3}
@@ -26,6 +26,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c356aab708696314d8e37d14aa2c99a3, type: 2}
   - {fileID: 11400000, guid: 07f58e9ada777df4f92fb17c91718cc3, type: 2}
   - {fileID: 11400000, guid: 637305d37e51ed645b219ceafd9aaadf, type: 2}
+  - {fileID: 11400000, guid: abb514d8328d392469bccefca4bba1a1, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uBC94\uC778"

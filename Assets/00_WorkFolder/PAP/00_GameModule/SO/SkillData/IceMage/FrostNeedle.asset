@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: FrostNeedle
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uC11C\uB9AC \uC410\uAE30"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C \uACF5\uACA9\uB825\uC758 80% \uD53C\uD574\uB97C \uC8FC\uACE0 <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 2\uB97C \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 100% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 2 \uBD80\uC5EC"
   TargetType: 1
   Cost: 1
-  skillCooldown: 0
+  skillCooldown: 1
   beforeSoloEffects:
   - rid: 101
   - rid: 102
@@ -52,7 +52,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 80
+          percent: 100
           delay: 0
           isDirection: 1
           vfx: {fileID: 11400000, guid: 1f7d29669b8043f3ad3c58b508bcda27, type: 3}

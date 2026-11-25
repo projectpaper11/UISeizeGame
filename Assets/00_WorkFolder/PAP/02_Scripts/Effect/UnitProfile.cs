@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -8,9 +8,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
     {
         [SerializeField] private List<SpriteRenderer> sprites;
 
-        public Sprite PortraitSprite => sprites != null && sprites.Count > 0 && sprites[0] != null
-                ? sprites[0].sprite
-                : null;
+        internal SpriteRenderer PortraitRenderer => sprites != null && sprites.Count > 0 ? sprites[0] : null;
+
+        public Sprite PortraitSprite => PortraitRenderer ? PortraitRenderer.sprite : null;
 
         private int _currentIndex = 0;
         private Vector3 localOriginPos;

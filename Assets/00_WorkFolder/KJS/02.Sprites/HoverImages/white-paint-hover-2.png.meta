@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: 546a7c005c3ed8b409cbbbc258c2d54f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7384911169633139237
+    second: white-paint-hover-2_0
+  - first:
+      213: -7369072403940068319
+    second: white-paint-hover-2_1
+  - first:
+      213: 118531518718548049
+    second: white-paint-hover-2_2
+  - first:
+      213: -928446896442717226
+    second: white-paint-hover-2_3
+  - first:
+      213: 3517044158471475225
+    second: white-paint-hover-2_4
+  - first:
+      213: -424483049938037104
+    second: white-paint-hover-2_5
+  - first:
+      213: -705098073893608788
+    second: white-paint-hover-2_6
+  - first:
+      213: 8092411893763736992
+    second: white-paint-hover-2_7
+  - first:
+      213: 3816878682434937620
+    second: white-paint-hover-2_8
+  - first:
+      213: 8858508814259944978
+    second: white-paint-hover-2_9
+  - first:
+      213: 7515932921982840317
+    second: white-paint-hover-2_10
+  - first:
+      213: 8686361758326447808
+    second: white-paint-hover-2_11
+  - first:
+      213: -3947658393651437944
+    second: white-paint-hover-2_12
+  - first:
+      213: -5153822059850082125
+    second: white-paint-hover-2_13
+  - first:
+      213: 9078795212870021164
+    second: white-paint-hover-2_14
+  - first:
+      213: -4647534197326263707
+    second: white-paint-hover-2_15
+  - first:
+      213: 3921449211838534949
+    second: white-paint-hover-2_16
+  - first:
+      213: 4969365565245667970
+    second: white-paint-hover-2_17
+  - first:
+      213: 8546498681536188976
+    second: white-paint-hover-2_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: white-paint-hover-2_0
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 691
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52a3cc3f4997c7660800000000000000
+      internalID: 7384911169633139237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_1
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 691
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 124b40f01bbcbb990800000000000000
+      internalID: -7369072403940068319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_2
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 691
+        width: 140
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15818ebc9cb15a100800000000000000
+      internalID: 118531518718548049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_3
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 707
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dbc7b0877e7d13f0800000000000000
+      internalID: -928446896442717226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_4
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 651
+        width: 81
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9101e0d270d0fc030800000000000000
+      internalID: 3517044158471475225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_5
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 653
+        width: 15
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 096d4434aeeeb1af0800000000000000
+      internalID: -424483049938037104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_6
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 699
+        width: 65
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca262cd990df636f0800000000000000
+      internalID: -705098073893608788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_7
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 691
+        width: 109
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a50fefedb50e4070800000000000000
+      internalID: 8092411893763736992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 659
+        width: 5
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 413ab4160f648f430800000000000000
+      internalID: 3816878682434937620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2172
+        height: 684
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e71a905debfea70800000000000000
+      internalID: 8858508814259944978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_10
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 103
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfd6372eb25fd4860800000000000000
+      internalID: 7515932921982840317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_11
+      rect:
+        serializedVersion: 2
+        x: 1834
+        y: 65
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ced5933ff72c8870800000000000000
+      internalID: 8686361758326447808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_12
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 69
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e11d74b991739c0800000000000000
+      internalID: -3947658393651437944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_13
+      rect:
+        serializedVersion: 2
+        x: 1844
+        y: 57
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b850178422f978b0800000000000000
+      internalID: -5153822059850082125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_14
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 55
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2072a3052c5efd70800000000000000
+      internalID: 9078795212870021164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_15
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 47
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56a43ee6544a08fb0800000000000000
+      internalID: -4647534197326263707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_16
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 47
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5251f5c0849cb6630800000000000000
+      internalID: 3921449211838534949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_17
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 31
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ab68b17abb6f440800000000000000
+      internalID: 4969365565245667970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: white-paint-hover-2_18
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 0
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0321f4205434b9670800000000000000
+      internalID: 8546498681536188976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      white-paint-hover-2_0: 7384911169633139237
+      white-paint-hover-2_1: -7369072403940068319
+      white-paint-hover-2_10: 7515932921982840317
+      white-paint-hover-2_11: 8686361758326447808
+      white-paint-hover-2_12: -3947658393651437944
+      white-paint-hover-2_13: -5153822059850082125
+      white-paint-hover-2_14: 9078795212870021164
+      white-paint-hover-2_15: -4647534197326263707
+      white-paint-hover-2_16: 3921449211838534949
+      white-paint-hover-2_17: 4969365565245667970
+      white-paint-hover-2_18: 8546498681536188976
+      white-paint-hover-2_2: 118531518718548049
+      white-paint-hover-2_3: -928446896442717226
+      white-paint-hover-2_4: 3517044158471475225
+      white-paint-hover-2_5: -424483049938037104
+      white-paint-hover-2_6: -705098073893608788
+      white-paint-hover-2_7: 8092411893763736992
+      white-paint-hover-2_8: 3816878682434937620
+      white-paint-hover-2_9: 8858508814259944978
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
