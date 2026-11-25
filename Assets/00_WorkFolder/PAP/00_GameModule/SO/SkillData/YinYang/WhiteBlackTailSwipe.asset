@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WhiteBlackTailSwipe
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uAF2C\uB9AC\uCE58\uAE30-\uC74C\uC591"
-  skillDescription: "(50x2)%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uBCF4\uD638
+  skillDescription: "(40x2)%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uBCF4\uD638
     1 \uC5BB\uC74C | \uC77C\uC2DC \uC57D\uD654 1 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
@@ -41,7 +41,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 50
+          percent: 40
           delay: 0
           isDirection: 1
           vfx: {fileID: 11400000, guid: 0d4df870450bf94ebec147465b1abeb1, type: 3}
@@ -69,7 +69,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 50
+          percent: 40
           delay: 0
           isDirection: 1
           vfx: {fileID: 11400000, guid: 38218af7430bc5a48c56cae30b6a8832, type: 3}

@@ -16,7 +16,7 @@ MonoBehaviour:
   skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 120% \uD53C\uD574."
   TargetType: 4
   Cost: 5
-  skillCooldown: 5
+  skillCooldown: 2
   beforeSoloEffects:
   - rid: 101
   skillEffects:

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: YinYangConvergence
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uC870\uD654-\uC74C\uC591"
-  skillDescription: "150%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
+  skillDescription: "180%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
   TargetType: 1
   Cost: 3
   skillCooldown: 0
@@ -32,7 +32,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 150
+          percent: 180
           delay: 0.5
           isDirection: 1
           vfx: {fileID: 11400000, guid: f7139650f69111338b26234d088bf246, type: 3}

@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: CurtainOfFallingWings
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uB099\uC775\uC758 \uC7A5\uB9C9"
-  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 34% \uD53C\uD574\uB97C 2\uBC88 \uC785\uD799\uB2C8\uB2E4."
+  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 34% \uD53C\uD574\uB97C 2\uBC88
+    \uC785\uD799\uB2C8\uB2E4."
   TargetType: 4
   Cost: 3
-  skillCooldown: 2
+  skillCooldown: 1
   beforeSoloEffects:
   - rid: 101
   skillEffects:
