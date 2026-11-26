@@ -48,10 +48,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         {
             lastCurseShake = float.NegativeInfinity;
             lastReleaseShake = float.NegativeInfinity;
+            fallingShakes = 0;
         }
 
         public static void Spawn(Cue cue, Material material, Texture2D artwork, Texture2D brushBurst,
-            Vector3 from, Vector3 to, bool reverse)
+            Vector3 from, Vector3 to, bool reverse, Transform finalBossModel = null)
         {
             if (!material || !artwork || !brushBurst) return;
 
@@ -65,6 +66,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             effect.target = to - from;
             effect.reverse = reverse;
             effect.positioned = true;
+            if (finalBossModel)
+                effect.finalBossRig = new FinalBossRig(finalBossModel);
         }
 
         private void Start()
@@ -116,6 +119,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             if (cue == Cue.CurseImpact)
                 PlayCurseSnap(t);
 
+            if (cue == Cue.FallingLight)
+                PlayFallingBeat(t);
+
             if (cue == Cue.EndOfBirth)
                 PlayAwakenedBeat(t);
 
@@ -144,6 +150,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
                     break;
                 case Cue.BlackSunMark:
                     MariaCameraImpact.Trigger(new Vector2(-0.13f, -0.25f), 0.23f, 1.55f);
+                    break;
+                case Cue.FallingOmen:
+                    fallingShakes = 0;
                     break;
                 case Cue.WhitewingRelease:
                     lastReleaseShake = float.NegativeInfinity;
@@ -181,7 +190,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             Cue.BlackSun => 0.78f,
             Cue.BlackSunMark => 0.78f,
             Cue.FallingOmen => 0.81f,
-            Cue.FallingLight => 0.62f,
+            Cue.FallingLight => FallingLightDuration,
             Cue.EndOfBirth => 1.55f,
             Cue.BirthImpact => 0.93f,
             _ => 1.12f

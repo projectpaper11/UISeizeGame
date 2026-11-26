@@ -16,8 +16,8 @@ MonoBehaviour:
   skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 34% \uD53C\uD574\uB97C 2\uBC88
     \uC785\uD799\uB2C8\uB2E4."
   TargetType: 4
-  Cost: 3
-  skillCooldown: 1
+  Cost: 2
+  skillCooldown: 0
   beforeSoloEffects:
   - rid: 101
   skillEffects:
@@ -33,7 +33,7 @@ MonoBehaviour:
         cue: 12
         material: {fileID: 2100000, guid: 7a49da38f02742f4af9d9a4cab6cc197, type: 2}
         artwork: {fileID: 2800000, guid: fe91a1e026004db35d6177ab9cbc665b, type: 3}
-        brushBurst: {fileID: 2800000, guid: a7b35dfb2e548ddae024b9397abf81e2, type: 3}
+        brushBurst: {fileID: 2800000, guid: 18af6ec1226a4068b40fe57651dce5ca, type: 3}
         reverse: 0
         wait: 0.62
     - rid: 102
