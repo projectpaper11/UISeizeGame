@@ -36,7 +36,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2c9a3d2479b0cf2469700f498e0edb0e, type: 2}
   - {fileID: 11400000, guid: 0ad383265a79cf03ae93f26ff8824b74, type: 2}
   level4Units:
-  - {fileID: 11400000, guid: 0ad383265a79cf03ae93f26ff8824b74, type: 2}
+  - {fileID: 11400000, guid: 66808ec421425104fa81fb0fc3435623, type: 2}
   level2Boss:
   - {fileID: 11400000, guid: 042112a92e932a040bd28e057048feef, type: 2}
   - {fileID: 11400000, guid: fedd7531228d46afbeae909f5989af6c, type: 2}

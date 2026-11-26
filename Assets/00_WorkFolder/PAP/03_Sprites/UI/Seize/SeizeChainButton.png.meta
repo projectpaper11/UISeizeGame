@@ -1,0 +1,547 @@
+fileFormatVersion: 2
+guid: 7342ff68a8417b6498f91b964eac6506
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -490473893431546799
+    second: SeizeChainButton_0
+  - first:
+      213: 8018084584861437747
+    second: SeizeChainButton_1
+  - first:
+      213: -6390212109191731566
+    second: SeizeChainButton_2
+  - first:
+      213: 4177272967619506595
+    second: SeizeChainButton_3
+  - first:
+      213: -7916605121232075797
+    second: SeizeChainButton_4
+  - first:
+      213: 487695618266574482
+    second: SeizeChainButton_5
+  - first:
+      213: 1735645035233655295
+    second: SeizeChainButton_6
+  - first:
+      213: -497347170272148827
+    second: SeizeChainButton_7
+  - first:
+      213: 7733005964374524308
+    second: SeizeChainButton_8
+  - first:
+      213: 3723007468580327178
+    second: SeizeChainButton_9
+  - first:
+      213: -4917008043992300383
+    second: SeizeChainButton_10
+  - first:
+      213: 7413568307331704864
+    second: SeizeChainButton_11
+  - first:
+      213: -1744559325348835919
+    second: SeizeChainButton_12
+  - first:
+      213: 6760970942321724816
+    second: SeizeChainButton_13
+  - first:
+      213: -7823898409785562872
+    second: SeizeChainButton_14
+  - first:
+      213: 7165945577572607371
+    second: SeizeChainButton_15
+  - first:
+      213: 3545170519111350948
+    second: SeizeChainButton_16
+  - first:
+      213: 7924577299796462820
+    second: SeizeChainButton_17
+  - first:
+      213: -7654972829505374535
+    second: SeizeChainButton_18
+  - first:
+      213: -131632990631901965
+    second: SeizeChainButton_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SeizeChainButton_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 666
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15ce862b79c7139f0800000000000000
+      internalID: -490473893431546799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_1
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 666
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f83b3c275f54f60800000000000000
+      internalID: 8018084584861437747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_2
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 666
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2962a3881f76157a0800000000000000
+      internalID: -6390212109191731566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_3
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 666
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a17dc4c1a7a8f930800000000000000
+      internalID: 4177272967619506595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 445
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be38ce11691922290800000000000000
+      internalID: -7916605121232075797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_5
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 445
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e2b45b494a4c600800000000000000
+      internalID: 487695618266574482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_6
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 445
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff9b545b6ff361810800000000000000
+      internalID: 1735645035233655295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_7
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 445
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a202e932611919f0800000000000000
+      internalID: -497347170272148827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491458014f7215b60800000000000000
+      internalID: 7733005964374524308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_9
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 224
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f4bdc3197caa330800000000000000
+      internalID: 3723007468580327178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_10
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 224
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4c9144c3743cbb0800000000000000
+      internalID: -4917008043992300383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_11
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 224
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028a994c81942e660800000000000000
+      internalID: 7413568307331704864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bdccf269841ac7e0800000000000000
+      internalID: -1744559325348835919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_13
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 3
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d03d9304bc3dd50800000000000000
+      internalID: 6760970942321724816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_14
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 3
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 809ecfd59ddeb6390800000000000000
+      internalID: -7823898409785562872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeizeChainButton_15
+      rect:
+        serializedVersion: 2
+        x: 1329
+        y: 3
+        width: 443
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b852ff6398d827360800000000000000
+      internalID: 7165945577572607371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ef361af6295605c40bfb0b4c3586c458
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":4.0},"gridSpriteSize":{"x":443.0,"y":221.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      SeizeChainButton_0: -490473893431546799
+      SeizeChainButton_1: 8018084584861437747
+      SeizeChainButton_10: -4917008043992300383
+      SeizeChainButton_11: 7413568307331704864
+      SeizeChainButton_12: -1744559325348835919
+      SeizeChainButton_13: 6760970942321724816
+      SeizeChainButton_14: -7823898409785562872
+      SeizeChainButton_15: 7165945577572607371
+      SeizeChainButton_2: -6390212109191731566
+      SeizeChainButton_3: 4177272967619506595
+      SeizeChainButton_4: -7916605121232075797
+      SeizeChainButton_5: 487695618266574482
+      SeizeChainButton_6: 1735645035233655295
+      SeizeChainButton_7: -497347170272148827
+      SeizeChainButton_8: 7733005964374524308
+      SeizeChainButton_9: 3723007468580327178
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,5 +1,6 @@
 using System;
 using _00_WorkFolder.PAP._02_Scripts.Effect;
+using _00_WorkFolder.PAP._02_Scripts.Effect.Units;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using Cysharp.Threading.Tasks;
@@ -109,7 +110,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     }
                 }
 
-                MariaBattleVfx.Spawn(cue, material, artwork, brushBurst, origin, destination, reverse);
+                Transform finalBossModel = null;
+                if (cue is MariaBattleVfx.Cue.DawnSpear or MariaBattleVfx.Cue.BlackSun
+                    or MariaBattleVfx.Cue.FallingOmen or MariaBattleVfx.Cue.EndOfBirth)
+                {
+                    var rig = caster.GetComponentInChildren<FinalBossOpenEvents>();
+                    if (rig) finalBossModel = rig.transform;
+                }
+
+                MariaBattleVfx.Spawn(cue, material, artwork, brushBurst, origin, destination, reverse, finalBossModel);
                 return UniTask.CompletedTask;
             }
 

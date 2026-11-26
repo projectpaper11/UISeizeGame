@@ -67,5 +67,5 @@ MonoBehaviour:
   cue: 13
   material: {fileID: 2100000, guid: 7a49da38f02742f4af9d9a4cab6cc197, type: 2}
   artwork: {fileID: 2800000, guid: fe91a1e026004db35d6177ab9cbc665b, type: 3}
-  brushBurst: {fileID: 2800000, guid: a7b35dfb2e548ddae024b9397abf81e2, type: 3}
+  brushBurst: {fileID: 2800000, guid: 18af6ec1226a4068b40fe57651dce5ca, type: 3}
   reverse: 1
