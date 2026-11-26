@@ -1,10 +1,16 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class OpenUI : MonoBehaviour
 {
     [SerializeField] private GameObject ui;
-    
+
+    private void Start()
+    {
+        ui.SetActive(false);
+    }
+
     private void Update()
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
