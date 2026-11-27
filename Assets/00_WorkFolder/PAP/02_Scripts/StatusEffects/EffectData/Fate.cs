@@ -3,6 +3,7 @@ using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
@@ -11,6 +12,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
     public class Fate : AbstractStatusSO
     {
         [SerializeField] UnitDataSO targetData;
+        [SerializeField] MMF_Player effectPrefab;
         public override void OnTakeDamage(StatusContext ctx)
         {
             if (ctx.Owner.Health <= 0)
@@ -26,6 +28,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
             if (ctx.Owner.Health == 1)
             {
                 SequenceManager.Instance.UnitViews[ctx.Owner].Vanish(() => TurnManager.Instance.CleanupUnit(ctx.Owner));
+                MMF_Player effect = Instantiate(effectPrefab, SequenceManager.Instance.UnitViews[ctx.Owner].transform.position, Quaternion.identity);
+                effect.PlayFeedbacks();
                 MapManager.Instance.EffectOpenBackground();
                 BattleSetup.Instance.CreateBoss(targetData, Team.Enemy);
             }

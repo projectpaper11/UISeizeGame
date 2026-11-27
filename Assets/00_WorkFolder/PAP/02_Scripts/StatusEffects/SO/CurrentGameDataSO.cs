@@ -1,8 +1,9 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
+using _00_WorkFolder.PAP._02_Scripts.SO;
+using System;
 
-namespace _00_WorkFolder.PAP._02_Scripts.SO
+namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
 {
     [CreateAssetMenu(fileName = "Current Game data", menuName = "SO/Main/CurrentGameDataSO", order = 0)]
     public class CurrentGameDataSO : ScriptableObject
@@ -12,6 +13,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
         public int CurrentLevel;
         public int CurrentStage;
         public BalanceDataSO Balance;
+        [NonSerialized] public int[] currentChainCount = { 2, 2, 2 };
 
         private static readonly (int level, bool boss)[] Stages =
         {
