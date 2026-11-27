@@ -18,3 +18,4 @@ MonoBehaviour:
   Temp: 0
   IsDebuff: 0
   targetData: {fileID: 11400000, guid: ccaf70a8a6450b8409fb0ddf1da7289e, type: 2}
+  effectPrefab: {fileID: 2433962663317796714, guid: 84362d87d7e8da44a97aa6da5d6da989, type: 3}

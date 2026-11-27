@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using _00_WorkFolder.KJS._00.Scripts.Dictionary;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
@@ -30,12 +31,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
     {
         public static SeizeMainManager Instance;
 
-        [Header("References")] 
+        [Header("References")]
         [SerializeField] private UnitDataSO data;
+        [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private RectTransform parentTransform;
         [SerializeField] private RectTransform fromTransform;
         [SerializeField] private RectTransform[] chainTransforms;
         [SerializeField] private MMF_Player sparklePrefab;
+        [SerializeField] private SeizeCostVisual[] costVisuals;
 
         [Header("Feedbacks")]
         [SerializeField] private MMF_Player startPlayer;
@@ -75,8 +78,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                 if (chain.TryGetComponent(out Graphic graphic))
                     graphic.raycastTarget = false;
             }
+            ChangeChain();
         }
 
+        private void ChangeChain()
+        {
+
+            int count = 0;
+
+            foreach (int val in gameData.currentChainCount)
+            {
+                costVisuals[count].ChangeState(val == 2 ? SeizeCostState.Full : (val == 1 ? SeizeCostState.Half : SeizeCostState.None));
+                count++;
+            }
+        }
         private void Update()
         {
             if (CurrentEnable && !SeizeMotion) SeizeHighlight.Tick();
@@ -89,6 +104,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
             if(mainUnit.IsStunt) return;
             if (SelectController.Instance.IsEquipSkill()) return;
+            if (!gameData.currentChainCount.Contains(2) && !gameData.currentChainCount.Contains(1)) return;
             _canInteract = false;
             CurrentEnable = !CurrentEnable;
             if (CurrentEnable)
@@ -114,11 +130,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             SeizeHighlight.ClearAll();
         }
 
-        public async UniTask FireChainEffect(RectTransform toTrm, int chainCount, ISeizable seizable, Unit.Unit target, IMonoSeize seize, SeizeType seizeType =  SeizeType.normal)
+        public async UniTask FireChainEffect(RectTransform toTrm, int chainCount, ISeizable seizable, Unit.Unit target, IMonoSeize seize, SeizeType seizeType = SeizeType.normal)
         {
             if (!CurrentEnable) return;
             if (!_canInteract) return;
             if (SeizeMotion) return;
+            if (seizeType == SeizeType.normal && !gameData.currentChainCount.Contains(2)) {
+                NotifyUI.Instance.ShowNotify(NotifyTexts.RandomRollStrings(NotifyTexts.NoBigCostNotify),
+                    SequenceManager.Instance.UnitViews[mainUnit].transform.position);
+                return; 
+                }
             if (seize.MaxCount() != 0 && mainUnit.SkillInstances.Count >= seize.MaxCount())
             {
                 NotifyUI.Instance.ShowNotify(NotifyTexts.RandomRollStrings(NotifyTexts.MaxSkillNotify), SequenceManager.Instance.UnitViews[mainUnit].transform.position);
@@ -172,21 +193,24 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
 
             switch (seizeType)
             {
-                case(SeizeType.normal):
+                case (SeizeType.normal):
                     Seize(seizable, target);
                     break;
-                case(SeizeType.statusEffect):
+                case (SeizeType.statusEffect):
                     SeizeWithoutOpen(seizable, target);
                     break;
-                case(SeizeType.health):
+                case (SeizeType.health):
                     HealthSeize(mainUnit, target);
                     break;
-                case(SeizeType.cost):
+                case (SeizeType.cost):
                     break;
-                case(SeizeType.damage):
+                case (SeizeType.damage):
                     DamageSeize(mainUnit, target);
                     break;
             }
+
+            DiscountSeize(seizeType);
+            ChangeChain();
             seize.Pull(mainUnit, target);
             while (SeizeMotion)
             {
@@ -208,6 +232,32 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                 RectTransform trm = chainTransforms[i];
                 trm.DOSizeDelta(new Vector2(trm.sizeDelta.x, 0f), 0.35f).SetEase(Ease.OutCubic).ToUniTask().Forget();
                 await UniTask.Delay(Random.Range(30, 60));
+            }
+        }
+
+        private void DiscountSeize(SeizeType seizeType)
+        {
+            if (seizeType != SeizeType.normal)
+            {
+                for (int i = gameData.currentChainCount.Length - 1; i >= 0; --i)
+                {
+                    if (gameData.currentChainCount[i] != 0)
+                    {
+                        gameData.currentChainCount[i]--;
+                        return;
+                    }
+                }
+            }
+            else
+            {
+                for (int i = gameData.currentChainCount.Length - 1; i >= 0; --i)
+                {
+                    if (gameData.currentChainCount[i] == 2)
+                    {
+                        gameData.currentChainCount[i]--;
+                        return;
+                    }
+                }
             }
         }
 

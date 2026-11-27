@@ -26,6 +26,13 @@ namespace _00_WorkFolder.PAP._02_Scripts
             "지금은 행동할 수 없습니다."
         };
 
+
+        public static string[] NoBigCostNotify =
+        {
+            "가질 수 없습니다.",
+            "사슬이 부족합니다."
+        };
+
         public static string RandomRollStrings(string[] targetString)
         {
             return targetString[Random.Range(0, targetString.Length)];
