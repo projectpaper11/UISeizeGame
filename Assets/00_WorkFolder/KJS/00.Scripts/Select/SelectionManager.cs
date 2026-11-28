@@ -8,6 +8,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 
 public class SelectionManager : MonoBehaviour
 {
