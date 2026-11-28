@@ -1,52 +1,42 @@
-using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Scrolling : MonoBehaviour
 {
-
     [SerializeField] private RectTransform movingObjects;
     [SerializeField] private float scrollSensivity;
     [SerializeField] private float mouseSensivity;
-    
-    private void Update()
+    [SerializeField] private float smoothTime = 0.12f;
+
+    private float targetX;
+    private float velocityX;
+
+    private void OnEnable()
     {
-        if(Mouse.current.scroll == null)
-        {
-            return;
-        }
-
-        if(Mouse.current.scroll.ReadValue().y > 0f)
-        {
-            Debug.Log(Mouse.current.scroll.ReadValue().y);
-
-            ScrollMove(1f);
-        }
-        else if (Mouse.current.scroll.ReadValue().y < 0f)
-        {
-            Debug.Log(Mouse.current.scroll.ReadValue().y);
-
-            ScrollMove(-1f);
-        }
-
-        if(!Mouse.current.leftButton.isPressed)
-            return;
-
-        movingObjects.DOAnchorPosX(Mathf.Clamp(movingObjects.anchoredPosition.x + Mouse.current.delta.ReadValue().x * mouseSensivity, -9000, 0), 0.1f).
-            SetEase(Ease.OutCubic).OnComplete(() =>
-            {
-                movingObjects.DOAnchorPosX(Mathf.Clamp(movingObjects.anchoredPosition.x + ((Mouse.current.delta.ReadValue().x * mouseSensivity) / 10), -9000, 0), 0.1f);
-            });
-
+        targetX = movingObjects.anchoredPosition.x;
+        velocityX = 0f;
     }
 
-    private void ScrollMove(float dir)
+    private void Update()
     {
-        movingObjects.
-            DOAnchorPosX(Mathf.Clamp(movingObjects.anchoredPosition.x + (34 * dir * scrollSensivity) , -9000, 0) ,0.1f).
-            SetEase(Ease.OutCubic).OnComplete(()=>
+        if (Mouse.current != null)
+        {
+            float wheelY = Mouse.current.scroll.ReadValue().y;
+            if (wheelY != 0f)
             {
-                movingObjects.DOAnchorPosX(Mathf.Clamp(movingObjects.anchoredPosition.x + ((34 * dir * scrollSensivity) / 10), -9000, 0), 0.1f);
-            });
+                targetX += Mathf.Sign(wheelY) * 34f * scrollSensivity;
+            }
+
+            if (Mouse.current.leftButton.isPressed)
+            {
+                targetX += Mouse.current.delta.ReadValue().x * mouseSensivity;
+            }
+        }
+
+        targetX = Mathf.Clamp(targetX, -8000f, 0f);
+
+        Vector2 position = movingObjects.anchoredPosition;
+        position.x = Mathf.SmoothDamp(position.x, targetX, ref velocityX, smoothTime);
+        movingObjects.anchoredPosition = position;
     }
 }
