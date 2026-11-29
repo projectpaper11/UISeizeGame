@@ -4,50 +4,56 @@ using UnityEngine.Audio;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
+
     public AudioMixer masterMixer;
-    
+
     public AudioSource bgm;
     public AudioSource sfx;
-    
+
     public AudioClip[] bgmSounds;
     public AudioClip[] sfxSounds;
-    
+
     private void Awake()
     {
-        if (Instance == null)
+        if (Instance != null && Instance != this)
         {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+            Destroy(gameObject);
+            return;
         }
-        else
-        {
-                Destroy(gameObject);
-        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
-    
+
+    private static float ToDecibels(float volume)
+    {
+        float normalizedVolume = Mathf.Clamp(volume / 100f, 0.0001f, 1f);
+        return 20f * Mathf.Log10(normalizedVolume);
+    }
+
     public void SetMasterVolume(float volume)
-    { 
-            masterMixer.SetFloat("MasterVolume", Mathf.Log10(volume / 100f) * 20f); 
+    {
+        masterMixer.SetFloat("MasterVolume", ToDecibels(volume));
     }
-        
-    public void SetBGMVolume(float volume) 
-    { 
-        masterMixer.SetFloat("BgmVolume", Mathf.Log10(volume / 100f) * 20f); 
+
+    public void SetBGMVolume(float volume)
+    {
+        masterMixer.SetFloat("BgmVolume", ToDecibels(volume));
     }
-        
-    public void SetSFXVolume(float volume) 
-    { 
-        masterMixer.SetFloat("SfxVolume", Mathf.Log10(volume / 100f) * 20f); 
+
+    public void SetSFXVolume(float volume)
+    {
+        masterMixer.SetFloat("SfxVolume", ToDecibels(volume));
     }
-    
+
     public void PlayBGM(int sounds)
     {
         bgm.clip = bgmSounds[sounds];
         bgm.Play();
     }
-    
+
     public void PlaySFX(int sounds)
-    { 
+    {
         sfx.PlayOneShot(sfxSounds[sounds]);
     }
 }
