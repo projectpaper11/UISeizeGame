@@ -1,0 +1,1095 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8643458491416719404
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: ???
+  DialogueText: "\uC5B4\uB290\uB0A0\uACFC\uB3C4 \uB2E4\uB974\uC9C0 \uC54A\uC740 \uD558\uB8E8\uC600\uB2E4."
+--- !u!114 &-6966754553773955773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Object Fade
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 940.00006, y: 1188.6669}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: -6966754553773955773}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 7243435537462602114}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: -6966754553773955773}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: -3195078337821225919}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 8974299646107430866}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &-4510054369862117439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: -152, y: 984}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: -4510054369862117439}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 3047593636729676265}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: -4510054369862117439}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 1819584613948193357}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 1904148395284891439}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &-4118200814459171295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Close
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 1816, y: 1032}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: -4118200814459171295}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 6489468182344259664}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: -4118200814459171295}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 8264209646442398545}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &-3641341259748694631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fefe4afd7e4b1fa43be9a62f62866a86, type: 3}
+  m_Name: Start
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.StartNode
+  graph: {fileID: 11400000}
+  position: {x: -712, y: -24}
+  ports:
+    keys:
+    - next
+    values:
+    - _fieldName: next
+      _node: {fileID: -3641341259748694631}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: -3281759771715909683}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+--- !u!114 &-3281759771715909683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Spawn
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: -520, y: -24}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: -3281759771715909683}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: -3641341259748694631}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: -3281759771715909683}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 558891885531884388}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: -381717355802184923}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &-3195078337821225919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 1224, y: 1016}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: -3195078337821225919}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: -6966754553773955773}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: -3195078337821225919}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 6489468182344259664}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 1464414215651665930}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &-620321002228919839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 648, y: 312}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: -620321002228919839}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 5448102790255556064}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: -620321002228919839}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 4733672278023232295}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 505464172271658101}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &-537425478121065754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: -152, y: 312}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: -537425478121065754}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 4573007917034684490}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: -537425478121065754}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 5448102790255556064}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 5705108324951845207}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &-381717355802184923
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3f6ced6038b42d798b366a672cfed65, type: 3}
+  m_Name: Spawn
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Commands.SpawnCommandSO
+  spawnPrefab: {fileID: 2293463353220949842, guid: 0162906f29ac37c4bb9905fb83f029ca, type: 3}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c53646722d15bdc47ad8ce34b6f27073, type: 3}
+  m_Name: TutorialCutscene1
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CutsceneGraph
+  nodes:
+  - {fileID: -3641341259748694631}
+  - {fileID: 558891885531884388}
+  - {fileID: 6207119533245235081}
+  - {fileID: 4573007917034684490}
+  - {fileID: -537425478121065754}
+  - {fileID: 5448102790255556064}
+  - {fileID: -620321002228919839}
+  - {fileID: 4733672278023232295}
+  - {fileID: 9197374529359123250}
+  - {fileID: 3047593636729676265}
+  - {fileID: -4510054369862117439}
+  - {fileID: 7243435537462602114}
+  - {fileID: -3195078337821225919}
+  - {fileID: -3281759771715909683}
+  - {fileID: -4118200814459171295}
+  - {fileID: 1819584613948193357}
+  - {fileID: -6966754553773955773}
+  - {fileID: 6489468182344259664}
+--- !u!114 &2381838937770870
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: ?..
+  DialogueText: ...
+--- !u!114 &228191623509643873
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: ???
+  DialogueText: "\uC774 \uC0B6\uC5D0 \uC218\uAE0D\uD55C \uB098 \uC790\uC2E0\uC774
+    \uC2EB\uC5B4\uC84C\uB2E4."
+--- !u!114 &394419585062170603
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: "\uC18C\uB140"
+  DialogueText: '!@#!'
+--- !u!114 &505464172271658101
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: ???
+  DialogueText: "\uB05D\uB0B4\uC790."
+--- !u!114 &558891885531884388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: -152, y: -24}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 558891885531884388}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: -3281759771715909683}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 558891885531884388}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 6207119533245235081}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: -8643458491416719404}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &1464414215651665930
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: ...
+  DialogueText: ...
+--- !u!114 &1743681522746520601
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: ???
+  DialogueText: "\uC774\uC73D\uACE0 \uB098\uB294 \uB450 \uB208\uC744 \uAC10\uC558\uB2E4."
+--- !u!114 &1819584613948193357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Object Fade
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 184, y: 1000}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 1819584613948193357}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: -4510054369862117439}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 1819584613948193357}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 7243435537462602114}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 6934857090034418258}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &1827943529291069128
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: "\uC18C\uB144"
+  DialogueText: '!#@!'
+--- !u!114 &1904148395284891439
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: ??.
+  DialogueText: ...
+--- !u!114 &2632922047936812636
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: ???
+  DialogueText: "\uB2E8 \uD55C\uC21C\uAC04\uC758 \uB9DD\uC124\uC784\uB3C4 \uC5C6\uC5C8\uB2E4."
+--- !u!114 &3047593636729676265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 648, y: 648}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 3047593636729676265}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 9197374529359123250}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 3047593636729676265}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: -4510054369862117439}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 1743681522746520601}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &3538335260700991912
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: ???
+  DialogueText: ...
+--- !u!114 &4573007917034684490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 648, y: -24}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 4573007917034684490}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 6207119533245235081}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 4573007917034684490}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: -537425478121065754}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 394419585062170603}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &4733672278023232295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: -152, y: 648}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 4733672278023232295}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: -620321002228919839}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 4733672278023232295}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 9197374529359123250}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 2632922047936812636}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &5448102790255556064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 248, y: 312}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 5448102790255556064}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: -537425478121065754}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 5448102790255556064}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: -620321002228919839}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 228191623509643873}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &5705108324951845207
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: ???
+  DialogueText: "\uB098\uB294 \uBC84\uB824\uC84C\uB2E4."
+--- !u!114 &5707126658518181553
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 155452614220424992f94f493a953aac, type: 3}
+  m_Name: Remove
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Commands.RemoveCommandSO
+--- !u!114 &6207119533245235081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 248, y: -24}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 6207119533245235081}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 558891885531884388}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 6207119533245235081}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 4573007917034684490}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 1827943529291069128}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &6489468182344259664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Remove
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 1621.3335, y: 1220.0001}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 6489468182344259664}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: -3195078337821225919}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 6489468182344259664}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: -4118200814459171295}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 5707126658518181553}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &6934857090034418258
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5259bda1040141d9a0456d2f7201d355, type: 3}
+  m_Name: Object Fade
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Commands.ObjectFadeCommandSO
+  duration: 0.3
+  targetValue: 0.5
+  fadeEase: 1
+--- !u!114 &7243435537462602114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 568, y: 1000}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 7243435537462602114}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 1819584613948193357}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 7243435537462602114}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: -6966754553773955773}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 2381838937770870}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &8264209646442398545
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee58f0b36f1f4b4f8ce40f3d7b58f9d7, type: 3}
+  m_Name: Close
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Commands.CloseCommandSO
+--- !u!114 &8974299646107430866
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5259bda1040141d9a0456d2f7201d355, type: 3}
+  m_Name: Object Fade
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Commands.ObjectFadeCommandSO
+  duration: 0.3
+  targetValue: 0
+  fadeEase: 1
+--- !u!114 &9197374529359123250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 248, y: 648}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 9197374529359123250}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 4733672278023232295}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 9197374529359123250}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 3047593636729676265}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 3538335260700991912}
+  Info:
+    Index: 0
+    Enable: 0

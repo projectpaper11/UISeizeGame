@@ -24,6 +24,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
 
         public void ChangeSprite(int index)
         {
+            if (sprites.Count <= 0) return;
             sprites[_currentIndex]?.DOFade(0f, 0.3f);
             _currentIndex = Mathf.Min(index, sprites.Count-1);
             sprites[_currentIndex]?.DOFade(1f, 0.3f);
