@@ -39,9 +39,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         }
         public bool IsDead { get; private set; }
 
-        public bool HealthSeized { get; set; }
-        public bool DamageSeized { get; set; }
-
         private int _frostImmunityTurns;
 
         public bool IsStunt => StatusInstances.Exists(instance => instance.Data is Stunt);

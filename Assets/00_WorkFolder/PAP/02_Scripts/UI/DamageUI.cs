@@ -2,7 +2,6 @@
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
-using UnityEngine;
 using UnityEngine.EventSystems;
 
 namespace _00_WorkFolder.PAP._02_Scripts.UI
@@ -34,7 +33,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             StopHoverShake();
         }
 
-        public override bool CanSeizeNow() => base.CanSeizeNow() && !_targetUnit.DamageSeized;
+        public override bool CanSeizeNow() => base.CanSeizeNow();
 
         public override void SelectSeize()
         {
