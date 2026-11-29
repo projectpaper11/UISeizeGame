@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using _00_WorkFolder.KJS._00.Scripts.SeungChun;
 using _00_WorkFolder.PAP._02_Scripts.Commands;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
@@ -303,8 +304,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 IsBusy = true;
                 _battleEnded = true;
                 SelectController.Instance.CloseAll();
-                BattleSetup.Instance.GameData.AdvanceStage();
-                winSystem.OpenWinFrame();
+                bool clearedRun = gameData.IsFinalStage;
+                if (clearedRun)
+                    SeungChunManager.RecordClear(gameData);
+                else
+                    gameData.AdvanceStage();
+
+                winSystem.OpenWinFrame(clearedRun);
                 gameData.currentChainCount = gameData.currentChainCount.Select(x => x == 1 ? 0 : x).ToArray();
                 return true;
             }

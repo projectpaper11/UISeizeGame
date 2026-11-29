@@ -1,5 +1,6 @@
 using UnityEngine;
 using _00_WorkFolder.PAP._02_Scripts.SO;
+using System;
 
 namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
 {
@@ -34,6 +35,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
         public float damageStealRate = 0.25f;
         [Tooltip("한 전투에서 영구로 얻을 수 있는 공격력 상한")]
         public int damageStealPermanentCapPerBattle = 2;
+
+        [SerializeField] private UnitDataSO[] ascensionBossUnits = Array.Empty<UnitDataSO>();
+
+        public bool IsAscensionBoss(UnitDataSO unit) => Array.IndexOf(ascensionBossUnits, unit) >= 0;
 
         public float HealthRate(int level, int stage, bool boss = false) =>
             Rate(healthBaseRate, healthPerLevel, healthPerStage, level, stage) * (boss ? bossHealthMultiplier : 1f);

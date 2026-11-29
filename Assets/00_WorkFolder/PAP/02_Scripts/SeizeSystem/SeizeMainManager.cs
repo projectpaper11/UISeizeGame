@@ -292,7 +292,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             unit.Damage += stolen;
 
             int permanent = Mathf.Min(stolen, Mathf.Max(0, cap - _permanentDamageGained));
-            unit.Data.damage += permanent;
+            gameData.AddSeizedStats(unit.Data, damage: permanent);
             _permanentDamageGained += permanent;
 
             SequenceManager.Instance.UnitViews[target].DrawDamage(target.Damage);
@@ -304,6 +304,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             float rate = balance ? balance.healthStealRate : 0.2f;
             float permanentRate = balance ? balance.healthStealPermanentRate : 0.5f;
             int cap = balance ? balance.healthStealPermanentCapPerBattle : 12;
+            if (gameData.AscensionLevel >= 5)
+                cap = Mathf.Min(cap, 9);
 
             int stolen = Mathf.Clamp(Mathf.RoundToInt(target.MaxHealth * rate), 1, Mathf.Max(1, target.Health));
 
@@ -316,7 +318,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             unit.TakeHeal(stolen, ctx);
 
             int permanent = Mathf.Min(Mathf.RoundToInt(stolen * permanentRate), Mathf.Max(0, cap - _permanentHealthGained));
-            unit.Data.health += permanent;
+            gameData.AddSeizedStats(unit.Data, health: permanent);
             _permanentHealthGained += permanent;
 
             SequenceManager.Instance.UnitViews[target].DrawHealth(targetHealth);

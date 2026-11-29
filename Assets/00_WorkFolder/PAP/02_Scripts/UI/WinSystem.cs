@@ -1,9 +1,10 @@
-﻿using System;
+﻿using _00_WorkFolder.KJS._00.Scripts.SeungChun;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace _00_WorkFolder.PAP._02_Scripts.UI
@@ -19,7 +20,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
 
         private Sequence _seq;
-        private bool _enableToSelectScene;
+        private bool _canContinue;
+        private bool _clearedRun;
         private void Awake()
         {
             group.alpha = 0;
@@ -28,8 +30,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             nextImage.color = Color.clear;
         }
         
-        public void OpenWinFrame()
+        public void OpenWinFrame(bool clearedRun)
         {
+            _clearedRun = clearedRun;
             crossImpact.DOFade(1f, 0f);
             crossImpact.transform.DOScale(Vector3.zero, 0.1f);
             _seq = DOTween.Sequence();
@@ -42,7 +45,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             _seq.Append(crossImpact.DOFade(0f,0.5f).SetEase(Ease.OutCubic));
             _seq.Join(crossImpact.transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutCubic));
             _seq.Join(nextImage.DOColor(Color.white, 0.5f).SetEase(Ease.OutCubic));
-            _seq.AppendCallback(() => _enableToSelectScene = true);
+            _seq.AppendCallback(() => _canContinue = true);
             _seq.AppendCallback(() =>
             {
                 circleGradient.transform.DOScale(new Vector3(1.1f, 1.1f, 1.1f), 1f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
@@ -60,13 +63,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         private void Update()
         {
-            if (Mouse.current.leftButton.wasPressedThisFrame && _enableToSelectScene)
-            {
-                nextImage.transform.DOScale(new Vector3(1.5f, 1.5f, 1.5f), 0.4f).SetEase(Ease.OutCubic);
-                nextImage.DOColor(Color.clear, 0.4f).SetEase(Ease.OutCubic);
-                if (FadeManager.Instance != null)
-                    FadeManager.Instance.FadeInMoveNextScene((int)SceneIndex.Select);
-            }
+            if (!_canContinue || Mouse.current?.leftButton.wasPressedThisFrame != true) return;
+
+            _canContinue = false;
+            if (_clearedRun)
+                SeungChunManager.RecordClear(BattleSetup.Instance.GameData);
+
+            nextImage.transform.DOScale(new Vector3(1.5f, 1.5f, 1.5f), 0.4f).SetEase(Ease.OutCubic);
+            nextImage.DOColor(Color.clear, 0.4f).SetEase(Ease.OutCubic);
+            int nextScene = (int)(_clearedRun ? SceneIndex.Ascension : SceneIndex.Select);
+            if (FadeManager.Instance != null)
+                FadeManager.Instance.FadeInMoveNextScene(nextScene);
+            else
+                SceneManager.LoadSceneAsync(nextScene);
         }
     }
 }

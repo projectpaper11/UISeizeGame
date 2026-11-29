@@ -12,6 +12,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
     {
         private const float FormationSpacing = 7f;
         private const float SummonHorizontalMargin = 2f;
+        private const int FinalBossPhaseCostBonus = 3;
 
         [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private Transform playerSpawnPoint;
@@ -26,6 +27,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         
         public static BattleSetup Instance { get; private set; }
         public CurrentGameDataSO GameData => gameData;
+        private bool _finalBossSecondPhaseCostGranted;
+        private bool HasFinalBossCostBonus => gameData.IsFinalStage && gameData.AscensionLevel >= 7;
         
         private void Start()
         {
@@ -37,6 +40,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         {
             SetupUnits();
             SetupBgm();
+            if (HasFinalBossCostBonus)
+                PublicCostManager.Instance.ChangeTeamCost(Team.Enemy, FinalBossPhaseCostBonus);
         }
 
         private void SetupBgm()
@@ -162,11 +167,29 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private Unit.Unit CreateUnit(UnitDataSO data, Team team, Vector3 position, Quaternion rotation)
         {
-            var unit = new Unit.Unit(data, team);
+            var bonuses = team == Team.Player ? gameData.GetSeizedStats(data) : default;
+            var unit = new Unit.Unit(data, team, bonuses.health, bonuses.damage);
             BalanceDataSO balance = gameData.Balance;
             if (team == Team.Enemy && balance)
-                unit.ScaleStats(balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, gameData.IsBossStage),
-                    balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage, gameData.IsBossStage));
+            {
+                bool bossStage = gameData.IsBossStage;
+                float healthRate = balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, bossStage);
+                float damageRate = balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage, bossStage);
+                int ascension = gameData.AscensionLevel;
+
+                if (!bossStage)
+                {
+                    if (ascension >= 1) healthRate *= 1.2f;
+                    if (ascension >= 2) damageRate *= 1.2f;
+                }
+                else if (balance.IsAscensionBoss(data))
+                {
+                    if (ascension >= 3 && !gameData.IsFinalStage) healthRate *= 1.25f;
+                    if (ascension >= 4) damageRate *= 1.2f;
+                }
+
+                unit.ScaleStats(healthRate, damageRate);
+            }
             var view = Instantiate(viewPrefab, position, rotation);
             StatusFrameView statusView = null;
             TurnManager.Instance.RegisterUnit(unit);
@@ -191,10 +214,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public Unit.Unit CreateBoss(UnitDataSO data, Team team)
         {
             Unit.Unit unit = new Unit.Unit(data, team);
+            if (team == Team.Enemy && gameData.AscensionLevel >= 4)
+                unit.ScaleStats(1f, 1.2f);
+
             UnitView view = Instantiate(bossViewPrefab, new Vector3(0,1,0), Quaternion.identity);
             TurnManager.Instance.RegisterUnit(unit);
             StatusFrameView statusView = Instantiate(bossStatusViewPrefab, statusViewParent);
             view.Initialize(unit, statusView);
+
+            if (team == Team.Enemy && HasFinalBossCostBonus && !_finalBossSecondPhaseCostGranted)
+            {
+                _finalBossSecondPhaseCostGranted = true;
+                PublicCostManager.Instance.ChangeTeamCost(Team.Enemy, FinalBossPhaseCostBonus);
+            }
 
             return unit;
         }

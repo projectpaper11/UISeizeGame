@@ -1,61 +1,135 @@
 using System;
 using System.IO;
+using _00_WorkFolder.KJS._00.Scripts.Dictionary;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
 {
+    [Serializable]
     public struct ClearData
     {
         public int ClearCount;
     }
     public class SeungChunManager : MonoBehaviour
     {
-        public string FilePath { get; private set; }
-        [SerializeField] private SeungChunViews views;
+        private const int MinLevel = 0;
 
+        public static string FilePath => Path.Combine(Application.persistentDataPath, "clearCount.json");
+        [SerializeField] private SeungChunViews views;
+        [SerializeField] private TextMeshProUGUI currentLevelText;
+        [SerializeField] private DictionaryPaintTransition paintTransition;
+        [SerializeField] private CurrentGameDataSO gameData;
+
+        public int CurrentLevel { get; private set; }
+        private int _maxUnlockedLevel;
+        private bool _startingRun;
 
         private void Awake()
         {
-            FilePath = Path.Combine(Application.persistentDataPath, "clearCount.json");
+            TryLoad(out ClearData data);
+            _maxUnlockedLevel = Mathf.Clamp(data.ClearCount, MinLevel, CurrentGameDataSO.MaxAscensionLevel);
+            SetLevel(_maxUnlockedLevel);
         }
 
-        private void Start()
+        public static void RecordClear(CurrentGameDataSO gameData)
         {
-            Load();
-        }
-
-        public void Save(ClearData data)
-        {
-            string json  = JsonUtility.ToJson(data);
-            if (!File.Exists(FilePath))
-            {
+            if (gameData.HasRecordedClear || !gameData.IsFinalStage || !TryLoad(out ClearData data))
                 return;
-            }
-            File.WriteAllText(FilePath, json);
+
+            if (data.ClearCount < int.MaxValue)
+                data.ClearCount++;
+
+            if (TrySave(data))
+                gameData.MarkClearRecorded();
         }
 
-        public ClearData Load()
+        private static bool TrySave(ClearData data)
         {
-            string json;
+            string path = FilePath;
+            string temporaryPath = path + ".tmp";
             try
             {
-                json = File.ReadAllText(FilePath);
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                File.WriteAllText(temporaryPath, JsonUtility.ToJson(data));
+                if (File.Exists(path))
+                    File.Replace(temporaryPath, path, null);
+                else
+                    File.Move(temporaryPath, path);
+
+                return true;
             }
-            catch (Exception e)
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
             {
-                Console.WriteLine($"Failed to Load : {e.Message}");
-                return new ClearData()
-                {
-                    ClearCount = 0,
-                };
+                Debug.LogWarning($"Failed to save clear count: {exception.Message}");
+                return false;
             }
-        
-            return JsonUtility.FromJson<ClearData>(json);
+        }
+
+        private static bool TryLoad(out ClearData data)
+        {
+            data = default;
+            try
+            {
+                data = JsonUtility.FromJson<ClearData>(File.ReadAllText(FilePath));
+                data.ClearCount = Mathf.Max(0, data.ClearCount);
+                return true;
+            }
+            catch (FileNotFoundException)
+            {
+                return true;
+            }
+            catch (DirectoryNotFoundException)
+            {
+                return true;
+            }
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException || exception is ArgumentException)
+            {
+                Debug.LogWarning($"Failed to load clear count: {exception.Message}");
+                return false;
+            }
         }
 
         public void Open()
         {
-            views.gameObject.SetActive(true);
+            paintTransition.Open(views.gameObject);
+        }
+
+        public void Close()
+        {
+            paintTransition.Close(views.gameObject);
+        }
+
+        public void StartGame()
+        {
+            MainMenu mainMenu = MainMenu.Instance;
+            if (_startingRun || (mainMenu != null && mainMenu.IsFading)) return;
+
+            _startingRun = true;
+            gameData.StartRun(CurrentLevel);
+            if (mainMenu != null)
+                mainMenu.OpenStageSelection();
+            else
+                SceneManager.LoadSceneAsync((int)SceneIndex.Select);
+        }
+
+        public void IncreaseLevel()
+        {
+            SetLevel(CurrentLevel + 1);
+        }
+
+        public void DecreaseLevel()
+        {
+            SetLevel(CurrentLevel - 1);
+        }
+
+        private void SetLevel(int level)
+        {
+            CurrentLevel = Mathf.Clamp(level, MinLevel, _maxUnlockedLevel);
+            currentLevelText.SetText("승천 : {0}", CurrentLevel);
         }
     }
 }
