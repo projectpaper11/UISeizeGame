@@ -20,8 +20,7 @@ using UnityEngine.Rendering;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Unit
 {
-    public class UnitView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler,
-        IBeginDragHandler, IDragHandler, IEndDragHandler
+    public class UnitView : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private SortingGroup group;
         [SerializeField] private Transform profileTrm;
@@ -467,18 +466,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                         break;
                 }
         }
-
-        public void OnBeginDrag(PointerEventData eventData)
-        {
-            if (eventData.button != PointerEventData.InputButton.Left) return;
-            if (_unit != SeizeMainManager.Instance.mainUnit || _unit.IsDead) return;
-            if (TurnManager.Instance.IsBusy) return;
-            SeizeMainManager.Instance.BeginDragSeize(transform, eventData);
-        }
-
-        public void OnDrag(PointerEventData eventData) => SeizeMainManager.Instance.DragSeize(eventData);
-
-        public void OnEndDrag(PointerEventData eventData) => SeizeMainManager.Instance.EndDragSeize(eventData);
         #endregion
     }
 }

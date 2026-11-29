@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using MoreMountains.Feedbacks;
+using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
 {
@@ -13,6 +14,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         [SerializeField] private GameObject FullObject;
         [SerializeField] private GameObject HalfObject;
         [SerializeField] private GameObject NoneObject;
+        [SerializeField] private MMF_Player effectPrefab;
 
     
 
@@ -33,6 +35,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                     NoneObject.SetActive(true);
                     break;
             }
+
+            MMF_Player effect = Instantiate(effectPrefab, transform.position, Quaternion.identity);
+            effect.PlayFeedbacks();
+
         }
     }
 }

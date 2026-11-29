@@ -1,5 +1,4 @@
-﻿using System;
-using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -78,7 +77,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             SelectSeize();
         }
 
-        public override bool CanSeizeNow() => base.CanSeizeNow() && !_targetUnit.HealthSeized;
+        public override bool CanSeizeNow() => base.CanSeizeNow();
 
         public override void SelectSeize()
         {

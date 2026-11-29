@@ -65,6 +65,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         private Transform _dragAnchor;
         private Vector3 _dragAnchorLocal;
         private Rect _toRect;
+        private SeizeButton _button;
 
         public Unit.Unit mainUnit;
         public bool SeizeMotion = false;
@@ -79,6 +80,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                     graphic.raycastTarget = false;
             }
             ChangeChain();
+        }
+        
+        private void Start()
+        {
+            _button = FindFirstObjectByType<SeizeButton>();
         }
 
         private void ChangeChain()
@@ -100,13 +106,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
 
         public async UniTask InteractSkill()
         {
-            if (!_canInteract) return;
-            if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
-            if(mainUnit.IsStunt) return;
-            if (SelectController.Instance.IsEquipSkill()) return;
-            if (!gameData.currentChainCount.Contains(2) && !gameData.currentChainCount.Contains(1)) return;
+            if (!CanInteract()) return;
             _canInteract = false;
             CurrentEnable = !CurrentEnable;
+            _button.SeizeChangeMode();
             if (CurrentEnable)
             {
                 SequenceManager.Instance.UnitViews[mainUnit].ChangeCharacter(1);
@@ -120,7 +123,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             }
             _canInteract = true;
         }
-        
+
+        public bool CanInteract()
+        {
+            if (!_canInteract) return false;
+            if (TurnManager.Instance.CurrentTeam == Team.Enemy) return false;
+            if (mainUnit.IsStunt) return false;
+            if (SelectController.Instance.IsEquipSkill()) return false;
+            if (!gameData.currentChainCount.Contains(2) && !gameData.currentChainCount.Contains(1)) return false;
+            return true;
+        }
+
         public void SetLastSeize(IMonoSeize seize) => _lastSeize = seize;
 
         private void StopAllHover()
@@ -274,7 +287,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             int cap = balance ? balance.damageStealPermanentCapPerBattle : 2;
 
             int stolen = target.Damage > 0 ? Mathf.Clamp(Mathf.RoundToInt(target.Damage * rate), 1, target.Damage) : 0;
-            target.DamageSeized = true;
 
             target.Damage -= stolen;
             unit.Damage += stolen;
@@ -294,7 +306,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             int cap = balance ? balance.healthStealPermanentCapPerBattle : 12;
 
             int stolen = Mathf.Clamp(Mathf.RoundToInt(target.MaxHealth * rate), 1, Mathf.Max(1, target.Health));
-            target.HealthSeized = true;
 
             EffectContext ctx = new();
 
@@ -420,116 +431,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                 .SetLink(trm.gameObject)
                 .OnKill(() => { if (trm != null) trm.localScale = baseScale; });
         }
-
-        #region DragSeize
-        public void BeginDragSeize(Transform anchor, PointerEventData eventData)
-        {
-            if (SeizeMotion || _dragging) return;
-
-            _enabledByDrag = false;
-            if (!CurrentEnable)
-            {
-                if (!EnableForDrag()) return;
-                _enabledByDrag = true;
-            }
-
-            Vector3 pressWorld = eventData.pointerPressRaycast.worldPosition;
-            if (pressWorld == Vector3.zero) pressWorld = anchor.position;
-            _dragAnchor = anchor;
-            _dragAnchorLocal = anchor.InverseTransformPoint(pressWorld);
-            _dragging = true;
-            DrawDragChain(eventData.position);
-        }
-
-        public void DragSeize(PointerEventData eventData)
-        {
-            if (_dragging) DrawDragChain(eventData.position);
-        }
-
-        public void EndDragSeize(PointerEventData eventData)
-        {
-            if (!_dragging) return;
-            _dragging = false;
-            DropAsync(FindDropTarget(eventData)).Forget();
-        }
-
-        private bool EnableForDrag()
-        {
-            if (!_canInteract) return false;
-            if (TurnManager.Instance.CurrentTeam == Team.Enemy) return false;
-            if (mainUnit.IsStunt) return false;
-            if (SelectController.Instance.IsEquipSkill()) return false;
-            CurrentEnable = true;
-            SequenceManager.Instance.UnitViews[mainUnit].ChangeCharacter(1);
-            startPlayer.PlayFeedbacks();
-            return true;
-        }
-
-        private async UniTaskVoid DropAsync(IMonoSeize target)
-        {
-            if (target == null)
-            {
-                CancelDrag();
-                return;
-            }
-
-            if (!_canInteract) await UniTask.WaitUntil(() => _canInteract);
-
-            if (CurrentEnable)
-            {
-                _fromDrag = true;
-                target.SelectSeize();
-            }
-
-            if (CurrentEnable) CancelDrag();
-        }
-
-        private void CancelDrag()
-        {
-            _fromDrag = false;
-            StopAllHover();
-            HideDragChain();
-            if (_enabledByDrag && CurrentEnable) InteractSkill().Forget();
-        }
-
-        private IMonoSeize FindDropTarget(PointerEventData eventData)
-        {
-            DropResults.Clear();
-            EventSystem.current.RaycastAll(eventData, DropResults);
-            foreach (RaycastResult result in DropResults)
-            {
-                IMonoSeize seize = result.gameObject.GetComponentInParent<IMonoSeize>();
-                if (seize is ISeizeHighlightTarget t && t.CanSeizeNow()) return seize;
-            }
-            return null;
-        }
-
         private Vector3 DragAnchorWorld() => _dragAnchor.TransformPoint(_dragAnchorLocal);
-
-        private void DrawDragChain(Vector2 screenPos)
-        {
-            RectTransform trm = chainTransforms[0];
-            RectTransform parent = (RectTransform)trm.parent;
-            Canvas canvas = trm.GetComponentInParent<Canvas>().rootCanvas;
-            Camera cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenPos, cam, out Vector2 to)) return;
-
-            Vector2 from = parent.InverseTransformPoint(DragAnchorWorld());
-            Vector2 dir = to - from;
-
-            trm.DOKill();
-            trm.localPosition = from;
-            trm.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f);
-            trm.sizeDelta = new Vector2(trm.sizeDelta.x, dir.magnitude);
-        }
-
-        private void HideDragChain()
-        {
-            RectTransform trm = chainTransforms[0];
-            trm.DOKill();
-            trm.DOSizeDelta(new Vector2(trm.sizeDelta.x, 0f), 0.25f).SetEase(Ease.OutCubic);
-        }
-        #endregion
 
         public bool CanSeizePassive(PassiveInstance passive)
         {
