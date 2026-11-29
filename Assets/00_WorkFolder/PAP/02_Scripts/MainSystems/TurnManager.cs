@@ -7,6 +7,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.Handlers;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using Cysharp.Threading.Tasks;
@@ -25,6 +26,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         [SerializeField] private WinSystem winSystem;
         [SerializeField] private DefeatSystem defeatSystem;
         [SerializeField] private MMF_Player deadPlayer;
+        [SerializeField] private CurrentGameDataSO gameData;
         public Team CurrentTeam { get; private set; } = Team.Ready;
         
         public bool IsBusy { get; private set; }
@@ -303,6 +305,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 SelectController.Instance.CloseAll();
                 BattleSetup.Instance.GameData.AdvanceStage();
                 winSystem.OpenWinFrame();
+                gameData.currentChainCount = gameData.currentChainCount.Select(x => x == 1 ? 0 : x).ToArray();
                 return true;
             }
 
