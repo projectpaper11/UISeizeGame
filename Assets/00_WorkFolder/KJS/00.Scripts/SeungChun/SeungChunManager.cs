@@ -1,9 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using _00_WorkFolder.KJS._00.Scripts.Dictionary;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -20,9 +21,12 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
 
         public static string FilePath => Path.Combine(Application.persistentDataPath, "clearCount.json");
         [SerializeField] private SeungChunViews views;
-        [SerializeField] private TextMeshProUGUI currentLevelText;
         [SerializeField] private DictionaryPaintTransition paintTransition;
         [SerializeField] private CurrentGameDataSO gameData;
+
+        [Header("Tutorial")]
+        [SerializeField] private UnitDataSO tutoChar;
+        [SerializeField] private UnitDataSO tutoTarget;
 
         public int CurrentLevel { get; private set; }
         private int _maxUnlockedLevel;
@@ -103,33 +107,38 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
             paintTransition.Close(views.gameObject);
         }
 
-        public void StartGame()
+        public void StartGame(int level)
         {
             MainMenu mainMenu = MainMenu.Instance;
             if (_startingRun || (mainMenu != null && mainMenu.IsFading)) return;
 
             _startingRun = true;
-            gameData.StartRun(CurrentLevel);
+            if (level == 0)
+            {
+                mainMenu.FadeLoadScene((int)SceneIndex.Tutorial);
+                gameData.PlayerUnitList = new List<UnitDataSO>()
+                {
+                    tutoChar
+                };
+
+                gameData.TargetUnitList = new List<UnitDataSO>()
+                {
+                    tutoTarget
+                };
+                return;
+            }
+            gameData.StartRun(level);
+
+
             if (mainMenu != null)
-                mainMenu.OpenStageSelection();
+                mainMenu.FadeLoadScene((int)SceneIndex.Select);
             else
                 SceneManager.LoadSceneAsync((int)SceneIndex.Select);
-        }
-
-        public void IncreaseLevel()
-        {
-            SetLevel(CurrentLevel + 1);
-        }
-
-        public void DecreaseLevel()
-        {
-            SetLevel(CurrentLevel - 1);
         }
 
         private void SetLevel(int level)
         {
             CurrentLevel = Mathf.Clamp(level, MinLevel, _maxUnlockedLevel);
-            currentLevelText.SetText("승천 : {0}", CurrentLevel);
         }
     }
 }

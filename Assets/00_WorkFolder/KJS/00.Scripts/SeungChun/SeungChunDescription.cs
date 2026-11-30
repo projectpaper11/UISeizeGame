@@ -12,6 +12,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
         [SerializeField] private TMP_Text descriptionText;
         [SerializeField] private RectTransform[] levels;
         [SerializeField, TextArea] private List<string> descriptions;
+        [SerializeField] private SeungChunManager manager;
 
         private const float Gap = 16f;
         private const float Duration = 0.2f;
@@ -58,6 +59,12 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
             _scaleTween?.Kill();
             _scaleTween = descriptionBar.DOScaleX(0f, Duration).SetEase(Ease.Linear)
                 .OnComplete(() => descriptionBar.gameObject.SetActive(false));
+        }
+
+        public void StartGame(RectTransform level)
+        {
+            int index = Array.IndexOf(levels, level);
+            manager.StartGame(index);
         }
 
         private void LateUpdate()

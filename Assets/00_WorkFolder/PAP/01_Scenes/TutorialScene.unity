@@ -6142,6 +6142,9 @@ MonoBehaviour:
   commandHandler: {fileID: 1110443170}
   graph1: {fileID: 11400000, guid: 1cda99ccd52c66c4da2b5f5e734e9c16, type: 2}
   writer: {fileID: 400658627}
+  gameData: {fileID: 11400000, guid: a280f23f7e9cbbb4ebdf7f2c508aebf9, type: 2}
+  unitData: {fileID: 11400000, guid: e942997fb7ed2274182f502ddc69c318, type: 2}
+  targetData: {fileID: 11400000, guid: fa68e391dee3f68408fd197ac34b80b0, type: 2}
 --- !u!1001 &470020709
 PrefabInstance:
   m_ObjectHideFlags: 0

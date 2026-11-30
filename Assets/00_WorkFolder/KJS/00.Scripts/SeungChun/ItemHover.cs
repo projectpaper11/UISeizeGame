@@ -1,12 +1,11 @@
-﻿using System;
-using DG.Tweening;
+﻿using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
 {
-    public class ItemHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    public class ItemHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
         public RectTransform rect;
         private Image _image;
@@ -42,6 +41,11 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
         {
             if (_description != null)
                 _description.Hide(rect);
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            _description.StartGame(rect);
         }
     }
 }

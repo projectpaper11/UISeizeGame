@@ -31,6 +31,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Tutorials
             {
                 unitData
             };
+            unitData.health = 5;
+            unitData.damage = 5;
+            
+            unitData.skillDatas = new List<SkillDataSO>();
 
             gameData.TargetUnitList = new List<UnitDataSO>()
             {

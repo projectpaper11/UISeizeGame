@@ -6,6 +6,8 @@
         Battle = 1,
         Select = 2,
         Dictionary = 3,
-        Tutorial2 = 4,
+        Tutorial = 4,
+        Tutorial2 = 5,
+        Ascension = 6
     }
 }

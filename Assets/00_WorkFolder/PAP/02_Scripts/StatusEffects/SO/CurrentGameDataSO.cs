@@ -2,6 +2,7 @@
 using UnityEngine;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using System;
+using System.Linq;
 
 namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
 {
@@ -21,6 +22,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
         public bool HasStartedRun { get; private set; }
         public bool HasRecordedClear { get; private set; }
 
+        [Header("Settings")]
+        [SerializeField] private UnitDataSO originCharacter;
+        [SerializeField] private UnitDataSO currentCharacter;
+
         private readonly Dictionary<UnitDataSO, (int health, int damage)> _seizedStats = new();
 
         private static readonly (int level, bool boss)[] Stages =
@@ -38,6 +43,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
 
         public void StartRun(int ascensionLevel)
         {
+            PlayerUnitList = new List<UnitDataSO>()
+            {
+                currentCharacter
+            };
+            currentCharacter.health = originCharacter.health;
+            currentCharacter.damage = originCharacter.damage;
+            currentCharacter.skillDatas = originCharacter.skillDatas.ToList();
+            currentCharacter.passiveDatas = originCharacter.passiveDatas.ToList();
             AscensionLevel = Mathf.Clamp(ascensionLevel, 0, MaxAscensionLevel);
             CurrentStage = 0;
             CurrentLevel = Stages[0].level;

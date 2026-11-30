@@ -15,7 +15,9 @@ MonoBehaviour:
   TargetUnitList:
   - {fileID: 11400000, guid: 7d497fd3ef272484a90602e86175b188, type: 2}
   PlayerUnitList:
-  - {fileID: 11400000, guid: 9d7fe8a2c6b3b7f4db6ac6c186ce6431, type: 2}
+  - {fileID: 0}
   CurrentLevel: 1
   CurrentStage: 0
   Balance: {fileID: 11400000, guid: a9d32468829b4e8ea2e0861629028b06, type: 2}
+  originCharacter: {fileID: 11400000, guid: 77734f9a5db6b274ea2f98b0bc26181a, type: 2}
+  currentCharacter: {fileID: 11400000, guid: e942997fb7ed2274182f502ddc69c318, type: 2}

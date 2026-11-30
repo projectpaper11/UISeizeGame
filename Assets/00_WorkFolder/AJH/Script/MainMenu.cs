@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using DG.Tweening;
@@ -14,12 +15,15 @@ public class MainMenu : MonoBehaviour
     public float fadeInSeconds = 0.25f;
 
     private Image fadeImage;
-    private bool isFading;
+    public bool IsFading;
 
     private void Awake()
     {
         if (Instance != null && Instance != this)
-            Destroy(Instance.gameObject);
+        {
+            Destroy(gameObject);
+            return;
+        }
 
         Instance = this;
         fadeImage = FadePannel.GetComponent<Image>();
@@ -86,8 +90,8 @@ public class MainMenu : MonoBehaviour
 
     private IEnumerator FadeLoad(int sceneIndex)
     {
-        if (isFading) yield break;
-        isFading = true;
+        if (IsFading) yield break;
+        IsFading = true;
 
         yield return FadeOut();
 
@@ -99,7 +103,7 @@ public class MainMenu : MonoBehaviour
 
         yield return FadeIn();
 
-        isFading = false;
+        IsFading = false;
     }
 
     public IEnumerator FadeIn()
@@ -150,5 +154,10 @@ public class MainMenu : MonoBehaviour
         Color c = fadeImage.color;
         c.a = a;
         fadeImage.color = c;
+    }
+
+    public void OpenStageSelection()
+    {
+        throw new NotImplementedException();
     }
 }

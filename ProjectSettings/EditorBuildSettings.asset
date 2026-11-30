@@ -18,8 +18,14 @@ EditorBuildSettings:
     path: Assets/00_WorkFolder/KJS/03.Scenes/Dictionary Scene.unity
     guid: 2b949b5c7f0099745a6f149e52731f6a
   - enabled: 1
+    path: Assets/00_WorkFolder/PAP/01_Scenes/TutorialScene.unity
+    guid: dfb9ae80150f48f4b9dfb40d9ed82821
+  - enabled: 1
     path: Assets/00_WorkFolder/PAP/01_Scenes/TutorialScene2.unity
     guid: 6d7ff187bf9f36043972e0b01bdda5d7
+  - enabled: 1
+    path: Assets/00_WorkFolder/KJS/03.Scenes/Seungchun/Seungchun.unity
+    guid: dde96f763e7e1964f9e606df6a005c24
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
