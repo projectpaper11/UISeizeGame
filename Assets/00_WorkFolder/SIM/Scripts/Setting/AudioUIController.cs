@@ -10,22 +10,22 @@ public class AudioUIController : MonoBehaviour
     public Image masterIconImage;
     public Image bgmIconImage;
     public Image sfxIconImage;
-
+    
     public Sprite[] soundSprites = new Sprite[2];
 
-    void Start()
+    private float lastMasterVolume = 100f;
+    private float lastBgmVolume = 100f;
+    private float lastSfxVolume = 100f;
+
+    private void Start()
     {
-        masterSlider.value = 100f;
-        bgmSlider.value = 100f;
-        sfxSlider.value = 100f;
+        masterSlider.SetValueWithoutNotify(100f);
+        bgmSlider.SetValueWithoutNotify(100f);
+        sfxSlider.SetValueWithoutNotify(100f);
 
-        AudioManager.Instance.SetMasterVolume(100f);
-        AudioManager.Instance.SetBGMVolume(100f);
-        AudioManager.Instance.SetSFXVolume(100f);
-
-        UpdateIcon(masterIconImage, masterSlider.value);
-        UpdateIcon(bgmIconImage, bgmSlider.value);
-        UpdateIcon(sfxIconImage, sfxSlider.value);
+        OnMasterSliderChanged(masterSlider.value);
+        OnBGMSliderChanged(bgmSlider.value);
+        OnSFXSliderChanged(sfxSlider.value);
     }
 
     public void OnMasterSliderChanged(float value)
@@ -46,12 +46,50 @@ public class AudioUIController : MonoBehaviour
         UpdateIcon(sfxIconImage, value);
     }
 
-    private void UpdateIcon(Image targetImage, float value)
+    public void ToggleMasterMute()
     {
-        if (targetImage == null || soundSprites == null || soundSprites.Length < 2) return;
-
-        int index = (value <= 0f) ? 1 : 0;
-        targetImage.sprite = soundSprites[index];
+        if (masterSlider.value > 0f)
+        {
+            lastMasterVolume = masterSlider.value;
+            masterSlider.value = 0f;
+        }
+        else
+        {
+            masterSlider.value = lastMasterVolume > 0f ? lastMasterVolume : 100f;
+        }
     }
 
+    public void ToggleBGMMute()
+    {
+        if (bgmSlider.value > 0f)
+        {
+            lastBgmVolume = bgmSlider.value;
+            bgmSlider.value = 0f;
+        }
+        else
+        {
+            bgmSlider.value = lastBgmVolume > 0f ? lastBgmVolume : 100f;
+        }
+    }
+
+    public void ToggleSFXMute()
+    {
+        if (sfxSlider.value > 0f)
+        {
+            lastSfxVolume = sfxSlider.value;
+            sfxSlider.value = 0f;
+        }
+        else
+        {
+            sfxSlider.value = lastSfxVolume > 0f ? lastSfxVolume : 100f;
+        }
+    }
+
+    private void UpdateIcon(Image targetImage, float value)
+    {
+        if (targetImage == null || soundSprites == null || soundSprites.Length < 2)
+            return;
+
+        targetImage.sprite = soundSprites[value <= 0f ? 1 : 0];
+    }
 }

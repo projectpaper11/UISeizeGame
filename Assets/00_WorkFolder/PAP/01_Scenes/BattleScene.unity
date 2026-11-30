@@ -6936,7 +6936,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f271326577564b4b9b7faa45c47b22b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.UI.SceneMover
-  targetSceneIndex: 0
+  targetSceneIndex: 3
 --- !u!1 &508770905
 GameObject:
   m_ObjectHideFlags: 0

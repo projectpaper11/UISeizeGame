@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 2774ccd698248ac45a73009f57468287
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 20969483460857075
+    second: Weed 1_0
+  - first:
+      213: -1133518839154906300
+    second: Weed 1_1
+  - first:
+      213: 5969913832210688253
+    second: Weed 1_2
+  - first:
+      213: 7746675370061167486
+    second: Weed 1_3
+  - first:
+      213: -1840720258908886973
+    second: Weed 1_4
+  - first:
+      213: 3282590311317344691
+    second: Weed 1_5
+  - first:
+      213: -56955826709054008
+    second: Weed 1_6
+  - first:
+      213: -3299856356966638906
+    second: Weed 1_7
+  - first:
+      213: 2220711406016455666
+    second: Weed 1_8
+  - first:
+      213: 5872177144619162490
+    second: Weed 1_9
+  - first:
+      213: -9161415419333153474
+    second: Weed 1_10
+  - first:
+      213: 728213707888940357
+    second: Weed 1_11
+  - first:
+      213: -330636633121367587
+    second: Weed 1_12
+  - first:
+      213: -8670003401322871247
+    second: Weed 1_13
+  - first:
+      213: -8892203711780115779
+    second: Weed 1_14
+  - first:
+      213: -5307423302777187167
+    second: Weed 1_15
+  - first:
+      213: -616022487747294990
+    second: Weed 1_16
+  - first:
+      213: -8439566917237674430
+    second: Weed 1_17
+  - first:
+      213: -4691722557525610521
+    second: Weed 1_18
+  - first:
+      213: -4102289852761244288
+    second: Weed 1_19
+  - first:
+      213: -7210277458637747073
+    second: Weed 1_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Weed 1_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 96
+        width: 2121
+        height: 550
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fccec452af7a4000800000000000000
+      internalID: 20969483460857075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_1
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 506
+        width: 140
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b65f51f9ee440f0800000000000000
+      internalID: -1133518839154906300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_2
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 619
+        width: 92
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8eb9c100569d250800000000000000
+      internalID: 5969913832210688253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_3
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 634
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7b73c69438b18b60800000000000000
+      internalID: 7746675370061167486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_4
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 628
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348eed45da27476e0800000000000000
+      internalID: -1840720258908886973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_5
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 630
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b195390f7a1e8d20800000000000000
+      internalID: 3282590311317344691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_6
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 626
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd3e153af6a53ff0800000000000000
+      internalID: -56955826709054008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_7
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 626
+        width: 120
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca5031702e8432d0800000000000000
+      internalID: -3299856356966638906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_8
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 625
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f3e448024d81de10800000000000000
+      internalID: 2220711406016455666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_9
+      rect:
+        serializedVersion: 2
+        x: 1790
+        y: 624
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7b513b300a2e7150800000000000000
+      internalID: 5872177144619162490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_10
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 624
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d6cd2273d1cd080800000000000000
+      internalID: -9161415419333153474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_11
+      rect:
+        serializedVersion: 2
+        x: 1810
+        y: 625
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5455a4352822b1a00800000000000000
+      internalID: 728213707888940357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_12
+      rect:
+        serializedVersion: 2
+        x: 1826
+        y: 626
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9d115ebb7596bf0800000000000000
+      internalID: -330636633121367587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_13
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 626
+        width: 23
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136c8b697d5fda780800000000000000
+      internalID: -8670003401322871247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_14
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 614
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbaafe846db889480800000000000000
+      internalID: -8892203711780115779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_15
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 568
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4d55540ae3856b0800000000000000
+      internalID: -5307423302777187167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_16
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 521
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f88b2cafc27377f0800000000000000
+      internalID: -616022487747294990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_17
+      rect:
+        serializedVersion: 2
+        x: 2075
+        y: 513
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ee8ef7a92a0ea80800000000000000
+      internalID: -8439566917237674430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_18
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 474
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7efaff51137a3eeb0800000000000000
+      internalID: -4691722557525610521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_19
+      rect:
+        serializedVersion: 2
+        x: 1447
+        y: 428
+        width: 20
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08df9702d1db117c0800000000000000
+      internalID: -4102289852761244288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Weed 1_20
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 95
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c04e16ad2ffeb90800000000000000
+      internalID: -7210277458637747073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Weed 1_0: 20969483460857075
+      Weed 1_1: -1133518839154906300
+      Weed 1_10: -9161415419333153474
+      Weed 1_11: 728213707888940357
+      Weed 1_12: -330636633121367587
+      Weed 1_13: -8670003401322871247
+      Weed 1_14: -8892203711780115779
+      Weed 1_15: -5307423302777187167
+      Weed 1_16: -616022487747294990
+      Weed 1_17: -8439566917237674430
+      Weed 1_18: -4691722557525610521
+      Weed 1_19: -4102289852761244288
+      Weed 1_2: 5969913832210688253
+      Weed 1_20: -7210277458637747073
+      Weed 1_3: 7746675370061167486
+      Weed 1_4: -1840720258908886973
+      Weed 1_5: 3282590311317344691
+      Weed 1_6: -56955826709054008
+      Weed 1_7: -3299856356966638906
+      Weed 1_8: 2220711406016455666
+      Weed 1_9: 5872177144619162490
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

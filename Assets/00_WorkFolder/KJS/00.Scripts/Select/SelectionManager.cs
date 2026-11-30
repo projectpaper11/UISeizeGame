@@ -26,18 +26,10 @@ public class SelectionManager : MonoBehaviour
     private Queue<FrameSelection> _randomQueue;
     private int index;
     private LevelUnitDataSO[] currentUnits;
-    private static bool _runStarted;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => _runStarted = false;
-
     private void Start()
     {
-        if (!_runStarted)
-        {
-            _runStarted = true;
-            currentGameDataSO.ResetRun();
-        }
+        if (!currentGameDataSO.HasStartedRun)
+            currentGameDataSO.StartRun(0);
 
         _randomQueue = new Queue<FrameSelection>();
         index = Random.Range(0, _rects.Count);

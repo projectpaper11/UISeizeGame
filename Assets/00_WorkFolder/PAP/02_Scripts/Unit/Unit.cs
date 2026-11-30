@@ -58,13 +58,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             Damage = Mathf.RoundToInt(Damage * damageRate);
         }
 
-        public Unit(UnitDataSO data, Team team)
+        public Unit(UnitDataSO data, Team team, int healthBonus = 0, int damageBonus = 0)
         {
             Data = data;
             CurrentTeam = team;
-            Health = data.health;
+            Health = data.health + healthBonus;
             MaxHealth = Health;
-            Damage = data.damage;
+            Damage = data.damage + damageBonus;
             Cost = 0;
             MaxCost = data.cost;
 
