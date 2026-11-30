@@ -1,4 +1,6 @@
 using System.Collections;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -44,22 +46,42 @@ public class MainMenu : MonoBehaviour
 
     public void OnStart()
     {
-        StartCoroutine(FadeLoad(0));
+        // StartCoroutine(FadeLoad(0));
+    }
+
+    void OnEnable()
+    {
+        SceneManager.sceneUnloaded += OnSceneUnloaded;
+    }
+
+    private void OnSceneUnloaded(Scene arg0)
+    {
+        DOTween.KillAll();
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneUnloaded -= OnSceneUnloaded;
     }
 
     public void Journal()
     {
-        StartCoroutine(FadeLoad(2));
+        StartCoroutine(FadeLoad((int)SceneIndex.Dictionary));
     }
 
     public void BackToMainMeny()
     {
-        StartCoroutine(FadeLoad(3));
+        StartCoroutine(FadeLoad((int)SceneIndex.MainMenu));
     }
 
     public void Exit()
     {
         Application.Quit();
+    }
+
+    public void FadeLoadScene(int sceneIndex)
+    {
+        StartCoroutine(FadeLoad(sceneIndex));
     }
 
     private IEnumerator FadeLoad(int sceneIndex)
@@ -70,8 +92,10 @@ public class MainMenu : MonoBehaviour
         yield return FadeOut();
 
         AsyncOperation op = SceneManager.LoadSceneAsync(sceneIndex);
+        DOTween.KillAll();
         while (!op.isDone)
             yield return null;
+
 
         yield return FadeIn();
 
