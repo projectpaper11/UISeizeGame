@@ -9,6 +9,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
     {
         [SerializeField] private Image paint;
         [SerializeField, Min(0.01f)] private float duration = 0.65f;
+        [SerializeField] private bool sameDirectionOnClose;
 
         private Image inputBlocker;
         private Sequence wipe;
@@ -35,7 +36,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
             RectTransform paintRect = paint.rectTransform;
             float travel = (inputBlocker.rectTransform.rect.width + paintRect.rect.width) * 0.5f;
-            float startX = open ? travel : -travel;
+            float startX = open || sameDirectionOnClose ? travel : -travel;
             paintRect.anchoredPosition = new Vector2(startX, 0f);
             paint.enabled = true;
             inputBlocker.raycastTarget = true;

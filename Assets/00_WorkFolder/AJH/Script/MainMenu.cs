@@ -1,4 +1,5 @@
 using System.Collections;
+using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -13,6 +14,7 @@ public class MainMenu : MonoBehaviour
 
     private Image fadeImage;
     private bool isFading;
+    public bool IsFading => isFading;
 
     private void Awake()
     {
@@ -44,17 +46,22 @@ public class MainMenu : MonoBehaviour
 
     public void OnStart()
     {
-        StartCoroutine(FadeLoad(0));
+        StartCoroutine(FadeLoad((int)SceneIndex.Ascension));
+    }
+
+    public void OpenStageSelection()
+    {
+        StartCoroutine(FadeLoad((int)SceneIndex.Select));
     }
 
     public void Journal()
     {
-        StartCoroutine(FadeLoad(2));
+        StartCoroutine(FadeLoad((int)SceneIndex.Dictionary));
     }
 
     public void BackToMainMeny()
     {
-        StartCoroutine(FadeLoad(3));
+        StartCoroutine(FadeLoad((int)SceneIndex.MainMenu));
     }
 
     public void Exit()

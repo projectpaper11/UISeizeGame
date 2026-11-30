@@ -25,3 +25,12 @@ MonoBehaviour:
   healthStealPermanentCapPerBattle: 12
   damageStealRate: 0.25
   damageStealPermanentCapPerBattle: 2
+  ascensionBossUnits:
+  - {fileID: 11400000, guid: 512131042c1a28249a29e0f40146e155, type: 2}
+  - {fileID: 11400000, guid: c0ae01c5928b6cc41bd9d6c91072d836, type: 2}
+  - {fileID: 11400000, guid: 84760894f967bd540badbf4db17bba0c, type: 2}
+  - {fileID: 11400000, guid: 6ff837d75d9f1444ebfccdb72d10122d, type: 2}
+  - {fileID: 11400000, guid: d8aba7ea283525640951cec2bc5d13ce, type: 2}
+  - {fileID: 11400000, guid: f1157a7956f4cf547ad368900d6cde7c, type: 2}
+  - {fileID: 11400000, guid: 2c7cfa58b16b49e42aa0dffa2c8d06d3, type: 2}
+  - {fileID: 11400000, guid: c712bd3f43a12674885c82bb8ae54024, type: 2}

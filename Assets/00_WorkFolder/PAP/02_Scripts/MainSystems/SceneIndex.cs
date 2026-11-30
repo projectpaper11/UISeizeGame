@@ -2,7 +2,10 @@
 {
     public enum SceneIndex : int
     {
-        Select = 0,
+        MainMenu = 0,
         Battle = 1,
+        Dictionary = 2,
+        Select = 3,
+        Ascension = 4,
     }
 }
