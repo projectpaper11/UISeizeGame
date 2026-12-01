@@ -4,7 +4,6 @@ using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.Commands;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
-using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using DG.Tweening;
@@ -281,6 +280,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         {
             return _currentView == view || _currentEnemyView == view;
         }
+
+        public bool IsEnemyHasSelected() => _currentEnemyView != null;
+        public bool IsUnitHasSelected() => _currentUnit != null;
 
         public bool IsEquipSkill()
         {

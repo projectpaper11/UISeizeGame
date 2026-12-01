@@ -17,8 +17,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
     }
     public class SeungChunManager : MonoBehaviour
     {
-        private const int MinLevel = 0;
-
         public static string FilePath => Path.Combine(Application.persistentDataPath, "clearCount.json");
         [SerializeField] private SeungChunViews views;
         [SerializeField] private DictionaryPaintTransition paintTransition;
@@ -34,9 +32,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
 
         private void Awake()
         {
-            TryLoad(out ClearData data);
-            _maxUnlockedLevel = Mathf.Clamp(data.ClearCount, MinLevel, CurrentGameDataSO.MaxAscensionLevel);
-            SetLevel(_maxUnlockedLevel);
         }
 
         public static void RecordClear(CurrentGameDataSO gameData)
@@ -44,14 +39,14 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
             if (gameData.HasRecordedClear || !gameData.IsFinalStage || !TryLoad(out ClearData data))
                 return;
 
-            if (data.ClearCount < int.MaxValue)
+            if (data.ClearCount < int.MaxValue && data.ClearCount == gameData.AscensionLevel+1)
                 data.ClearCount++;
 
             if (TrySave(data))
                 gameData.MarkClearRecorded();
         }
 
-        private static bool TrySave(ClearData data)
+        public static bool TrySave(ClearData data)
         {
             string path = FilePath;
             string temporaryPath = path + ".tmp";
@@ -73,7 +68,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
             }
         }
 
-        private static bool TryLoad(out ClearData data)
+        public static bool TryLoad(out ClearData data)
         {
             data = default;
             try
@@ -113,7 +108,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
             if (_startingRun || (mainMenu != null && mainMenu.IsFading)) return;
 
             _startingRun = true;
-            if (level == 0)
+            if (level == -1)
             {
                 mainMenu.FadeLoadScene((int)SceneIndex.Tutorial);
                 gameData.PlayerUnitList = new List<UnitDataSO>()
@@ -134,11 +129,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
                 mainMenu.FadeLoadScene((int)SceneIndex.Select);
             else
                 SceneManager.LoadSceneAsync((int)SceneIndex.Select);
-        }
-
-        private void SetLevel(int level)
-        {
-            CurrentLevel = Mathf.Clamp(level, MinLevel, _maxUnlockedLevel);
         }
     }
 }

@@ -305,12 +305,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 _battleEnded = true;
                 SelectController.Instance.CloseAll();
                 bool clearedRun = gameData.IsFinalStage;
+                winSystem.OpenWinFrame(clearedRun);
+
                 if (clearedRun)
                     SeungChunManager.RecordClear(gameData);
                 else
                     gameData.AdvanceStage();
 
-                winSystem.OpenWinFrame(clearedRun);
                 gameData.currentChainCount = gameData.currentChainCount.Select(x => x == 1 ? 0 : x).ToArray();
                 return true;
             }

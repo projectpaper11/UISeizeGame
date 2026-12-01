@@ -1,12 +1,7 @@
-﻿using System;
-using _00_WorkFolder.PAP._02_Scripts.MainSystems;
-using DG.Tweening;
-using MoreMountains.Feedbacks;
+﻿using DG.Tweening;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 namespace _00_WorkFolder.PAP._02_Scripts.UI
