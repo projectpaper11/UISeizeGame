@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Yin
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 49
-  damage: 6
-  cost: 4
+  health: 98
+  damage: 8
+  cost: 2
   unitName: "\uC74C"
   profile: {fileID: 5071633966854249294, guid: 1b705ad909b42cf458b9a728c511ed60, type: 3}
   skillDatas:
@@ -22,7 +22,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 64b6f909807465240a14fe90b8ea9a34, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 67de4cc88585edc46ba15138bf866db7, type: 2}
-  - {fileID: 11400000, guid: 38b17f7ab5aae0c489d1c8caee581bbf, type: 2}
+  - {fileID: 11400000, guid: ab948bb243e16f740ad96a82fad183c0, type: 2}
   isMain: 0
   behindName: 
   behindDescription: 

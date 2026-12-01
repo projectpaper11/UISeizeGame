@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: FireBook
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 55
-  damage: 3
+  health: 110
+  damage: 6
   cost: 3
   unitName: "\uBD88\uD0C4 \uAE08\uC11C"
   profile: {fileID: 6274111813241970874, guid: eed5446a022a3a846888c47e564fbe69, type: 3}
@@ -28,5 +28,7 @@ MonoBehaviour:
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uD654\uC528 451"
-  behindDescription: "\uB098\uB97C \uAC70\uCCD0\uC11C \uAE38\uC740 \uC601\uC6D0\uD55C
-    \uC2AC\uD514\uC73C\uB85C"
+  behindDescription: "\uADF8\uB3D9\uC548\uC758 \uAE30\uB85D\uC740 \uB545 \uBC11\uC73C\uB85C
+    \uD30C\uBB3B\uD614\uB2E4.\n\uC774\uAC83\uB3C4 \uB9CC\uC871\uD558\uC9C0 \uBABB\uD558\uC790,\n\uADF8\uB3D9\uC548\uC758
+    \uAE30\uB85D\uC744 \uBAA8\uB450 \uBD88\uD0DC\uC6E0\uB2E4.\n"
+  OpenEffect: {fileID: 0}

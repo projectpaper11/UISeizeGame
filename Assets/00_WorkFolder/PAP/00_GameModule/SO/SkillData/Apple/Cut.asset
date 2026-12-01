@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Cut
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uC790\uB974\uAE30"
-  skillDescription: "100%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608 1 \uBD80\uC5EC"
+  skillDescription: "100%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608 2 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
   skillCooldown: 0
@@ -38,7 +38,7 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
-        addCount: 1
+        addCount: 2
     - rid: 4099939655845150731
       type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:

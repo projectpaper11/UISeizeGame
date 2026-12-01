@@ -11,10 +11,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
     [CreateAssetMenu(fileName = "Rock", menuName = "StatusEffects/Rock", order = 0)]
     public class Rock : AbstractStatusSO
     {
+        private const int ExplodeDamage = 40;
+
         [SerializeField] private MMF_Player hitFeedback;
 
-        public override string GetDescription(StatusInstance inst) => $"스택이 5가 되면 모두 잃고 모든 상대에게 20피해";
-        public override string DefaultDescription() => $"스택이 5가 되면 모두 잃고 모든 상대에게 20피해";
+        public override string GetDescription(StatusInstance inst) => $"스택이 5가 되면 모두 잃고 모든 상대에게 {ExplodeDamage}피해";
+        public override string DefaultDescription() => $"스택이 5가 되면 모두 잃고 모든 상대에게 {ExplodeDamage}피해";
 
         public override void OnStackChanged(StatusContext ctx)
         {
@@ -25,20 +27,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
                     UnitView view = SequenceManager.Instance.UnitViews[unit];
 
                     EffectContext effectCtx = new EffectContext();
-                    unit.TakeDamage(20,effectCtx);
+                    unit.TakeDamage(ExplodeDamage,effectCtx);
                     
                     foreach (StatusInstance instance in unit.StatusInstances.ToList())
                     {
                         StatusContext statusCtx = new()
                         {
                             Owner = unit,
-                            Damage = 20,
+                            Damage = ExplodeDamage,
                             Instance = instance
                         };
                         instance.Data.OnTakeDamage(statusCtx);
                     }
                     
-                    DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, 20, view.transform);
+                    DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, ExplodeDamage, view.transform);
                     SequenceManager.Instance.Append(damageAction);
             
                     DrawHealthAction drawHealthAction = new DrawHealthAction(view, unit.Health);

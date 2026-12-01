@@ -19018,6 +19018,8 @@ MonoBehaviour:
   shakeFeedback: {fileID: 601446202}
   nextImage: {fileID: 1533886037}
   targetScene: 0
+  bonusText: {fileID: 0}
+  gameData: {fileID: 11400000, guid: a280f23f7e9cbbb4ebdf7f2c508aebf9, type: 2}
 --- !u!224 &1189228801
 RectTransform:
   m_ObjectHideFlags: 0

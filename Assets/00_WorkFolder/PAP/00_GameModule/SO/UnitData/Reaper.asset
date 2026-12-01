@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Reaper
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 61
-  damage: 6
-  cost: 5
+  health: 122
+  damage: 10
+  cost: 4
   unitName: "\uC0AC\uC2E0"
   profile: {fileID: 3926348696441580928, guid: 29ad02766e7e6af7a43774a84a3c8253, type: 3}
   skillDatas:
@@ -29,4 +29,6 @@ MonoBehaviour:
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uC0AC\uC2E0"
-  behindDescription: "\uBB34\uB364\uC5D0\uC11C \uD574\uACE8\uC744 \uAE68\uC6CC \uB0AB\uC744 \uB530\uB77C \uC2F8\uC6B0\uAC8C \uD569\uB2C8\uB2E4."
+  behindDescription: "\uD574\uACE8\uC758 \uB208\uC5D0 \uBE44\uCE5C \uACF5\uD5C8\uB294
+    \uC8FD\uC74C\uC744 \uB098\uD0C0\uB0B8\uB2E4."
+  OpenEffect: {fileID: 0}

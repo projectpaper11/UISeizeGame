@@ -15,7 +15,7 @@ MonoBehaviour:
   skillName: "\uAE30\uBCF8 \uD0C0\uACA9"
   skillDescription: "100%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n"
   TargetType: 1
-  Cost: 3
+  Cost: 2
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects:

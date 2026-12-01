@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StitchedFist
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uBD09\uD569 \uC8FC\uBA39"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 120% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"oneweakness\"><color=#F11>[\uC77C\uC2DC \uC57D\uD654]</color></link> 1 \uBD80\uC5EC"
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 140% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"oneweakness\"><color=#F11>[\uC77C\uC2DC \uC57D\uD654]</color></link> 1 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
   skillCooldown: 0
@@ -36,7 +36,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 120
+          percent: 140
           delay: 0.06
           isDirection: 1
           vfx: {fileID: 4687373904486308234, guid: c51b51faaf61e634dbc5bf6643eadd26, type: 3}

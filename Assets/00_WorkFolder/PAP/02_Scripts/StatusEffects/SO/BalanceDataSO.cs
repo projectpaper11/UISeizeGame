@@ -25,16 +25,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
         [Header("체력 강탈")]
         [Tooltip("대상 최대 체력 중 빼앗는 비율")]
         public float healthStealRate = 0.2f;
-        [Tooltip("빼앗은 양 중 영구 최대 체력으로 남는 비율")]
-        public float healthStealPermanentRate = 0.5f;
-        [Tooltip("한 전투에서 영구로 얻을 수 있는 최대 체력 상한")]
-        public int healthStealPermanentCapPerBattle = 12;
 
         [Header("공격력 강탈")]
         [Tooltip("대상 공격력 중 빼앗는 비율")]
         public float damageStealRate = 0.25f;
-        [Tooltip("한 전투에서 영구로 얻을 수 있는 공격력 상한")]
-        public int damageStealPermanentCapPerBattle = 2;
 
         [SerializeField] private UnitDataSO[] ascensionBossUnits = Array.Empty<UnitDataSO>();
 

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BoneRemains
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uB0A8\uC740 \uBF1B\uC870\uAC01"
-  Description: "\uC544\uAD70 \uC18C\uD658\uBB3C\uC774 \uC8FD\uAC70\uB098 \uD76C\uC0DD\uB418\uBA74 \uCCB4\uB825 4 \uD68C\uBCF5"
+  Description: "\uC544\uAD70 \uC18C\uD658\uBB3C\uC774 \uC8FD\uAC70\uB098 \uD76C\uC0DD\uB418\uBA74 \uCCB4\uB825 8 \uD68C\uBCF5"
   Portrait: {fileID: 21300000, guid: 1b992942e49eed70cd8737001cc3cf80, type: 3}
   dataTrigger:
   - Trigger: 14
@@ -26,5 +26,5 @@ MonoBehaviour:
     - rid: 101
       type: {class: BoneRemainsEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        healAmount: 4
+        healAmount: 8
         boneFragment: {fileID: 21300000, guid: 97059ab08706d2bccf777d3c5cb2e23e, type: 3}

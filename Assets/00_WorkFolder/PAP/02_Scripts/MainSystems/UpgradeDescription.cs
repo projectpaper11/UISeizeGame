@@ -61,18 +61,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     continue;
                 }
                 if (i == 0)
-                    gameData.addHp += 10;
-                if (i == 3 || i == 6)
-                    gameData.addHp += 15;
-                if (i == 9)
                     gameData.addHp += 20;
+                if (i == 3 || i == 6)
+                    gameData.addHp += 30;
+                if (i == 9)
+                    gameData.addHp += 40;
 
-                if (i == 1)
-                    gameData.addDamage += 1;
-                if (i == 4 || i == 7 || i == 10)
+                if (i == 1 || i == 4 || i == 7 || i == 10 || i == 11)
                     gameData.addDamage += 2;
-                if (i == 11)
-                    gameData.addDamage += 3;
 
                 if (i == 2 || i == 5 || i == 8)
                     gameData.addCost += 1;
@@ -128,10 +124,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 {
                     gameData.chainPoint -= _needCosts[index];
                     data.ChainPoint = gameData.chainPoint;
+                    data.Nodes[index] = true;
                     DataManager.TrySave(data);
                     CalculateBonus();
-
-
                 }
                 else
                 {

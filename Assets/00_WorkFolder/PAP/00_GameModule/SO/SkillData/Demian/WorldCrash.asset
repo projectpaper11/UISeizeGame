@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WorldCrash
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uBC1D\uC740 \uC138\uACC4, \uC5B4\uB450\uC6B4 \uC138\uACC4"
-  skillDescription: "300%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
+  skillDescription: "440%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
   TargetType: 1
   Cost: 5
   skillCooldown: 0
@@ -40,7 +40,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 75
+          percent: 110
           delay: 0
           isDirection: 0
           vfx: {fileID: 11400000, guid: 1d1f8b8a93394cedac8a6343ccf6543c, type: 3}
@@ -56,7 +56,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 75
+          percent: 110
           delay: 0
           isDirection: 0
           vfx: {fileID: 11400000, guid: 8a3cb9f05fe0f74bb557ba4c790b2051, type: 3}
@@ -72,7 +72,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 150
+          percent: 220
           delay: 0
           isDirection: 0
           vfx: {fileID: 11400000, guid: 532ad4eef33f13c837fd21f4448baa29, type: 3}

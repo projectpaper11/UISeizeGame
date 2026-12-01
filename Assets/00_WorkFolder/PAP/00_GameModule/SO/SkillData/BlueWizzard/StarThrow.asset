@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StarThrow
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uBCC4"
-  skillDescription: "(120% + \uCD5C\uB300 \uB9C8\uB098) \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
+  skillDescription: "(80% + \uCD5C\uB300 \uB9C8\uB098) \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
   TargetType: 1
   Cost: 2
   skillCooldown: 0
@@ -48,11 +48,12 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 120
+          percent: 80
           delay: 0
           isDirection: 1
           vfx: {fileID: 11400000, guid: 97e3680b00db469bc94d203713f54cd1, type: 3}
-          modifiers: []
+          modifiers:
+          - rid: 3456594182379405499
           lastModifiers: []
     - rid: 4099939655845150733
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
@@ -64,3 +65,7 @@ MonoBehaviour:
         projectile: {fileID: 9099246808981278696, guid: cfb41ee2ebd268e49f6057285c213302, type: 3}
         duration: 0.5
         easeType: 2
+    - rid: 3456594182379405499
+      type: {class: ManaDamage, ns: _00_WorkFolder.PAP._02_Scripts.DamageModifiers, asm: Assembly-CSharp}
+      data:
+        percent: 100

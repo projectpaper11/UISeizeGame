@@ -182,7 +182,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     if (ascension >= 1) healthRate *= 1.2f;
                     if (ascension >= 2) damageRate *= 1.2f;
                 }
-                else if (balance.IsAscensionBoss(data))
+                else
                 {
                     if (ascension >= 3 && !gameData.IsFinalStage) healthRate *= 1.25f;
                     if (ascension >= 4) damageRate *= 1.2f;

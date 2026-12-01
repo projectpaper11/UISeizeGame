@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: TheKnight
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 37
-  damage: 6
+  health: 74
+  damage: 12
   cost: 4
   unitName: "\uC11C\uAE00\uD508 \uBAA8\uC2B5\uC758 \uAE30\uC0AC"
   profile: {fileID: 3799390159294738113, guid: c398a5940be20d047821c48de30131db, type: 3}

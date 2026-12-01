@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: BossP2
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 700
-  damage: 15
-  cost: 10
+  damage: 20
+  cost: 6
   unitName: "\uC5B4\uBA38\uB2C8"
   profile: {fileID: 6139316744568355625, guid: 7cc6b45c236c0f14bb1ebeec848978c1, type: 3}
   skillDatas:

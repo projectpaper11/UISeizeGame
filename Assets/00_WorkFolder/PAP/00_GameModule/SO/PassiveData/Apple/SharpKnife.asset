@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SharpKnife
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uB0A0\uCE74\uB85C\uC6B4 \uCE7C\uB0A0"
-  Description: "\uBA85\uC911 \uC2DC <link=\"bleeding\"><color=#A00>[\uCD9C\uD608]</color></link> 2 \uBD80\uC5EC\n"
+  Description: "\uBA85\uC911 \uC2DC <link=\"bleeding\"><color=#A00>[\uCD9C\uD608]</color></link> 4 \uBD80\uC5EC\n"
   Portrait: {fileID: 21300000, guid: 90cded593b492f94b9d149112aeda69f, type: 3}
   dataTrigger:
   - Trigger: 4
@@ -27,4 +27,4 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
-        addCount: 2
+        addCount: 4

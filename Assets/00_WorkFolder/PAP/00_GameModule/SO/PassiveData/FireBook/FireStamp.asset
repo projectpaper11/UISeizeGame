@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FireStamp
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uBD88\uC528\uAC01\uC778"
-  Description: "\uBA85\uC911 \uC2DC \uD654\uC0C1 2 \uBD80\uC5EC"
+  Description: "\uBA85\uC911 \uC2DC \uD654\uC0C1 4 \uBD80\uC5EC"
   Portrait: {fileID: 21300000, guid: ca324f7f17d794a4588be7ae9022a65a, type: 3}
   dataTrigger:
   - Trigger: 4
@@ -27,5 +27,5 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
-        addCount: 2
+        addCount: 4
         targetType: 1
