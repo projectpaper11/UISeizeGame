@@ -1,7 +1,9 @@
 ﻿using _00_WorkFolder.KJS._00.Scripts.SeungChun;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -17,6 +19,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         [SerializeField] private MMF_Player openFeedback;
         [SerializeField] private MMF_Player shakeFeedback;
         [SerializeField] private Image nextImage;
+
+        [SerializeField] private SceneIndex targetScene = SceneIndex.NULL;
+        [SerializeField] private TextMeshProUGUI bonusText;
+        [SerializeField] private CurrentGameDataSO gameData;
 
 
         private Sequence _seq;
@@ -49,8 +55,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             _seq.AppendCallback(() =>
             {
                 circleGradient.transform.DOScale(new Vector3(1.1f, 1.1f, 1.1f), 1f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
-                nextImage.transform.DOMoveY(nextImage.transform.position.y - 0.1f,0.5f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
+                nextImage.transform.DOMoveY(nextImage.transform.position.y - 0.1f, 0.5f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
             });
+            
+            if (gameData.IsBossStage)
+            {
+                int addFragment = 30 * (gameData.CurrentStage + 1);
+                DataManager.TryLoad(out RogueLiteData data);
+                data.ChainPoint += addFragment;
+                DataManager.TrySave(data);
+                bonusText.SetText($"파편 + {addFragment}\n\n<color=#F55>모든 사슬이 복구 되었다.");
+                _seq.Append(bonusText.DOFade(1f, 0.25f));
+            }
         }
 
         private void OnDestroy()
@@ -68,10 +84,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             _canContinue = false;
             if (_clearedRun)
                 SeungChunManager.RecordClear(BattleSetup.Instance.GameData);
-
+            else if(targetScene != SceneIndex.NULL)
+            {
+                SeungChunManager.TryLoad(out ClearData data);
+                if (data.ClearCount == 0)
+                data.ClearCount++;
+                SeungChunManager.TrySave(data);
+            }
             nextImage.transform.DOScale(new Vector3(1.5f, 1.5f, 1.5f), 0.4f).SetEase(Ease.OutCubic);
             nextImage.DOColor(Color.clear, 0.4f).SetEase(Ease.OutCubic);
-            int nextScene = (int)(_clearedRun ? SceneIndex.Ascension : SceneIndex.Select);
+            int nextScene = targetScene == SceneIndex.NULL ? (int)(_clearedRun ? SceneIndex.MainMenu : SceneIndex.Select) : (int)targetScene;
             if (FadeManager.Instance != null)
                 FadeManager.Instance.FadeInMoveNextScene(nextScene);
             else

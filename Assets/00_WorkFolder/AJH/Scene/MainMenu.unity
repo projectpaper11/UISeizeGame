@@ -378,6 +378,7 @@ GameObject:
   - component: {fileID: 192236630}
   - component: {fileID: 192236629}
   - component: {fileID: 192236628}
+  - component: {fileID: 192236633}
   m_Layer: 5
   m_Name: Exit
   m_TagString: Untagged
@@ -493,8 +494,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1978282109}
-        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+      - m_Target: {fileID: 192236633}
+        m_TargetAssemblyTypeName: _00_WorkFolder.PAP._02_Scripts.UI.UiExit, Assembly-CSharp
         m_MethodName: Exit
         m_Mode: 1
         m_Arguments:
@@ -543,6 +544,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 192236626}
   m_CullTransparentMesh: 1
+--- !u!114 &192236633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 192236626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba9cc97b00f659b47adbeb0655041949, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.UI.UiExit
 --- !u!1 &212205647
 GameObject:
   m_ObjectHideFlags: 0
@@ -1701,6 +1714,7 @@ GameObject:
   - component: {fileID: 1183827224}
   - component: {fileID: 1183827223}
   - component: {fileID: 1183827222}
+  - component: {fileID: 1183827227}
   m_Layer: 5
   m_Name: Journal
   m_TagString: Untagged
@@ -1816,9 +1830,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1978282109}
-        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
-        m_MethodName: Journal
+      - m_Target: {fileID: 1183827227}
+        m_TargetAssemblyTypeName: _00_WorkFolder.PAP._02_Scripts.UI.SceneMoverMenu,
+          Assembly-CSharp
+        m_MethodName: MoveScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1866,6 +1881,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1183827220}
   m_CullTransparentMesh: 1
+--- !u!114 &1183827227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183827220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6147eddc657089419213598ed6adc7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.UI.SceneMoverMenu
+  targetScene: 3
 --- !u!1 &1217546193
 GameObject:
   m_ObjectHideFlags: 0
@@ -2543,6 +2571,7 @@ GameObject:
   - component: {fileID: 1516877147}
   - component: {fileID: 1516877146}
   - component: {fileID: 1516877145}
+  - component: {fileID: 1516877150}
   m_Layer: 5
   m_Name: Start
   m_TagString: Untagged
@@ -2658,9 +2687,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1978282109}
-        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
-        m_MethodName: OnStart
+      - m_Target: {fileID: 1516877150}
+        m_TargetAssemblyTypeName: _00_WorkFolder.PAP._02_Scripts.UI.SceneMoverMenu,
+          Assembly-CSharp
+        m_MethodName: MoveScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2708,6 +2738,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1516877143}
   m_CullTransparentMesh: 1
+--- !u!114 &1516877150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1516877143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6147eddc657089419213598ed6adc7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.UI.SceneMoverMenu
+  targetScene: 6
 --- !u!1 &1581517349
 GameObject:
   m_ObjectHideFlags: 0
@@ -3313,17 +3356,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5951885145831184097, guid: bf0e1d2645654e14ca919252eda794d6, type: 3}
   m_PrefabInstance: {fileID: 622360677606777934}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1978282109 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3764046774095107026, guid: bf0e1d2645654e14ca919252eda794d6, type: 3}
-  m_PrefabInstance: {fileID: 622360677606777934}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1978282104}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: daeb3478bf7c43647b9e33ef9cf4c07f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
 --- !u!1 &1987088379
 GameObject:
   m_ObjectHideFlags: 0

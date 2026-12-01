@@ -63,7 +63,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
 
         public void StartGame(RectTransform level)
         {
-            int index = Array.IndexOf(levels, level);
+            int index = Array.IndexOf(levels, level) - 1;
             manager.StartGame(index);
         }
 
