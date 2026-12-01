@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BleedAll
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC120\uD608\uB0AD\uC790"
-  Description: "\uD134 \uC2DC\uC791\uC2DC \uC804\uCCB4\uC5D0\uAC8C <link=\"bleeding\"><color=#A00>[\uCD9C\uD608]</color></link> 4 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uD53C\uB85C \uB4A4\uB36E\uD78C \uD48D\uACBD \uC774\uC5C8\uB2E4.</color></size>"
+  Description: "\uD134 \uC2DC\uC791\uC2DC \uC804\uCCB4\uC5D0\uAC8C <link=\"bleeding\"><color=#A00>[\uCD9C\uD608]</color></link> 2 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uD53C\uB85C \uB4A4\uB36E\uD78C \uD48D\uACBD \uC774\uC5C8\uB2E4.</color></size>"
   Portrait: {fileID: 21300000, guid: 9be6d5e43754e954389699d30a4c1cbc, type: 3}
   dataTrigger:
   - Trigger: 1
@@ -33,5 +33,5 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
-        addCount: 4
+        addCount: 2
         targetType: 1

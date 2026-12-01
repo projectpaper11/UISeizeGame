@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Beast_RION
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 42
-  damage: 8
+  health: 21
+  damage: 4
   cost: 2
   unitName: "\uC0AC\uC790"
   profile: {fileID: 1105269105341707254, guid: 884ee95682ef95f4cb434261ea9a7250, type: 3}

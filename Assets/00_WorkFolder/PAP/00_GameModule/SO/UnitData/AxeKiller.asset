@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: AxeKiller
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 300
-  damage: 4
+  health: 150
+  damage: 2
   cost: 2
   unitName: "\uB77C\uC2A4\uCF5C\uB2C8\uCF54\uD504"
   profile: {fileID: 3637912841231627412, guid: b8f59303d2002ef4491ccfe47a5e97d6, type: 3}

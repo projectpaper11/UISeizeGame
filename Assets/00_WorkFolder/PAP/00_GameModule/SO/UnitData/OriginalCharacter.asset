@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: OriginalCharacter
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 120
-  damage: 10
+  health: 60
+  damage: 5
   cost: 3
   unitName: "\uC2DC\uC988"
   profile: {fileID: 455344693713083161, guid: fa5355e384b6a8949af8b8735f218925, type: 3}

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: ReaperSkeleton
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 40
-  damage: 8
+  health: 20
+  damage: 4
   cost: 2
   unitName: "\uD574\uACE8 \uBCD1\uC0AC"
   profile: {fileID: 3926348696441580928, guid: c4de8a08a6f273601682fbd4594508ad, type: 3}
