@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GazePulse
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uC2DC\uC120"
-  skillDescription: "100%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
+  skillDescription: "60%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
   SkillType: 0
   TargetType: 1
   Cost: 1
@@ -27,7 +27,7 @@ MonoBehaviour:
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         hits:
-        - percent: 100
+        - percent: 60
           delay: 0
           isDirection: 0
           vfx: {fileID: 11400000, guid: bd0da65f772c42c785bc60745cd988d4, type: 3}

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Pheonix
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 95
-  damage: 2
-  cost: 5
+  health: 190
+  damage: 4
+  cost: 4
   unitName: "\uD558\uB098\uBE44"
   profile: {fileID: 7241311089054546472, guid: beb6cc08eb4d16347ad158d8e6a3f25d, type: 3}
   skillDatas:

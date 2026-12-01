@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: DeadBody
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 60
-  damage: 5
+  health: 120
+  damage: 10
   cost: 3
   unitName: ???
   profile: {fileID: 5471135067622248120, guid: c2accc6644618f1488af74a3ed135faa, type: 3}

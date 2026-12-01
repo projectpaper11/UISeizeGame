@@ -34,7 +34,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         {
             foreach (SpriteRenderer sprite in sprites)
             {
-                sprite.DOColor(new Color(0, 0, 0, 1), 0.1f);
+                if (sprite != null)
+                    sprite.DOColor(new Color(0, 0, 0, 1), 0.1f).SetLink(sprite.gameObject);
             }
         }
         

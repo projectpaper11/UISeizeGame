@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: OverloadDischarge
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uACFC\uBD80\uD558 \uBC29\uC804"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 85% \uD53C\uD574\uB97C 2\uD68C \uC785\uD799\uB2C8\uB2E4.\n\uB300\uC0C1\uC5D0\uAC8C \uB514\uBC84\uD504\uAC00 \uC788\uC73C\uBA74 \uD53C\uD574\uB7C9 +30%"
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 110% \uD53C\uD574\uB97C 2\uD68C \uC785\uD799\uB2C8\uB2E4.\n\uB300\uC0C1\uC5D0\uAC8C \uB514\uBC84\uD504\uAC00 \uC788\uC73C\uBA74 \uD53C\uD574\uB7C9 +30%"
   TargetType: 1
   Cost: 3
   skillCooldown: 2
@@ -29,7 +29,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 85
+          percent: 110
           delay: 0.25
           isDirection: 0
           vfx: {fileID: 2891218201209856422, guid: aca1b24908662c7458d4e6224988754f, type: 3}
@@ -39,7 +39,7 @@ MonoBehaviour:
           lastModifiers:
           - rid: 110
         - fixedDamage: 0
-          percent: 85
+          percent: 110
           delay: 0.2
           isDirection: 0
           vfx: {fileID: 2891218201209856422, guid: aca1b24908662c7458d4e6224988754f, type: 3}

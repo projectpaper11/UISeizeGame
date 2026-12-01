@@ -6,9 +6,9 @@ using _00.Scripts.Select;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.UI;
 using Random = UnityEngine.Random;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
+using TMPro;
 
 public class SelectionManager : MonoBehaviour
 {
@@ -16,12 +16,14 @@ public class SelectionManager : MonoBehaviour
     [SerializeField] private List<FrameSelection> _rects;
 
     [Header("프레임 내려오기")]
-    [SerializeField] private float startDelay = 0.3f;     // 씬이 열리고 첫 프레임이 내려오기까지
-    [SerializeField] private float dropInterval = 0.8f;   // 프레임끼리 내려오는 간격
+    [SerializeField] private float startDelay = 0.3f;
+    [SerializeField] private float dropInterval = 0.8f; 
     
     [Header("Datas")]
     [SerializeField] private CurrentGameDataSO currentGameDataSO;
     [SerializeField] private LevelUnitListData levelUnitData;
+
+    [SerializeField] private TextMeshProUGUI repairText;
     
     private Queue<FrameSelection> _randomQueue;
     private int index;
@@ -30,6 +32,19 @@ public class SelectionManager : MonoBehaviour
     {
         if (!currentGameDataSO.HasStartedRun)
             currentGameDataSO.StartRun(0);
+
+        if (currentGameDataSO.IsBossStage)
+        {
+            repairText.DOColor(new(1, 0.3f, 0.3f, 0f), 0);
+            repairText.transform.localScale = new Vector3(0.5f, 0.5f, 1f);
+            repairText.DOFade(1f, 0.5f);
+            repairText.transform.DOScale(Vector3.one, 0.35f);
+        }
+        
+        if (currentGameDataSO.IsFinalStage)
+        {
+            repairText.SetText("끝.");
+        }
 
         _randomQueue = new Queue<FrameSelection>();
         index = Random.Range(0, _rects.Count);
