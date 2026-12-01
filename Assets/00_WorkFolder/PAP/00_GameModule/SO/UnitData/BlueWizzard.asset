@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: BlueWizzard
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 150
-  damage: 8
+  health: 75
+  damage: 4
   cost: 2
   unitName: "\uBA54\uD53C"
   profile: {fileID: 3213296052268992743, guid: f68aaf45dc6c52a4aa05815d7f0f0c86, type: 3}

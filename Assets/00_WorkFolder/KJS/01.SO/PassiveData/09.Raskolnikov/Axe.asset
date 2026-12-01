@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Axe
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uB3C4\uB07C"
-  Description: "\uBA85\uC911 \uC2DC <link=\"bleeding\"><color=#A00>[\uCD9C\uD608]</color></link> 2 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uBC94\uC778\uC740 \uD604\uC7AC\uC758 \uC8FC\uC778\uC774\uACE0, \uBCF5\uC885\uD574\uC57C \uD558\uBA70, \uBCF5\uC885\uD558\uB294 \uAC83 \uC678\uC5D0\uB294 \uB2E4\uB978 \uC0B6\uC758 \uBAA9\uC801\uC744 \uAC00\uC9C0\uBA74 \uC548\uB41C\uB2E4.</color></size>\n\n"
+  Description: "\uBA85\uC911 \uC2DC <link=\"bleeding\"><color=#A00>[\uCD9C\uD608]</color></link> 1 \uBD80\uC5EC\n\n<size=20><color=#AAAAAA>\uBC94\uC778\uC740 \uD604\uC7AC\uC758 \uC8FC\uC778\uC774\uACE0, \uBCF5\uC885\uD574\uC57C \uD558\uBA70, \uBCF5\uC885\uD558\uB294 \uAC83 \uC678\uC5D0\uB294 \uB2E4\uB978 \uC0B6\uC758 \uBAA9\uC801\uC744 \uAC00\uC9C0\uBA74 \uC548\uB41C\uB2E4.</color></size>\n\n"
   Portrait: {fileID: 21300000, guid: 604e4bb97d209f44799e004bb87fad99, type: 3}
   dataTrigger:
   - Trigger: 4
@@ -27,4 +27,4 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
-        addCount: 2
+        addCount: 1

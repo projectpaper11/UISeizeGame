@@ -53,7 +53,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         private const float MultiChainIntensity = 1.3f;   
         private const float HookTwist = 14f;             
         private const float PullChainJitter = 4f;
-        private const int AscensionHealthStealCap = 20;
 
         // 파동(ShockwaveEffect): Pause 0.2초 후 링 시작, 링 중심이 강탈 UI(좌측 중앙)에 닿는 시점이 시작 후 약 0.66~0.72초
         private const float DropDelay = 0.66f;
@@ -341,7 +340,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             float rate = balance ? balance.healthStealRate : 0.2f;
             int cap = int.MaxValue;
             if (gameData.AscensionLevel >= 5)
-                cap = Mathf.Min(cap, AscensionHealthStealCap);
+                cap = Mathf.Min(cap,10);
 
             int stolen = Mathf.Clamp(Mathf.RoundToInt(target.MaxHealth * rate), 1, Mathf.Max(1, target.Health));
 

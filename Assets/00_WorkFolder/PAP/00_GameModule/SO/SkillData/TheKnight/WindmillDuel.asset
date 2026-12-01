@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WindmillDuel
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uD48D\uCC28\uC640\uC758 \uACB0\uD22C"
-  skillDescription: "\uACF5\uACA9\uB825\uC758 70% \uD53C\uD574\uB97C 3\uD68C \uC90D\uB2C8\uB2E4. \uD0C0\uACA9\uC774 \uBA85\uC911\uD560 \uB54C\uB9C8\uB2E4 \uCD9C\uD608 2\uB97C \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+  skillDescription: "\uACF5\uACA9\uB825\uC758 70% \uD53C\uD574\uB97C 3\uD68C \uC90D\uB2C8\uB2E4. \uD0C0\uACA9\uC774 \uBA85\uC911\uD560 \uB54C\uB9C8\uB2E4 \uCD9C\uD608 1\uC744 \uBD80\uC5EC\uD569\uB2C8\uB2E4."
   TargetType: 1
   Cost: 3
   skillCooldown: 3
@@ -44,7 +44,7 @@ MonoBehaviour:
           missVfx: {fileID: 11400000, guid: bf45476a98053b91e30fd45aa17e412d, type: 3}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
-          onHitStacks: 2
+          onHitStacks: 1
           modifiers: []
           lastModifiers: []
     - rid: 1103

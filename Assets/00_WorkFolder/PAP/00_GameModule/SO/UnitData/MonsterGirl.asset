@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: MonsterGirl
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 190
-  damage: 8
+  health: 95
+  damage: 4
   cost: 5
   unitName: "\uD504\uB791"
   profile: {fileID: 6777210574069456079, guid: 46a6678436009c74295d921e29a26338, type: 3}
