@@ -26,6 +26,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
         [SerializeField] private UnitDataSO originCharacter;
         [SerializeField] private UnitDataSO currentCharacter;
 
+        [Header("RogueLite")]
+        public int chainPoint;
+        public int addHp;
+        public int addDamage;
+        public int addCost;
+        public int addChain;
+
         private readonly Dictionary<UnitDataSO, (int health, int damage)> _seizedStats = new();
 
         private static readonly (int level, bool boss)[] Stages =
@@ -51,10 +58,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
             currentCharacter.damage = originCharacter.damage;
             currentCharacter.skillDatas = originCharacter.skillDatas.ToList();
             currentCharacter.passiveDatas = originCharacter.passiveDatas.ToList();
+
+            currentCharacter.health += addHp;
+            currentCharacter.damage += addDamage;
+            currentCharacter.cost += addCost;
+
+            if (addChain == 1)
+                currentChainCount = new[] { 2, 2, 2, AscensionLevel >= 6 ? 1 : 2 };
+            else
+                currentChainCount = new[] { 2, 2, AscensionLevel >= 6 ? 1 : 2 };
+            
             AscensionLevel = Mathf.Clamp(ascensionLevel, 0, MaxAscensionLevel);
             CurrentStage = 0;
             CurrentLevel = Stages[0].level;
-            currentChainCount = new[] { 2, 2, AscensionLevel >= 6 ? 1 : 2 };
             _seizedStats.Clear();
             HasStartedRun = true;
             HasRecordedClear = false;
@@ -76,6 +92,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
 
         public void AdvanceStage()
         {
+            if (addChain == 1)
+                currentChainCount = new[] { 2, 2, 2, AscensionLevel >= 6 ? 1 : 2 };
+            else
+                currentChainCount = new[] { 2, 2, AscensionLevel >= 6 ? 1 : 2 };
+            
             CurrentStage = Mathf.Min(CurrentStage + 1, Stages.Length - 1);
             CurrentLevel = Stages[CurrentStage].level;
         }
