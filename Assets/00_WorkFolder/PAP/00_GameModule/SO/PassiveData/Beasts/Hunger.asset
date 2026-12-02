@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 1
   PassiveName: "굶주림"
-  Description: "<link=\"bleeding\"><color=#A00>[출혈]</color></link>이 있는 적을 명중 시 피해량 + 25%\n\n<size=20><color=#AAAAAA>온갖 탐욕을 품은 듯 야윈 암늑대</color></size>"
+  Description: "<link=\"bleeding\"><color=#A00>[출혈]</color></link>이 있는 적을 명중 시 피해량 + 40%\n\n<size=20><color=#AAAAAA>온갖 탐욕을 품은 듯 야윈 암늑대</color></size>"
   Portrait: {fileID: 21300000, guid: 794fa5dc3f1a4e4486bb65851d9acc61, type: 3}
   dataTrigger: 
     - Trigger: 4
@@ -28,5 +28,5 @@ MonoBehaviour:
       type: {class: RequireStatusModifierDamage, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
       data: 
         targetEffect: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
-        percent: 25
+        percent: 40
         minStacks: 1

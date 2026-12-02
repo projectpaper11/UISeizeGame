@@ -13,17 +13,20 @@ MonoBehaviour:
   m_Name: Prometheus
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 125
-  damage: 6
-  cost: 4
+  damage: 5
+  cost: 5
   unitName: "프로메테우스"
   profile: {fileID: 6121299697807078342, guid: 0ddaa5de6a094400b20e24cf0a99c4b0, type: 3}
   skillDatas: 
     - {fileID: 11400000, guid: dea41cebee0842bc9d46d5b8116b86e3, type: 2}
     - {fileID: 11400000, guid: d503e3773aab4ac38639d855213d2b12, type: 2}
     - {fileID: 11400000, guid: ef44a84c18544965ae829c9eb4ebc808, type: 2}
+    - {fileID: 11400000, guid: 231361c090ef48768f70bf81497e8b96, type: 2}
   passiveDatas: 
     - {fileID: 11400000, guid: 4f62a934846c4457a8603a9f5c8d68c7, type: 2}
     - {fileID: 11400000, guid: ee9ba25e1b2b4653ad12f82434dabded, type: 2}
+    - {fileID: 11400000, guid: b4a4069dced9485a8f3195e7afdaf5f3, type: 2}
+    - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "불도둑"

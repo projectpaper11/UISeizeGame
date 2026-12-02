@@ -40,8 +40,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 
         private static bool ApplyHit(EffectContext effectContext, HitData hit, bool triggerHitPassives)
         {
+            int attackPercent = GetAttackPercent(effectContext.caster, hit);
             bool opposingTarget = effectContext.caster.CurrentTeam != effectContext.target.CurrentTeam;
-            bool isAttack = opposingTarget && (hit.percent > 0 || hit.fixedDamage > 0);
+            bool isAttack = opposingTarget && (attackPercent > 0 || hit.fixedDamage > 0);
             if (isAttack && (effectContext.caster.Health <= 0 || effectContext.target.Health <= 0))
                 return false;
 
@@ -51,7 +52,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 return false;
             }
 
-            int damage = Mathf.RoundToInt(effectContext.caster.Damage * (hit.percent / 100f));
+            int damage = Mathf.RoundToInt(effectContext.caster.Damage * (attackPercent / 100f));
             int finalDamage = damage;
             HitInfo info = new HitInfo(effectContext.target, damage, hit.delay, hit.vfx);
 
@@ -240,7 +241,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             RefreshStatusAction refreshStatusAction = new RefreshStatusAction(view.StatusFrameView, effectContext.target.StatusInstances);
             SequenceManager.Instance.Append(refreshStatusAction);
 
-            if (hit.onHitStatus && hit.onHitStacks > 0 && effectContext.target.Health > 0)
+            if (hit.onHitStatus && hit.onHitStacks > 0 && effectContext.target.Health > 0 &&
+                CanApplyHitStatus(effectContext.caster, hit))
                 new StatusEffect { targetStatus = hit.onHitStatus, addCount = hit.onHitStacks }.Apply(effectContext);
             if (isAttack && effectContext.caster.Summoner != null && effectContext.target.Health > 0)
             {
@@ -256,6 +258,23 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     new PassiveContext(effectContext.caster, finalDamage));
 
             return opposingTarget && (isAttack || finalDamage > 0);
+        }
+
+        internal static int GetAttackPercent(Unit.Unit caster, HitData hit)
+        {
+            if (hit.attackPercentPerAlliedSummon == 0)
+                return hit.percent;
+
+            int summonCount = SummonUnitEffect.GetLivingAlliedSummons(caster)
+                .Count(summon => !hit.countedSummonType || summon.Data == hit.countedSummonType);
+            return hit.percent + hit.attackPercentPerAlliedSummon * summonCount;
+        }
+
+        internal static bool CanApplyHitStatus(Unit.Unit caster, HitData hit)
+        {
+            return !hit.requiredAllyForOnHitStatus ||
+                TurnManager.Instance.GetUnits(caster.CurrentTeam, true).Any(ally =>
+                    ally != caster && ally.Data == hit.requiredAllyForOnHitStatus && ally.Health > 0 && !ally.IsDead);
         }
 
         private static bool RollsMiss(EffectContext context)

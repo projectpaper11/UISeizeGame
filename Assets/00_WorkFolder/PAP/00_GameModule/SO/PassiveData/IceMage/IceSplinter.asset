@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 16
   PassiveName: "\uC5BC\uC74C \uD30C\uD3B8"
-  Description: "\uBA85\uC911 \uC2DC \uB300\uC0C1\uC5D0\uAC8C <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link>\uAC00 \uC788\uB2E4\uBA74 \uD53C\uD574\uB7C9 + 25%"
+  Description: "\uBA85\uC911 \uC2DC \uB300\uC0C1\uC5D0\uAC8C <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link>\uAC00 \uC788\uB2E4\uBA74 \uD53C\uD574\uB7C9 + 40%"
   Portrait: {fileID: 21300000, guid: d7dacd8dac1cbcb2f71595993a9402d2, type: 3}
   dataTrigger:
   - Trigger: 4
@@ -28,4 +28,4 @@ MonoBehaviour:
       type: {class: RequireStatusModifierDamage, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
       data:
         targetEffect: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
-        percent: 25
+        percent: 40

@@ -19,14 +19,20 @@ MonoBehaviour:
   Cost: 2
   skillCooldown: 0
   beforeSoloEffects: []
-  skillEffects: 
+  skillEffects:
+    - {rid: 100}
     - {rid: 101}
     - {rid: 102}
     - {rid: 103}
+    - {rid: 104}
   afterSoloEffects: []
   references:
     version: 2
     RefIds:
+    - rid: 100
+      type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
     - rid: 101
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
@@ -51,5 +57,10 @@ MonoBehaviour:
         targetType: 1
     - rid: 103
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data: 
+      data:
         speed: 1
+    - rid: 104
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        timeTrack: 1

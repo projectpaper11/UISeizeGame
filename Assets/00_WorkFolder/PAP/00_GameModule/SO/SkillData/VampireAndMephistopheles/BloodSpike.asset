@@ -24,9 +24,9 @@ MonoBehaviour:
   - rid: 3456594213518704755
   - rid: 4099939855706882162
   - rid: 4099939655845150732
+  - rid: 3456594362375078136
   - rid: 8000
   - rid: 3028497714086525272
-  - rid: 3456594362375078136
   afterSoloEffects:
   - rid: 3456594159044919424
   references:
@@ -63,7 +63,7 @@ MonoBehaviour:
         hits:
         - fixedDamage: 0
           percent: 120
-          delay: 0
+          delay: 0.46
           isDirection: 0
           vfx: {fileID: 11495000, guid: ba2cc01b9b9e4f4abe0627d65e317c00, type: 3}
           modifiers: []

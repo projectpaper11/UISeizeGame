@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 32
   skillName: "봇짐 속 빵"
-  skillDescription: "자신을 포함한 모든 아군 체력 8 회복.\n디버프 1개 제거"
+  skillDescription: "자신을 포함한 모든 아군 체력 5 회복.\n디버프 1개 제거"
   TargetType: 2
   Cost: 2
   skillCooldown: 2
@@ -35,7 +35,7 @@ MonoBehaviour:
     - rid: 102
       type: {class: HealEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
-        amount: 8
+        amount: 5
     - rid: 103
       type: {class: CleanseDebuffsEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 

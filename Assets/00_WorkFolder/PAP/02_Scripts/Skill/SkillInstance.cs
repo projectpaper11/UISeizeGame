@@ -12,6 +12,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         public Unit.Unit _unit;
         public int usedThisTurn;
         public int cooldownLeft;
+        public int battleUseCount;
         private bool _freeNextUse;
         
         public SkillInstance(SkillDataSO data, Unit.Unit unit)
@@ -33,7 +34,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         
         public bool OnCooldown() => cooldownLeft > 0;
 
-        public bool CanUse() => CanUseEffects(data.beforeSoloEffects)
+        public bool CanUse() => (data.battleUseLimit <= 0 || battleUseCount < data.battleUseLimit)
+            && CanUseEffects(data.beforeSoloEffects)
             && CanUseEffects(data.skillEffects) && CanUseEffects(data.afterSoloEffects);
 
         private bool CanUseEffects(List<AbstractSkillEffect> effects)

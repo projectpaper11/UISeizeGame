@@ -30,7 +30,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
   - {fileID: 11400000, guid: 67a6410f6679f844bba5b13974c2163f, type: 2}
   isMain: 0
-  bgmClip: {fileID: 0}
+  knockbackImmune: 0
+  bgmClip: {fileID: 8300000, guid: c9301702821989f4980b9294b536d1f9, type: 3}
   behindName: "[\uAE30\uB85D \uC5C6\uC74C]"
   behindDescription: "\uC11D\uD310\uC5D0 \uC0C8\uACA8\uC9C4 \uBCC4\uC740\uC758\uC9C0\uB97C
     \uAC00\uC9C0\uACE0 \uC788\uB2E4.\n\uADF8\uB4E4\uC740 \uC790\uC2E0\uC758 \uC774\uB984\uC744

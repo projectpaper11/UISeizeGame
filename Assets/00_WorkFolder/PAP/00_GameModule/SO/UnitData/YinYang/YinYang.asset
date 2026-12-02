@@ -20,6 +20,9 @@ MonoBehaviour:
   skillDatas: []
   passiveDatas: []
   isMain: 0
+  knockbackImmune: 0
+  bgmClip: {fileID: 8300000, guid: 57a05164435c35840ab35a3f9b8a6f49, type: 3}
   behindName: "\uD751\uBC31"
   behindDescription: "\uB9CC\uBB3C\uBD80\uC74C\uC774\uD3EC\uC591 \uCDA9\uAE30\uC774\uC704\uD654\n\uCD98\uD558\uC591\uC591
     \uCD94\uB3D9\uC591\uC74C\n\uC74C\uADF9\uC0DD\uC591 \uC591\uADF9\uC0DD\uC74C"
+  OpenEffect: {fileID: 0}

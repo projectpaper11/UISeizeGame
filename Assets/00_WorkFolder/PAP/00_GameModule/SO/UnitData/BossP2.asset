@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: BossP2
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 300
-  damage: 5
-  cost: 4
+  health: 150
+  damage: 4
+  cost: 6
   unitName: "\uC5B4\uBA38\uB2C8"
   profile: {fileID: 6139316744568355625, guid: 7cc6b45c236c0f14bb1ebeec848978c1, type: 3}
   skillDatas:
@@ -24,7 +24,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 54d96168fcf9654a0e64999d9161f706, type: 2}
   passiveDatas: []
   isMain: 0
-  bgmClip: {fileID: 0}
+  knockbackImmune: 1
+  bgmClip: {fileID: 8300000, guid: 46ddf031deaa20e42a9f4976c4be428c, type: 3}
   behindName: "\uD0DC\uB3D9"
   behindDescription: "\uC18C\uB9AC\uAC00 \uB4E4\uB824\uC628\uB2E4. \uC774 \uC18C\uB9AC\uB294
     \uC5B4\uB5A4 \uAC83\uC744 \uB098\uD0C0\uB0B4\uACE0 \uC788\uB294\uAC00?\n\uC2EC\uC7A5\uC5D0\uC11C

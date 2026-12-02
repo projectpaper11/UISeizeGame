@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: AxeKiller
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 150
+  health: 130
   damage: 2
   cost: 2
   unitName: "\uB77C\uC2A4\uCF5C\uB2C8\uCF54\uD504"
@@ -21,11 +21,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 41f33a6f8503ef24bac7f81a6551fe72, type: 2}
   - {fileID: 11400000, guid: 24b4d4f798094d409e1b5bc4ae29bb23, type: 2}
   - {fileID: 11400000, guid: 5d7f1ea1b8e54993af0fd49a5999624f, type: 2}
+  - {fileID: 11400000, guid: 1cd3020bfd304936af614d0ae2198c15, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: c356aab708696314d8e37d14aa2c99a3, type: 2}
   - {fileID: 11400000, guid: 07f58e9ada777df4f92fb17c91718cc3, type: 2}
   - {fileID: 11400000, guid: 637305d37e51ed645b219ceafd9aaadf, type: 2}
   - {fileID: 11400000, guid: abb514d8328d392469bccefca4bba1a1, type: 2}
+  - {fileID: 11400000, guid: c84e0e7a16c74d0f83d081c519d4ea3e, type: 2}
+  - {fileID: 11400000, guid: 883be7cd013dc584d92e1090e75fffb5, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uBC94\uC778"

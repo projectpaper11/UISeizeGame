@@ -16,12 +16,16 @@ namespace _00_WorkFolder.KJS._00.Scripts.Passive
         public int ChangeMaxHealth = 0;
         public int AddHealth = 0;
         public int ChangeMaxCost = 0;
+        public int MaxCostLimit = 0;   // 0이면 제한 없음. 최대 마나 증가가 이 값을 넘지 않는다
         public int ChangeCurrentCost = 0;
         public int ChangeDamage = 0;
         
         public override bool Apply(EffectContext effectContext)
         {
-            effectContext.target.MaxCost +=  ChangeMaxCost;
+            int maxCost = effectContext.target.MaxCost + ChangeMaxCost;
+            if (MaxCostLimit > 0 && ChangeMaxCost > 0)
+                maxCost = Mathf.Max(effectContext.target.MaxCost, Mathf.Min(maxCost, MaxCostLimit));
+            effectContext.target.MaxCost = maxCost;
             effectContext.target.Cost +=  ChangeCurrentCost;
             effectContext.target.MaxHealth+=  ChangeMaxHealth;
             effectContext.target.Damage+=  ChangeDamage;

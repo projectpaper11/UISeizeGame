@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SnowQueen
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 120
-  damage: 6
+  damage: 5
   cost: 4
   unitName: "눈의 여왕"
   profile: {fileID: 6121299697807078342, guid: 321730955a5d4de7b4e092ba3e96154a, type: 3}
@@ -22,9 +22,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: c0c2cdea5527448ca221a7065a6c277e, type: 2}
     - {fileID: 11400000, guid: 9bc42beb61c5406bab336e096326232b, type: 2}
     - {fileID: 11400000, guid: 11a385a0d5634858a56d47c24cec7c46, type: 2}
+    - {fileID: 11400000, guid: 97c0187295b34d709cd33d56ee46e940, type: 2}
   passiveDatas: 
     - {fileID: 11400000, guid: 51ccacdf24fe43a19359683e46531499, type: 2}
-    - {fileID: 11400000, guid: 99fe45675de8f95438db44082655994c, type: 2}
+    - {fileID: 11400000, guid: 883be7cd013dc584d92e1090e75fffb5, type: 2}
+    - {fileID: 11400000, guid: 6344223d5f38483788cd83697a8a6787, type: 2}
+    - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "거울"

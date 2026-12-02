@@ -59,6 +59,9 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             Load(monsterDictionaryData);
             Load(passiveDictionaryData);
             Load(skillDictionaryData);
+
+            if (passiveDictionaryData.Data.Remove("체력"))
+                passiveDictionaryData.TryDiscover("체력 II");
         }
 
         private void OnDestroy()

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: GrowingEyes
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 34
+  PassiveName: "커져 가는 눈"
+  Description: "턴 시작 시 아군 소환물 전체에 <link=\"strength\"><color=#F99>[힘]</color></link> 1 부여.\n\n<size=20><color=#AAAAAA>찻잔만 하던 눈은 물레방아만큼, 이윽고 둥근 탑만큼 커졌다.</color></size>"
+  Portrait: {fileID: 21300000, guid: 9ca1cb4fc3934969889270ba18e400cf, type: 3}
+  dataTrigger:
+  - Trigger: 1
+    targetType: 0
+    Effects:
+    - rid: 101
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: AlliedSummonStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        addCount: 1
+        targetType: 1
