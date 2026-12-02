@@ -60,7 +60,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             
             if (gameData.IsBossStage)
             {
-                int addFragment = 30 * (gameData.CurrentLevel + 1);
+                int addFragment = 30 * (gameData.CurrentLevel - 1);
                 DataManager.TryLoad(out RogueLiteData data);
                 data.ChainPoint += addFragment;
                 DataManager.TrySave(data);

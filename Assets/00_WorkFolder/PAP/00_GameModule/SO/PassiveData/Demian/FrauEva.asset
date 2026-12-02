@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: FrauEva
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 2
+  PassiveName: "에바 부인"
+  Description: "턴 시작 시 자신의 <link=\"strength\"><color=#F99>[힘]</color></link>이 5 이상이면 <link=\"swift\"><color=#FF8>[신속]</color></link> 1 얻음."
+  Portrait: {fileID: 21300000, guid: eeefe5d803f840a9a52e4c29648ff3e6, type: 3}
+  dataTrigger:
+  - Trigger: 1
+    targetType: 0
+    Effects:
+    - rid: 101
+    - rid: 102
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        amount: 5
+        checkCaster: 1
+    - rid: 102
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: eb0e618a365a12a4e88314c4c44855b8, type: 2}
+        addCount: 1
+        targetType: 0

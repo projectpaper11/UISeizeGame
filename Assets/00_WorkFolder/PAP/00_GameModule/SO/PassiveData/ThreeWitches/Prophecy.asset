@@ -14,19 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 32
   PassiveName: "예언"
-  Description: "아군 소환물이 죽으면 모든 적에게 피해 4\n\n<size=20><color=#AAAAAA>여자가 낳은 자는 결코 너를 해치지 못하리라.</color></size>"
+  Description: "[턴 시작 시] 아군 소환물 전체에게 <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 2 부여\n\n<size=20><color=#AAAAAA>여자가 낳은 자는 결코 너를 해치지 못하리라.</color></size>"
   Portrait: {fileID: 21300000, guid: 06ff9fd9f1824c289a2e4bbc6c5105c8, type: 3}
   dataTrigger: 
-    - Trigger: 14
-      targetType: 0
+    - Trigger: 1
+      targetType: 2
       Effects: 
         - {rid: 101}
   references:
     version: 2
     RefIds:
     - rid: 101
-      type: {class: DamageOther, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
-        damage: 4
-        lostHealthPercent: 0
-        vfx: {fileID: 11400000, guid: 7360c7b14bb13c2f7a16c72513c7ac6d, type: 3}
+        targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
+        addCount: 2
+        targetType: 1
+        onlySummons: 1

@@ -13,18 +13,21 @@ MonoBehaviour:
   m_Name: BabaYaga
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 100
-  damage: 6
-  cost: 5
+  damage: 5
+  cost: 6
   unitName: "바바 야가"
   profile: {fileID: 6121299697807078342, guid: dc25d908bf134446a0033168a33a53d5, type: 3}
   skillDatas: 
     - {fileID: 11400000, guid: 520760e06ea24d009c04b040a6d1604a, type: 2}
     - {fileID: 11400000, guid: 0a1d9060bbba47c0a47bb7265c9584f5, type: 2}
     - {fileID: 11400000, guid: 49f7be82cba644e79670a8c7321ce2c4, type: 2}
+    - {fileID: 11400000, guid: 4f797ffa2e0647d78158b103fc02cc44, type: 2}
   passiveDatas: 
     - {fileID: 11400000, guid: a966cca038fa48cfb4958c1ed5aba348, type: 2}
     - {fileID: 11400000, guid: 3a171cac7db9430abede346c892c5cf7, type: 2}
-    - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
+    - {fileID: 11400000, guid: ab948bb243e16f740ad96a82fad183c0, type: 2}
+    - {fileID: 11400000, guid: 247bb45905364e49a8a8ba6bbac21051, type: 2}
+    - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "숲의 노파"

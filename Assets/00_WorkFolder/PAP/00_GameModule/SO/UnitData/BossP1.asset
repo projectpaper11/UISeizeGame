@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: BossP1
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 140
-  damage: 2
-  cost: 3
+  health: 100
+  damage: 3
+  cost: 6
   unitName: "\uB9C8\uB9AC\uC544"
   profile: {fileID: 673744819362801349, guid: 12207fa38c3030a4b81f2d92a34d4824, type: 3}
   skillDatas:
@@ -26,10 +26,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 91321bed6bcd5c74fbeadef3979dde90, type: 2}
   - {fileID: 11400000, guid: 4a70f884ff0c3464ab8631bc7209f523, type: 2}
   - {fileID: 11400000, guid: 6645b9bb0ae3530438d479f4e133162e, type: 2}
-  - {fileID: 11400000, guid: 67a6410f6679f844bba5b13974c2163f, type: 2}
-  - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
+  - {fileID: 11400000, guid: 364d808a0a425694da861a03cd474587, type: 2}
+  - {fileID: 11400000, guid: abb514d8328d392469bccefca4bba1a1, type: 2}
   isMain: 0
-  bgmClip: {fileID: 0}
+  knockbackImmune: 1
+  bgmClip: {fileID: 8300000, guid: b8c41c44942865a459befd439ce402a8, type: 3}
   behindName: "\uD0DC\uB3D9"
   behindDescription: "\uC18C\uB9AC\uAC00 \uB4E4\uB824\uC628\uB2E4. \uC774 \uC18C\uB9AC\uB294
     \uC5B4\uB5A4 \uAC83\uC744 \uB098\uD0C0\uB0B4\uACE0 \uC788\uB294\uAC00?\n\uC2EC\uC7A5\uC5D0\uC11C

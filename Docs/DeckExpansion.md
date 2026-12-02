@@ -1838,7 +1838,7 @@ UISeizeGame_DeckExpansion_Spec.md 기준. 신규 적 8개(세 마녀 각각 포�
 - Description:
 
 ```text
-아군 소환물이 죽으면 모든 적에게 <link="burn"><color=#F82>[화상]</color></link> 2 부여
+[턴 시작 시] 아군 소환물 1기당 모든 적에게 <link="burn"><color=#F82>[화상]</color></link> 1 부여
 
 <size=20><color=#AAAAAA>불씨는 통 안에서 꺼지지 않고 기다렸다.</color></size>
 ```
@@ -1945,7 +1945,7 @@ UISeizeGame_DeckExpansion_Spec.md 기준. 신규 적 8개(세 마녀 각각 포�
 - Description:
 
 ```text
-아군 소환물이 죽으면 모든 적에게 피해 4
+[턴 시작 시] 아군 소환물 전체에게 <link="onestrength"><color=#F99>[일시 힘]</color></link> 2 부여
 
 <size=20><color=#AAAAAA>여자가 낳은 자는 결코 너를 해치지 못하리라.</color></size>
 ```
@@ -2070,7 +2070,7 @@ UISeizeGame_DeckExpansion_Spec.md 기준. 신규 적 8개(세 마녀 각각 포�
 - Description:
 
 ```text
-아군 소환물이 죽으면 <link="onepatience"><color=#99F>[일시 보호]</color></link> 2 얻음
+[턴 종료 시] 아군 소환물 1기당 <link="onepatience"><color=#99F>[일시 보호]</color></link> 1 얻음
 
 <size=20><color=#AAAAAA>오두막은 닭다리로 일어나 숲을 등지고 돌아섰다.</color></size>
 ```

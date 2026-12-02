@@ -11,9 +11,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
     {
         public float speed = 1;
         public MMF_Player player;
+        public bool playOnCaster;
         public override bool Apply(EffectContext effectContext)
         {
-            UnitView view = SequenceManager.Instance.UnitViews[effectContext.target];
+            var recipient = playOnCaster ? effectContext.caster : effectContext.target;
+            if (!SequenceManager.Instance.UnitViews.TryGetValue(recipient, out UnitView view))
+                return true;
             FeedbackAction effect = new FeedbackAction(player, view.transform, view.transform.rotation);
             SequenceManager.Instance.Append(effect);
             return true;

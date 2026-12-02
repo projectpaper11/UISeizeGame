@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 0
   PassiveName: "다시 돋는 간"
-  Description: "[턴 시작 시] 체력 10 회복\n\n<size=20><color=#AAAAAA>독수리는 매일 찾아왔고, 간은 매일 다시 돋아났다.</color></size>"
+  Description: "[턴 시작 시] 체력 15 회복\n\n<size=20><color=#AAAAAA>독수리는 매일 찾아왔고, 간은 매일 다시 돋아났다.</color></size>"
   Portrait: {fileID: 21300000, guid: a5c26356834049edbfa33d12010358c6, type: 3}
   dataTrigger: 
     - Trigger: 1
@@ -33,4 +33,4 @@ MonoBehaviour:
     - rid: 102
       type: {class: HealEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
-        amount: 10
+        amount: 15

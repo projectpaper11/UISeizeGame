@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
   health: 75
   damage: 4
-  cost: 2
+  cost: 1
   unitName: "\uBA54\uD53C"
   profile: {fileID: 3213296052268992743, guid: f68aaf45dc6c52a4aa05815d7f0f0c86, type: 3}
   skillDatas:

@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: MagicPotion
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uB9C8\uBC95\uC758 \uC57D"
-  skillDescription: "\uC790\uC2E0\uC774 \uC783\uC740 \uCCB4\uB825\uC758 50%\uB97C \uD68C\uBCF5\uD569\uB2C8\uB2E4."
+  skillDescription: "[\uC804\uD22C \uC911 1\uD68C, \uCCB4\uB825 50% \uC774\uD558\uC77C \uB54C \uC0AC\uC6A9 \uAC00\uB2A5]\n\uC790\uC2E0\uC774 \uC783\uC740 \uCCB4\uB825\uC758 30%\uB97C \uD68C\uBCF5\uD569\uB2C8\uB2E4."
   TargetType: 0
   Cost: 3
   skillCooldown: 0
-  beforeSoloEffects: []
+  battleUseLimit: 1
+  beforeSoloEffects:
+  - rid: 20
   skillEffects:
   - rid: 21
   afterSoloEffects:
@@ -25,10 +27,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 20
+      type: {class: RequireHealthBelowEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        percent: 50
     - rid: 21
       type: {class: HealMissingHealthEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        percent: 50
+        percent: 30
         player: {fileID: 11400000, guid: 926a2c25df1d55bddbe4b1db95aaa256, type: 3}
     - rid: 22
       type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}

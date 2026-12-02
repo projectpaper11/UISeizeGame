@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: DawnSpear
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uBC31\uC57C\uC758 \uCC3D"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 85% \uD53C\uD574."
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 160% \uD53C\uD574."
   TargetType: 1
-  Cost: 2
-  skillCooldown: 0
+  Cost: 3
+  skillCooldown: 1
   beforeSoloEffects:
   - rid: 101
   skillEffects:
@@ -41,7 +41,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 85
+          percent: 160
           delay: 0.11
           isDirection: 1
           vfx: {fileID: 11400000, guid: 8d2e31b31542ba2d6ca7b42d83419dfa, type: 3}

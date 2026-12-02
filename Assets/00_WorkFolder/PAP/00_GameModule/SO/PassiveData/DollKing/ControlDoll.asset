@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC778\uD615 \uC870\uC791"
   Description: "[\uD134 \uC2DC\uC791 \uC2DC] \uC790\uC2E0\uC744 \uC81C\uC678\uD55C
-    \uC544\uAD70 \uC804\uCCB4 [\uCD5C\uB300 \uB9C8\uB098] 1 \uC99D\uAC00"
+    \uC544\uAD70 \uC804\uCCB4 [\uCD5C\uB300 \uB9C8\uB098] 1 \uC99D\uAC00 (\uCD5C\uB300 4)"
   Portrait: {fileID: 21300000, guid: eac871f998a946b448019a96837ff354, type: 3}
   dataTrigger:
   - Trigger: 1
@@ -31,6 +31,7 @@ MonoBehaviour:
         ChangeMaxHealth: 0
         AddHealth: 0
         ChangeMaxCost: 1
+        MaxCostLimit: 4
         ChangeCurrentCost: 0
         ChangeDamage: 0
     - rid: 3456594373543608429

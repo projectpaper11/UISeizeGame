@@ -12,11 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: UnboundWhitewing
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 0
   skillName: "\uBC31\uC775 \uD574\uBC29"
-  skillDescription: "<link=\"strength\"><color=#FAA>[\uD798]</color></link> 9 \uC774\uC0C1\uC77C \uB54C \uC0AC\uC6A9 \uAC00\uB2A5.\n\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 150% \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
+  skillDescription: "<link=\"strength\"><color=#FAA>[\uD798]</color></link> 3 \uC774\uC0C1\uC77C
+    \uB54C \uC0AC\uC6A9 \uAC00\uB2A5.\n\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 150% \uD53C\uD574\uB97C
+    \uC785\uD799\uB2C8\uB2E4."
   TargetType: 4
   Cost: 5
   skillCooldown: 4
+  battleUseLimit: 0
   beforeSoloEffects:
   - rid: 101
   - rid: 102
@@ -32,7 +36,7 @@ MonoBehaviour:
       type: {class: RequireStatusStacksEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         requiredStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
-        minimumStacks: 9
+        minimumStacks: 3
     - rid: 102
       type: {class: MariaVfxCueEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
@@ -48,11 +52,16 @@ MonoBehaviour:
         hits:
         - fixedDamage: 0
           percent: 150
+          attackPercentPerAlliedSummon: 0
+          countedSummonType: {fileID: 0}
           delay: 0.13
           isDirection: 0
           vfx: {fileID: 11400000, guid: f9b51cbc2aa44622ae38046f64ba6bf3, type: 3}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
           onHitStatus: {fileID: 0}
           onHitStacks: 0
+          requiredAllyForOnHitStatus: {fileID: 0}
           modifiers: []
           lastModifiers: []
         suppressHitPassives: 0

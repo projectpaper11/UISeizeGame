@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 8
   PassiveName: "요원불침"
-  Description: "피격 시 공격자에게 <link=\"burn\"><color=#F82>[화상]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>불길에 손을 댄 자는 그 불을 옮겨 간다.</color></size>"
+  Description: "피격 시 공격자에게 <link=\"burn\"><color=#F82>[화상]</color></link> 2 부여\n\n<size=20><color=#AAAAAA>불길에 손을 댄 자는 그 불을 옮겨 간다.</color></size>"
   Portrait: {fileID: 21300000, guid: bcea95b603782eb43b5972a39954892a, type: 3}
   dataTrigger: 
     - Trigger: 3
@@ -34,5 +34,5 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
         targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
-        addCount: 1
+        addCount: 2
         targetType: 1

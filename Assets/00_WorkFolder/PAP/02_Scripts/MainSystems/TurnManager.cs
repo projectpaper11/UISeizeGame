@@ -242,6 +242,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public bool Submit(ICommand command)
         {
             if (IsBusy) return false;
+            if (CurrentTurn == 0) return false;
             if (!command.CanExecute()) return false;
             command.Execute();
             WaitEffectAsync().Forget();

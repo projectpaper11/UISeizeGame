@@ -27,7 +27,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cf916eaf65a738891b7e836569752cd0, type: 2}
   - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
   isMain: 0
-  bgmClip: {fileID: 0}
+  knockbackImmune: 0
+  bgmClip: {fileID: 8300000, guid: 289df7e0100a2f84183090cf1e8d7f79, type: 3}
   behindName: "\uD30C\uC6B0\uC2A4\uD2B8"
   behindDescription: "\"\uC21C\uAC04\uC774\uC5EC \uBA48\uCD94\uC5B4\uB77C, \uB108\uB294
     \uCC38\uC73C\uB85C \uC544\uB984\uB2F5\uAD6C\uB098\""

@@ -13,19 +13,23 @@ MonoBehaviour:
   m_Name: MonsterGirl
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 83
-  damage: 4
-  cost: 5
+  damage: 3
+  cost: 6
   unitName: "\uD504\uB791"
   profile: {fileID: 6777210574069456079, guid: 46a6678436009c74295d921e29a26338, type: 3}
   skillDatas:
   - {fileID: 11400000, guid: 5167bae1fdb84052af4e5a421666ec53, type: 2}
   - {fileID: 11400000, guid: 71c34942755c468097bf6a1c722ca8a5, type: 2}
+  - {fileID: 11400000, guid: 8c8bb2ef85864fa289ee34a95ddc37a4, type: 2}
+  - {fileID: 11400000, guid: b714ddf834da42eca954124573319eee, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: edcd30921e4a4534a95210b7ab16446b, type: 2}
   - {fileID: 11400000, guid: 9258b7eb3c5d94746baefbb63999f4f1, type: 2}
   - {fileID: 11400000, guid: eb9da7ff343275447a29a70738af7f6c, type: 2}
   - {fileID: 11400000, guid: 8a5a126cb850a024f8eb30a132e3472c, type: 2}
   - {fileID: 11400000, guid: ab948bb243e16f740ad96a82fad183c0, type: 2}
+  - {fileID: 11400000, guid: 2e7cd4c9c3664d25b11ecb31b8eeca72, type: 2}
+  - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uAD34\uBB3C"

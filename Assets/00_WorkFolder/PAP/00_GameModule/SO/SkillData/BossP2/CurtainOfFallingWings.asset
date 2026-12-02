@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CurtainOfFallingWings
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uB099\uC775\uC758 \uC7A5\uB9C9"
-  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 34% \uD53C\uD574\uB97C 2\uBC88
+  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 50% \uD53C\uD574\uB97C 2\uBC88
     \uC785\uD799\uB2C8\uB2E4."
   TargetType: 4
   Cost: 2
@@ -41,7 +41,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 34
+          percent: 50
           delay: 0.26
           isDirection: 0
           vfx: {fileID: 11400000, guid: 879dd0e0c5c9d62e9cce2212ddf04e2a, type: 3}
@@ -52,7 +52,7 @@ MonoBehaviour:
           modifiers: []
           lastModifiers: []
         - fixedDamage: 0
-          percent: 34
+          percent: 50
           delay: 0.16
           isDirection: 0
           vfx: {fileID: 11400000, guid: 18bdcbe949b1c5dba04136a0dccb36de, type: 3}

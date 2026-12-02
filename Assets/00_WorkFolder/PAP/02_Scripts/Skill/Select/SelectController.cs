@@ -233,6 +233,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         public bool SkillSelect(SkillInstance instance)
         {
             if (_currentUnit == null) return false;
+            if (TurnManager.Instance.CurrentTurn == 0) return false;
             if (_currentUnit.IsStunt)
             {
                 if (_currentView != null)
