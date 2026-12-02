@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ChainFree
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uD574\uBC29\uAC10"
-  Description: "\uD134 \uC885\uB8CC \uC2DC <link=\"strength\"><color=#FAA>[\uD798]</color></link> 2 \uC5BB\uC74C,\n<link=\"patience\"><color=#AAF>[\uBCF4\uD638]</color></link> 1 \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uC78A\uC5B4 \uBC84\uB838\uB358 \uAC83\uB4E4\uC744 \uC11C\uC11C\uD788 \uB418\uCC3E\uC544 \uAC04\uB2E4.</color></size>\n\n<size=20><color=#FFA>...</color></size>"
+  Description: "\uD134 \uC885\uB8CC \uC2DC <link=\"onestrength\"><color=#F99>[\uC77C\uC2DC \uD798]</color></link> 1 \uC5BB\uC74C,\n<link=\"onepatience\"><color=#99F>[\uC77C\uC2DC \uBCF4\uD638]</color></link> 2 \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uC78A\uC5B4 \uBC84\uB838\uB358 \uAC83\uB4E4\uC744 \uC11C\uC11C\uD788 \uB418\uCC3E\uC544 \uAC04\uB2E4.</color></size>\n\n<size=20><color=#FFA>...</color></size>"
   Portrait: {fileID: 21300000, guid: 7450d31bb5ea8b74f8a7893e9c75c354, type: 3}
   dataTrigger:
   - Trigger: 2
@@ -27,12 +27,12 @@ MonoBehaviour:
     - rid: 3456594362375078142
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
-        addCount: 2
+        targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
+        addCount: 1
         targetType: 1
     - rid: 8438284972341067868
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
-        addCount: 1
+        targetStatus: {fileID: 11400000, guid: 459b1d8ef96ad614283355f477d9d70f, type: 2}
+        addCount: 2
         targetType: 1

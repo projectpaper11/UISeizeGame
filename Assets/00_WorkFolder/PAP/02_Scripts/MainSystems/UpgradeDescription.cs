@@ -67,12 +67,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 if (i == 9)
                     gameData.addHp += 20;
 
-                if (i == 1)
+                if (i == 1 || i == 4 || i == 7 || i == 10)
                     gameData.addDamage += 1;
-                if (i == 4 || i == 7 || i == 10)
-                    gameData.addDamage += 2;
                 if (i == 11)
-                    gameData.addDamage += 3;
+                    gameData.addDamage += 2;
 
                 if (i == 2 || i == 5 || i == 8)
                     gameData.addCost += 1;

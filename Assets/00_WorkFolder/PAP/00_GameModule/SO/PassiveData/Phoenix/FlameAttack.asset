@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: FlameAttack
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
+  deckTag: 8
   PassiveName: "\uC694\uC6D0\uC9C0\uC138"
   Description: "\uBA85\uC911 \uC2DC \uB300\uC0C1\uC5D0\uAC8C <link=\"burn\"><color=#F82>[\uD654\uC0C1]</color></link>\uC774
     \uC788\uB2E4\uBA74 \uD53C\uD574\uB7C9 + 25%\n\n<size=20><color=#AAAAAA>\uB4E4\uD310\uC744

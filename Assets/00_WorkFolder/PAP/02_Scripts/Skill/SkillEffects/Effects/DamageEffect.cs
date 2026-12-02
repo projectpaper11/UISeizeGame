@@ -242,6 +242,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 
             if (hit.onHitStatus && hit.onHitStacks > 0 && effectContext.target.Health > 0)
                 new StatusEffect { targetStatus = hit.onHitStatus, addCount = hit.onHitStacks }.Apply(effectContext);
+            if (isAttack && effectContext.caster.Summoner != null && effectContext.target.Health > 0)
+            {
+                foreach (var ally in TurnManager.Instance.GetUnits(effectContext.caster.CurrentTeam, true).ToList())
+                    if (ally.Health > 0 && !ally.IsDead)
+                        ally.TriggerPassives(PassiveTrigger.OnAlliedSummonHit, new PassiveContext(effectContext.target, finalDamage));
+            }
             effectContext.target.TriggerHealthLost(previousHealth, effectContext.caster);
 
             if (triggerHitPassives && finalDamage > 0 && effectContext.target.Health > 0 &&

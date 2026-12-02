@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: StitchedFist
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 16
   skillName: "\uBD09\uD569 \uC8FC\uBA39"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 140% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"oneweakness\"><color=#F11>[\uC77C\uC2DC \uC57D\uD654]</color></link> 1 \uBD80\uC5EC"
+  skillDescription: "적 하나에게 140% 피해.\n명중 시 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 2 부여"
   TargetType: 1
   Cost: 2
   skillCooldown: 0
@@ -40,8 +41,8 @@ MonoBehaviour:
           delay: 0.06
           isDirection: 1
           vfx: {fileID: 4687373904486308234, guid: c51b51faaf61e634dbc5bf6643eadd26, type: 3}
-          onHitStatus: {fileID: 11400000, guid: 181404068e3c4c743a51aef693d2980d, type: 2}
-          onHitStacks: 1
+          onHitStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
+          onHitStacks: 2
           modifiers: []
           lastModifiers: []
         suppressHitPassives: 0

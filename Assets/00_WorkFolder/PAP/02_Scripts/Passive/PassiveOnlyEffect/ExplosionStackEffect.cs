@@ -19,8 +19,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
         {
             Unit.Unit unit = effectContext.target;
             StatusInstance inst = unit.StatusInstances.Find(x => x.Data == targetStatus);
-            unit.AddStatusInstance(inst.Data,-inst.Stacks/2);
+            if (inst == null || inst.Stacks <= 0) return true;
             int damage = inst.Stacks;
+            unit.AddStatusInstance(inst.Data, -damage / 2);
             int currentHealth = unit.TakeDamage(damage, effectContext);
 
             UnitView view = SequenceManager.Instance.UnitViews[unit];
@@ -46,8 +47,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
             SequenceManager.Instance.Append(drawHealthAction);
                 
                 
-            FeedbackAction feedbackAction = new FeedbackAction(vfx, view.transform.position,Quaternion.identity);
-            SequenceManager.Instance.Append(feedbackAction);
+            if (vfx)
+                SequenceManager.Instance.Append(new FeedbackAction(vfx, view.transform.position, Quaternion.identity));
             return true;
         }
     }

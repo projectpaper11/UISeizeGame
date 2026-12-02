@@ -307,12 +307,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 bool clearedRun = gameData.IsFinalStage;
                 winSystem.OpenWinFrame(clearedRun);
 
+                gameData.currentChainCount = gameData.currentChainCount.Select(x => x == 1 ? 0 : x).ToArray();
+
                 if (clearedRun)
                     SeungChunManager.RecordClear(gameData);
                 else
                     gameData.AdvanceStage();
 
-                gameData.currentChainCount = gameData.currentChainCount.Select(x => x == 1 ? 0 : x).ToArray();
                 return true;
             }
 

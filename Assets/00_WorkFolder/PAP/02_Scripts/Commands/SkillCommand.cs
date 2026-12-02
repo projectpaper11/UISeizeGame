@@ -134,6 +134,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
                 effectContext.target = targets[0];
                 effect.Apply(effectContext);
             }
+            var combo = BattleSetup.Instance ? BattleSetup.Instance.GameData.comboStatus : null;
+            if (combo && _caster.Health > 0 && !_caster.IsDead)
+            {
+                var previous = _caster.StatusInstances.Find(status => status.Data == combo);
+                if (previous == null || previous.Stacks < Combo.MaximumStacks)
+                {
+                    new StatusEffect { targetStatus = combo, addCount = 1, targetType = TargetType.Self }.Apply(effectContext);
+                    _caster.TriggerPassives(PassiveTrigger.OnComboChanged, new PassiveContext(_caster, 0));
+                }
+            }
         }
     }
 }

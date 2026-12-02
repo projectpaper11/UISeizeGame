@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: TransformYang
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uD750\uB984(\uC591)"
-  Description: "\uD134 \uC2DC\uC791 \uC2DC <link=\"patience\"><color=#99F>[\uBCF4\uD638]</color></link> 1 \uC5BB\uC74C"
+  Description: "\uD134 \uC885\uB8CC \uC2DC <link=\"onepatience\"><color=#99F>[\uC77C\uC2DC \uBCF4\uD638]</color></link> 1 \uC5BB\uC74C"
   Portrait: {fileID: 21300000, guid: 4cd24de2a3c4b6a48b143b5d8d46a7bd, type: 3}
   dataTrigger:
-  - Trigger: 1
+  - Trigger: 2
     targetType: 0
     Effects:
     - rid: 3456594362375078117
@@ -26,6 +26,6 @@ MonoBehaviour:
     - rid: 3456594362375078117
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
+        targetStatus: {fileID: 11400000, guid: 459b1d8ef96ad614283355f477d9d70f, type: 2}
         addCount: 1
         targetType: 1

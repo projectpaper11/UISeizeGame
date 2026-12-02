@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: WorkHurry
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 2
   skillName: "\uD15C\uD3EC \uC5C5"
-  skillDescription: "\uC790\uC2E0\uC744 \uD3EC\uD568\uD55C \uBAA8\uB4E0 \uC544\uAD70\uC5D0\uAC8C \uC77C\uC2DC \uD798 3 \uBD80\uC5EC"
+  skillDescription: "\uC790\uC2E0\uC744 \uD3EC\uD568\uD55C \uBAA8\uB4E0 \uC544\uAD70\uC5D0\uAC8C <link=\"onestrength\"><color=#F99>[\uC77C\uC2DC \uD798]</color></link> 3 \uBD80\uC5EC"
   TargetType: 2
   Cost: 2
   skillCooldown: 0

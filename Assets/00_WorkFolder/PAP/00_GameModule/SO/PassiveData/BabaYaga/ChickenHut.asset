@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: ChickenHut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 32
+  PassiveName: "닭다리 오두막"
+  Description: "아군 소환물이 죽으면 <link=\"onepatience\"><color=#99F>[일시 보호]</color></link> 2 얻음\n\n<size=20><color=#AAAAAA>오두막은 닭다리로 일어나 숲을 등지고 돌아섰다.</color></size>"
+  Portrait: {fileID: 21300000, guid: 1a50fd08b01141d981a527e7f9f31bd1, type: 3}
+  dataTrigger: 
+    - Trigger: 14
+      targetType: 0
+      Effects: 
+        - {rid: 101}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        targetStatus: {fileID: 11400000, guid: 459b1d8ef96ad614283355f477d9d70f, type: 2}
+        addCount: 2
+        targetType: 1

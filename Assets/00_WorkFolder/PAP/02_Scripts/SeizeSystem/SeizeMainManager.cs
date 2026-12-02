@@ -367,6 +367,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             seizable.Attach(mainUnit);
             seizable.Detach(target);
             RegisterSeizedDiscovery(seizable);
+            if (seizable is SkillInstance skill) gameData.RecordAcquiredTags(skill.data.deckTag);
+            else if (seizable is PassiveInstance passive) gameData.RecordAcquiredTags(passive.data.deckTag);
         }
 
         private void RegisterSeizedDiscovery(ISeizable seizable)
@@ -472,7 +474,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
 
         public bool CanSeizePassive(PassiveInstance passive)
         {
-            if (passive?._unit == null || passive._unit.CurrentTeam == Team.Player) return false;
+            if (gameData.IsBossStage || passive?._unit == null || passive._unit.CurrentTeam == Team.Player) return false;
             return !mainUnit.PassiveInstances.Contains(passive);
         }
     }

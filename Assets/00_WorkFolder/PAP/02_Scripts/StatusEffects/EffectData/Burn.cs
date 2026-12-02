@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
@@ -36,13 +37,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
             FeedbackAction feedbackAction = new FeedbackAction(burnEffect, SequenceManager.Instance.UnitViews[ctx.Instance.owner].transform, Quaternion.identity);
             SequenceManager.Instance.Append(feedbackAction);
             
-            ctx.Instance.owner.AddStatusInstance(this, -(int)(ctx.Instance.Stacks * 0.5f));
+            ctx.Instance.owner.AddStatusInstance(this, -BurnDecayModifier.GetConsumption(ctx.Owner, ctx.Instance.Stacks));
 
             DrawHealthAction drawHealthAction = new DrawHealthAction(view, ctx.Owner.Health);
             SequenceManager.Instance.Append(drawHealthAction);
         }
 
-        public override string GetDescription(StatusInstance inst) => $"턴 종료 시 체력 {inst.Stacks}피해, {(int)(inst.Stacks * 0.5f)}스택 소모";
+        public override string GetDescription(StatusInstance inst) => $"턴 종료 시 체력 {inst.Stacks}피해, {BurnDecayModifier.GetConsumption(inst.owner, inst.Stacks)}스택 소모";
         public override string DefaultDescription() => $"턴 종료 시 체력 -(스택)피해, (스택) 절반 소모";
 
     }

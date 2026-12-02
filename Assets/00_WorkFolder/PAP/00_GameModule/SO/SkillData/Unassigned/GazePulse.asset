@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: GazePulse
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 4
   skillName: "\uC2DC\uC120"
   skillDescription: "60%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4."
   SkillType: 0

@@ -12,16 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: WolfGirl
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 130
+  health: 110
   damage: 3
   cost: 4
   unitName: "\uD0DC\uB839"
   profile: {fileID: 2911936140834935165, guid: 19455fa1745029a4aa744b76418a0407, type: 3}
   skillDatas:
-  - {fileID: 11400000, guid: 376695af8e1713f41a62963b02a8ab8a, type: 2}
+  - {fileID: 11400000, guid: 9ba4a9a9e0894bb5bb66253407673b24, type: 2}
   - {fileID: 11400000, guid: 5034e5b8c83a97f44a3e0fd590173073, type: 2}
   passiveDatas:
-  - {fileID: 11400000, guid: abb514d8328d392469bccefca4bba1a1, type: 2}
+  - {fileID: 11400000, guid: 0181b4d6864d469d88e7cf16b56bfbce, type: 2}
+  - {fileID: 11400000, guid: 25b33c33fc5c4be8be90fd435f5a8cd4, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uBCF8\uB2A5"

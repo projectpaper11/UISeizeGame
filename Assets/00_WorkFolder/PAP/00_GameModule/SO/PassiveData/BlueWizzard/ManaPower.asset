@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: ManaPower
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 2
   PassiveName: "\uB9C8\uB098\uC758 \uD798"
   Description: "[\uD134 \uC2DC\uC791 \uC2DC] <link=\"onestrength\"><color=#F99>[\uC77C\uC2DC
     \uD798]</color></link>\uC744 \uCD5C\uB300 \uB9C8\uB098 \uB9CC\uD07C \uC5BB\uC74C"

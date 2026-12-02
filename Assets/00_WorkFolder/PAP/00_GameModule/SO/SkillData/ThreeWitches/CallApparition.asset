@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: CallApparition
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 32
+  skillName: "환영을 부르다"
+  skillDescription: "필드의 빈 아군 자리에 [환영] 1기 소환 (최대 2기)"
+  TargetType: 0
+  Cost: 2
+  skillCooldown: 1
+  beforeSoloEffects: []
+  skillEffects: 
+    - {rid: 101}
+  afterSoloEffects: 
+    - {rid: 102}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: SummonUnitEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        unitData: {fileID: 11400000, guid: e390db4386f44c6caa6f55a864dfc9a3, type: 2}
+        maxActivePerCaster: 2
+        player: {fileID: 0}
+        entranceDelay: 0
+        entranceDuration: 0.35
+        entranceHeight: -1
+    - rid: 102
+      type: {class: FeedbackTargetEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        speed: 1
+        player: {fileID: 11400000, guid: 7360c7b14bb13c2f7a16c72513c7ac6d, type: 3}

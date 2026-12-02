@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: RimeMail
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 16
   PassiveName: "\uC11C\uB9AC \uAC11\uC8FC"
   Description: "\uD53C\uACA9 \uC2DC \uACF5\uACA9\uC790\uC5D0\uAC8C <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link>\uAC00 \uC788\uB2E4\uBA74 \uD53C\uD574\uB7C9 - 25%"
   Portrait: {fileID: 21300000, guid: 45374235fc98b0f992af211f9c9b745d, type: 3}

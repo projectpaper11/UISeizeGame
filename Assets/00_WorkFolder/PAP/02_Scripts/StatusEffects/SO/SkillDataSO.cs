@@ -10,6 +10,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
     [CreateAssetMenu(fileName = "SkillData", menuName = "SO/Skill/SkillDataSO", order = 0)]
     public class SkillDataSO : ScriptableObject
     {
+        public DeckTag deckTag;
         public string skillName;
         [TextArea(10,10)]public string skillDescription;
         public TargetType TargetType;

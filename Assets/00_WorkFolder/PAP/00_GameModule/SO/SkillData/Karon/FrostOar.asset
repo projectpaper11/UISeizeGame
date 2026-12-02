@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: FrostOar
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 16
   skillName: "\uC11C\uB9B0 \uB178\uC9C8"
   skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 120% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 2 \uBD80\uC5EC"
   TargetType: 1

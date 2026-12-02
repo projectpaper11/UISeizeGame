@@ -11,29 +11,28 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: FlameDefense
-  m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
-  PassiveName: "\uC694\uC6D0\uBD88\uCE68"
-  Description: "\uD53C\uACA9 \uC2DC \uB300\uC0C1\uC5D0\uAC8C <link=\"burn\"><color=#F82>[\uD654\uC0C1]</color></link>\uC774
-    \uC788\uB2E4\uBA74 \uD53C\uD574\uB7C9 - 25%\n\n<size=20><color=#AAAAAA>\uBD88\uAE38\uC774
-    \uB4E4\uD310\uC744 \uD0DC\uC6B0\uB294 \uAC83 \uAC19\uC544 \uB2E4\uAC00\uAC08
-    \uC218 \uC5C6\uB2E4</color></size>"
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 8
+  PassiveName: "요원불침"
+  Description: "피격 시 공격자에게 <link=\"burn\"><color=#F82>[화상]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>불길에 손을 댄 자는 그 불을 옮겨 간다.</color></size>"
   Portrait: {fileID: 21300000, guid: bcea95b603782eb43b5972a39954892a, type: 3}
-  dataTrigger:
-  - Trigger: 3
-    targetType: 1
-    Effects:
-    - rid: 3456594112352354394
-    - rid: 3456594112352354397
+  dataTrigger: 
+    - Trigger: 3
+      targetType: 1
+      Effects: 
+        - {rid: 101}
+        - {rid: 102}
   references:
     version: 2
     RefIds:
-    - rid: 3456594112352354394
-      type: {class: RequireStatusModifierTakeDamage, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
-      data:
-        targetEffect: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
-        percent: -25
-    - rid: 3456594112352354397
-      type: {class: FeedbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data:
+    - rid: 101
+      type: {class: FeedbackTargetEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
         speed: 1
-        player: {fileID: 11400000, guid: a554cd2963d747bfa629be6589eeb2ef, type: 3}
+        player: {fileID: 11400000, guid: fdfe3b6b9925cd87205aca81247d65ea, type: 3}
+    - rid: 102
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+        addCount: 1
+        targetType: 1

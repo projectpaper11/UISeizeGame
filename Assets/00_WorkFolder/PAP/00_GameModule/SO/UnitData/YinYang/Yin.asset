@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Yin
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 49
-  damage: 4
+  health: 23
+  damage: 3
   cost: 2
   unitName: "\uC74C"
   profile: {fileID: 5071633966854249294, guid: 1b705ad909b42cf458b9a728c511ed60, type: 3}

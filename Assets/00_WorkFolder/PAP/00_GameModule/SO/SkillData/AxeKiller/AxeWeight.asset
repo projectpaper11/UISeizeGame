@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: AxeWeight
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 4
+  skillName: "도끼의 무게"
+  skillDescription: "적 하나에게 60% 피해.\n<link=\"combo\"><color=#FD5>[연격]</color></link> 1당 피해량 + 20%"
+  TargetType: 1
+  Cost: 2
+  skillCooldown: 0
+  beforeSoloEffects: []
+  skillEffects: 
+    - {rid: 101}
+    - {rid: 102}
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        hits: 
+          - fixedDamage: 0
+            percent: 60
+            delay: 0
+            isDirection: 1
+            vfx: {fileID: 5366762785407360876, guid: 198bc914dbf768d418d21a06ad443efd, type: 3}
+            missVfx: {fileID: 0}
+            freeNextUseOnMiss: 0
+            onHitStatus: {fileID: 0}
+            onHitStacks: 0
+            modifiers: 
+              - {rid: 103}
+            lastModifiers: []
+        suppressHitPassives: 0
+    - rid: 102
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        speed: 1
+    - rid: 103
+      type: {class: StackScaledDamageModifier, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.DamageModifiers, asm: Assembly-CSharp}
+      data: 
+        targetStatus: {fileID: 11400000, guid: dcd2a9010e7a4441bdd1f7d8acb10980, type: 2}
+        percent: 20
+        checkCaster: 1

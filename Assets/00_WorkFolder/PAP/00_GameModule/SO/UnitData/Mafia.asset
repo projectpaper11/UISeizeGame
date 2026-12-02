@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Mafia
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 60
-  damage: 5
-  cost: 3
+  health: 37
+  damage: 3
+  cost: 2
   unitName: "\uB378\uD0C0"
   profile: {fileID: 2276183041724743749, guid: 5ce9f38870b57aa4caad773c5cfe8a04, type: 3}
   skillDatas:

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: SnowQueen
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 120
+  damage: 6
+  cost: 4
+  unitName: "눈의 여왕"
+  profile: {fileID: 6121299697807078342, guid: 321730955a5d4de7b4e092ba3e96154a, type: 3}
+  skillDatas: 
+    - {fileID: 11400000, guid: e186d83d2c414142a84099f0ddb5f417, type: 2}
+    - {fileID: 11400000, guid: c0c2cdea5527448ca221a7065a6c277e, type: 2}
+    - {fileID: 11400000, guid: 9bc42beb61c5406bab336e096326232b, type: 2}
+    - {fileID: 11400000, guid: 11a385a0d5634858a56d47c24cec7c46, type: 2}
+  passiveDatas: 
+    - {fileID: 11400000, guid: 51ccacdf24fe43a19359683e46531499, type: 2}
+    - {fileID: 11400000, guid: 99fe45675de8f95438db44082655994c, type: 2}
+  isMain: 0
+  bgmClip: {fileID: 0}
+  behindName: "거울"
+  behindDescription: "악마의 거울이 깨져 그 조각이 세상에 흩어졌다.\n조각이 박힌 심장은 얼음이 되었다."
+  OpenEffect: {fileID: 0}

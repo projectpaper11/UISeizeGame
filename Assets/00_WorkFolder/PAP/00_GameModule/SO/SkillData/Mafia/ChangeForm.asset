@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: ChangeForm
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uC790\uC138 \uBCC0\uACBD"
-  skillDescription: "\uB2E4\uC74C \uC790\uC138\uB85C \uBCC0\uACBD\uD569\uB2C8\uB2E4.
-    [\uC6D0\uAC70\uB9AC -> \uADFC\uAC70\uB9AC -> \uC554\uC0B4]"
+  skillDescription: "\uB2E4\uC74C <link=\"form\"><color=#FF7>[\uC790\uC138]</color></link>\uB85C \uBCC0\uACBD\uD569\uB2C8\uB2E4. [\uC6D0\uAC70\uB9AC -> \uADFC\uAC70\uB9AC -> \uC554\uC0B4]"
   TargetType: 0
   Cost: 1
   skillCooldown: 1
