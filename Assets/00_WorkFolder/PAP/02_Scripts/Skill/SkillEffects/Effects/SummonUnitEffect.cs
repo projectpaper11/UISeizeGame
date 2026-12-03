@@ -61,16 +61,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             maxActivePerCaster == 0 || GetLivingSummons(caster, unitData).Count() < maxActivePerCaster;
 
         internal static IEnumerable<Unit.Unit> GetLivingSummons(Unit.Unit caster, UnitDataSO data) =>
-            GetLivingAlliedSummons(caster).Where(unit => unit.Summoner == caster && unit.Data == data);
+            GetLivingAlliedSummons(caster, onlyOwnedSummons: true).Where(unit => unit.Data == data);
 
-        internal static IEnumerable<Unit.Unit> GetLivingAlliedSummons(Unit.Unit caster)
+        internal static IEnumerable<Unit.Unit> GetLivingAlliedSummons(Unit.Unit caster, bool onlyOwnedSummons = false)
         {
             var turn = TurnManager.Instance;
             if (caster == null || !turn)
                 return Enumerable.Empty<Unit.Unit>();
 
             return turn.GetUnits(caster.CurrentTeam, true).Where(unit =>
-                unit.Summoner != null && unit.Health > 0 && !unit.IsDead);
+                unit.Summoner != null && unit.Health > 0 && !unit.IsDead &&
+                (!onlyOwnedSummons || unit.Summoner == caster));
         }
     }
 }

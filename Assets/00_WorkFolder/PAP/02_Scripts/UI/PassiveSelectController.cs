@@ -19,7 +19,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         [SerializeField] private float dimAlpha = 0.4f;
         [SerializeField] private float closedAlpha = 0.5f;
 
+        private const int OpenSortBoost = 10;   // 선택된 유닛의 패시브 UI가 다른 유닛 UI 위에 오도록
+
         private RectTransform _listArea;
+        private Canvas _canvas;
+        private int _baseSortOrder;
         private Tween _tween;
         private bool _isOpen;
         private bool _isDim;
@@ -31,6 +35,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private void Awake()
         {
             _listArea = characterListView.transform as RectTransform;
+            _canvas = GetComponent<Canvas>();
+            if (_canvas) _baseSortOrder = _canvas.sortingOrder;
         }
 
         public void Initialize(List<PassiveInstance> passives)
@@ -50,6 +56,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             characterListView.UpdateSelection(0);
             group.blocksRaycasts = true;
             transform.SetAsLastSibling();
+            if (_canvas) _canvas.sortingOrder = _baseSortOrder + OpenSortBoost;
             _isOpen = true;
             _hovering = false;
             _outTime = 0f;
@@ -71,6 +78,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
                 _detailOwner = null;
             }
             group.blocksRaycasts = false;
+            if (_canvas) _canvas.sortingOrder = _baseSortOrder;
             FadeGroup();
         }
 

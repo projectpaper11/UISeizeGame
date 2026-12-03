@@ -93,8 +93,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
             await SequenceManager.Instance.Play();
             
-            CheckDead();
-            
+            if (await CheckDead()) return;
+
             IsBusy = false;
             
             
@@ -149,21 +149,25 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                         SkillCommand command = new SkillCommand(unit, target, instance);
                         Submit(command);
                     }
-                    await UniTask.WaitUntil(() => !IsBusy);
+                    await UniTask.WaitUntil(() => !IsBusy || _battleEnded);
+                    if (_battleEnded) return;
                 }
             }
             await UniTask.Delay(1000);
             EndTurn();
         }
 
-        public void EndTurn()
+        public void EndTurn() => EndTurnAsync().Forget();
+
+        private async UniTask EndTurnAsync()
         {
-            if (SeizeMainManager.Instance.CurrentEnable) return;
+            if (_battleEnded || IsBusy || SeizeMainManager.Instance.CurrentEnable) return;
             if (CurrentTeam == Team.Ready)
             {
                 BeginTurn(Team.Player).Forget();
                 return;
             }
+            IsBusy = true;
             var endingUnits = _units.Where(x => x.CurrentTeam == CurrentTeam).ToList();
             foreach (Unit.Unit unit in endingUnits)
             {
@@ -191,7 +195,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             foreach (Unit.Unit unit in endingUnits)
                 unit.AdvanceFrostImmunity();
 
-            if (!CheckDead())
+            if (!await CheckDead())
             {
                 BeginTurn(CurrentTeam == Team.Player ? Team.Enemy : Team.Player).Forget();
             }
@@ -258,17 +262,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 StatusDescriptionManager.Instance.EnableRayCast(false);
             }
             await UniTask.WaitUntil(() => !SequenceManager.Instance.IsPlaying);
-            IsBusy = false;
+            bool battleEnded = await CheckDead();
+
+            if (!battleEnded) IsBusy = false;
             if (CurrentTeam == Team.Player)
             {
-                SelectController.Instance.ReturnAll();
+                if (!battleEnded) SelectController.Instance.ReturnAll();
                 StatusDescriptionManager.Instance.EnableRayCast(true);
             }
-
-            CheckDead();
         }
 
-        public bool CheckDead()
+        private async UniTask<bool> CheckDead()
         {
             if (_battleEnded) return true;
             List<Unit.Unit> newlyDead = new List<Unit.Unit>();
@@ -281,6 +285,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
 
             foreach (Unit.Unit dead in newlyDead)
+                dead.TriggerPassives(PassiveTrigger.OnDeath, new PassiveContext());
+
+            foreach (Unit.Unit dead in newlyDead)
             {
                 if (dead.Summoner == null) continue;
 
@@ -289,6 +296,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     if (ally.Health > 0 && !ally.IsDead)
                         ally.TriggerPassives(PassiveTrigger.OnAlliedSummonLost, new PassiveContext(dead, 0));
                 }
+            }
+
+            var sequence = SequenceManager.Instance;
+            if (newlyDead.Count > 0)
+            {
+                if (sequence.IsPlaying)
+                    await UniTask.WaitUntil(() => !sequence.IsPlaying);
+                else if (sequence.HasPendingActions)
+                    await sequence.Play();
             }
 
             if (_units.Where(x => x.CurrentTeam == Team.Player).ToList().Count <= 0)

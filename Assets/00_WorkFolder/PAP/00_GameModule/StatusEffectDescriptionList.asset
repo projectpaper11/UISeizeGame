@@ -59,5 +59,7 @@ MonoBehaviour:
     Effect: {fileID: 11400000, guid: b342aaadb899c9e40897081c86ed10dc, type: 2}
   - Key: frost
     Effect: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
+  - Key: shield
+    Effect: {fileID: 11400000, guid: da7f7c2635e89137cb96f1db40cd8fd9, type: 2}
   - Key: combo
     Effect: {fileID: 11400000, guid: dcd2a9010e7a4441bdd1f7d8acb10980, type: 2}

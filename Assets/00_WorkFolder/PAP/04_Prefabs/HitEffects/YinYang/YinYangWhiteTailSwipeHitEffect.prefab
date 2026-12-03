@@ -141,7 +141,7 @@ MonoBehaviour:
   - rid: 7500004
   - rid: 7500006
   - rid: 7500007
-  - rid: 4412340230937116771
+  - rid: 7500008
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   RestoreInitialValuesOnDisable: 0
@@ -402,7 +402,7 @@ MonoBehaviour:
         RepeatUntilStopped: 0
         CameraShakeProperties:
           Duration: 0.12
-          Amplitude: 0.2
+          Amplitude: 0.20
           Frequency: 30
           AmplitudeX: 1
           AmplitudeY: 0.65
@@ -484,11 +484,11 @@ MonoBehaviour:
         TargetGameObject: {fileID: 100000}
         ExtraTargetGameObjects: []
         Mode: 0
-    - rid: 4412340230937116771
+    - rid: 7500008
       type: {class: MMF_Sound, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
         Active: 1
-        UniqueID: -400547048
+        UniqueID: 927870967
         Label: Skill Audio
         OriginalLabel: 
         ChannelMode: 0

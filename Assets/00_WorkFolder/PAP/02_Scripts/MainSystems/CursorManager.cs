@@ -21,15 +21,26 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         
         private void Awake()
         {
-            {
-                Instance = this;
-                ChangeCursor(CursorType.Normal);
-            }
+            Instance = this;
+            ChangeCursor(CursorType.Normal);
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+                Instance = null;
         }
 
         private void Update()
         {
-            ChangeClickCursor();
+            var mouse = Mouse.current;
+            if (mouse == null)
+                return;
+
+            ChangeClickCursor(mouse);
+            if (!targetCursor)
+                return;
+
             targetCursor.transform.rotation *= Quaternion.Euler(0, 0, -100f * Time.deltaTime);
             if (_anchorTargets != null)
             {
@@ -41,15 +52,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
             else
             {
-                targetCursor.transform.position = Vector3.Lerp(targetCursor.transform.position,  
-                    _anchorTarget ? _anchorTarget.position : (Vector2)Camera.main!.ScreenToWorldPoint(Mouse.current.position.ReadValue()), 
+                targetCursor.transform.position = Vector3.Lerp(targetCursor.transform.position,
+                    _anchorTarget ? _anchorTarget.position : (Vector2)Camera.main!.ScreenToWorldPoint(mouse.position.ReadValue()),
                     6f * Time.deltaTime);
             }
         }
 
-        private void ChangeClickCursor()
+        private void ChangeClickCursor(Mouse mouse)
         {
-            if (Mouse.current.leftButton.isPressed)
+            if (mouse.leftButton.isPressed)
             {
                 ChangeCursor(CursorType.Click);
             }
@@ -79,6 +90,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         public void ActiveTarget()
         {
+            if (!targetCursor)
+                return;
+
             targetCursor.transform.position = (Vector2)Camera.main!.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             _tweens = new List<Tween>()
             {
@@ -90,6 +104,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         {
             _anchorTargets = null;
             _anchorTarget = null;
+            if (!targetCursor)
+                return;
+
             foreach (Image t in targetCursors)
             {
                 t.transform.DOScale(1.5f, 0.2f).OnComplete(() => t.transform.localScale = Vector3.one);
@@ -107,6 +124,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         public void AnchorTargets(List<Transform> trms)
         {
+            if (!targetCursor)
+                return;
+
             _anchorTargets = trms;
             if (_anchorTargets != null)
             {

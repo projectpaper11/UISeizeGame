@@ -9930,7 +9930,7 @@ MonoBehaviour:
   - rid: 4099939440286499086
   - rid: 4099939642525614378
   - rid: 710000002
-  - rid: 4412340230937116761
+  - rid: 4099939642525614379
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   RestoreInitialValuesOnDisable: 0
@@ -10509,7 +10509,7 @@ MonoBehaviour:
         TargetGameObject: {fileID: 3978181067030033476}
         ExtraTargetGameObjects: []
         Mode: 0
-    - rid: 4412340230937116761
+    - rid: 4099939642525614379
       type: {class: MMF_Sound, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
         Active: 1

@@ -8252,13 +8252,11 @@ MonoBehaviour:
   descriptions:
   - "\uD504\uB864\uB85C\uADF8"
   - "\uC2DC\uC791"
-  - "\uC77C\uBC18 \uC804\uD22C \uC801\uC758 \uCD5C\uB300 \uCCB4\uB825 +20%"
-  - "\uC77C\uBC18 \uC804\uD22C \uC801\uC758 \uACF5\uACA9\uB825 +20%"
-  - "\uC911\uAC04 \uBCF4\uC2A4\uC758 \uCD5C\uB300 \uCCB4\uB825 +25%"
-  - "\uBAA8\uB4E0 \uBCF4\uC2A4\uC758 \uACF5\uACA9\uB825 +20%\n\uCD5C\uC885 \uBCF4\uC2A4\uB294
-    \uB450 \uD398\uC774\uC988 \uBAA8\uB450 \uC801\uC6A9"
-  - "\uCCB4\uB825 \uAC15\uD0C8\uB85C \uB2E4\uC74C \uC804\uD22C\uAE4C\uC9C0 \uAC00\uC838\uAC00\uB294\n\uCD5C\uB300
-    \uCCB4\uB825 \uC99D\uAC00\uB7C9\uC758 \uC804\uD22C\uB2F9 \uC0C1\uD55C 10"
+  - "\uC77C\uBC18 \uC804\uD22C \uC801\uC758 \uCD5C\uB300 \uCCB4\uB825 +20%\n\uBCF4\uC2A4\uC758 \uCD5C\uB300 \uCCB4\uB825 +5%"
+  - "\uBAA8\uB4E0 \uC801\uC758 \uACF5\uACA9\uB825 +20%"
+  - "\uBAA8\uB4E0 \uBCF4\uC2A4\uC758 \uCD5C\uB300 \uCCB4\uB825 +10%\n\uCD5C\uC885 \uBCF4\uC2A4\uB294 \uB450 \uD398\uC774\uC988 \uBAA8\uB450 \uC801\uC6A9"
+  - "\uBAA8\uB4E0 \uBCF4\uC2A4\uC758 \uACF5\uACA9\uB825 +15%\n\uCD5C\uC885 \uBCF4\uC2A4\uB294 \uB450 \uD398\uC774\uC988 \uBAA8\uB450 \uC801\uC6A9"
+  - "\uD50C\uB808\uC774\uC5B4\uC758 \uCD5C\uB300 \uB9C8\uB098 \uC0C1\uD55C 4"
   - "\uC0AC\uC2AC \uBCF5\uAD6C\uC2DC\n\uC0AC\uC2AC \uD558\uB098\uAC00 \uBD80\uC11C\uC9C4
     \uC0AC\uC2AC\uB85C \uBCC0\uACBD \uB428"
   - "\uCD5C\uC885 \uBCF4\uC2A4 1, 2\uD398\uC774\uC988 \uC2DC\uC791 \uC2DC\n\uC801
@@ -8293,18 +8291,18 @@ MonoBehaviour:
   - {fileID: 2099580695}
   - {fileID: 1778729946}
   descriptions:
-  - "\uCCB4\uB825 + 10\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 10"
-  - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 10"
+  - "\uCCB4\uB825 + 15\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 10"
+  - "\uACF5\uACA9\uB825 + 2\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 10"
   - "\uCD5C\uB300 \uB9C8\uB098 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
   - "\uCCB4\uB825 + 15\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
-  - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
+  - "\uACF5\uACA9\uB825 + 2\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
   - "\uCD5C\uB300 \uB9C8\uB098 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
   - "\uCCB4\uB825 + 15\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
   - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
   - "\uCD5C\uB300 \uB9C8\uB098 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 35"
   - "\uCCB4\uB825 + 20\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 30"
   - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 50"
-  - "\uACF5\uACA9\uB825 + 2\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 50"
+  - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 50"
   - "\uCD94\uAC00 \uC0AC\uC2AC + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 100"
   gameData: {fileID: 11400000, guid: a280f23f7e9cbbb4ebdf7f2c508aebf9, type: 2}
   chainPointText: {fileID: 257711640}
@@ -8935,6 +8933,36 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2106062677}
   m_CullTransparentMesh: 1
+--- !u!1001 &1631371958551275195
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d649772e224d4879865bd983bc33dbdd, type: 3}
+--- !u!1001 &7716204431152009001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 781643479, guid: ddfb771fee04490ba45fc814a19641e0, type: 3}
+      propertyPath: m_Name
+      value: SettingSystem
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ddfb771fee04490ba45fc814a19641e0, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -8943,3 +8971,5 @@ SceneRoots:
   - {fileID: 864241867}
   - {fileID: 1228903755}
   - {fileID: 340999783}
+  - {fileID: 1631371958551275195}
+  - {fileID: 7716204431152009001}

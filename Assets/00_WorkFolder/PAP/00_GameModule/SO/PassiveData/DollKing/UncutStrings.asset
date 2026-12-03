@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: UncutStrings
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 34
+  PassiveName: "\uB04A\uC5B4\uC9C0\uC9C0 \uC54A\uB294 \uC2E4"
+  Description: "[\uC0AC\uB9DD \uC2DC] \uC790\uC2E0\uC774 \uC18C\uD658\uD55C \uC544\uAD70 \uC0DD\uC874 \uC18C\uD658\uBB3C \uAC01\uAC01\uC5D0\uAC8C <link=\"strength\"><color=#F99>[\uD798]</color></link> 1, <link=\"patience\"><color=#99F>[\uBCF4\uD638]</color></link> 1 \uBD80\uC5EC.\n\n<size=20><color=#AAAAAA>\uC870\uC885\uB300\uAC00 \uBD80\uB7EC\uC9C4 \uB4A4\uC5D0\uB3C4, \uC778\uD615\uB4E4\uC740 \uC2A4\uC2A4\uB85C \uC2E4\uC744 \uC7A1\uACE0 \uC77C\uC5B4\uC130\uB2E4.</color></size>"
+  Portrait: {fileID: 21300000, guid: a21911e7d880485fbab2be2abfada7c1, type: 3}
+  dataTrigger:
+  - Trigger: 17
+    targetType: 0
+    Effects:
+    - rid: 101
+    - rid: 102
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: AlliedSummonStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        addCount: 1
+        targetType: 1
+        onlyOwnedSummons: 1
+    - rid: 102
+      type: {class: AlliedSummonStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
+        addCount: 1
+        targetType: 1
+        onlyOwnedSummons: 1

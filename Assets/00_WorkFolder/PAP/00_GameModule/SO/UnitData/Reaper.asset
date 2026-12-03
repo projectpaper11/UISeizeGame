@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Reaper
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 51
-  damage: 5
-  cost: 4
+  health: 80
+  damage: 8
+  cost: 5
   unitName: "\uC0AC\uC2E0"
   profile: {fileID: 3926348696441580928, guid: 29ad02766e7e6af7a43774a84a3c8253, type: 3}
   skillDatas:
@@ -27,6 +27,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e8e6c852ec009005777df1622445ee41, type: 2}
   - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
   isMain: 0
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uC0AC\uC2E0"
   behindDescription: "\uD574\uACE8\uC758 \uB208\uC5D0 \uBE44\uCE5C \uACF5\uD5C8\uB294

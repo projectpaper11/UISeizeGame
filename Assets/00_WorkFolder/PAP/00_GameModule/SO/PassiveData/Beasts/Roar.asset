@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 2
   PassiveName: "포효"
-  Description: "[턴 시작 시] <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 2 얻음\n\n<size=20><color=#AAAAAA>머리를 쳐들고, 굶주림에 미친 듯 다가오는 사자</color></size>"
+  Description: "[턴 시작 시] <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 1 얻음\n\n<size=20><color=#AAAAAA>머리를 쳐들고, 굶주림에 미친 듯 다가오는 사자</color></size>"
   Portrait: {fileID: 21300000, guid: a0047a6606834e948330b0250afe801a, type: 3}
   dataTrigger: 
     - Trigger: 1
@@ -28,5 +28,5 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
         targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
-        addCount: 2
+        addCount: 1
         targetType: 1

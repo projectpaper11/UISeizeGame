@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using _00_WorkFolder.KJS._00.Scripts.Dictionary;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.SO;
@@ -12,12 +12,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 {
     public class BattleSetup : MonoBehaviour
     {
-        private const float FormationSpacing = 7f;
+        private const float FormationSpacing = 4.5f;
         private const float SummonHorizontalMargin = 2f;
         private const int FinalBossPhaseCostBonus = 3;
         private const float BgmSwapFadeDuration = 0.6f;
         private const float PlayerSummonHealthShare = 0.1f;   // 주인공이 기본보다 늘린 최대 체력 중 소환물이 받는 비율
         private const float PlayerSummonDamageShare = 0.5f;   // 주인공이 기본보다 늘린 공격력 중 소환물이 받는 비율
+        private const float AscNormalHealthRate = 1.2f;       // 승천1: 일반 적 최대 체력
+        private const float AscBossHealthRate = 1.05f;        // 승천1: 보스 최대 체력
+        private const float AscAllDamageRate = 1.2f;          // 승천2: 모든 적 공격력
+        private const float AscBossExtraHealthRate = 1.1f;    // 승천3: 보스 최대 체력 추가
+        private const float AscBossDamageRate = 1.15f;        // 승천4: 보스 공격력
+        private const int AscManaCapLevel = 5;                // 승천5: 플레이어 최대 마나 상한
+        private const int AscPlayerManaCap = 4;
 
         [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private Transform playerSpawnPoint;
@@ -43,6 +50,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private void SetUp()
         {
+            Unit.Unit.PlayerCostLimit = gameData.AscensionLevel >= AscManaCapLevel ? AscPlayerManaCap : Unit.Unit.MaxCostLimit;
             SetupUnits();
             SetupBgm();
             if (HasFinalBossCostBonus)
@@ -51,11 +59,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private void SetupBgm()
         {
-            if (Seize.Audio.SeizeAudio.MainMenuMusicOnly)
-            {
-                if (bgmSource) { bgmSource.Stop(); bgmSource.playOnAwake = false; }
-                return;
-            }
             AudioClip targetClip = null;
             if (gameData.TargetUnitList[0].bgmClip != null)
                 targetClip = gameData.TargetUnitList[0].bgmClip;
@@ -179,7 +182,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         {
             var bonuses = team == Team.Player ? gameData.GetSeizedStats(data) : default;
             int healthBonus = bonuses.health, damageBonus = bonuses.damage;
-            // 적 소환물은 아래 배율로 크는데 플레이어 소환물은 원본 그대로라, 주인공 성장분 일부를 나눠 준다
             Unit.Unit main = SeizeMainManager.Instance ? SeizeMainManager.Instance.mainUnit : null;
             if (isSummon && team == Team.Player && main != null)
             {
@@ -193,19 +195,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 bool bossStage = gameData.IsBossStage;
                 float healthRate = balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, bossStage);
                 float damageRate = balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage, bossStage);
-                int ascension = gameData.AscensionLevel;
-
-                if (!bossStage)
-                {
-                    if (ascension >= 1) healthRate *= 1.2f;
-                    if (ascension >= 2) damageRate *= 1.2f;
-                }
-                else
-                {
-                    if (ascension >= 3 && !gameData.IsFinalStage) healthRate *= 1.25f;
-                    if (ascension >= 4) damageRate *= 1.2f;
-                }
-
+                ApplyAscension(bossStage, ref healthRate, ref damageRate);
                 unit.ScaleStats(healthRate, damageRate);
             }
             var view = Instantiate(viewPrefab, position, rotation);
@@ -229,15 +219,29 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
         }
         
+        private void ApplyAscension(bool bossStage, ref float healthRate, ref float damageRate) =>
+            ApplyAscension(gameData.AscensionLevel, bossStage, ref healthRate, ref damageRate);
+
+        // 유닛 에디터의 예상 수치도 같은 계산을 쓴다
+        public static void ApplyAscension(int ascension, bool bossStage, ref float healthRate, ref float damageRate)
+        {
+            if (ascension >= 1) healthRate *= bossStage ? AscBossHealthRate : AscNormalHealthRate;
+            if (ascension >= 2) damageRate *= AscAllDamageRate;
+            if (!bossStage) return;
+            if (ascension >= 3) healthRate *= AscBossExtraHealthRate;
+            if (ascension >= 4) damageRate *= AscBossDamageRate;
+        }
+
         public Unit.Unit CreateBoss(UnitDataSO data, Team team)
         {
             Unit.Unit unit = new Unit.Unit(data, team);
             BalanceDataSO balance = gameData.Balance;
             if (team == Team.Enemy && balance)
             {
+                float healthRate = balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, true);
                 float damageRate = balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage, true);
-                if (gameData.AscensionLevel >= 4) damageRate *= 1.2f;
-                unit.ScaleStats(balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, true), damageRate);
+                ApplyAscension(true, ref healthRate, ref damageRate);
+                unit.ScaleStats(healthRate, damageRate);
             }
 
             UnitView view = Instantiate(bossViewPrefab, new Vector3(0,1,0), Quaternion.identity);
@@ -258,7 +262,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private void SwapBgm(AudioClip clip)
         {
-            if (Seize.Audio.SeizeAudio.MainMenuMusicOnly) return;
             if (!clip || !bgmSource || bgmSource.clip == clip) return;
             float volume = bgmSource.volume;
             bgmSource.DOKill();

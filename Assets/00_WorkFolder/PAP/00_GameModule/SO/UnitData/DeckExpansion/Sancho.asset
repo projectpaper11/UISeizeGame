@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sancho
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 22
-  damage: 2
+  damage: 3
   cost: 2
   unitName: "산초"
   profile: {fileID: 6121299697807078342, guid: 7c01e7b4e70643229d0b79c23d1a750b, type: 3}

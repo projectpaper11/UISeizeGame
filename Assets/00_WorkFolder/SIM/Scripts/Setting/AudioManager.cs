@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
@@ -33,7 +33,8 @@ public class AudioManager : MonoBehaviour
 
     public void SetMasterVolume(float volume)
     {
-        masterMixer.SetFloat("MasterVolume", ToDecibels(volume));
+        // 믹서에 연결되지 않은 소리(이펙트 등)까지 줄도록 전체 볼륨은 AudioListener로 조절한다
+        AudioListener.volume = Mathf.Clamp01(volume / 100f);
     }
 
     public void SetBGMVolume(float volume)

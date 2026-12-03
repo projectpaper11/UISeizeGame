@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Demian
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 78
-  damage: 1
-  cost: 5
+  health: 100
+  damage: 7
+  cost: 6
   unitName: "\uB370\uBBF8\uC548"
   profile: {fileID: 3785882417112685620, guid: 993b99589929823498a840f7ff3b66ea, type: 3}
   skillDatas:
@@ -30,6 +30,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: abb514d8328d392469bccefca4bba1a1, type: 2}
   - {fileID: 11400000, guid: 951f717d811f496b8baac32c7f62ec59, type: 2}
   isMain: 0
+  knockbackImmune: 0
+  bgmClip: {fileID: 0}
   behindName: "\uC0C8"
   behindDescription: "\uC0C8\uB294 \uC2E0\uC5D0\uAC8C\uB85C \uB0A0\uC544\uAC04\uB2E4.
     \uADF8 \uC2E0\uC758 \uC774\uB984\uC740 \uC544\uBE0C\uB77D\uC0AC\uC2A4\uB2E4."
+  OpenEffect: {fileID: 0}

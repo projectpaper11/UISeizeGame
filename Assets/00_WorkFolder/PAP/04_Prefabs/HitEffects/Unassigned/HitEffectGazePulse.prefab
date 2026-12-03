@@ -159,7 +159,7 @@ MonoBehaviour:
   - rid: 1800013
   - rid: 1800014
   - rid: 1800015
-  - rid: 4412340230937116764
+  - rid: 1800016
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   RestoreInitialValuesOnDisable: 0
@@ -2094,11 +2094,11 @@ MonoBehaviour:
         DeclaredDuration: 0.275
         ForceSimulationSpeed: 0
         ForcedSimulationSpeed: {x: 0.1, y: 1}
-    - rid: 4412340230937116764
+    - rid: 1800016
       type: {class: MMF_Sound, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
         Active: 1
-        UniqueID: -1486343520
+        UniqueID: 927870967
         Label: Skill Audio
         OriginalLabel: 
         ChannelMode: 0
@@ -17233,7 +17233,7 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100007}
   serializedVersion: 8
-  lengthInSec: 0.05
+  lengthInSec: 0.025
   simulationSpeed: 1
   stopAction: 0
   cullingMode: 0
@@ -22145,7 +22145,7 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100008}
   serializedVersion: 8
-  lengthInSec: 0.05
+  lengthInSec: 0.025
   simulationSpeed: 1
   stopAction: 0
   cullingMode: 0
@@ -27057,7 +27057,7 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100009}
   serializedVersion: 8
-  lengthInSec: 0.05
+  lengthInSec: 0.025
   simulationSpeed: 1
   stopAction: 0
   cullingMode: 0
@@ -27568,7 +27568,7 @@ ParticleSystem:
     startRotation:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 6.2831855
+      scalar: 6.2831853
       minScalar: 0
       maxCurve:
         serializedVersion: 2

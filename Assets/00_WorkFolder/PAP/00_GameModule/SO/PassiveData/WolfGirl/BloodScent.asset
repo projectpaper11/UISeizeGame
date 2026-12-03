@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 33
   PassiveName: "피 냄새"
-  Description: "아군 소환물이 명중하면 대상에게 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 2 부여\n\n<size=20><color=#AAAAAA>상처 난 짐승은 멀리서도 냄새로 알 수 있다.</color></size>"
+  Description: "아군 소환물이 명중하면 대상에게 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>상처 난 짐승은 멀리서도 냄새로 알 수 있다.</color></size>"
   Portrait: {fileID: 21300000, guid: d616c3f5ae9748fe8933e109e133470e, type: 3}
   dataTrigger: 
     - Trigger: 16
@@ -28,4 +28,4 @@ MonoBehaviour:
       type: {class: SummonHitApplyStatus, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
       data: 
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
-        addCount: 2
+        addCount: 1

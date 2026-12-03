@@ -10,7 +10,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
     public class Frost : AbstractStatusSO
     {
         private const int FreezeThreshold = 10;
-        private const int StacksAfterStunt = 5;
+        private const int StacksAfterStunt = 0;
         [SerializeField] private Stunt actionBlockStatus;
         [SerializeField] private Sprite frozenShell;
         [SerializeField] private MMF_Player freezeImpact;
@@ -20,7 +20,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
         public override string GetDescription(StatusInstance inst) => DefaultDescription();
 
         public override string DefaultDescription() =>
-            $"{FreezeThreshold}스택 도달 시 행동 불가. 이후 한 턴간 서리가 쌓이지 않음.";
+            $"{FreezeThreshold}스택 도달 시 스택 전부 소모, 행동 불가. 이후 두 턴간 서리가 쌓이지 않음.";
 
         public override void OnStackChanged(StatusContext ctx)
         {

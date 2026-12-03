@@ -152,7 +152,7 @@ MonoBehaviour:
   - rid: 1800009
   - rid: 1800010
   - rid: 1800011
-  - rid: 4412340230937116765
+  - rid: 1800012
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   RestoreInitialValuesOnDisable: 0
@@ -1738,11 +1738,11 @@ MonoBehaviour:
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
-    - rid: 4412340230937116765
+    - rid: 1800012
       type: {class: MMF_Sound, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
         Active: 1
-        UniqueID: -987129909
+        UniqueID: 927870967
         Label: Skill Audio
         OriginalLabel: 
         ChannelMode: 0

@@ -17,7 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 150% 피해. 살아 있는 아군 줄인형 1기당 공격력의 30%만큼 피해 증가."
   TargetType: 1
   Cost: 3
-  skillCooldown: 2
+  skillCooldown: 0
   beforeSoloEffects:
   - rid: 901
   - rid: 902

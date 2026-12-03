@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Mana 4
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC21C\uD658 IV"
-  Description: "\uCD5C\uB300 \uB9C8\uB098 +2\n<link=\"swift\"><color=#FF8>[\uC2E0\uC18D]</color></link>
-    2 \uC5BB\uC74C"
+  Description: "[\uC804\uD22C \uC2DC\uC791 \uC2DC] \uCD5C\uB300 \uB9C8\uB098 +2\n<link=\"swift\"><color=#FF8>[\uC2E0\uC18D]</color></link> 2 \uC5BB\uC74C"
   Portrait: {fileID: 21300000, guid: bf260be24b5058c4c893dbcd6b7cf246, type: 3}
   dataTrigger:
   - Trigger: 0

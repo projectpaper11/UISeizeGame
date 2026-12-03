@@ -54,7 +54,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         private const int OpenSortOrder = 4;
         private const int MainSortOrder = 4;
         private const int LungeSortBoost = 5;
-        private const float ChainCloseTime = 0.3f;  
+        private const float ChainCloseTime = 0.3f;
         private int _sortBoost;
         private GameObject _statusFrameObj;
 
@@ -300,6 +300,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             profileTrm.DOPunchScale(new Vector3(0.12f, -0.1f, 0f), 0.3f, 7, 0.6f)
                 .SetLink(profileTrm.gameObject)
                 .OnKill(() => { if (profileTrm != null) profileTrm.localScale = baseScale; });
+        }
+
+        // 튜토리얼 강탈 연출용: 이름과 프로필(모습)을 바꾼다
+        public TextMeshPro NameText => nameText;
+        public Transform ProfileTrm => profileTrm;
+
+        public UnitProfile ChangeProfile(UnitProfile prefab)
+        {
+            if (_profile) Destroy(_profile.gameObject);
+            _profile = Instantiate(prefab, profileTrm);
+            return _profile;
         }
 
         #endregion

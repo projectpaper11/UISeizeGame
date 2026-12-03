@@ -16,7 +16,7 @@ MonoBehaviour:
   skillName: "\uBD09\uD569 \uC8FC\uBA39"
   skillDescription: "적 하나에게 140% 피해.\n명중 시 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 2 부여"
   TargetType: 1
-  Cost: 2
+  Cost: 3
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects:

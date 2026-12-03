@@ -25,17 +25,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public int MaxHealth;
         public int Damage;
         public const int MaxCostLimit = 10;
+        // 플레이어 팀 최대 마나 상한 (승천 단계에 따라 BattleSetup이 전투 시작 때 정한다)
+        public static int PlayerCostLimit { get; set; } = MaxCostLimit;
         private int _maxCost;
         private int _cost;
+        private int CostLimit => CurrentTeam == Team.Player ? PlayerCostLimit : MaxCostLimit;
         public int MaxCost
         {
             get => _maxCost;
-            set => _maxCost = Mathf.Min(value, MaxCostLimit);
+            set => _maxCost = Mathf.Min(value, CostLimit);
         }
         public int Cost
         {
             get => _cost;
-            set => _cost = Mathf.Min(value, MaxCostLimit);
+            set => _cost = Mathf.Min(value, CostLimit);
         }
         public bool IsDead { get; private set; }
 
@@ -242,8 +245,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             if (_frostImmunityTurns > 0) return false;
 
-            // Count the turn lost to Stunt and one recovery turn for this unit.
-            _frostImmunityTurns = 2;
+            // Count the turn lost to Stunt and two recovery turns for this unit.
+            _frostImmunityTurns = 3;
             return true;
         }
 
