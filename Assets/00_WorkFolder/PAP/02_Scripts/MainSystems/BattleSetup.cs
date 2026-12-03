@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using _00_WorkFolder.KJS._00.Scripts.Dictionary;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.SO;
@@ -51,6 +51,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private void SetupBgm()
         {
+            if (Seize.Audio.SeizeAudio.MainMenuMusicOnly)
+            {
+                if (bgmSource) { bgmSource.Stop(); bgmSource.playOnAwake = false; }
+                return;
+            }
             AudioClip targetClip = null;
             if (gameData.TargetUnitList[0].bgmClip != null)
                 targetClip = gameData.TargetUnitList[0].bgmClip;
@@ -253,6 +258,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private void SwapBgm(AudioClip clip)
         {
+            if (Seize.Audio.SeizeAudio.MainMenuMusicOnly) return;
             if (!clip || !bgmSource || bgmSource.clip == clip) return;
             float volume = bgmSource.volume;
             bgmSource.DOKill();

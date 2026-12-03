@@ -71,6 +71,6 @@ MonoBehaviour:
           percent: 55
           delay: 0
           isDirection: 1
-          vfx: {fileID: 11400000, guid: 38218af7430bc5a48c56cae30b6a8832, type: 3}
+          vfx: {fileID: 11400000, guid: 5abb356f77175abd89c1560f520499da, type: 3}
           modifiers: []
           lastModifiers: []

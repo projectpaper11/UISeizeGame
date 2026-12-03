@@ -40,7 +40,7 @@ MonoBehaviour:
           percent: 120
           delay: 0.06
           isDirection: 1
-          vfx: {fileID: 11400000, guid: 1f7d29669b8043f3ad3c58b508bcda27, type: 3}
+          vfx: {fileID: 11400000, guid: e018d5caf5125b1791c9a6ae674d91bb, type: 3}
           onHitStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
           onHitStacks: 2
           modifiers: []

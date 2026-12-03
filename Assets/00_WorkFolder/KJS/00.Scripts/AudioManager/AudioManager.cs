@@ -3,6 +3,7 @@ using System.Threading;
 using _00_WorkFolder.PAP._02_Scripts.Factory;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using Task = System.Threading.Tasks.Task;
 
 namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
@@ -11,6 +12,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
     {
         public static AudioManager instance;
         private AudioSource bgmSource;
+        public AudioSource BgmSource => bgmSource;
         [SerializeField] private BgmSO bgmData;
         [SerializeField] private SfxSO sfxData;
         [SerializeField] GameObject sfxPrefab;
@@ -26,6 +28,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
                 bgmSource = GetComponent<AudioSource>();
                 bgmSource.playOnAwake = false;
                 bgmSource.loop = true;
+                bgmData?.Init();
+                sfxData?.Init();
             }
             else
             {
@@ -36,12 +40,31 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
 
         private void Start()
         {
+            bgmData?.Init();
+            sfxData?.Init();
+            SyncMainMenuMusic();
+        }
+
+        public void SyncMainMenuMusic()
+        {
+            var settings = Resources.Load<Seize.Audio.SeizeAudioConfig>("SeizeAudioConfig");
+            if (settings == null || bgmSource == null) return;
+            bgmSource.outputAudioMixerGroup = settings.bgmGroup;
+            if (SceneManager.GetActiveScene().name != "MainMenu")
+            {
+                bgmSource.Stop();
+                return;
+            }
+            if (settings.mainMenuMusic == null || bgmData == null) return;
             bgmData.Init();
-            sfxData.Init();
+            bgmData.bgmClipDict[settings.mainMenuMusic.name] = settings.mainMenuMusic;
+            if (bgmSource.isPlaying && bgmSource.clip == settings.mainMenuMusic) return;
+            PlayBGM(new BgmData(settings.mainMenuMusic.name, settings.menuVolume, 1f));
         }
 
         public void PlayBGM(BgmData bgm)
         {
+            if (Seize.Audio.SeizeAudio.MainMenuMusicOnly && SceneManager.GetActiveScene().name != "MainMenu") return;
             if (string.IsNullOrEmpty(bgm.BGMName) ||
                 !bgmData.bgmClipDict.TryGetValue(bgm.BGMName, out AudioClip clip))
             {
@@ -67,26 +90,20 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
             GameObject sfxPrefab = Instantiate(this.sfxPrefab, gameObject.transform);
             AudioSource source = sfxPrefab.GetComponent<AudioSource>();
             source.clip = clip;
+            if (Seize.Audio.SeizeAudio.Instance) source.outputAudioMixerGroup = Seize.Audio.SeizeAudio.Instance.SfxGroup;
             source.pitch = sfx.Pitch;
             source.volume = sfx.Volume;
             source.Play();
             await Task.Delay((int)(clip.length * 1000) + 1000);
             Destroy(sfxPrefab);
         }
+
+        private void OnDestroy()
+        {
+            if (instance == this) instance = null;
+        }
         
 
-        private void Update()
-        {
-            if (Keyboard.current.bKey.wasPressedThisFrame)
-            {
-                BgmData bgm = new BgmData("LobbyBGM", 1f, 1f);
-                PlayBGM(bgm);
-            }
-            if (Keyboard.current.sKey.wasPressedThisFrame)
-            {
-                SfxData sfx = new SfxData("Boost1", 1f, 1f);
-                PlaySFX(sfx);
-            }
-        }
+
     }
 }

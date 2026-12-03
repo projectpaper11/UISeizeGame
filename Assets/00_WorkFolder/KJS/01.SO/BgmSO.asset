@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.AudioManager.BgmSO
   bgmClipList:
   - {fileID: 8300000, guid: ccdc1026f90774226b4c0759093380b3, type: 3}
+  - {fileID: 8300000, guid: 9b0261d3d7f6510e86548523faeb864d, type: 3}

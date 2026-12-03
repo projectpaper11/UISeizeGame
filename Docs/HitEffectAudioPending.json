@@ -1,0 +1,113 @@
+{
+  "summary": {
+    "connected": 49,
+    "missing": 15,
+    "needs_review": 0,
+    "no_player": 1
+  },
+  "connected_skill_prefab_references": 75,
+  "missing": [
+    {
+      "prefab": "AxeKiller/ConfessionImpact.prefab",
+      "skills": [
+        "자백"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "BabaYaga/BoneFenceImpact.prefab",
+      "skills": [
+        "뼈 울타리"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "Demian/BreakTheEggImpact.prefab",
+      "skills": [
+        "알을 깨고"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "DollKing/CurtainCallImpact.prefab",
+      "skills": [
+        "커튼콜"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "Mafia/AssassinContractMark.prefab",
+      "skills": [],
+      "reason": "No direct SkillData reference found"
+    },
+    {
+      "prefab": "Mephistopheles/DemonAbsorbHitEffect.prefab",
+      "skills": [],
+      "reason": "No direct SkillData reference found"
+    },
+    {
+      "prefab": "MonsterGirl/LightningNightImpact.prefab",
+      "skills": [
+        "번개의 밤"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "Prometheus/BreakTheChainsImpact.prefab",
+      "skills": [
+        "사슬을 끊고"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "SnowQueen/BlizzardSleighImpact.prefab",
+      "skills": [
+        "눈보라 마차"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "TheKnight/PierceHitEffect.prefab",
+      "skills": [
+        "창찌르기"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "Tinderbox/SicEmImpact.prefab",
+      "skills": [
+        "물어라!"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "Unassigned/SimpleStabHitEffect.prefab",
+      "skills": [
+        "찌르기"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "WolfGirl/HuntingSignalImpact.prefab",
+      "skills": [
+        "사냥 신호"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "YinYang/TaegukYangImpact.prefab",
+      "skills": [
+        "태극"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    },
+    {
+      "prefab": "YinYang/TaegukYinImpact.prefab",
+      "skills": [
+        "태극"
+      ],
+      "reason": "No confirmed registered individual or group source"
+    }
+  ],
+  "validation": "Audio GUIDs, OurGame/Sfx group, OnDemand playback and managed-reference IDs checked. In-game playback was not tested."
+}

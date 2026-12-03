@@ -30,7 +30,7 @@ MonoBehaviour:
       type: {class: SacrificeSkeletonEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         skeletonData: {fileID: 11400000, guid: 53158da0c5dd8909b8993d1e08e49133, type: 2}
-        sacrificeFeedback: {fileID: 4687373904486308234, guid: c51b51faaf61e634dbc5bf6643eadd26, type: 3}
+        sacrificeFeedback: {fileID: 4687373904486308234, guid: 26efabd35259563583960780f039af47, type: 3}
         boneFragment: {fileID: 21300000, guid: 97059ab08706d2bccf777d3c5cb2e23e, type: 3}
         knockbackSpeed: 3
         burstHit:
@@ -38,7 +38,7 @@ MonoBehaviour:
           percent: 0
           delay: 0.06
           isDirection: 1
-          vfx: {fileID: 4687373904486308234, guid: c51b51faaf61e634dbc5bf6643eadd26, type: 3}
+          vfx: {fileID: 4687373904486308234, guid: 26efabd35259563583960780f039af47, type: 3}
           modifiers: []
           lastModifiers: []
     - rid: 102
