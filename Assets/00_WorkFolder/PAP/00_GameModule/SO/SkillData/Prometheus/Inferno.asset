@@ -16,8 +16,8 @@ MonoBehaviour:
   skillName: "겁화"
   skillDescription: "적 하나의 <link=\"burn\"><color=#F82>[화상]</color></link>을 발동시킵니다. (<link=\"burn\"><color=#F82>[화상]</color></link>만큼 피해, 절반 소모)"
   TargetType: 1
-  Cost: 3
-  skillCooldown: 2
+  Cost: 2
+  skillCooldown: 1
   beforeSoloEffects: []
   skillEffects: 
     - {rid: 101}

@@ -250,6 +250,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             TurnManager.Instance.RegisterUnit(unit);
             StatusFrameView statusView = Instantiate(bossStatusViewPrefab, statusViewParent);
             view.Initialize(unit, statusView);
+            // 전투 도중 나타나는 보스도 [전투 시작 시] 패시브를 받는다
+            if (TurnManager.Instance.CurrentTurn > 0)
+            {
+                unit.TriggerPassives(Passive.PassiveTrigger.OnBattleStarted, new Passive.PassiveContext());
+                view.StatusFrameView.Refresh(unit.StatusInstances);
+            }
             if (team == Team.Enemy)
                 SwapBgm(data.bgmClip);
 

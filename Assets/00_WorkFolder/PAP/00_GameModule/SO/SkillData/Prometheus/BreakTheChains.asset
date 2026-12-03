@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 8
   skillName: "사슬을 끊고"
-  skillDescription: "적 하나에게 120% 피해. 명중 시 <link=\"burn\"><color=#F82>[화상]</color></link> 2 부여."
+  skillDescription: "적 하나에게 150% 피해. 명중 시 <link=\"burn\"><color=#F82>[화상]</color></link> 3 부여."
   TargetType: 1
   Cost: 2
   skillCooldown: 1
@@ -33,12 +33,12 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 120
+          percent: 150
           delay: 0
           isDirection: 1
           vfx: {fileID: 11400000, guid: babde46ced504dfe8640ebe0a154188f, type: 3}
           onHitStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
-          onHitStacks: 2
+          onHitStacks: 3
           modifiers: []
           lastModifiers: []
           attackPercentPerAlliedSummon: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 48
   skillName: "눈송이 근위대"
-  skillDescription: "필드의 빈 아군 자리에 [눈송이 근위병] 1기 소환 (최대 2기)"
+  skillDescription: "필드의 빈 아군 자리에 [눈송이 근위병] 1기 소환 (최대 3기)"
   TargetType: 0
   Cost: 2
   skillCooldown: 1
