@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: RaiseSkeleton
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 32
   skillName: "\uBB18\uC9C0 \uAE68\uC6B0\uAE30"
   skillDescription: "\uD544\uB4DC\uC758 \uBE48 \uC544\uAD70 \uC790\uB9AC\uC5D0 [\uD574\uACE8 \uBCD1\uC0AC] 1\uAE30 \uC18C\uD658 (\uCD5C\uB300 2\uAE30)"
   TargetType: 0

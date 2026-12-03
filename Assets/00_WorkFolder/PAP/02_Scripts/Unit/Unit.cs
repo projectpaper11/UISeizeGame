@@ -125,7 +125,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             foreach (PassiveInstance inst in PassiveInstances)
                 foreach (PassiveDataTrigger trig in inst.data.dataTrigger)
-                if (trig.Trigger == trigger)
+                if (inst.enableValue && trig.Trigger == trigger)
                     foreach (AbstractSkillEffect effect in trig.Effects)
                     {
                         List<Unit> targets = new List<Unit>();

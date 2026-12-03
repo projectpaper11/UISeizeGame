@@ -12,23 +12,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: The Forsaken
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 2
   PassiveName: "\uBC84\uB9BC\uBC1B\uC740 \uC790"
-  Description: "[\uCCB4\uB825 50% \uC774\uD558] <link=\"strength\"><color=#F99>\uD798</color></link> 2 \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\"\uC0DD\uBA85\uC758 \uC6D0\uC778\uC744
-    \uC54C\uB824\uBA74 \uBA3C\uC800 \uC8FD\uC74C\uC5D0 \uAD00\uD574 \uC5F0\uAD6C\uD574\uC57C
-    \uD560 \uAC83\uC774\uB2E4.</color></size>"
+  Description: "[\uCCB4\uB825 50% \uC774\uD558\uAC00 \uB418\uBA74 \uC804\uD22C \uC911
+    \uD55C \uBC88] <link=\"strength\"><color=#F99>[\uD798]</color></link> 4 \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uBC84\uB824\uC9C4
+    \uAC83\uC740 \uADF8 \uBB34\uC5C7\uBCF4\uB2E4 \uC624\uB798 \uBC84\uD2F4\uB2E4.</color></size>"
   Portrait: {fileID: 21300000, guid: ebf5122a756a70245aae44efe4eb013e, type: 3}
   dataTrigger:
-  - Trigger: 3
+  - Trigger: 13
     targetType: 0
     Effects:
-    - rid: 3456594213518704730
+    - rid: 101
+    - rid: 102
+    - rid: 103
   references:
     version: 2
     RefIds:
-    - rid: 3456594213518704730
-      type: {class: IfHealthLowerThanPercentThenGiveAndRemoveDebuffsEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+    - rid: 101
+      type: {class: RequireHealthPercent, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        percent: 50
+    - rid: 102
+      type: {class: RequireUseLimit, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        limit: 1
+    - rid: 103
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
-        addCount: 2
-        removeAllDebuffs: 0
-        percent: 0.5
+        addCount: 4
+        targetType: 1
+        onlySummons: 0

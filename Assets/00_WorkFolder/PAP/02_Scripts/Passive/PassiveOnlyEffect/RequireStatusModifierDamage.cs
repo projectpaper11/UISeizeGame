@@ -13,11 +13,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
     {
         public AbstractStatusSO targetEffect;
         public int percent = 100;
+        public int minStacks = 1;
         
         public override void ApplyModifier(PassiveContext effectContext, int currentDamage, out int damage)
         {
             damage = currentDamage;
-            if (effectContext.Other.StatusInstances.Count(x => x.Data == targetEffect) <= 0) return;
+            if (effectContext.Other?.StatusInstances.Find(x => x.Data == targetEffect)?.Stacks < Mathf.Max(1, minStacks) ||
+                effectContext.Other?.StatusInstances.Find(x => x.Data == targetEffect) == null) return;
             damage = Mathf.Max(0,damage + (int)(effectContext.Damage * (percent/100f)));
         }
 

@@ -8297,14 +8297,14 @@ MonoBehaviour:
   - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 10"
   - "\uCD5C\uB300 \uB9C8\uB098 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
   - "\uCCB4\uB825 + 15\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
-  - "\uACF5\uACA9\uB825 + 2\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
+  - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
   - "\uCD5C\uB300 \uB9C8\uB098 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
   - "\uCCB4\uB825 + 15\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
-  - "\uACF5\uACA9\uB825 + 2\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
+  - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
   - "\uCD5C\uB300 \uB9C8\uB098 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 35"
   - "\uCCB4\uB825 + 20\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 30"
+  - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 50"
   - "\uACF5\uACA9\uB825 + 2\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 50"
-  - "\uACF5\uACA9\uB825 + 3\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 50"
   - "\uCD94\uAC00 \uC0AC\uC2AC + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 100"
   gameData: {fileID: 11400000, guid: a280f23f7e9cbbb4ebdf7f2c508aebf9, type: 2}
   chainPointText: {fileID: 257711640}

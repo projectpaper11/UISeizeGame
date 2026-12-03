@@ -242,6 +242,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public bool Submit(ICommand command)
         {
             if (IsBusy) return false;
+            if (CurrentTurn == 0) return false;
             if (!command.CanExecute()) return false;
             command.Execute();
             WaitEffectAsync().Forget();
@@ -307,12 +308,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 bool clearedRun = gameData.IsFinalStage;
                 winSystem.OpenWinFrame(clearedRun);
 
+                gameData.currentChainCount = gameData.currentChainCount.Select(x => x == 1 ? 0 : x).ToArray();
+
                 if (clearedRun)
                     SeungChunManager.RecordClear(gameData);
                 else
                     gameData.AdvanceStage();
 
-                gameData.currentChainCount = gameData.currentChainCount.Select(x => x == 1 ? 0 : x).ToArray();
                 return true;
             }
 

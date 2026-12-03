@@ -4,6 +4,7 @@ using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
+using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.DamageModifiers;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
@@ -45,6 +46,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
         public void Execute()
         {
             int needCost = _skill.ConsumeCurrentCost();
+            _skill.battleUseCount++;
             int publicCost = Mathf.Max(0,needCost - _caster.Cost);
             _caster.Cost -= (needCost - publicCost);
             PublicCostManager.Instance.ChangeTeamCost(_caster.CurrentTeam, -publicCost);
@@ -134,6 +136,28 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
                 effectContext.target = targets[0];
                 effect.Apply(effectContext);
             }
+            var combo = BattleSetup.Instance ? BattleSetup.Instance.GameData.comboStatus : null;
+            if (combo && _caster.Health > 0 && !_caster.IsDead && UsesCombo(_caster, combo))
+            {
+                var previous = _caster.StatusInstances.Find(status => status.Data == combo);
+                if (previous == null || previous.Stacks < Combo.MaximumStacks)
+                {
+                    new StatusEffect { targetStatus = combo, addCount = 1, targetType = TargetType.Self }.Apply(effectContext);
+                    _caster.TriggerPassives(PassiveTrigger.OnComboChanged, new PassiveContext(_caster, 0));
+                }
+            }
+        }
+
+        private static bool UsesCombo(Unit.Unit unit, Combo combo)
+        {
+            if (unit.PassiveInstances.Exists(passive => passive.data != null &&
+                    passive.data.dataTrigger.Exists(trigger => trigger.Trigger == PassiveTrigger.OnComboChanged)))
+                return true;
+
+            return unit.SkillInstances.Exists(skill => skill.data.skillEffects.Exists(effect =>
+                effect is DamageEffect damage && damage.hits.Exists(hit =>
+                    hit.modifiers.Exists(m => m is StackScaledDamageModifier s && s.targetStatus == combo) ||
+                    hit.lastModifiers.Exists(m => m is StackScaledDamageModifier s && s.targetStatus == combo))));
         }
     }
 }

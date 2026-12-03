@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: delusion
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 2
   PassiveName: "\uB9DD\uC0C1"
-  Description: "\uACF5\uACA9 \uC2DC \uD0C0\uACA9\uB9C8\uB2E4 50% \uD655\uB960\uB85C
-    \uBE57\uB098\uAC11\uB2C8\uB2E4. \uBE57\uB098\uAC00\uBA74 \uD798 1\uB97C \uC5BB\uC2B5\uB2C8\uB2E4."
+  Description: "\uACF5\uACA9 \uC2DC \uD0C0\uACA9\uB9C8\uB2E4 50% \uD655\uB960\uB85C \uBE57\uB098\uAC11\uB2C8\uB2E4. \uBE57\uB098\uAC00\uBA74 <link=\"strength\"><color=#F99>[\uD798]</color></link> 1\uC744 \uC5BB\uC2B5\uB2C8\uB2E4."
   Portrait: {fileID: 21300000, guid: dd3037c9a97c7a8488bfe98f2e2c079f, type: 3}
   dataTrigger:
   - Trigger: 12

@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: ContractExecution
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 2
   skillName: "\uACC4\uC57D \uC9D1\uD589"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 250% \uD53C\uD574\uB97C \uC900 \uB4A4 \uC790\uC2E0\uC5D0\uAC8C \uD798 1\uC744 \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 250% \uD53C\uD574\uB97C \uC900 \uB4A4 \uC790\uC2E0\uC5D0\uAC8C <link=\"strength\"><color=#F99>[\uD798]</color></link> 1\uC744 \uBD80\uC5EC\uD569\uB2C8\uB2E4."
   TargetType: 1
   Cost: 4
   skillCooldown: 1

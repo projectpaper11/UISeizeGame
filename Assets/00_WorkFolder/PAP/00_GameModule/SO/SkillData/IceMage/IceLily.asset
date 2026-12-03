@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: IceLily
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 16
   skillName: "\uC5BC\uC74C\uAF43"
   skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 140% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 3 \uBD80\uC5EC"
   TargetType: 1

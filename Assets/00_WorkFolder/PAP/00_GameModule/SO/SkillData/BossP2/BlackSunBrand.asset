@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: BlackSunBrand
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uD751\uC77C\uC758 \uB099\uC778"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 50% \uD53C\uD574.\n\uBA85\uC911
-    \uC2DC [\uD45C\uC801] 1 \uBD80\uC5EC."
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 50% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"target\"><color=#F66>[\uD45C\uC801]</color></link> 1 \uBD80\uC5EC."
   TargetType: 1
   Cost: 2
   skillCooldown: 1

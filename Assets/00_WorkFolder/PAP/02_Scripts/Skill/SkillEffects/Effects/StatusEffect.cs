@@ -13,6 +13,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public AbstractStatusSO targetStatus;
         public int addCount;
         public TargetType targetType = TargetType.Opponent;
+        public bool onlySummons;
         public override bool Apply(EffectContext effectContext)
         {
             Unit.Unit target = null;
@@ -26,6 +27,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                     break;
             }
             
+            if (target == null || targetStatus == null) return false;
+            if (onlySummons && target.Summoner == null) return true;
             if (!SequenceManager.Instance.UnitViews.TryGetValue(target, out UnitView view)) return false;
             StatusInstance inst = target.AddStatusInstance(targetStatus, addCount, effectContext.caster);
             if (inst == null) return true;

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: SnowBloodDrops
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 17
+  PassiveName: "눈 위의 핏방울"
+  Description: "<link=\"bleeding\"><color=#A00>[출혈]</color></link>이 있는 적을 명중 시 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 2 부여\n\n<size=20><color=#AAAAAA>눈처럼 희고, 피처럼 붉고, 흑단처럼 검은 아이를 갖고 싶어라.</color></size>"
+  Portrait: {fileID: 21300000, guid: c80b81d5f1074e6292d4489684326ede, type: 3}
+  dataTrigger: 
+    - Trigger: 4
+      targetType: 1
+      Effects: 
+        - {rid: 101}
+        - {rid: 102}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data: 
+        targetEffect: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
+        amount: 1
+        checkCaster: 0
+        exactAmount: 0
+    - rid: 102
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        targetStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
+        addCount: 2
+        targetType: 1

@@ -13,11 +13,7 @@ MonoBehaviour:
   m_Name: StrangleStance
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uAD50\uC0B4 \uC790\uC138"
-  Description: "\uD604\uC7AC \uC790\uC138\uAC00 \"\uAD50\uC0B4\"\n\uC2A4\uD0AC \uC0AC\uC6A9
-    \uD6C4 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9\n\n<size=20><color=#AAAAAA>\"\uC801\uC744
-    \uAD50\uC0B4\uD560 \uB54C\uB294 \uBB34\uC5C7\uC744 \uC2E0\uACBD\uC368\uC57C \uD558\uB294\uAC00?
-    \uC18C\uC74C? \uAE30\uCC99? \uADF8\uB534 \uAC74 \uC911\uC694\uD558\uC9C0 \uC54A\uAC70\uB4E0
-    \uBAA9\uB9CC \uB178\uB9AC\uBA74 \uAD50\uC0B4\uC774\uC9C0.\"</color></size>"
+  Description: "\uD604\uC7AC <link=\"form\"><color=#FF7>[\uC790\uC138]</color></link>\uAC00 \"\uAD50\uC0B4\"\n\uC2A4\uD0AC \uC0AC\uC6A9 \uD6C4 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9\n\n<size=20><color=#AAAAAA>\"\uC801\uC744 \uAD50\uC0B4\uD560 \uB54C\uB294 \uBB34\uC5C7\uC744 \uC2E0\uACBD\uC368\uC57C \uD558\uB294\uAC00? \uC18C\uC74C? \uAE30\uCC99? \uADF8\uB534 \uAC74 \uC911\uC694\uD558\uC9C0 \uC54A\uAC70\uB4E0 \uBAA9\uB9CC \uB178\uB9AC\uBA74 \uAD50\uC0B4\uC774\uC9C0.\"</color></size>"
   Portrait: {fileID: 21300000, guid: b2ce33dd9d8871541a5a0cfff4904d43, type: 3}
   dataTrigger:
   - Trigger: 10

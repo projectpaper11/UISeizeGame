@@ -13,9 +13,7 @@ MonoBehaviour:
   m_Name: Abraxas
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC544\uBE0C\uB77D\uC0AC\uC2A4"
-  Description: "\uD798, \uBCF4\uD638\uB97C \uC5BB\uC744 \uB54C \uB9C8\uB2E4 \uBCF4\uD638,
-    \uD798\uC744 \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uADF8 \uC2E0\uC758 \uC774\uB984\uC740
-    \uC544\uBE0C\uB77D\uC0AC\uC2A4\uB2E4.</color></size>"
+  Description: "<link=\"strength\"><color=#F99>[\uD798]</color></link>, <link=\"patience\"><color=#99F>[\uBCF4\uD638]</color></link>\uB97C \uC5BB\uC744 \uB54C \uB9C8\uB2E4 <link=\"onepatience\"><color=#99F>[\uC77C\uC2DC \uBCF4\uD638]</color></link>, <link=\"onestrength\"><color=#F99>[\uC77C\uC2DC \uD798]</color></link>\uC744 \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uADF8 \uC2E0\uC758 \uC774\uB984\uC740 \uC544\uBE0C\uB77D\uC0AC\uC2A4\uB2E4.</color></size>"
   Portrait: {fileID: 21300000, guid: 9aeb3c0aac822e542af5aa97affde880, type: 3}
   dataTrigger:
   - Trigger: 7
@@ -42,10 +40,10 @@ MonoBehaviour:
     - rid: 3456594213518704806
       type: {class: StatusEffectNoResponse, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
+        targetStatus: {fileID: 11400000, guid: 459b1d8ef96ad614283355f477d9d70f, type: 2}
         addCount: 1
     - rid: 3456594213518704807
       type: {class: StatusEffectNoResponse, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        targetStatus: {fileID: 11400000, guid: aadd84dda38ceed4ea67f821172596b7, type: 2}
+        targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
         addCount: 1

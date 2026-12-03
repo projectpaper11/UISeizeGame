@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BlackTailSwipe
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uAF2C\uB9AC\uCE58\uAE30-\uC74C"
-  skillDescription: "140%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uC77C\uC2DC \uC57D\uD654 1 \uBD80\uC5EC"
+  skillDescription: "140%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n<link=\"oneweakness\"><color=#F11>[\uC77C\uC2DC \uC57D\uD654]</color></link> 1 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
   skillCooldown: 0

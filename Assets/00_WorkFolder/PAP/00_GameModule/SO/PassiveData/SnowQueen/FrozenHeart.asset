@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: FrozenHeart
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 16
+  PassiveName: "얼어붙은 심장"
+  Description: "<link=\"stunt\"><color=#BBB>[\uD589\uB3D9 \uBD88\uAC00]</color></link> \uC0C1\uD0DC\uC778 \uC801\uC744 \uBA85\uC911 \uC2DC \uD53C\uD574\uB7C9 + 50%\n\n<size=20><color=#AAAAAA>\uADF8 \uC544\uC774\uC758 \uC2EC\uC7A5\uC740 \uC774\uBBF8 \uC5BC\uC74C\uB369\uC5B4\uB9AC\uAC00 \uB418\uC5B4 \uC788\uC5C8\uB2E4.</color></size>"
+  Portrait: {fileID: 21300000, guid: f71a5f622038429aa6fce39a0e89e8ec, type: 3}
+  dataTrigger: 
+    - Trigger: 4
+      targetType: 1
+      Effects: 
+        - {rid: 101}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: RequireStatusModifierDamage, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data: 
+        targetEffect: {fileID: 11400000, guid: b342aaadb899c9e40897081c86ed10dc, type: 2}
+        percent: 50
+        minStacks: 1

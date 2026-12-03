@@ -1,0 +1,292 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 400000}
+  - component: {fileID: 11400000}
+  - component: {fileID: 11400001}
+  m_Layer: 0
+  m_Name: BreakTheChainsImpact
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400000
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+  Feedbacks: []
+  FeedbacksList:
+  - rid: 4320712
+  InitializationMode: 1
+  AutoInitialization: 1
+  SafeMode: 3
+  AutoPlayOnStart: 0
+  AutoPlayOnEnable: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 4320712
+      type: {class: MMF_Events, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
+      data:
+        Active: 1
+        UniqueID: 4320712
+        Label: Animate skill strokes
+        OriginalLabel: Animate skill strokes
+        ChannelMode: 0
+        Channel: 0
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          PlayCount: 0
+          LimitPlayCount: 0
+          MaxPlayCount: 3
+          SetPlayCountToZeroOnReset: 0
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        AutomaticShakerSetupButton:
+          ButtonText: 
+        Owner: {fileID: 11400000}
+        DebugActive: 0
+        PlayEvents:
+          m_PersistentCalls:
+            m_Calls:
+            - m_Target: {fileID: 11400001}
+              m_TargetAssemblyTypeName: _00_WorkFolder.PAP._02_Scripts.Effect.SkillStrokeVfx, Assembly-CSharp
+              m_MethodName: Play
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+        StopEvents:
+          m_PersistentCalls:
+            m_Calls: []
+        InitializationEvents:
+          m_PersistentCalls:
+            m_Calls: []
+        ResetEvents:
+          m_PersistentCalls:
+            m_Calls: []
+--- !u!114 &11400001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8263e55816396f44bda41e24ef33bc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.Effect.SkillStrokeVfx
+  material: {fileID: 2100000, guid: 7a49da38f02742f4af9d9a4cab6cc197, type: 2}
+  offset: {x: 0, y: 0.8}
+  shake: 0.19
+  layers:
+  - shape: 0
+    color: {r: 0.9961, g: 0.4431, b: 0.2157, a: 0.49}
+    offset: {x: 0, y: 0}
+    travel: {x: 0, y: 0}
+    size: {x: 4.5, y: 3.1}
+    angle: 0
+    spin: 0
+    delay: 0
+    duration: 0.43
+    endScale: 1
+  - shape: 6
+    color: {r: 0.5765, g: 0.1765, b: 0.2392, a: 1}
+    offset: {x: 0, y: 0.35}
+    travel: {x: 0, y: 0.39}
+    size: {x: 3.5, y: 2.5}
+    angle: -21
+    spin: 0
+    delay: 0
+    duration: 0.44
+    endScale: 1.13
+  - shape: 6
+    color: {r: 0.9961, g: 0.4431, b: 0.2157, a: 1}
+    offset: {x: 0, y: 0.42}
+    travel: {x: 0, y: 0.48}
+    size: {x: 2.75, y: 2.6}
+    angle: -21
+    spin: 0
+    delay: 0
+    duration: 0.42
+    endScale: 1.22
+  - shape: 6
+    color: {r: 1, g: 0.9647, b: 0.9412, a: 1}
+    offset: {x: 0, y: 0.13}
+    travel: {x: 0, y: 0.36}
+    size: {x: 1.6, y: 1.29}
+    angle: -24
+    spin: 0
+    delay: 0
+    duration: 0.28
+    endScale: 1.15
+  - shape: 11
+    color: {r: 0.2863, g: 0.2431, b: 0.3765, a: 1}
+    offset: {x: -0.36, y: 0.1}
+    travel: {x: -1.64, y: 1.16}
+    size: {x: 0.72, y: 1.6}
+    angle: 28
+    spin: 128
+    delay: 0.05
+    duration: 0.51
+    endScale: 1
+  - shape: 11
+    color: {r: 0.6078, g: 0.6784, b: 0.8078, a: 1}
+    offset: {x: 0.34, y: -0.14}
+    travel: {x: 1.53, y: -0.79}
+    size: {x: 0.68, y: 1.44}
+    angle: 40
+    spin: -112
+    delay: 0.06
+    duration: 0.55
+    endScale: 1
+  - shape: 6
+    color: {r: 1, g: 0.9647, b: 0.9412, a: 0.92}
+    offset: {x: 0.3172, y: 0.1906}
+    travel: {x: 1.0492, y: 0.6304}
+    size: {x: 0.23, y: 0.18}
+    angle: 31
+    spin: 26
+    delay: 0.07
+    duration: 0.38
+    endScale: 0.48
+  - shape: 6
+    color: {r: 0.9961, g: 0.4431, b: 0.2157, a: 0.92}
+    offset: {x: -0.0097, y: 0.3699}
+    travel: {x: -0.0374, y: 1.4275}
+    size: {x: 0.35, y: 0.27}
+    angle: 91.49896794919948
+    spin: -39
+    delay: 0.095
+    duration: 0.46
+    endScale: 0.48
+  - shape: 6
+    color: {r: 0.9961, g: 0.4431, b: 0.2157, a: 0.92}
+    offset: {x: -0.3204, y: 0.185}
+    travel: {x: -1.4134, y: 0.8159}
+    size: {x: 0.23, y: 0.36}
+    angle: 150.00292716619003
+    spin: 52
+    delay: 0.12
+    duration: 0.54
+    endScale: 0.48
+  - shape: 6
+    color: {r: 1, g: 0.9647, b: 0.9412, a: 0.92}
+    offset: {x: -0.3121, y: -0.1988}
+    travel: {x: -1.0324, y: -0.6575}
+    size: {x: 0.35, y: 0.18}
+    angle: 212.49345308208473
+    spin: -65
+    delay: 0.07
+    duration: 0.38
+    endScale: 0.48
+  - shape: 6
+    color: {r: 0.9961, g: 0.4431, b: 0.2157, a: 0.92}
+    offset: {x: -0.0064, y: -0.3699}
+    travel: {x: -0.0246, y: -1.4278}
+    size: {x: 0.23, y: 0.27}
+    angle: 269.0127498946203
+    spin: 78
+    delay: 0.095
+    duration: 0.46
+    endScale: 0.48
+  - shape: 6
+    color: {r: 0.9961, g: 0.4431, b: 0.2157, a: 0.92}
+    offset: {x: 0.3311, y: -0.1652}
+    travel: {x: 1.4602, y: -0.7288}
+    size: {x: 0.35, y: 0.36}
+    angle: 333.47760978325357
+    spin: -91
+    delay: 0.12
+    duration: 0.54
+    endScale: 0.48

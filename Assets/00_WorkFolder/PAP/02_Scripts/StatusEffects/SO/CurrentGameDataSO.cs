@@ -10,6 +10,25 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
     public class CurrentGameDataSO : ScriptableObject
     {
         public const int MaxAscensionLevel = 7;
+        public _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData.Combo comboStatus;
+        private readonly Dictionary<DeckTag, int> _acquiredDeckTags = new();
+
+        public void RecordAcquiredTags(DeckTag tags)
+        {
+            foreach (DeckTag tag in Enum.GetValues(typeof(DeckTag)))
+                if (tag != DeckTag.None && (tags & tag) != 0)
+                    _acquiredDeckTags[tag] = GetAcquiredTagCount(tag) + 1;
+        }
+
+        public int GetAcquiredTagCount(DeckTag tag) => _acquiredDeckTags.TryGetValue(tag, out int count) ? count : 0;
+
+        public DeckTag GetLeadingDeckTag()
+        {
+            if (_acquiredDeckTags.Count == 0) return DeckTag.None;
+            int maximum = _acquiredDeckTags.Values.Max();
+            var leaders = _acquiredDeckTags.Where(pair => pair.Value == maximum).Select(pair => pair.Key).ToArray();
+            return leaders[UnityEngine.Random.Range(0, leaders.Length)];
+        }
 
         public List<UnitDataSO> TargetUnitList;
         public List<UnitDataSO> PlayerUnitList;
@@ -73,6 +92,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
             CurrentStage = 0;
             CurrentLevel = Stages[0].level;
             _seizedStats.Clear();
+            _acquiredDeckTags.Clear();
             HasStartedRun = true;
             HasRecordedClear = false;
         }
@@ -93,11 +113,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
 
         public void AdvanceStage()
         {
-
+            bool clearedBoss = IsBossStage;
             CurrentStage = Mathf.Min(CurrentStage + 1, Stages.Length - 1);
-            int beforeLevel = CurrentLevel;
             CurrentLevel = Stages[CurrentStage].level;
-            if (beforeLevel != CurrentLevel)
+            if (clearedBoss)
             {
                 if (addChain == 1)
                     currentChainCount = new[] { 2, 2, 2, AscensionLevel >= 6 ? 1 : 2 };

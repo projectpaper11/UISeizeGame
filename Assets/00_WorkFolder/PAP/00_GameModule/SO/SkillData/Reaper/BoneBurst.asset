@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: BoneBurst
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 32
   skillName: "\uBF08\uC758 \uD30C\uC5F4"
   skillDescription: "\uD604\uC7AC \uCCB4\uB825\uC774 \uAC00\uC7A5 \uB0AE\uC740 \uC790\uC2E0\uC758 [\uD574\uACE8 \uBCD1\uC0AC] 1\uAE30 \uD76C\uC0DD\n\uBAA8\uB4E0 \uC801\uC5D0\uAC8C \uACE0\uC815 \uD53C\uD574 10"
   TargetType: 0

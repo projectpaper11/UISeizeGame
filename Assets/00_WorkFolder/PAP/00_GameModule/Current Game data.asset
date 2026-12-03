@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7e52287c4d240ecacdfbb27b8bbdef0, type: 3}
   m_Name: Current Game data
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.CurrentGameDataSO
+  comboStatus: {fileID: 11400000, guid: dcd2a9010e7a4441bdd1f7d8acb10980, type: 2}
   TargetUnitList:
   - {fileID: 11400000, guid: 7d497fd3ef272484a90602e86175b188, type: 2}
   PlayerUnitList:

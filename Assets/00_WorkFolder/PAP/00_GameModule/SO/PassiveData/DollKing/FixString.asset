@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FixString
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC218\uC120\uC2E4"
-  Description: "[\uD134 \uC2DC\uC791 \uC2DC] \uC790\uC2E0\uC744 \uC81C\uC678\uD55C \uC544\uAD70 \uC804\uCCB4 \uCCB4\uB825 10 \uD68C\uBCF5"
+  Description: "[\uD134 \uC2DC\uC791 \uC2DC] \uC790\uC2E0\uC744 \uC81C\uC678\uD55C \uC544\uAD70 \uC804\uCCB4 \uCCB4\uB825 5 \uD68C\uBCF5"
   Portrait: {fileID: 21300000, guid: 4fb6809334940734db06aff8cbc3aba5, type: 3}
   dataTrigger:
   - Trigger: 1
@@ -32,4 +32,4 @@ MonoBehaviour:
     - rid: 3456594366037819863
       type: {class: HealEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        amount: 10
+        amount: 5

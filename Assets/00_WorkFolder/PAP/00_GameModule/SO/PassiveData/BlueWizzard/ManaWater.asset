@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: ManaWater
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 4
   PassiveName: "\uB9C8\uB098 \uC0D8"
   Description: "[\uCD5C\uB300 \uB9C8\uB098] x1.5"
   Portrait: {fileID: 21300000, guid: fbda7ff0ca9428845b6570cd8dc03064, type: 3}

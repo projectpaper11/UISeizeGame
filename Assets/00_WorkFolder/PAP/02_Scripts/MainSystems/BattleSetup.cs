@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using _00_WorkFolder.KJS._00.Scripts.Dictionary;
+using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
+using DG.Tweening;
 using UnityEngine;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 
@@ -13,6 +15,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         private const float FormationSpacing = 7f;
         private const float SummonHorizontalMargin = 2f;
         private const int FinalBossPhaseCostBonus = 3;
+        private const float BgmSwapFadeDuration = 0.6f;
+        private const float PlayerSummonHealthShare = 0.1f;   // 주인공이 기본보다 늘린 최대 체력 중 소환물이 받는 비율
+        private const float PlayerSummonDamageShare = 0.5f;   // 주인공이 기본보다 늘린 공격력 중 소환물이 받는 비율
 
         [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private Transform playerSpawnPoint;
@@ -101,7 +106,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             if (!TryGetSummonPlacement(data, team, out var spawn, out var position))
                 return false;
 
-            unit = CreateUnit(data, team, position, spawn.rotation);
+            unit = CreateUnit(data, team, position, spawn.rotation, true);
             return true;
         }
 
@@ -165,10 +170,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             return false;
         }
 
-        private Unit.Unit CreateUnit(UnitDataSO data, Team team, Vector3 position, Quaternion rotation)
+        private Unit.Unit CreateUnit(UnitDataSO data, Team team, Vector3 position, Quaternion rotation, bool isSummon = false)
         {
             var bonuses = team == Team.Player ? gameData.GetSeizedStats(data) : default;
-            var unit = new Unit.Unit(data, team, bonuses.health, bonuses.damage);
+            int healthBonus = bonuses.health, damageBonus = bonuses.damage;
+            // 적 소환물은 아래 배율로 크는데 플레이어 소환물은 원본 그대로라, 주인공 성장분 일부를 나눠 준다
+            Unit.Unit main = SeizeMainManager.Instance ? SeizeMainManager.Instance.mainUnit : null;
+            if (isSummon && team == Team.Player && main != null)
+            {
+                healthBonus += Mathf.RoundToInt(Mathf.Max(0, main.MaxHealth - main.Data.health) * PlayerSummonHealthShare);
+                damageBonus += Mathf.RoundToInt(Mathf.Max(0, main.Damage - main.Data.damage) * PlayerSummonDamageShare);
+            }
+            var unit = new Unit.Unit(data, team, healthBonus, damageBonus);
             BalanceDataSO balance = gameData.Balance;
             if (team == Team.Enemy && balance)
             {
@@ -214,13 +227,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public Unit.Unit CreateBoss(UnitDataSO data, Team team)
         {
             Unit.Unit unit = new Unit.Unit(data, team);
-            if (team == Team.Enemy && gameData.AscensionLevel >= 4)
-                unit.ScaleStats(1f, 1.2f);
+            BalanceDataSO balance = gameData.Balance;
+            if (team == Team.Enemy && balance)
+            {
+                float damageRate = balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage, true);
+                if (gameData.AscensionLevel >= 4) damageRate *= 1.2f;
+                unit.ScaleStats(balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, true), damageRate);
+            }
 
             UnitView view = Instantiate(bossViewPrefab, new Vector3(0,1,0), Quaternion.identity);
             TurnManager.Instance.RegisterUnit(unit);
             StatusFrameView statusView = Instantiate(bossStatusViewPrefab, statusViewParent);
             view.Initialize(unit, statusView);
+            if (team == Team.Enemy)
+                SwapBgm(data.bgmClip);
 
             if (team == Team.Enemy && HasFinalBossCostBonus && !_finalBossSecondPhaseCostGranted)
             {
@@ -229,6 +249,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
 
             return unit;
+        }
+
+        private void SwapBgm(AudioClip clip)
+        {
+            if (!clip || !bgmSource || bgmSource.clip == clip) return;
+            float volume = bgmSource.volume;
+            bgmSource.DOKill();
+            bgmSource.DOFade(0f, BgmSwapFadeDuration).OnComplete(() =>
+            {
+                bgmSource.clip = clip;
+                bgmSource.loop = true;
+                bgmSource.Play();
+                bgmSource.DOFade(volume, BgmSwapFadeDuration);
+            });
         }
     }
 }
