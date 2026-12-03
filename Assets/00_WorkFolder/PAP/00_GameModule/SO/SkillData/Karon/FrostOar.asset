@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 16
   skillName: "\uC11C\uB9B0 \uB178\uC9C8"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 120% \uD53C\uD574.\n\uBA85\uC911
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 100% \uD53C\uD574.\n\uBA85\uC911
     \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 2 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
@@ -39,7 +39,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 120
+          percent: 100
           attackPercentPerAlliedSummon: 0
           countedSummonType: {fileID: 0}
           delay: 0.06

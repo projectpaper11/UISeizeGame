@@ -13,15 +13,17 @@ MonoBehaviour:
   m_Name: SnowGuard
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 10
-  damage: 2
-  cost: 1
-  unitName: "눈송이 근위병"
+  damage: 3
+  cost: 2
+  unitName: "\uB208\uC1A1\uC774 \uADFC\uC704\uBCD1"
   profile: {fileID: 6121299697807078342, guid: 3e5119926af64e50bc9150e074078cc0, type: 3}
-  skillDatas: 
-    - {fileID: 11400000, guid: b27997dbeace4092a658b3c8cede859b, type: 2}
+  skillDatas:
+  - {fileID: 11400000, guid: b27997dbeace4092a658b3c8cede859b, type: 2}
   passiveDatas: []
   isMain: 0
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
-  behindName: "눈송이"
-  behindDescription: "눈의 여왕이 빚은 작은 근위병. 날카로운 눈발을 날립니다."
+  behindName: "\uB208\uC1A1\uC774"
+  behindDescription: "\uB208\uC758 \uC5EC\uC655\uC774 \uBE5A\uC740 \uC791\uC740 \uADFC\uC704\uBCD1.
+    \uB0A0\uCE74\uB85C\uC6B4 \uB208\uBC1C\uC744 \uB0A0\uB9BD\uB2C8\uB2E4."
   OpenEffect: {fileID: 0}

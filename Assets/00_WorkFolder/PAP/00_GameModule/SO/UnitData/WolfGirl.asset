@@ -27,6 +27,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 25b33c33fc5c4be8be90fd435f5a8cd4, type: 2}
   - {fileID: 11400000, guid: de420dd2bcea41dca535dca3d58e500f, type: 2}
   - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
+  - {fileID: 11400000, guid: 8c5a95ec24314a33a5911f0981c861d8, type: 2}
   isMain: 0
   knockbackImmune: 0
   bgmClip: {fileID: 0}

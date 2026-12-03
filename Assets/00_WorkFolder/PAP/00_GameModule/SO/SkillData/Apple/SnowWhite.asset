@@ -13,36 +13,41 @@ MonoBehaviour:
   m_Name: SnowWhite
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 16
-  skillName: "눈처럼 흰"
-  skillDescription: "적 하나에게 90% 피해.\n명중 시 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 2 부여"
+  skillName: "\uB208\uCC98\uB7FC \uD770"
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 90% \uD53C\uD574.\n\uBA85\uC911
+    \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 2 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
   skillCooldown: 0
+  battleUseLimit: 0
   beforeSoloEffects: []
-  skillEffects: 
-    - {rid: 101}
-    - {rid: 102}
+  skillEffects:
+  - rid: 101
+  - rid: 102
   afterSoloEffects: []
   references:
     version: 2
     RefIds:
     - rid: 101
       type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data: 
-        hits: 
-          - fixedDamage: 0
-            percent: 90
-            delay: 0
-            isDirection: 1
-            vfx: {fileID: 11400000, guid: 1f7d29669b8043f3ad3c58b508bcda27, type: 3}
-            missVfx: {fileID: 0}
-            freeNextUseOnMiss: 0
-            onHitStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
-            onHitStacks: 2
-            modifiers: []
-            lastModifiers: []
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 90
+          attackPercentPerAlliedSummon: 0
+          countedSummonType: {fileID: 0}
+          delay: 0
+          isDirection: 1
+          vfx: {fileID: 11400000, guid: 1f7d29669b8043f3ad3c58b508bcda27, type: 3}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
+          onHitStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
+          onHitStacks: 1
+          requiredAllyForOnHitStatus: {fileID: 0}
+          modifiers: []
+          lastModifiers: []
         suppressHitPassives: 0
     - rid: 102
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data: 
+      data:
         speed: 1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 16
   skillName: "거울 조각"
-  skillDescription: "적 하나에게 70% 피해.\n명중 시 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 2 부여"
+  skillDescription: "적 하나에게 60% 피해.\n명중 시 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 2 부여"
   TargetType: 1
   Cost: 1
   skillCooldown: 0
@@ -31,7 +31,7 @@ MonoBehaviour:
       data: 
         hits: 
           - fixedDamage: 0
-            percent: 70
+            percent: 60
             delay: 0
             isDirection: 1
             vfx: {fileID: 11400000, guid: 1f7d29669b8043f3ad3c58b508bcda27, type: 3}

@@ -12,23 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Prometheus
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 105
-  damage: 5
-  cost: 5
-  unitName: "프로메테우스"
+  health: 160
+  damage: 10
+  cost: 7
+  unitName: "\uD504\uB85C\uBA54\uD14C\uC6B0\uC2A4"
   profile: {fileID: 6121299697807078342, guid: 0ddaa5de6a094400b20e24cf0a99c4b0, type: 3}
-  skillDatas: 
-    - {fileID: 11400000, guid: dea41cebee0842bc9d46d5b8116b86e3, type: 2}
-    - {fileID: 11400000, guid: d503e3773aab4ac38639d855213d2b12, type: 2}
-    - {fileID: 11400000, guid: ef44a84c18544965ae829c9eb4ebc808, type: 2}
-    - {fileID: 11400000, guid: 231361c090ef48768f70bf81497e8b96, type: 2}
-  passiveDatas: 
-    - {fileID: 11400000, guid: 4f62a934846c4457a8603a9f5c8d68c7, type: 2}
-    - {fileID: 11400000, guid: ee9ba25e1b2b4653ad12f82434dabded, type: 2}
-    - {fileID: 11400000, guid: b4a4069dced9485a8f3195e7afdaf5f3, type: 2}
-    - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
+  skillDatas:
+  - {fileID: 11400000, guid: dea41cebee0842bc9d46d5b8116b86e3, type: 2}
+  - {fileID: 11400000, guid: d503e3773aab4ac38639d855213d2b12, type: 2}
+  - {fileID: 11400000, guid: ef44a84c18544965ae829c9eb4ebc808, type: 2}
+  - {fileID: 11400000, guid: 231361c090ef48768f70bf81497e8b96, type: 2}
+  passiveDatas:
+  - {fileID: 11400000, guid: 4f62a934846c4457a8603a9f5c8d68c7, type: 2}
+  - {fileID: 11400000, guid: ee9ba25e1b2b4653ad12f82434dabded, type: 2}
+  - {fileID: 11400000, guid: b4a4069dced9485a8f3195e7afdaf5f3, type: 2}
+  - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
   isMain: 0
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
-  behindName: "불도둑"
-  behindDescription: "신들에게서 불을 훔쳐 인간에게 주었다.\n그 대가로 매일 아침 독수리가 찾아왔다."
+  behindName: "\uBD88\uB3C4\uB451"
+  behindDescription: "\uC2E0\uB4E4\uC5D0\uAC8C\uC11C \uBD88\uC744 \uD6D4\uCCD0 \uC778\uAC04\uC5D0\uAC8C
+    \uC8FC\uC5C8\uB2E4.\n\uADF8 \uB300\uAC00\uB85C \uB9E4\uC77C \uC544\uCE68 \uB3C5\uC218\uB9AC\uAC00
+    \uCC3E\uC544\uC654\uB2E4."
   OpenEffect: {fileID: 0}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 4
   skillName: "연속 할퀴기"
-  skillDescription: "40% 피해를 2회 입힙니다."
+  skillDescription: "30% 피해를 2회 입힙니다."
   TargetType: 1
   Cost: 1
   skillCooldown: 0
@@ -33,7 +33,7 @@ MonoBehaviour:
       data: 
         hits: 
           - fixedDamage: 0
-            percent: 40
+            percent: 30
             delay: 0
             isDirection: 1
             vfx: {fileID: 5366762785407360876, guid: 198bc914dbf768d418d21a06ad443efd, type: 3}
@@ -54,7 +54,7 @@ MonoBehaviour:
       data: 
         hits: 
           - fixedDamage: 0
-            percent: 40
+            percent: 30
             delay: 0
             isDirection: 1
             vfx: {fileID: 5366762785407360876, guid: 198bc914dbf768d418d21a06ad443efd, type: 3}

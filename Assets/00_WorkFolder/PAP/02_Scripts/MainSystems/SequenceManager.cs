@@ -11,6 +11,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
     {
         public static SequenceManager Instance { get; private set; }
         public bool IsPlaying { get; private set; }
+        internal bool HasPendingActions => _actions.Count > 0;
 
         public Dictionary<Unit.Unit, UnitView> UnitViews { get; private set; } = new Dictionary<Unit.Unit, UnitView>();
         public Dictionary<Unit.Unit, Vector3> UnitPositions { get; private set; } = new Dictionary<Unit.Unit, Vector3>();

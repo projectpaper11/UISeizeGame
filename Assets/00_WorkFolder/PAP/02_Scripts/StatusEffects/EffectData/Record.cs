@@ -9,9 +9,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
     [CreateAssetMenu(fileName = "Record", menuName = "StatusEffects/Record", order = 0)]
     public class Record : AbstractStatusSO
     {
+        private const int HealDivisor = 3;   // 받은 피해의 1/3만 회복 (1/2은 1레벨 보상치고 너무 셌음)
+
         public override void OnHit(StatusContext ctx)
         {
-            ctx.Instance.Stacks += ctx.Damage/2;
+            ctx.Instance.Stacks += ctx.Damage / HealDivisor;
         }
 
         public override void OnTurnEnd(StatusContext ctx)
@@ -30,8 +32,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData
             SequenceManager.Instance.Append(drawHealthAction);
         }
 
-        public override string GetDescription(StatusInstance inst) => $"(받은 피해/2) 만큼 스택을 얻음\n\n턴 시작 시 체력 +{inst.Stacks}, 스택을 모두 잃음";
-        public override string DefaultDescription() => $"받은 피해 만큼 스택을 얻음\n\n턴 시작 시 체력 +(스택), 스택을 모두 잃음";
+        public override string GetDescription(StatusInstance inst) => $"(받은 피해/{HealDivisor}) 만큼 스택을 얻음\n\n턴 시작 시 체력 +{inst.Stacks}, 스택을 모두 잃음";
+        public override string DefaultDescription() => $"(받은 피해/{HealDivisor}) 만큼 스택을 얻음\n\n턴 시작 시 체력 +(스택), 스택을 모두 잃음";
 
     }
 }

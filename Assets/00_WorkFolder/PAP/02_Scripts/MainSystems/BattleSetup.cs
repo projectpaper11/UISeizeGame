@@ -23,6 +23,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         private const float AscAllDamageRate = 1.2f;          // 승천2: 모든 적 공격력
         private const float AscBossExtraHealthRate = 1.1f;    // 승천3: 보스 최대 체력 추가
         private const float AscBossDamageRate = 1.15f;        // 승천4: 보스 공격력
+        private const int AscManaCapLevel = 5;                // 승천5: 플레이어 최대 마나 상한
+        private const int AscPlayerManaCap = 4;
 
         [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private Transform playerSpawnPoint;
@@ -48,6 +50,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private void SetUp()
         {
+            Unit.Unit.PlayerCostLimit = gameData.AscensionLevel >= AscManaCapLevel ? AscPlayerManaCap : Unit.Unit.MaxCostLimit;
             SetupUnits();
             SetupBgm();
             if (HasFinalBossCostBonus)

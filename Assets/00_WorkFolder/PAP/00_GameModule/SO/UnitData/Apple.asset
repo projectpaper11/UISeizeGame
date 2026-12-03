@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Apple
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 55
-  damage: 4
-  cost: 3
+  health: 56
+  damage: 5
+  cost: 4
   unitName: "\uBC31\uC124\uACF5\uC8FC"
   profile: {fileID: 4325912785009605711, guid: 614b147e5f425f241a70abc8ee659556, type: 3}
   skillDatas:

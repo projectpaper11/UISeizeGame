@@ -661,6 +661,7 @@ GameObject:
   - component: {fileID: 249758838}
   - component: {fileID: 249758837}
   - component: {fileID: 249758836}
+  - component: {fileID: 249758841}
   m_Layer: 5
   m_Name: Setting
   m_TagString: Untagged
@@ -732,6 +733,18 @@ MonoBehaviour:
   - Apple Monster
   passiveHoverAnimation: {fileID: 0}
   skillHoverAnimation: {fileID: 0}
+--- !u!114 &249758841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249758834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb48c2a1a34481786a0c136eac97fa2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.UI.UiOpenSetting
 --- !u!114 &249758838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -776,10 +789,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1978282104}
-        m_TargetAssemblyTypeName: _00_WorkFolder.KJS._00.Scripts.Dictionary.DictionaryButton,
+      - m_Target: {fileID: 249758841}
+        m_TargetAssemblyTypeName: _00_WorkFolder.PAP._02_Scripts.UI.UiOpenSetting,
           Assembly-CSharp
-        m_MethodName: 
+        m_MethodName: Open
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
