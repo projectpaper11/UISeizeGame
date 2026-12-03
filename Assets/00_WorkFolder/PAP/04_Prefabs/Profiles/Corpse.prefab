@@ -263,6 +263,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.Effect.TutorialUnitProfile
   sprites:
   - {fileID: 6021436637931908855}
+  originalData: {fileID: 11400000, guid: e942997fb7ed2274182f502ddc69c318, type: 2}
+  revealSound: {fileID: 8300000, guid: 1739ff78014ab3f44a5757aede3c7ea9, type: 3}
 --- !u!61 &5983604332961899127
 BoxCollider2D:
   m_ObjectHideFlags: 0

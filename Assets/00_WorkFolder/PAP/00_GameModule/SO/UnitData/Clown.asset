@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Clown
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 50
-  damage: 2
+  health: 65
+  damage: 5
   cost: 4
   unitName: "\uCDA9\uB3D9"
   profile: {fileID: 262658003632093460, guid: 6a46220ed566fef499f39ada35800b7c, type: 3}
@@ -26,7 +26,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: aca0334730cfeff4a99e905193ccfc0d, type: 2}
   - {fileID: 11400000, guid: dc12cb9d03dcdb24182c86676a01b191, type: 2}
   - {fileID: 11400000, guid: 3a16de02e7007a54e8b762bd50635413, type: 2}
-  - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
+  - {fileID: 11400000, guid: 1cfda32b2feff8c429115cf607180642, type: 2}
   - {fileID: 11400000, guid: 72d7d4070f4f6b8438db85e3220b9322, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}

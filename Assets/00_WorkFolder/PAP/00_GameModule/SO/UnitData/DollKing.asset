@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: DollKing
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 140
-  damage: 3
-  cost: 7
+  health: 260
+  damage: 4
+  cost: 6
   unitName: "\uC778\uD615\uC0AC"
   profile: {fileID: 8459918486342135947, guid: e908c8e0ab304a046b65bed9bcea1b47, type: 3}
   skillDatas:
@@ -27,6 +27,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0ab75015d66643ff8bce60fcc638bcc6, type: 2}
   - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
   - {fileID: 11400000, guid: 883be7cd013dc584d92e1090e75fffb5, type: 2}
+  - {fileID: 11400000, guid: fa9487945e4140028e9c92dfbe25d650, type: 2}
+  - {fileID: 11400000, guid: 0ca61d79524dbbe42b3961d8ca918738, type: 2}
   isMain: 0
   knockbackImmune: 0
   bgmClip: {fileID: 8300000, guid: af751d42d61ecb344a5e63fae4144b06, type: 3}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Health 3
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uCCB4\uB825 III"
-  Description: "\uCD5C\uB300 \uCCB4\uB825 +100"
+  Description: "[\uC804\uD22C \uC2DC\uC791 \uC2DC] \uCD5C\uB300 \uCCB4\uB825 +40"
   Portrait: {fileID: 21300000, guid: 0fb484a0afc769d4287396a8a50cd817, type: 3}
   dataTrigger:
   - Trigger: 0
@@ -26,8 +26,8 @@ MonoBehaviour:
     - rid: 3456594293783265356
       type: {class: StatusChangeEffect, ns: _00_WorkFolder.KJS._00.Scripts.Passive, asm: Assembly-CSharp}
       data:
-        ChangeMaxHealth: 100
-        AddHealth: 100
+        ChangeMaxHealth: 40
+        AddHealth: 40
         ChangeMaxCost: 0
         ChangeCurrentCost: 0
         ChangeDamage: 0

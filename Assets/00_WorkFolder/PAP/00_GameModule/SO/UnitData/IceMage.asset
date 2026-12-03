@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: IceMage
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 80
-  damage: 5
+  health: 100
+  damage: 6
   cost: 3
   unitName: "\uC11C\uB9AC"
   profile: {fileID: 6121299697807078342, guid: 73229da8803221c4ab126e175f31a08c, type: 3}
@@ -29,6 +29,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e9f83a19e31df5f96cd860d51a5bae09, type: 2}
   - {fileID: 11400000, guid: 99fe45675de8f95438db44082655994c, type: 2}
   isMain: 0
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uCD94\uC704"
   behindDescription: "\uAC00\uC7A5 \uCD94\uC6E0\uB358 \uC5B4\uB290\uB0A0,\n\uB208

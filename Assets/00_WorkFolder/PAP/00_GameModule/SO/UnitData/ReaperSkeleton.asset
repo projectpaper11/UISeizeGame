@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: ReaperSkeleton
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 20
-  damage: 4
+  health: 10
+  damage: 5
   cost: 2
   unitName: "\uD574\uACE8 \uBCD1\uC0AC"
   profile: {fileID: 3926348696441580928, guid: c4de8a08a6f273601682fbd4594508ad, type: 3}
@@ -21,7 +21,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cab1bb7ffc39527321df61af7280bc2f, type: 2}
   passiveDatas: []
   isMain: 0
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uD574\uACE8 \uBCD1\uC0AC"
   behindDescription: "\uC0AC\uC2E0\uC774 \uBB34\uB364\uC5D0\uC11C \uAE68\uC6B4 \uD574\uACE8
     \uBCD1\uC0AC. \uBF08\uCE7C\uB85C \uC2F8\uC6C1\uB2C8\uB2E4."
+  OpenEffect: {fileID: 0}

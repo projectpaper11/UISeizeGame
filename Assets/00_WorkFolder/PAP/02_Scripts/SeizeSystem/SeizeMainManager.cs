@@ -338,9 +338,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         {
             BalanceDataSO balance = Balance;
             float rate = balance ? balance.healthStealRate : 0.2f;
-            int cap = int.MaxValue;
-            if (gameData.AscensionLevel >= 5)
-                cap = Mathf.Min(cap,10);
+            int cap = int.MaxValue;   // 승천 5는 최대 마나 상한으로 바뀌어 체력 강탈 상한은 없음
 
             int stolen = Mathf.Clamp(Mathf.RoundToInt(target.MaxHealth * rate), 1, Mathf.Max(1, target.Health));
 

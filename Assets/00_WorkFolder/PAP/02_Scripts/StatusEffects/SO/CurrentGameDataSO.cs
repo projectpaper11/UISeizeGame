@@ -64,6 +64,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
             (4, true),
         };
 
+        public static int StageCount => Stages.Length;
+        public static (int level, bool boss) GetStageInfo(int stage) => Stages[stage];
+
         public bool IsBossStage => Stages[Mathf.Clamp(CurrentStage, 0, Stages.Length - 1)].boss;
         public bool IsFinalStage => CurrentStage == Stages.Length - 1;
 
@@ -98,6 +101,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
         }
 
         public void MarkClearRecorded() => HasRecordedClear = true;
+
+        // 튜토리얼은 이전 판 상태(사슬 소진, 최종 스테이지 강탈 봉인)와 상관없이 항상 강탈할 수 있어야 한다
+        public void PrepareTutorial()
+        {
+            CurrentStage = 0;
+            CurrentLevel = Stages[0].level;
+            currentChainCount = new[] { 2, 2, 2 };
+        }
 
         public (int health, int damage) GetSeizedStats(UnitDataSO data)
         {

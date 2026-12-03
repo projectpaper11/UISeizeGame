@@ -40,6 +40,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         
         private bool _isEnable = true;
 
+        // ESC로 선택을 취소한 프레임 (설정창이 같은 ESC로 열리지 않게 한다)
+        public static int CancelFrame { get; private set; } = -1;
+
         private void Awake() => Instance = this;
 
         private void Update()
@@ -100,6 +103,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         private void OnCancel()
         {
             if (_cancelStack.Count == 0) return;
+            CancelFrame = Time.frameCount;
             _cancelStack[^1].action.Invoke();
         }
 

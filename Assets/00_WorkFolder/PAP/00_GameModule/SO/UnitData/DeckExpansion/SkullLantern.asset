@@ -13,15 +13,17 @@ MonoBehaviour:
   m_Name: SkullLantern
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 16
-  damage: 2
-  cost: 1
-  unitName: "해골 등불"
+  damage: 3
+  cost: 2
+  unitName: "\uD574\uACE8 \uB4F1\uBD88"
   profile: {fileID: 6121299697807078342, guid: 90219d694f2245d5ad53b4ee0ee25f1d, type: 3}
-  skillDatas: 
-    - {fileID: 11400000, guid: 6877a4a62f7f4a03b6cf81bb43ff144f, type: 2}
+  skillDatas:
+  - {fileID: 11400000, guid: 6877a4a62f7f4a03b6cf81bb43ff144f, type: 2}
   passiveDatas: []
   isMain: 0
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
-  behindName: "울타리"
-  behindDescription: "바바 야가의 울타리에서 뽑혀 나온 해골 등불. 불씨를 뱉습니다."
+  behindName: "\uC6B8\uD0C0\uB9AC"
+  behindDescription: "\uBC14\uBC14 \uC57C\uAC00\uC758 \uC6B8\uD0C0\uB9AC\uC5D0\uC11C
+    \uBF51\uD600 \uB098\uC628 \uD574\uACE8 \uB4F1\uBD88. \uBD88\uC528\uB97C \uBC49\uC2B5\uB2C8\uB2E4."
   OpenEffect: {fileID: 0}

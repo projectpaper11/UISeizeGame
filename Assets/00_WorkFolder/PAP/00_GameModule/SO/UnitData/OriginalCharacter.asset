@@ -22,6 +22,8 @@ MonoBehaviour:
   passiveDatas:
   - {fileID: 11400000, guid: fbf0ee7901a90a54daed4e859d54458b, type: 2}
   isMain: 1
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: 
   behindDescription: 
+  OpenEffect: {fileID: 0}

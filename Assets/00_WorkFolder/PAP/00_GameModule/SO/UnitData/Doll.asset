@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Doll
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 14
-  damage: 3
+  damage: 4
   cost: 2
   unitName: "\uC904\uC778\uD615"
   profile: {fileID: 3926348696441580928, guid: 865c9fbdb6c9cfc4a837fef46342b525, type: 3}
@@ -21,7 +21,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 376695af8e1713f41a62963b02a8ab8a, type: 2}
   passiveDatas: []
   isMain: 0
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uC904\uC778\uD615"
   behindDescription: "\uC778\uD615\uC0AC\uAC00 \uC2E4\uB85C \uC6C0\uC9C1\uC774\uB294
     \uC778\uD615\uC785\uB2C8\uB2E4."
+  OpenEffect: {fileID: 0}

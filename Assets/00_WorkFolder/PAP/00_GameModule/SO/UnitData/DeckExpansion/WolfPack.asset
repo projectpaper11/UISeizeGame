@@ -12,16 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: WolfPack
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 15
-  damage: 3
+  health: 12
+  damage: 4
   cost: 2
-  unitName: "늑대 무리"
+  unitName: "\uB291\uB300 \uBB34\uB9AC"
   profile: {fileID: 6121299697807078342, guid: e5503c377ec0441f98ebabbb7422c8d4, type: 3}
-  skillDatas: 
-    - {fileID: 11400000, guid: 60b932c1a10a40ae864247171614a237, type: 2}
+  skillDatas:
+  - {fileID: 11400000, guid: 60b932c1a10a40ae864247171614a237, type: 2}
   passiveDatas: []
   isMain: 0
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
-  behindName: "무리"
-  behindDescription: "태령의 울음에 모인 늑대들. 피 냄새를 좇습니다."
+  behindName: "\uBB34\uB9AC"
+  behindDescription: "\uD0DC\uB839\uC758 \uC6B8\uC74C\uC5D0 \uBAA8\uC778 \uB291\uB300\uB4E4.
+    \uD53C \uB0C4\uC0C8\uB97C \uC887\uC2B5\uB2C8\uB2E4."
   OpenEffect: {fileID: 0}

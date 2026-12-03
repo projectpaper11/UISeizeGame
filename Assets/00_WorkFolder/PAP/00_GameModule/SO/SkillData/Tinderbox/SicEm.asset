@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 34
   skillName: "물어라!"
-  skillDescription: "적 하나에게 70% 피해.\n아군 소환물 전체에 <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 2 부여"
+  skillDescription: "적 하나에게 70% 피해.\n아군 소환물 전체에 <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 1 부여"
   TargetType: 1
   Cost: 2
   skillCooldown: 1
@@ -53,7 +53,7 @@ MonoBehaviour:
       type: {class: AlliedSummonStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
-        addCount: 2
+        addCount: 1
         targetType: 1
     - rid: 901
       type: {class: FeedbackDirectionEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}

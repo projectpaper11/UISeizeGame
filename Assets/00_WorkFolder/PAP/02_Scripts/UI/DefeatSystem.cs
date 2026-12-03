@@ -1,4 +1,4 @@
-﻿using DG.Tweening;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -40,7 +40,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         {
             if (Seize.Audio.SeizeAudio.Instance) Seize.Audio.SeizeAudio.Instance.BeginDefeat();
             defeatMentText.SetText(_defeatMent[Random.Range(0, _defeatMent.Length)]);
-            if (_feature != null) _feature.SetActive(true);
+            _feature.SetActive(true);
             defeatCanvasGroup.blocksRaycasts = true;
             _seq = DOTween.Sequence();
             _seq.Append(defeatCanvasGroup.DOFade(1f, 0.5f));
@@ -49,8 +49,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         private void OnDestroy()
         {
-            if (_feature != null) _feature.SetActive(false);
-            _seq?.Kill();
+            _feature.SetActive(false);
         }
     }
 }

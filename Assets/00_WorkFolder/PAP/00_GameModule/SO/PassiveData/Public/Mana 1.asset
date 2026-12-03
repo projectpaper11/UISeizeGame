@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mana 1
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC21C\uD658 I"
-  Description: "\uCD5C\uB300 \uB9C8\uB098 +1\n"
+  Description: "[\uC804\uD22C \uC2DC\uC791 \uC2DC] \uCD5C\uB300 \uB9C8\uB098 +1\n"
   Portrait: {fileID: 21300000, guid: 8deaaea9b4f54364aabef656287a2b8c, type: 3}
   dataTrigger:
   - Trigger: 0

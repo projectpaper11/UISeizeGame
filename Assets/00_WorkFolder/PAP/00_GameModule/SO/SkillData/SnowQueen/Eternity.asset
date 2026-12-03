@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 16
   skillName: "영원이라는 단어"
-  skillDescription: "적 하나에게 200% 피해.\n대상의 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1당 피해량 + 15%"
+  skillDescription: "적 하나에게 160% 피해.\n대상의 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1당 피해량 + 15%"
   TargetType: 1
   Cost: 3
   skillCooldown: 2
@@ -31,7 +31,7 @@ MonoBehaviour:
       data: 
         hits: 
           - fixedDamage: 0
-            percent: 200
+            percent: 160
             delay: 0
             isDirection: 1
             vfx: {fileID: 11400000, guid: a6ab87441c755693a7683a760094ffef, type: 3}

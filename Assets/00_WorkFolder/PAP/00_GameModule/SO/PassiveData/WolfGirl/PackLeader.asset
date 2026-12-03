@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 34
   PassiveName: "무리의 우두머리"
-  Description: "[턴 시작 시] 아군 소환물 전체 <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 2 부여\n\n<size=20><color=#AAAAAA>달이 차오르면, 숲의 모든 늑대가 그녀를 따랐다.</color></size>"
+  Description: "[턴 시작 시] 아군 소환물 전체 <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>달이 차오르면, 숲의 모든 늑대가 그녀를 따랐다.</color></size>"
   Portrait: {fileID: 21300000, guid: 3da6654773e64cc2b5d41f3dbcfa6f1a, type: 3}
   dataTrigger: 
     - Trigger: 1
@@ -28,6 +28,6 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
         targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
-        addCount: 2
+        addCount: 1
         targetType: 1
         onlySummons: 1

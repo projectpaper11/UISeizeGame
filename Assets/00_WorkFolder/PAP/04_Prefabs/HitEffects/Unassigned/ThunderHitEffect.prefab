@@ -14760,7 +14760,7 @@ MonoBehaviour:
   - rid: 4099939440286498818
   - rid: 4099939642525614378
   - rid: 710000002
-  - rid: 4412340230937116766
+  - rid: 4099939642525614379
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   RestoreInitialValuesOnDisable: 0
@@ -15253,11 +15253,11 @@ MonoBehaviour:
         TargetGameObject: {fileID: 4485701297342912332}
         ExtraTargetGameObjects: []
         Mode: 0
-    - rid: 4412340230937116766
+    - rid: 4099939642525614379
       type: {class: MMF_Sound, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
         Active: 1
-        UniqueID: 1757117134
+        UniqueID: 927870967
         Label: Skill Audio
         OriginalLabel: 
         ChannelMode: 0

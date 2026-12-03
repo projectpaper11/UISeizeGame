@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 17
   PassiveName: "눈 위의 핏방울"
-  Description: "<link=\"bleeding\"><color=#A00>[출혈]</color></link>이 있는 적을 명중 시 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 2 부여\n\n<size=20><color=#AAAAAA>눈처럼 희고, 피처럼 붉고, 흑단처럼 검은 아이를 갖고 싶어라.</color></size>"
+  Description: "<link=\"bleeding\"><color=#A00>[출혈]</color></link>이 있는 적을 명중 시 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>눈처럼 희고, 피처럼 붉고, 흑단처럼 검은 아이를 갖고 싶어라.</color></size>"
   Portrait: {fileID: 21300000, guid: c80b81d5f1074e6292d4489684326ede, type: 3}
   dataTrigger: 
     - Trigger: 4
@@ -36,5 +36,5 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
         targetStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
-        addCount: 2
+        addCount: 1
         targetType: 1

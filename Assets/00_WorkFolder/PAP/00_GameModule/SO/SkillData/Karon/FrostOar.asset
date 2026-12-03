@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 16
   skillName: "\uC11C\uB9B0 \uB178\uC9C8"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 120% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 2 \uBD80\uC5EC"
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 100% \uD53C\uD574.\n\uBA85\uC911
+    \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 2 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
   skillCooldown: 1
+  battleUseLimit: 0
   beforeSoloEffects: []
   skillEffects:
   - rid: 101
@@ -37,12 +39,17 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 120
+          percent: 100
+          attackPercentPerAlliedSummon: 0
+          countedSummonType: {fileID: 0}
           delay: 0.06
           isDirection: 1
           vfx: {fileID: 11400000, guid: e018d5caf5125b1791c9a6ae674d91bb, type: 3}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
           onHitStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
           onHitStacks: 2
+          requiredAllyForOnHitStatus: {fileID: 0}
           modifiers: []
           lastModifiers: []
         suppressHitPassives: 0
@@ -54,3 +61,4 @@ MonoBehaviour:
       type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
+        timeTrack: 1
