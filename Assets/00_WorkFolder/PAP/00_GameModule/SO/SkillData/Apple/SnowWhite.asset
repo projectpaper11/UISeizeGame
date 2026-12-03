@@ -15,7 +15,7 @@ MonoBehaviour:
   deckTag: 16
   skillName: "\uB208\uCC98\uB7FC \uD770"
   skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 90% \uD53C\uD574.\n\uBA85\uC911
-    \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 2 \uBD80\uC5EC"
+    \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 1 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
   skillCooldown: 0
