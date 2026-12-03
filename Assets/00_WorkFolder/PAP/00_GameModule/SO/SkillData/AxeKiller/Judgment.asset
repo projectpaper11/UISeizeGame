@@ -31,7 +31,7 @@ MonoBehaviour:
       type: {class: FeedbackTargetEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
         speed: 1
-        player: {fileID: 11400000, guid: 9a1bf6f766f240e097e3eff9c9669956, type: 3}
+        player: {fileID: 11400000, guid: 5ff5528466ea50dbba024e93c014865e, type: 3}
     - rid: 102
       type: {class: ExplosionStackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
       data: 

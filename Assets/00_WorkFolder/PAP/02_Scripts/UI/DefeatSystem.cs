@@ -1,4 +1,4 @@
-﻿using DG.Tweening;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -38,6 +38,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         public void OpenDefeatFrame()
         {
+            if (Seize.Audio.SeizeAudio.Instance) Seize.Audio.SeizeAudio.Instance.BeginDefeat();
             defeatMentText.SetText(_defeatMent[Random.Range(0, _defeatMent.Length)]);
             _feature.SetActive(true);
             defeatCanvasGroup.blocksRaycasts = true;

@@ -1,0 +1,362 @@
+{
+  "imported_originals": [
+    {
+      "file": "daviddumaisaudio-sword-slash-and-swing-185432.mp3",
+      "seconds": 1.584
+    },
+    {
+      "file": "daviddumaisaudio-sword-slash-with-metal-shield-impact-185433.mp3",
+      "seconds": 1.56
+    },
+    {
+      "file": "ragecore29-htf-head-or-body-rips-apart-481466.mp3",
+      "seconds": 1.9874603174603174
+    },
+    {
+      "file": "freesound_community-slashkut-108175.mp3",
+      "seconds": 0.552
+    },
+    {
+      "file": "freesound_community-small-explosion-103931.mp3",
+      "seconds": 1.512
+    },
+    {
+      "file": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "seconds": 2.4581859410430837
+    },
+    {
+      "file": "universfield-blood-splatter-122253.mp3",
+      "seconds": 1.647482993197279
+    },
+    {
+      "file": "dragon-studio-dramatic-reverb-thud-631489.mp3",
+      "seconds": 4.053401360544218
+    },
+    {
+      "file": "freesound_community-monster-bite-44538.mp3",
+      "seconds": 2.088
+    },
+    {
+      "file": "lordsonny-whoosh-cinematic-161021.mp3",
+      "seconds": 3.033514739229025
+    },
+    {
+      "file": "lordsonny-whoosh-cinematic-161021 (1).mp3",
+      "seconds": 3.033514739229025
+    },
+    {
+      "file": "09_풍차와의_결투[1].wav",
+      "seconds": 5.7
+    },
+    {
+      "file": "11_화염참[1].wav",
+      "seconds": 5.53
+    },
+    {
+      "file": "yodguard-scorpion-claw-attack-2-482516.mp3",
+      "seconds": 3.024
+    },
+    {
+      "file": "freesound_community-zombie-bite-96528.mp3",
+      "seconds": 0.84
+    },
+    {
+      "file": "floraphonic-swing-whoosh-11-198503.mp3",
+      "seconds": 0.192
+    },
+    {
+      "file": "666herohero-slash-21834.mp3",
+      "seconds": 0.39222222222222225
+    },
+    {
+      "file": "universfield-punch-03-352040.mp3",
+      "seconds": 1.416
+    },
+    {
+      "file": "stickypix7996-bell-toll-407826.mp3",
+      "seconds": 4.346213151927437
+    }
+  ],
+  "connections": [
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/ShadowSlashHitEffect_Audio_a67ed79b.prefab",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "skills": [
+        "예언의 속삭임"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Mephistopheles/ShadowSlashHitEffect.prefab",
+      "audio": "dragon-studio-dramatic-reverb-thud-631489.mp3",
+      "skills": [
+        "해골 등불",
+        "눈송이 근위대",
+        "환영을 부르다",
+        "첫 번째 개",
+        "울음"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/ShadowSlashHitEffect_Audio_7d157a5e.prefab",
+      "audio": "daviddumaisaudio-sword-slash-and-swing-185432.mp3",
+      "skills": [
+        "낫의 신호",
+        "그림자 베기"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Shared/BloodBurstHitEffect.prefab",
+      "audio": "freesound_community-slashkut-108175.mp3",
+      "skills": [
+        "자르기"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/BloodBurstHitEffect_Audio_a67ed79b.prefab",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "skills": [
+        "심판"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/BloodBurstHitEffect_Audio_80b5adf2.prefab",
+      "audio": "ragecore29-htf-head-or-body-rips-apart-481466.mp3",
+      "skills": [
+        "칼 던지기",
+        "자해"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/BloodBurstHitEffect_Audio_44995c7b.prefab",
+      "audio": "universfield-blood-splatter-122253.mp3",
+      "skills": [
+        "흡혈"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/FrostNeedleHit_Audio_3b74eb7a.prefab",
+      "audio": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "skills": [
+        "눈처럼 흰",
+        "눈발",
+        "거울 조각",
+        "진눈깨비"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/ScratchHitEffect_Audio_a67ed79b.prefab",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "skills": [
+        "도끼의 무게"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/ScratchHitEffect_Audio_7d157a5e.prefab",
+      "audio": "daviddumaisaudio-sword-slash-and-swing-185432.mp3",
+      "skills": [
+        "뼈칼 베기"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/FireBook/FireBookFireBrandHitEffect.prefab",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "skills": [
+        "아궁이에 넣어라",
+        "화인 각인",
+        "인간에게 준 불",
+        "겁화"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Clown/KitchenKnifeBloodHit.prefab",
+      "audio": "ragecore29-htf-head-or-body-rips-apart-481466.mp3",
+      "skills": [
+        "자해"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/NormalHitEffect_Audio_a67ed79b.prefab",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "skills": [
+        "깃털-흑",
+        "깃털-백",
+        "뼈의 파열"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/FireBook/FireBookScorchedPageHitEffect.prefab",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "skills": [
+        "불붙은 책장",
+        "훔친 불씨",
+        "불씨 뱉기",
+        "끓어라 가마솥",
+        "부싯돌 긋기"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IceMage/IceLilyHit.prefab",
+      "audio": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "skills": [
+        "얼음꽃"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/WhiteoutHit_Audio_3b74eb7a.prefab",
+      "audio": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "skills": [
+        "영원이라는 단어",
+        "얼음 입맞춤"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Mephistopheles/ContractExecutionHitEffect.prefab",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "skills": [
+        "계약 집행"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/PierceHitEffect_Audio_e1fed3e7.prefab",
+      "audio": "daviddumaisaudio-sword-slash-with-metal-shield-impact-185433.mp3",
+      "skills": [
+        "창 돌격"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/LanceGraze_Audio_e1fed3e7.prefab",
+      "audio": "Individual_LanceMiss_Layered.wav",
+      "skills": [
+        "창 돌격"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Unassigned/JudgeGavelSlam.prefab",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "skills": [
+        "심판"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/VampireAndMephistopheles/BloodDrainHitEffect.prefab",
+      "audio": "universfield-blood-splatter-122253.mp3",
+      "skills": [
+        "흡혈"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/BloodBurstHitEffect_Audio_fa3de8b4.prefab",
+      "audio": "universfield-punch-03-352040.mp3",
+      "skills": [
+        "도끼질"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/ScratchHitEffect_Audio_53f3d8ba.prefab",
+      "audio": "Individual_Claw_Layered.wav",
+      "skills": [
+        "할퀴기"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/ScratchHitEffect_Audio_1e8f1f71.prefab",
+      "audio": "freesound_community-monster-bite-44538.mp3",
+      "skills": [
+        "깨물기"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Mephistopheles/MagicPotionHealEffect.prefab",
+      "audio": "lordsonny-whoosh-cinematic-161021.mp3",
+      "skills": [
+        "마법의 약",
+        "봇짐 속 빵"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/WolfGirl/PackClawImpact.prefab",
+      "audio": "Individual_Claw_Layered.wav",
+      "skills": [
+        "할퀴기"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/TheKnight/WindmillDuelHit.prefab",
+      "audio": "universfield-power-punch-192118.mp3",
+      "skills": [
+        "절구 비행"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/FrostNeedleHit_Audio_6729a3b7.prefab",
+      "audio": "universfield-power-punch-192118.mp3",
+      "skills": [
+        "서린 노질"
+      ],
+      "cloned": true
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Shared/NormalHitEffect.prefab",
+      "audio": "universfield-power-punch-192118.mp3",
+      "skills": [
+        "봉합 주먹",
+        "당나귀 박치기",
+        "기본 타격",
+        "늦었어!"
+      ],
+      "cloned": false
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/YinYangBlackTailSwipeHitEffect_Audio_6729a3b7.prefab",
+      "audio": "universfield-power-punch-192118.mp3",
+      "skills": [
+        "꼬리치기-음양"
+      ],
+      "cloned": true
+    },
+    {
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/YinYang/YinYangWhiteTailSwipeHitEffect.prefab",
+      "audio": "universfield-power-punch-192118.mp3",
+      "skills": [
+        "꼬리치기-음양",
+        "꼬리치기-양"
+      ],
+      "cloned": false
+    }
+  ],
+  "unresolved_sharing": [
+    {
+      "skill": "꼬리치기-음",
+      "audio": null,
+      "prefab": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\04_Prefabs\\HitEffects\\YinYang\\YinYangBlackTailSwipeHitEffect.prefab"
+    }
+  ],
+  "policy": "Individual files override group audio; unknown or unavailable sources are left unchanged. No runtime scripts."
+}

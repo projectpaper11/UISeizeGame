@@ -1,4 +1,4 @@
-﻿using _00_WorkFolder.KJS._00.Scripts.SeungChun;
+using _00_WorkFolder.KJS._00.Scripts.SeungChun;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 using DG.Tweening;
@@ -41,6 +41,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         
         public void OpenWinFrame(bool clearedRun)
         {
+            if (Seize.Audio.SeizeAudio.Instance) Seize.Audio.SeizeAudio.Instance.PlayVictory();
             _clearedRun = clearedRun;
             crossImpact.DOFade(1f, 0f);
             crossImpact.transform.DOScale(Vector3.zero, 0.1f);
