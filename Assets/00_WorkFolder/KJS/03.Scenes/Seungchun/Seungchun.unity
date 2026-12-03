@@ -7579,7 +7579,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC2B9\uCC9C \uCD08\uAE30\uD654"
+  m_text: "\uB178\uB4DC \uCD08\uAE30\uD654"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f80c6ba34abb76648b8b315c6171c826, type: 2}
   m_sharedMaterial: {fileID: -3297895885779122484, guid: f80c6ba34abb76648b8b315c6171c826, type: 2}
@@ -7601,7 +7601,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2

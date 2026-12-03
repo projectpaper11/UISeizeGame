@@ -81,6 +81,12 @@ public class OpenUI : MonoBehaviour
         ToggleUI();
     }
 
+    // 타이틀로 이동할 때처럼 열려 있으면 닫기만 한다
+    public void Close()
+    {
+        if (isOpen) ToggleUI();
+    }
+
     private void ToggleUI()
     {
         isOpen = !isOpen;

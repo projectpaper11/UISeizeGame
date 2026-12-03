@@ -110,11 +110,11 @@ public class SelectionManager : MonoBehaviour
 
         int left = bossStage - stage;
         if (currentGameDataSO.IsFinalStage)
-            bossCountText.SetText($"{act}막  ·  최종 보스");
+            bossCountText.SetText($"{act}막  ·  끝");
         else if (left == 0)
-            bossCountText.SetText($"{act}막  ·  보스 전투");
+            bossCountText.SetText($"{act}막  ·  고위험");
         else
-            bossCountText.SetText($"{act}막  ·  보스까지 <color=#F55>{left}</color>전투");
+            bossCountText.SetText($"{act}막  ·  고위험군 진입까지..<color=#F55>{left}</color> 남음");
     }
 
     private void SetupBossStage()
