@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: Late
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 4
+  skillName: "늦었어!"
+  skillDescription: "적 하나에게 40% 피해.\n<link=\"swift\"><color=#FF8>[신속]</color></link> 1 얻음"
+  TargetType: 1
+  Cost: 0
+  skillCooldown: 1
+  beforeSoloEffects: []
+  skillEffects: 
+    - {rid: 101}
+    - {rid: 102}
+    - {rid: 103}
+    - {rid: 104}
+    - {rid: 105}
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        speed: 1.6
+    - rid: 102
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        hits: 
+          - fixedDamage: 0
+            percent: 40
+            delay: 0
+            isDirection: 1
+            vfx: {fileID: 4687373904486308234, guid: c51b51faaf61e634dbc5bf6643eadd26, type: 3}
+            missVfx: {fileID: 0}
+            freeNextUseOnMiss: 0
+            onHitStatus: {fileID: 0}
+            onHitStacks: 0
+            modifiers: []
+            lastModifiers: []
+        suppressHitPassives: 0
+    - rid: 103
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        speed: 1
+    - rid: 104
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        targetStatus: {fileID: 11400000, guid: eb0e618a365a12a4e88314c4c44855b8, type: 2}
+        addCount: 1
+        targetType: 0
+    - rid: 105
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data: 
+        speed: 1.6
+        timeTrack: 1

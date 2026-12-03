@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WhitewingBlades
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uBC31\uC775\uC758 \uCE7C\uB0A0"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 60% \uD53C\uD574\uB97C 2\uD68C \uC785\uD799\uB2C8\uB2E4."
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 80% \uD53C\uD574\uB97C 2\uD68C \uC785\uD799\uB2C8\uB2E4."
   TargetType: 1
   Cost: 3
   skillCooldown: 2
@@ -41,7 +41,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 60
+          percent: 80
           delay: 0.06
           isDirection: 1
           vfx: {fileID: 11400000, guid: 2eb2144ef0334af2b162194309db65f0, type: 3}
@@ -64,7 +64,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 60
+          percent: 80
           delay: 0.06
           isDirection: 1
           vfx: {fileID: 11400000, guid: 52188e250969466698159f7015137b52, type: 3}

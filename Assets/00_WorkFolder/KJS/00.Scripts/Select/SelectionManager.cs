@@ -12,6 +12,8 @@ using TMPro;
 
 public class SelectionManager : MonoBehaviour
 {
+    private const string BossWarningText = "위협 요소 감지";
+
     [Header("Objects")]
     [SerializeField] private List<FrameSelection> _rects;
 
@@ -35,6 +37,7 @@ public class SelectionManager : MonoBehaviour
 
         if (currentGameDataSO.IsBossStage)
         {
+            repairText.SetText(BossWarningText);
             repairText.DOColor(new(1, 0.3f, 0.3f, 0f), 0);
             repairText.transform.localScale = new Vector3(0.5f, 0.5f, 1f);
             repairText.DOFade(1f, 0.5f);
@@ -73,38 +76,18 @@ public class SelectionManager : MonoBehaviour
         _rects.Add(item);
         ShowFrames().Forget();
         
-        currentUnits = new LevelUnitDataSO[_rects.Count];
-
+        List<LevelUnitDataSO> pool = currentGameDataSO.CurrentLevel switch
+        {
+            1 => levelUnitData.level1Units,
+            2 => levelUnitData.level2Units,
+            3 => levelUnitData.level3Units,
+            _ => levelUnitData.level4Units,
+        };
+        currentUnits = DeckEncounterSelection.Draw(pool, _rects.Count, currentGameDataSO.GetLeadingDeckTag()).ToArray();
         for (int i = 0; i < _rects.Count; i++)
         {
-            List<LevelUnitDataSO> targetUnits = new List<LevelUnitDataSO>();
-            switch (currentGameDataSO.CurrentLevel)
-            {
-                case 1:
-                    targetUnits = levelUnitData.level1Units.ToList();
-                    break;
-                case 2:
-                    targetUnits = levelUnitData.level2Units.ToList();
-                    break;
-                case 3:
-                    targetUnits = levelUnitData.level3Units.ToList();
-                    break;
-                case 4:
-                    targetUnits = levelUnitData.level4Units.ToList();
-                    break;
-            }
-
-            while (true)
-            {
-                LevelUnitDataSO targetUnit = targetUnits[Random.Range(0, targetUnits.Count)];
-                if (!TargetUnitCanIn(targetUnit))
-                {
-                    currentUnits[i] = targetUnit;
-                    break;
-                }
-            }
-            
-            _rects[i].MakeProfileAndInitialize(currentUnits[i]);
+            _rects[i].gameObject.SetActive(i < currentUnits.Length);
+            if (i < currentUnits.Length) _rects[i].MakeProfileAndInitialize(currentUnits[i]);
         }
     }
 
@@ -149,6 +132,7 @@ public class SelectionManager : MonoBehaviour
         while (_randomQueue.Count > 0)
         {
             FrameSelection frame = _randomQueue.Dequeue();
+            if (!frame.gameObject.activeSelf) continue;
             seq.InsertCallback(startDelay + dropInterval * i++, frame.ShowDownFrame).ToUniTask().Forget();
         }
     }

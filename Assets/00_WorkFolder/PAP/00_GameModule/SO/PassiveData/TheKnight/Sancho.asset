@@ -12,32 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: Sancho
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 32
   PassiveName: "\uC0B0\uCD08"
-  Description: "\uCCB4\uB825\uC774 50% \uC774\uD558\uAC00 \uB418\uBA74 \uC804\uD22C \uC911 \uD55C \uBC88, \uCCB4\uB825 20\uC744 \uD68C\uBCF5\uD558\uACE0 \uC790\uC2E0\uC758 \uB514\uBC84\uD504\uB97C \uBAA8\uB450 \uC81C\uAC70\uD569\uB2C8\uB2E4."
+  Description: "[\uC804\uD22C \uC2DC\uC791 \uC2DC] [\uC0B0\uCD08] 1\uAE30 \uC18C\uD658\n\n<size=20><color=#AAAAAA>\"\uB098\uB9AC,
+    \uC800\uAC74 \uAC70\uC778\uC774 \uC544\uB2C8\uB77C \uD48D\uCC28\uB77C\uB2C8\uAE4C\uC694!\"</color></size>"
   Portrait: {fileID: 21300000, guid: b01750787cf79ff44bff554fbc701880, type: 3}
   dataTrigger:
-  - Trigger: 13
+  - Trigger: 0
     targetType: 0
     Effects:
-    - rid: 1101
-    - rid: 1102
-    - rid: 1103
-    - rid: 1104
+    - rid: 101
   references:
     version: 2
     RefIds:
-    - rid: 1101
-      type: {class: RequireHealthPercent, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+    - rid: 101
+      type: {class: SummonUnitEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
-        percent: 50
-    - rid: 1102
-      type: {class: RequireUseLimit, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
-      data:
-        limit: 1
-    - rid: 1103
-      type: {class: HealEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data:
-        amount: 20
-    - rid: 1104
-      type: {class: CleanseDebuffsEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data: 
+        unitData: {fileID: 11400000, guid: d58c4c7580284552889c3dfccd19d775, type: 2}
+        maxActivePerCaster: 1
+        player: {fileID: 0}
+        entranceDelay: 0
+        entranceDuration: 0.35
+        entranceHeight: -1

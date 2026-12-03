@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: DoubleMind
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.PassiveDataSO
+  deckTag: 0
   PassiveName: "\uC774\uC911\uC0AC\uACE0"
   Description: "<link=\"record\"><color=#BBB>[\uAE30\uB85D]</color></link> \uC5BB\uC74C\n\n<size=20><color=#AAAAAA>\uC804\uC7C1\uC740
     \uD3C9\uD654\n\uC790\uC720\uB294 \uC608\uC18D\n\uBB34\uC9C0\uB294 \uD798\n</color>"

@@ -1,0 +1,334 @@
+{
+  "mode": "Built-in image_gen; one call per asset",
+  "referencePaths": [
+    "Assets/00_WorkFolder/PAP/03_Sprites/Profile/IceMage.png",
+    "Assets/00_WorkFolder/PAP/03_Sprites/Profile/Mephistopheles.png"
+  ],
+  "images": {
+    "WhiteRabbit": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/WhiteRabbit.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-55757d1a-e901-4535-a562-bc88e570deca.png",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Edit the attached ORIGINAL character portrait for the user's 2D dark literary game. Deliver exactly one isolated character as a genuine transparent-alpha PNG, portrait orientation, entire design inside frame with narrow padding. No background, glow, text, ground plane, shadows outside the character. Preserve the game's confident pointed black ink linework, angular outer edges and bold ivory/color blocks. Use one modest layer of crisp cel shadows, large open light value areas, fewer internal black zigzags and folds. Strong clear limited accent color. Flat artwork, no 3D, no gradient, no generic rounded mascot rendering. Original design, do not reproduce another game's character.\nRedesign FACE and silhouette into her own cute bishoujo character. An anxious, clever young adult bunny woman with a soft small round heart-shaped face, noticeably BIG OPEN alert ruby eyes, gently raised eyebrows, a small closed smile and normal small human nose. Clearly visible BOTH eyes, blunt short bangs over forehead, a short jaw-length straight fluffy bob with a little outward kick, no hair sweeping over eyes. View almost straight on, chin level, glancing sideways at her watch with a hint of hurry. Upright standing pose, knees-up, one straight tall ear and one folded ear. White blouse and fitted clear scarlet vest, simple black skirt, one gold pocket watch resting in a single upturned hand near waist and the other hand at her hip. Do not lift her chin, use sleepy slanted eyes, the old nose profile, intricate hair ribbons, or kneel."
+    },
+    "Tinderbox": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/Tinderbox.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-f204aa95-dce5-428b-b93b-92cbda38a82d.png",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "New production illustration for the user's own 2D dark literary game. FIRST input depicts character or passive identity only; SECOND depicts the exact in-game ART STYLE to match, not a template to copy. Build the entire new composition from scratch as a cohesive piece, never patch a hand over old art. Graphic Japanese manga game linework, tapered angular black ink contours, large light regions, one flat shadow step, matte color. Hand outlines use same thickness, angles and flat shapes as faces and garments. Model correct natural anatomy with thumb and four fingers (five total), attached correct joint structure, object grip real. Prefer simple clear gesture and true occlusion where needed. Colors are about 85–90% of original vividness, preserve original palette colors across areas, not grayscale nor one accent. No photo, no soft polished 3D shading, no added accessories, no text. Follow asset-specific details:\nTransparent cutout, no backdrop or ground, strong silhouette and no unintentional cut-off on top or sides.\nObject-headed faceless soldier from original roster. Recompose as a slim 3/4 hero bust with broad flat brick-red coat and diagonal small worn gold metal tinderbox as head, one ember inside the hinged lid. Near arm bends toward collar in a simple pinch of an off-white-flint chip between thumb and index. Other three fingers naturally and visibly curled back, joined to correct palm; expose just this one hand. Far arm stowed inside overcoat fold, hand out of view. Accent red muted slightly from original, with existing brass and ember tones retained. Sharp authored angular ink, no realistic texture.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/Tinderbox.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/FireBook.png"
+      ]
+    },
+    "FirstWitch": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/FirstWitch.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-465eaaab-425d-4e17-89d7-c02473ad43f9.png",
+      "width": 1208,
+      "height": 1302,
+      "prompt": "Precision edit of the FIRST sprite. Preserve exact character face, gaze, hairstyle, outfit design, color accents, composition and crop except the requested hand pose. True transparent background. Use the reference game's 2D ink for hands and its skin color: SOFT NEUTRAL OFF-WHITE roughly #F2EFEF for ALL face/neck/ear/hand skin. Reduce flesh pink and peach completely, no tan warmth, pale neutral gray-lavender single shadow step around #C9C3CA. Flat color planes and sharp black tapered outlines. No realistic palm lines, nails, gradients or added objects. Correct five-digit hand with anatomically visible thumb.\nCOLOR correction ONLY. Convert every exposed part of skin (face, ears, neck and fingers) to soft cool or neutral off-white as in the second reference. Preserve the exact character design, hand anatomy, all visible fingers, pose, expression, costume and original costume colors, including blond hair and gold hat where applicable. Do not redraw hands and do not modify any linework.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/Mephistopheles.png"
+      ]
+    },
+    "SecondWitch": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/SecondWitch.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-f29ab8fb-a49d-412d-9e61-76ba405f0b60.png",
+      "width": 1448,
+      "height": 1086,
+      "prompt": "VERY LOCAL EDIT. Work on the FIRST sprite, at the slim white left hand on the broom at approximately x=1140 y=600 of the 1448x1086 image. Preserve entire frame and the same slender hand, its size and its healthy wrist angle, keeping it as a delicate, relaxed left hand facing same way with its back visible. Fix finger topology so a viewer can count FIVE distinct visible tips. The second reference shows the old obvious separated thumb under the grip, copy the opposition geometry only, NOT its bulky proportions. The first reference has fused ring + pinky, also its opposed thumb is hard to see. Explicit topology and count: one small thumb originating from separate side of the palm at lower inner edge near cuff, lying on the viewer-facing front of the broom shaft; four slim uncrowded fingers on the OTHER side, each connected to its own base on the palm. Index and middle, then ring, then clearly separated shorter little finger at OUTER edge of hand. The little finger must be its own tapered shape with a small dark gap to ring at the tip, ending earlier. Same for other adjacent fingertips, subtle thin gap or line between each. No finger branching or pasted-on bump, no accidental sixth digit. Delicate narrow palm, no chunky fist. Crisp simple neutral off-white cel coloring, no nails, no wrinkles, no gloves. Keep full cape, broom, color, expression, costume, angle and original 4:3 art exactly, on transparent background. No other image changes.\nKeep thumb distinct on the lower left side of the finished hand. Along the rod toward its pointed end lay four fingers in a clear row, slight gaps; little finger is the farthest right, visibly shorter and lifted just slightly enough to separate its contour.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/SecondWitch.png"
+      ]
+    },
+    "ThirdWitch": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/ThirdWitch.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-d48eabb9-5b2f-4a4b-ac9a-b266d16f4131.png",
+      "width": 1278,
+      "height": 1230,
+      "prompt": "Create one production 2D character cutout sprite, an ORIGINAL new character for this exact Unity game's roster. Attached are art-direction references from the same game, for DRAWING LANGUAGE and presentation ONLY; never copy their faces, hair designs, faces' angles, costume, accessories or silhouettes. Faithfully match this game’s authored Japanese graphic novel / hard cel linework: tapering black ink contour, confident pointed shapes with intentional angles, flat ivory and charcoal with one clear strong color, simplified crisp single-step shadows. Preserve strongly graphic silhouettes but use FEWER marks inside them, NO gradients, painterly shading, vignette, added highlights or generic 3D anatomy. Make the face feel intentionally DRAWN as a specific person: simple precisely designed line shapes, no repeated generic squint-and-raised-chin expression, no airbrushed skin, no doll symmetry, quiet normal mouth, no blush. Facial expression and posture come from the given role. Face or focal motif large enough for a playing card. Head, hands, prop inside canvas, clear negative space, genuine alpha transparency including between limbs. No backdrop, text, floor shadow, effect cloud or frame. Limit clothing ornament, jewelry, buckles and floating shards. IMPORTANT DESIGN:\nUncanny handsome androgynous young adult witch, elegant feminine face, ash-black short side-parted hair framing cheek, small strong blunt eyebrows, warm ivory face, pale milky iris without glowing, centered gaze slightly off viewer. Quiet enigmatic expression, NOT geriatric, no wrinkles or heavy eyeshadow. Pale angular gray cape over charcoal top and one clear violet lining shape. Hip-up asymmetrical three-quarter silhouette. Only ONE hand visible, wrist emerges clearly from sleeve at waist, palm gently raised to support a tiny purple wisp with a simple silver visor helmet shape. Other arm down completely under cape. Human joints, no floating arms, no twisting wrists.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/Mephistopheles.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/AxeKiller.png"
+      ]
+    },
+    "Prometheus": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/Prometheus.png",
+      "source": "C:/Users/youdl/AppData/Local/Temp/codex-clipboard-9daa9cbc-8fad-41e7-b8a6-4773f789cb8d.png",
+      "width": 1312,
+      "height": 1199,
+      "prompt": "New production illustration for the user's own 2D dark literary game. FIRST input depicts character or passive identity only; SECOND depicts the exact in-game ART STYLE to match, not a template to copy. Build the entire new composition from scratch as a cohesive piece, never patch a hand over old art. Graphic Japanese manga game linework, tapered angular black ink contours, large light regions, one flat shadow step, matte color. Hand outlines use same thickness, angles and flat shapes as faces and garments. Model correct natural anatomy with thumb and four fingers (five total), attached correct joint structure, object grip real. Prefer simple clear gesture and true occlusion where needed. Colors are about 85–90% of original vividness, preserve original palette colors across areas, not grayscale nor one accent. No photo, no soft polished 3D shading, no added accessories, no text. Follow asset-specific details:\nTransparent cutout, no backdrop or ground, strong silhouette and no unintentional cut-off on top or sides.\nHandsome young adult man with the source's distinctive asymmetrical charcoal hair and two white locks, restrained amber eyes, ivory classical cloak with its existing red-orange woven edging and broken iron cuff. Recompose as a heroic 3/4 bust leaning subtly toward a suspended flame. One forearm held palm UP at belly, away from face, horizontally continuous wrist, 4 fingers naturally tapering and the thumb separated, all five discernible in a calm open palm. Small fire floats an obvious gap above palm and is framed with little negative space around it. Other hand under mantle. Dignity not glamour portrait. Slightly toned orange and clean ivory; flat graphic ink and just one shadow level.\n\nInstalled exactly from user-selected attachment, without a new pose or color edit.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/Prometheus.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/Demian.png"
+      ]
+    },
+    "SnowQueen": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/SnowQueen.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-34976570-67c9-4bfb-8559-5c5f14b55e05.png",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Create one production 2D character cutout sprite, an ORIGINAL new character for this exact Unity game's roster. Attached are art-direction references from the same game, for DRAWING LANGUAGE and presentation ONLY; never copy their faces, hair designs, faces' angles, costume, accessories or silhouettes. Faithfully match this game’s authored Japanese graphic novel / hard cel linework: tapering black ink contour, confident pointed shapes with intentional angles, flat ivory and charcoal with one clear strong color, simplified crisp single-step shadows. Preserve strongly graphic silhouettes but use FEWER marks inside them, NO gradients, painterly shading, vignette, added highlights or generic 3D anatomy. Make the face feel intentionally DRAWN as a specific person: simple precisely designed line shapes, no repeated generic squint-and-raised-chin expression, no airbrushed skin, no doll symmetry, quiet normal mouth, no blush. Facial expression and posture come from the given role. Face or focal motif large enough for a playing card. Head, hands, prop inside canvas, clear negative space, genuine alpha transparency including between limbs. No backdrop, text, floor shadow, effect cloud or frame. Limit clothing ornament, jewelry, buckles and floating shards. IMPORTANT DESIGN:\nElegant beautiful adult queen with smooth DARK navy hair, slick swept-back front and single low braided tail, face lit clean pale ivory with no hair obstructing forehead. Distinct narrow eyes with cyan irises and lifted inner edges, expressive arch in one brow, long high cheekbone face, quiet composed near-profile toward viewer left. Torso three-quarter reversed, almost profile face so nose and lips read in silhouette. Upper thigh to head, graphic white high angular collar and intensely clear cobalt-to-cyan SINGLE flat cloth panel, three sharp tiny ice crown points, one mirror shard at low chest held in one naturally visible gloved hand. No mascot expression, no bridal/princess shape, no streetwear, no giant symmetrical gown.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/Blue Wizzard.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/WhiteRabbit.png"
+      ]
+    },
+    "BabaYaga": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/BabaYaga.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-3fc837cb-30e0-4ff8-91ef-d7441ac184d6.png",
+      "width": 1315,
+      "height": 1197,
+      "prompt": "Precision edit of the FIRST sprite. Preserve exact character face, gaze, hairstyle, outfit design, color accents, composition and crop except the requested hand pose. True transparent background. Use the reference game's 2D ink for hands and its skin color: SOFT NEUTRAL OFF-WHITE roughly #F2EFEF for ALL face/neck/ear/hand skin. Reduce flesh pink and peach completely, no tan warmth, pale neutral gray-lavender single shadow step around #C9C3CA. Flat color planes and sharp black tapered outlines. No realistic palm lines, nails, gradients or added objects. Correct five-digit hand with anatomically visible thumb.\nCOLOR correction ONLY. Convert every exposed part of skin (face, ears, neck and fingers) to soft cool or neutral off-white as in the second reference. Preserve the exact character design, hand anatomy, all visible fingers, pose, expression, costume and original costume colors, including blond hair and gold hat where applicable. Do not redraw hands and do not modify any linework.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/Mephistopheles.png"
+      ]
+    },
+    "Sancho": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/Sancho.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-c1a98b81-4e81-4ce6-b8ed-91040953b35c.png",
+      "width": 1079,
+      "height": 1457,
+      "prompt": "Precision edit of the FIRST sprite. Preserve exact character face, gaze, hairstyle, outfit design, color accents, composition and crop except the requested hand pose. True transparent background. Use the reference game's 2D ink for hands and its skin color: SOFT NEUTRAL OFF-WHITE roughly #F2EFEF for ALL face/neck/ear/hand skin. Reduce flesh pink and peach completely, no tan warmth, pale neutral gray-lavender single shadow step around #C9C3CA. Flat color planes and sharp black tapered outlines. No realistic palm lines, nails, gradients or added objects. Correct five-digit hand with anatomically visible thumb.\nCOLOR correction ONLY. Convert every exposed part of skin (face, ears, neck and fingers) to soft cool or neutral off-white as in the second reference. Preserve the exact character design, hand anatomy, all visible fingers, pose, expression, costume and original costume colors, including blond hair and gold hat where applicable. Do not redraw hands and do not modify any linework.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/Mephistopheles.png"
+      ]
+    },
+    "TeacupDog": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/TeacupDog.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-0adcd837-77c9-48a7-adcf-a71f5be8ae77.png",
+      "width": 1208,
+      "height": 1302,
+      "prompt": "Create one production 2D character cutout sprite, an ORIGINAL new character for this exact Unity game's roster. Attached are art-direction references from the same game, for DRAWING LANGUAGE and presentation ONLY; never copy their faces, hair designs, faces' angles, costume, accessories or silhouettes. Faithfully match this game’s authored Japanese graphic novel / hard cel linework: tapering black ink contour, confident pointed shapes with intentional angles, flat ivory and charcoal with one clear strong color, simplified crisp single-step shadows. Preserve strongly graphic silhouettes but use FEWER marks inside them, NO gradients, painterly shading, vignette, added highlights or generic 3D anatomy. Make the face feel intentionally DRAWN as a specific person: simple precisely designed line shapes, no repeated generic squint-and-raised-chin expression, no airbrushed skin, no doll symmetry, quiet normal mouth, no blush. Facial expression and posture come from the given role. Face or focal motif large enough for a playing card. Head, hands, prop inside canvas, clear negative space, genuine alpha transparency including between limbs. No backdrop, text, floor shadow, effect cloud or frame. Limit clothing ornament, jewelry, buckles and floating shards. IMPORTANT DESIGN:\nCreate an original uncanny animal familiar, a short-coated young black hound, squat but anatomically recognizable dog, ears droop, hunched stance with claws lightly visible. Two very BIG gold-orange sets of irises like round teacups peering sideways, pupil distinct and small, gaze alert in angled turned head, flat dark charcoal fur and pale streak on eyebrow/neck. Sharp brushlike cheek contour, no big smiling childish muzzle, no white fluffy wolf mane, no collar.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/AppleMan.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/FireBook.png"
+      ]
+    },
+    "Apparition": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/Apparition.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-e4e687a1-976b-4092-b662-dd47282e3cd5.png",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "One original small character-profile sprite for a 2D Unity game. Genuinely transparent alpha. Reference one is the game's sharp, matte, graphic ink artwork style. Reference two is the SUMMON'S own just-approved concept in its passive card: use the same angular ivory medieval helmet and purple spectral curl as its anatomy, redraw the forms in a standalone 3/4 floating pose, whole silhouette inside frame, no background or second object. Subject is a LIVING EMPTY HELMET, its shell IS the head. Large fully closed pale faceplate and just ONE near-black narrow angular horizontal eye slit. Interior is EMPTY BLACK and dark. NO visible human head, no face, no real eye, no hair, no skin, no eyebrows, no humanoid body. Physical helmet shell with a few broad ivory and gray facets and bold hand-inked points. One prominent tapered curling ribbon of violet smoke beneath shell, connected to base like a drifting tail. The violet is the ONLY accent, no glow. Angle slightly down and turn to left, dry crisp outlines and one level of flat shadow. No repeated ornament, horns, plume, lettering, pixel texture or aura. Narrow vertical image with all edges visible.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/FireBook.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/Prophecy.png"
+      ]
+    },
+    "WolfPack": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/WolfPack.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-e63c3c6e-2518-4939-b9c0-ab59b59a6666.png",
+      "width": 1154,
+      "height": 1363,
+      "prompt": "Create one production 2D character cutout sprite, an ORIGINAL new character for this exact Unity game's roster. Attached are art-direction references from the same game, for DRAWING LANGUAGE and presentation ONLY; never copy their faces, hair designs, faces' angles, costume, accessories or silhouettes. Faithfully match this game’s authored Japanese graphic novel / hard cel linework: tapering black ink contour, confident pointed shapes with intentional angles, flat ivory and charcoal with one clear strong color, simplified crisp single-step shadows. Preserve strongly graphic silhouettes but use FEWER marks inside them, NO gradients, painterly shading, vignette, added highlights or generic 3D anatomy. Make the face feel intentionally DRAWN as a specific person: simple precisely designed line shapes, no repeated generic squint-and-raised-chin expression, no airbrushed skin, no doll symmetry, quiet normal mouth, no blush. Facial expression and posture come from the given role. Face or focal motif large enough for a playing card. Head, hands, prop inside canvas, clear negative space, genuine alpha transparency including between limbs. No backdrop, text, floor shadow, effect cloud or frame. Limit clothing ornament, jewelry, buckles and floating shards. IMPORTANT DESIGN:\nTwo original canine wolves in motion. Anatomically lean sighthound-style wolves with sharp outlined shoulders, visible lifted forefoot, tapered jaws and small clear gold eyes, their paths overlap along one graphic diagonal, one snarls low behind one glancing abruptly over shoulder. One ivory and one storm-gray. Only merge along one thin shadowlike taper between haunches; no ground effect. Full silhouettes with featherless contours, angular posed cheeks but don't cut endless zigzags. Strong interaction and direction, no accessories.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/FireBook.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/Beast-Wolf.png"
+      ]
+    },
+    "SnowGuard": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/SnowGuard.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-48ce77bc-470b-4a13-88db-4883c6b4f67f.png",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "Create one production 2D character cutout sprite, an ORIGINAL new character for this exact Unity game's roster. Attached are art-direction references from the same game, for DRAWING LANGUAGE and presentation ONLY; never copy their faces, hair designs, faces' angles, costume, accessories or silhouettes. Faithfully match this game’s authored Japanese graphic novel / hard cel linework: tapering black ink contour, confident pointed shapes with intentional angles, flat ivory and charcoal with one clear strong color, simplified crisp single-step shadows. Preserve strongly graphic silhouettes but use FEWER marks inside them, NO gradients, painterly shading, vignette, added highlights or generic 3D anatomy. Make the face feel intentionally DRAWN as a specific person: simple precisely designed line shapes, no repeated generic squint-and-raised-chin expression, no airbrushed skin, no doll symmetry, quiet normal mouth, no blush. Facial expression and posture come from the given role. Face or focal motif large enough for a playing card. Head, hands, prop inside canvas, clear negative space, genuine alpha transparency including between limbs. No backdrop, text, floor shadow, effect cloud or frame. Limit clothing ornament, jewelry, buckles and floating shards. IMPORTANT DESIGN:\nOne original small ice guardian: crouched ivory stoat-hedgehog hybrid with short pointed muzzle, compact legs and low-back silhouette, one visible small distinct dark eye with tiny blue pupil. A few broad clear cyan glacier plates on its back in a stylized snapped crown shape. Make it seem poised to dart, sharp graphic ink, sparse body contour. No giant hedgehog cartoon quills, no armor seams, no floating chips.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/FireBook.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/AppleMan.png"
+      ]
+    },
+    "SkullLantern": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/SkullLantern.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-806a9308-1408-481b-9949-0a21c1f5381f.png",
+      "width": 1021,
+      "height": 1541,
+      "prompt": "Create one production 2D character cutout sprite, an ORIGINAL new character for this exact Unity game's roster. Attached are art-direction references from the same game, for DRAWING LANGUAGE and presentation ONLY; never copy their faces, hair designs, faces' angles, costume, accessories or silhouettes. Faithfully match this game’s authored Japanese graphic novel / hard cel linework: tapering black ink contour, confident pointed shapes with intentional angles, flat ivory and charcoal with one clear strong color, simplified crisp single-step shadows. Preserve strongly graphic silhouettes but use FEWER marks inside them, NO gradients, painterly shading, vignette, added highlights or generic 3D anatomy. Make the face feel intentionally DRAWN as a specific person: simple precisely designed line shapes, no repeated generic squint-and-raised-chin expression, no airbrushed skin, no doll symmetry, quiet normal mouth, no blush. Facial expression and posture come from the given role. Face or focal motif large enough for a playing card. Head, hands, prop inside canvas, clear negative space, genuine alpha transparency including between limbs. No backdrop, text, floor shadow, effect cloud or frame. Limit clothing ornament, jewelry, buckles and floating shards. IMPORTANT DESIGN:\nOne original skull lantern on one tapered splintered pike serving as body. Tilted ivory skull at three-quarter angle with slim cheekbone and simple sharp jaw openings, one amber fire opening visible forward and other side subtler, a slight graphic licking flame through cheek seam. Tall sharp silhouette built from a few shapes, very limited black shadow, not a stock skull icon or symmetrical Halloween logo. Orange accents limited to lantern.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/FireBook.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Profile/AppleMan.png"
+      ]
+    },
+    "Combo": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Status/DeckExpansion/Combo.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-0581df01-00d0-4e0a-bd24-3f5e7c58abde.png",
+      "width": 1254,
+      "height": 1254,
+      "prompt": "Square transparent status icon for a dark literary 2D card battler. Match the reference's sharp tapered BLACK ink contours and solid ivory shapes with GOLD YELLOW accent. Exactly THREE overlapping short diagonal slash cuts, thick center tapering into sharp points, offset in a clear progression. One compact symbol only, readable at 48 pixels. No weapons, person, numbers, text, frame, ring, background, glow, soft gradients or texture. Very small crisp gray shadow facets at most. Keep large ivory/yellow slash faces easy to see. Transparent background."
+    },
+    "PocketWatch": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/PocketWatch.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-98de462f-2c01-4f14-812a-32a0c800c552.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/PocketWatch.png"
+      ]
+    },
+    "UndyingTinder": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/UndyingTinder.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-6bdfbf71-b64c-487a-ada4-e00bc3c00c0d.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/UndyingTinder.png"
+      ]
+    },
+    "BoilingCauldron": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/BoilingCauldron.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-30cdffb6-1be9-459d-9330-086330c56d9a.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "New production illustration for the user's own 2D dark literary game. FIRST input depicts character or passive identity only; SECOND depicts the exact in-game ART STYLE to match, not a template to copy. Build the entire new composition from scratch as a cohesive piece, never patch a hand over old art. Graphic Japanese manga game linework, tapered angular black ink contours, large light regions, one flat shadow step, matte color. Hand outlines use same thickness, angles and flat shapes as faces and garments. Model correct natural anatomy with thumb and four fingers (five total), attached correct joint structure, object grip real. Prefer simple clear gesture and true occlusion where needed. Colors are about 85–90% of original vividness, preserve original palette colors across areas, not grayscale nor one accent. No photo, no soft polished 3D shading, no added accessories, no text. Follow asset-specific details:\nExactly 1774x887, 2:1 opaque wide card illustration, with dark flat backdrop.\nDraw a fresh 2:1 panel, different from the target illustration. View from just above and BEHIND the witch's shoulder, cropping out all head and torso, so cauldron's lower oval reads right-to-left and handle descends diagonally from TOP RIGHT. A small Ivory hand or simple flat charcoal glove is seen via a clearly readable side grip; 4 curling short fingers and a thumb opposing, one or two black crease marks only, all five on one naturally foreshortened hand. The matte cauldron and an elegant orange liquid spiral with two steam ribbons are the main focus, not a giant hand. Use the same dry flat hard-edged contour on hand as on pot. Maintain slate, orange, cream and dark brown color families, only modest saturation reduction about 12–15%. No realistic hand, wrinkles, gradient or plastic shine.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/BoilingCauldron.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/IceMage/SnowReprisal.png"
+      ]
+    },
+    "SleetMist": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/SleetMist.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-2c5a79d1-8095-4035-8294-756029f410d6.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/SleetMist.png"
+      ]
+    },
+    "Prophecy": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/Prophecy.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-3350f1a7-2f92-4a44-b757-14851ba5dde5.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/Prophecy.png"
+      ]
+    },
+    "UndyingFire": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/UndyingFire.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-0690064f-32f1-45fb-84f3-007f46b7abee.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "New production illustration for the user's own 2D dark literary game. FIRST input depicts character or passive identity only; SECOND depicts the exact in-game ART STYLE to match, not a template to copy. Build the entire new composition from scratch as a cohesive piece, never patch a hand over old art. Graphic Japanese manga game linework, tapered angular black ink contours, large light regions, one flat shadow step, matte color. Hand outlines use same thickness, angles and flat shapes as faces and garments. Model correct natural anatomy with thumb and four fingers (five total), attached correct joint structure, object grip real. Prefer simple clear gesture and true occlusion where needed. Colors are about 85–90% of original vividness, preserve original palette colors across areas, not grayscale nor one accent. No photo, no soft polished 3D shading, no added accessories, no text. Follow asset-specific details:\nExactly 1774x887, 2:1 opaque wide card illustration, with dark flat backdrop.\nRedraw the entire wide mural with a new composition, following the game's consistent geometric ink style. At left edge a jagged diagonal ivory sleeve emerging from negative space, dark gray broken iron shackle on lower left, one natural hand near LOWER center shown in clear palm-up three-quarter view. Exactly four separate fingertips and one separate thumb, readable at card size but drawn with a few flat ink polygons. Small ember floats clear of hand, its streamlined tail sweeps across upper right, orange families retained but roughly 15% lower saturation. No photoreal/proportional shading on hand, no glossy gloves or tiny wrinkles. Orange sleeve trim and flame remain, contrasted with charcoal and ivory. The hand belongs in the same print style as cuff and flame.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/UndyingFire.png",
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/IceMage/IceSplinter.png"
+      ]
+    },
+    "RegrowingLiver": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/RegrowingLiver.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-292a6e69-cff5-4d30-a51f-a223b494e79a.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/RegrowingLiver.png"
+      ]
+    },
+    "FrozenHeart": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/FrozenHeart.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-7a6a9c98-f84c-43a0-8092-93746db05de4.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/FrozenHeart.png"
+      ]
+    },
+    "ChickenHut": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/ChickenHut.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-251a22bf-4d5a-46ca-8a41-b46cc66f43a5.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/ChickenHut.png"
+      ]
+    },
+    "BurningEyes": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/BurningEyes.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-a9f7e340-2e82-46e5-99fc-16d65775070a.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/BurningEyes.png"
+      ]
+    },
+    "SnowBloodDrops": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/SnowBloodDrops.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-f2ac1fbc-6dc2-4f2d-9845-0d1786736ab4.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/SnowBloodDrops.png"
+      ]
+    },
+    "Roar": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/Roar.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-69f4951b-788b-446c-9028-ab55ffe950e3.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/Roar.png"
+      ]
+    },
+    "Agility": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/Agility.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-e4dd3acf-af6a-4bc0-9b9f-31d67a29aa2d.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/Agility.png"
+      ]
+    },
+    "Hunger": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/Hunger.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-0c04ea3d-cf44-4425-8dd8-d6c58ca04221.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/Hunger.png"
+      ]
+    },
+    "PackLeader": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/PackLeader.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-9c104c91-d015-45f3-b081-27b57a05573f.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/PackLeader.png"
+      ]
+    },
+    "BloodScent": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/BloodScent.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-caf4a74d-f056-4ebb-9b9e-7ec9e2b68ff5.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/BloodScent.png"
+      ]
+    },
+    "IcePursuit": {
+      "file": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/IcePursuit.png",
+      "source": "C:\\Users\\youdl\\.codex\\generated_images\\01a17daf-8e59-7f63-badd-04abe0c08257\\exec-44c3a830-20bf-4c29-b1b0-14dc337ca36d.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "Conservative precision edit of the attached game passive. The attached target is the exact source image and color design. Keep artwork, framing and 2:1 aspect ratio. Keep EVERY color family and the original area of each color exactly as before. Simulate a subtle color grade: keep roughly 85–90% of original saturation and about 97–100% brightness, small step down for the brightest accents only. Hue unchanged. Strongly NO grayscale or overall neutral cast, no replacing colors with gray, do not restrict to one accent, retain full original palette and contrast, do not change the visual action, crop, or line art unless explicitly asked to fix anatomy. Never change design, only subtle tone and requested anatomy.\nTone only. This is a small difference from the source; keep color on every original part.",
+      "referencePaths": [
+        "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/IcePursuit.png"
+      ]
+    }
+  }
+}

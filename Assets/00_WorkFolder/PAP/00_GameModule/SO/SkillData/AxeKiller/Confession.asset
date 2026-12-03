@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: Confession
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 1
+  skillName: "자백"
+  skillDescription: "적 하나에게 120% 피해. 명중 시 <link=\"bleeding\"><color=#F88>[출혈]</color></link> 2 부여."
+  TargetType: 1
+  Cost: 2
+  skillCooldown: 1
+  beforeSoloEffects:
+  - rid: 901
+  - rid: 902
+  skillEffects:
+  - rid: 101
+  - rid: 102
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 120
+          delay: 0
+          isDirection: 1
+          vfx: {fileID: 11400000, guid: 7bc13713702a4536ab979960f4c21c2d, type: 3}
+          onHitStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
+          onHitStacks: 2
+          modifiers: []
+          lastModifiers: []
+          attackPercentPerAlliedSummon: 0
+          countedSummonType: {fileID: 0}
+          requiredAllyForOnHitStatus: {fileID: 0}
+    - rid: 102
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 901
+      type: {class: FeedbackDirectionEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        player: {fileID: 11400000, guid: 1786095cf5344e3db5979b7c90c561e9, type: 3}
+    - rid: 902
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.09

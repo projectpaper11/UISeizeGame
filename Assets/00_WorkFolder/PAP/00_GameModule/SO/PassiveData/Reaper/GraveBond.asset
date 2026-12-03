@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
   m_Name: GraveBond
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 32
   PassiveName: "\uBB34\uB364\uC758 \uACB0\uC18D"
-  Description: "\uBA85\uC911 \uC2DC \uC544\uAD70 \uC18C\uD658\uBB3C\uC774 \uAC19\uC740 \uC801\uC744 40% \uD53C\uD574\uB85C \uCD94\uAC00 \uACF5\uACA9 (\uD134\uB2F9 1\uD68C)"
+  Description: "\uBA85\uC911 \uC2DC \uC544\uAD70 \uC18C\uD658\uBB3C\uC774 \uAC19\uC740 \uC801\uC744 60% \uD53C\uD574\uB85C \uCD94\uAC00 \uACF5\uACA9 (\uD134\uB2F9 1\uD68C)"
   Portrait: {fileID: 21300000, guid: 0ea76375918314aa0ef79be5e94d0d88, type: 3}
   dataTrigger:
   - Trigger: 10
@@ -28,7 +29,7 @@ MonoBehaviour:
       data:
         followUp:
           fixedDamage: 0
-          percent: 40
+          percent: 60
           delay: 0.04
           isDirection: 1
           vfx: {fileID: 5366762785407360876, guid: 198bc914dbf768d418d21a06ad443efd, type: 3}

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Beast_RION
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 21
+  health: 16
   damage: 4
   cost: 2
   unitName: "\uC0AC\uC790"
@@ -21,7 +21,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
   - {fileID: 11400000, guid: 376695af8e1713f41a62963b02a8ab8a, type: 2}
   passiveDatas:
-  - {fileID: 11400000, guid: 1cfda32b2feff8c429115cf607180642, type: 2}
+  - {fileID: 11400000, guid: e683417a6d7f42be8cf2101f69d55fa6, type: 2}
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uC655"

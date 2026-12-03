@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: StyxCurrent
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 16
   skillName: "\uC0BC\uB3C4\uCC9C\uC758 \uBB3C\uC0B4"
   skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 80% \uD53C\uD574|\uBA85\uC911
     \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 1 \uBD80\uC5EC\n<link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link>\uAC00

@@ -41,7 +41,7 @@ MonoBehaviour:
         hits:
         - percent: 130
           delay: 0
-          vfx: {fileID: 5366762785407360876, guid: 198bc914dbf768d418d21a06ad443efd, type: 3}
+          vfx: {fileID: 5366762785407360876, guid: 85d1ffde170257a98352460f0f4c8447, type: 3}
           modifiers: []
     - rid: 4099939655845150733
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}

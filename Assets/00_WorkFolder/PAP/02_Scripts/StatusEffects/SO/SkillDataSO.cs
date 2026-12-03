@@ -10,11 +10,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
     [CreateAssetMenu(fileName = "SkillData", menuName = "SO/Skill/SkillDataSO", order = 0)]
     public class SkillDataSO : ScriptableObject
     {
+        public DeckTag deckTag;
         public string skillName;
         [TextArea(10,10)]public string skillDescription;
         public TargetType TargetType;
         public int Cost;
         public int skillCooldown;
+        [Min(0)] public int battleUseLimit;
         [SerializeReference] public List<AbstractSkillEffect> beforeSoloEffects = new List<AbstractSkillEffect>();
         [SerializeReference] public List<AbstractSkillEffect> skillEffects;
         [SerializeReference] public List<AbstractSkillEffect> afterSoloEffects = new List<AbstractSkillEffect>();

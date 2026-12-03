@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: PackClaw
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  skillName: "\uD560\uD034\uAE30"
+  skillDescription: "130%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n"
+  SkillAction:
+    motion: 0
+    targetting: 0
+    meleeVFX: {fileID: 0}
+    impactTime: 0
+    projectileVFX: {fileID: 0}
+  SkillType: 0
+  TargetType: 1
+  Cost: 2
+  skillEffects:
+  - rid: 4099939655845150731
+  - rid: 4099939655845150732
+  - rid: 4099939655845150733
+  - rid: 4099939655845150734
+  references:
+    version: 2
+    RefIds:
+    - rid: 4099939655845150731
+      type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 4099939655845150732
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - percent: 130
+          delay: 0
+          vfx: {fileID: 11400000, guid: 0a3d94ae4f3d48cf8b4c4a2f7ced10d7, type: 3}
+          modifiers: []
+    - rid: 4099939655845150733
+      type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+    - rid: 4099939655845150734
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1

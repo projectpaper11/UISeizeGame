@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CloseStance
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uADFC\uAC70\uB9AC \uC790\uC138"
-  Description: "\uD604\uC7AC \uC790\uC138\uAC00 \"\uADFC\uAC70\uB9AC\"\n\uD53C\uACA9 \uC2DC 50%\uD53C\uD574 \uBC18\uACA9\n\n<size=20><color=#AAAAAA>\"\uB2E8\uAC80\uC740 \uBE60\uB978 \uC18D\uB3C4 \uBCA0\uC5B4 \uB098\uAC08 \uC218 \uC788\uC5B4 \uC790\uC8FC \uC560\uC6A9 \uD588\uC5C8\uC9C0, \uC608\uB97C \uB4E4\uBA74 \uB098\uB97C \uBB3C\uB85C \uBCF4\uACE0 \uB2EC\uB824\uC624\uB294 \uC801\uC758 \uC190\uAE08\uC744 \uADF8\uC5B4\uBC84\uB9B4 \uB54C \uB9D0\uC774\uC57C.\"</color></size>"
+  Description: "\uD604\uC7AC <link=\"form\"><color=#FF7>[\uC790\uC138]</color></link>\uAC00 \"\uADFC\uAC70\uB9AC\"\n\uD53C\uACA9 \uC2DC 50%\uD53C\uD574 \uBC18\uACA9\n\n<size=20><color=#AAAAAA>\"\uB2E8\uAC80\uC740 \uBE60\uB978 \uC18D\uB3C4 \uBCA0\uC5B4 \uB098\uAC08 \uC218 \uC788\uC5B4 \uC790\uC8FC \uC560\uC6A9 \uD588\uC5C8\uC9C0, \uC608\uB97C \uB4E4\uBA74 \uB098\uB97C \uBB3C\uB85C \uBCF4\uACE0 \uB2EC\uB824\uC624\uB294 \uC801\uC758 \uC190\uAE08\uC744 \uADF8\uC5B4\uBC84\uB9B4 \uB54C \uB9D0\uC774\uC57C.\"</color></size>"
   Portrait: {fileID: 21300000, guid: 29b69bccbf2695648be61001bb65bb3a, type: 3}
   dataTrigger:
   - Trigger: 11

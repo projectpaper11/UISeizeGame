@@ -1,0 +1,104 @@
+{
+  "basis": "Live site: new Confession attachment; current basic-hit, whiteout and snow-white group membership. Individual overrides retained.",
+  "changes": [
+    {
+      "prefab": "AxeKiller/ConfessionImpact.prefab",
+      "skills": [
+        "자백"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\Group_daviddumaisaudio-sword-slash-and-swing-185432.wav"
+    },
+    {
+      "prefab": "BabaYaga/BoneFenceImpact.prefab",
+      "skills": [
+        "뼈 울타리"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\NormalHitEffect.wav"
+    },
+    {
+      "prefab": "Demian/BreakTheEggImpact.prefab",
+      "skills": [
+        "알을 깨고"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\NormalHitEffect.wav"
+    },
+    {
+      "prefab": "DollKing/CurtainCallImpact.prefab",
+      "skills": [
+        "커튼콜"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\NormalHitEffect.wav"
+    },
+    {
+      "prefab": "IceMage/WhiteoutHit.prefab",
+      "skills": [
+        "백야 폭설",
+        "삼도천의 물살"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\Group_daviddumaisaudio-magical-spell-cast-190272.wav"
+    },
+    {
+      "prefab": "MonsterGirl/LightningNightImpact.prefab",
+      "skills": [
+        "번개의 밤"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\Group_daviddumaisaudio-magical-spell-cast-190272.wav"
+    },
+    {
+      "prefab": "Prometheus/BreakTheChainsImpact.prefab",
+      "skills": [
+        "사슬을 끊고"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\NormalHitEffect.wav"
+    },
+    {
+      "prefab": "IndividualAudio/ScratchHitEffect_Audio_53f3d8ba.prefab",
+      "skills": [
+        "할퀴기"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\NormalHitEffect.wav"
+    },
+    {
+      "prefab": "SnowQueen/BlizzardSleighImpact.prefab",
+      "skills": [
+        "눈보라 마차"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\Group_daviddumaisaudio-magical-spell-cast-190272.wav"
+    },
+    {
+      "prefab": "Tinderbox/SicEmImpact.prefab",
+      "skills": [
+        "물어라!"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\NormalHitEffect.wav"
+    },
+    {
+      "prefab": "WolfGirl/HuntingSignalImpact.prefab",
+      "skills": [
+        "사냥 신호"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\NormalHitEffect.wav"
+    },
+    {
+      "prefab": "WolfGirl/PackClawImpact.prefab",
+      "skills": [
+        "할퀴기"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\NormalHitEffect.wav"
+    },
+    {
+      "prefab": "YinYang/TaegukYangImpact.prefab",
+      "skills": [
+        "태극"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\NormalHitEffect.wav"
+    },
+    {
+      "prefab": "YinYang/TaegukYinImpact.prefab",
+      "skills": [
+        "태극"
+      ],
+      "clip": "C:\\UISeizeGame\\Assets\\00_WorkFolder\\KJS\\05.Sounds\\HitClips\\NormalHitEffect.wav"
+    }
+  ]
+}

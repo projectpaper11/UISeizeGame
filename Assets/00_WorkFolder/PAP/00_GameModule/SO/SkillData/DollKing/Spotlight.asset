@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
   m_Name: Spotlight
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 2
   skillName: "\uB2EC\uAD88\uC9C0\uB294 \uBB34\uB300,\uAC10\uC815,\uC2A4\uD3EC\uD2B8\uB77C\uC774\uD2B8!"
-  skillDescription: "\uC790\uC2E0\uC744 \uD3EC\uD568\uD55C \uBAA8\uB4E0 \uC544\uAD70\uC5D0\uAC8C
-    \uD798 2 \uBD80\uC5EC"
+  skillDescription: "\uC790\uC2E0\uC744 \uD3EC\uD568\uD55C \uBAA8\uB4E0 \uC544\uAD70\uC5D0\uAC8C <link=\"strength\"><color=#F99>[\uD798]</color></link> 2 \uBD80\uC5EC"
   TargetType: 2
   Cost: 2
   skillCooldown: 1

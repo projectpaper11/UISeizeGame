@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
@@ -54,6 +54,7 @@ public class AudioManager : MonoBehaviour
 
     public void PlaySFX(int sounds)
     {
+        if (Seize.Audio.SeizeAudio.Instance) sfx.outputAudioMixerGroup = Seize.Audio.SeizeAudio.Instance.SfxGroup;
         sfx.PlayOneShot(sfxSounds[sounds]);
     }
 }

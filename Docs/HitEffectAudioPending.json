@@ -1,0 +1,12 @@
+{
+  "summary": {
+    "connected": 62,
+    "missing": 2,
+    "needs_review": 0,
+    "no_player": 1
+  },
+  "missing": [
+    "Mafia/AssassinContractMark.prefab",
+    "Mephistopheles/DemonAbsorbHitEffect.prefab"
+  ]
+}

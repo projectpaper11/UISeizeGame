@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Mephistopheles
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 51
-  damage: 6
-  cost: 4
+  health: 37
+  damage: 2
+  cost: 3
   unitName: "\uBA54\uD53C\uC2A4\uD1A0\uD3A0\uB808\uC2A4"
   profile: {fileID: 8043580552160361708, guid: ba34b211671d721438d14bc58eac77d8, type: 3}
   skillDatas:
@@ -27,7 +27,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cf916eaf65a738891b7e836569752cd0, type: 2}
   - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
   isMain: 0
-  bgmClip: {fileID: 0}
+  knockbackImmune: 0
+  bgmClip: {fileID: 8300000, guid: 289df7e0100a2f84183090cf1e8d7f79, type: 3}
   behindName: "\uD30C\uC6B0\uC2A4\uD2B8"
   behindDescription: "\"\uC21C\uAC04\uC774\uC5EC \uBA48\uCD94\uC5B4\uB77C, \uB108\uB294
     \uCC38\uC73C\uB85C \uC544\uB984\uB2F5\uAD6C\uB098\""

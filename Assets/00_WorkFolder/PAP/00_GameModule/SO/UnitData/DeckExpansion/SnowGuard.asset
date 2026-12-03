@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: SnowGuard
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 10
+  damage: 2
+  cost: 1
+  unitName: "눈송이 근위병"
+  profile: {fileID: 6121299697807078342, guid: 3e5119926af64e50bc9150e074078cc0, type: 3}
+  skillDatas: 
+    - {fileID: 11400000, guid: b27997dbeace4092a658b3c8cede859b, type: 2}
+  passiveDatas: []
+  isMain: 0
+  bgmClip: {fileID: 0}
+  behindName: "눈송이"
+  behindDescription: "눈의 여왕이 빚은 작은 근위병. 날카로운 눈발을 날립니다."
+  OpenEffect: {fileID: 0}

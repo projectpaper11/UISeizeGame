@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4462be6ce1a7cff45b7df31b25c308d9, type: 3}
+  m_Name: SeizeAudioConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Seize.Audio.SeizeAudioConfig
+  sfxGroup: {fileID: -7867424038866107404, guid: 8b9bdd83fc3cfe44cbef6f013e0672d9, type: 2}
+  bgmGroup: {fileID: -4602426076016747447, guid: 8b9bdd83fc3cfe44cbef6f013e0672d9, type: 2}
+  mainMenuMusic: {fileID: 8300000, guid: 9b0261d3d7f6510e86548523faeb864d, type: 3}
+  defeatLoop: {fileID: 8300000, guid: 4873bc4b94e15dd2b62094ad9c4c9a65, type: 3}
+  victory: {fileID: 8300000, guid: 9dd9411023c556efb8048141e976984a, type: 3}
+  mainMenuMusicOnly: 1
+  menuVolume: 0.5
+  defeatVolume: 0.45
+  defeatFadeSeconds: 0.8
+  defeatedSoundLevel: 0.12

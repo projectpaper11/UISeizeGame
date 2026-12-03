@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: Tinderbox
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 32
+  damage: 3
+  cost: 3
+  unitName: "부싯깃 통"
+  profile: {fileID: 6121299697807078342, guid: a34c77d46420402199f605280c1509d2, type: 3}
+  skillDatas: 
+    - {fileID: 11400000, guid: 3d2d8f9fb12245fb8c66861362c2ca14, type: 2}
+    - {fileID: 11400000, guid: 5019b98791f24a48a2d3eb3ee38945d4, type: 2}
+    - {fileID: 11400000, guid: 7b3e9c1d4f2a4e6b8c0d1e2f3a4b5c6d, type: 2}
+  passiveDatas: 
+    - {fileID: 11400000, guid: 1b4d5a23c5fc4c749f8772c67ca880e7, type: 2}
+    - {fileID: 11400000, guid: 2c8f4a6e1b3d4f5a9e7c0b1d2e3f4a5b, type: 2}
+    - {fileID: 11400000, guid: 1cfda32b2feff8c429115cf607180642, type: 2}
+  isMain: 0
+  bgmClip: {fileID: 0}
+  behindName: "병사"
+  behindDescription: "한 번 그으면 찻잔만 한 눈의 개가,\n두 번 그으면 물레방아만 한 눈의 개가,\n세 번 그으면 둥근 탑만 한 눈의 개가 찾아왔다."
+  OpenEffect: {fileID: 0}

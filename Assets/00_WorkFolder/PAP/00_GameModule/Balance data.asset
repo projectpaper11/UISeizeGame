@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eebfd5ad26a945ac95abb810d757fa65, type: 3}
   m_Name: Balance data
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.BalanceDataSO
-  healthBaseRate: 0.85
-  healthPerLevel: 0.15
+  healthBaseRate: 1
+  healthPerLevel: 0.65
   healthPerStage: 0.03
-  bossHealthMultiplier: 0.9
-  damageBaseRate: 1
-  damagePerLevel: 0.1
-  damagePerStage: 0.02
-  bossDamageMultiplier: 0.9
+  bossHealthMultiplier: 1
+  damageBaseRate: 0.5
+  damagePerLevel: 0.15
+  damagePerStage: 0.04
+  bossDamageMultiplier: 1.1
   healthStealRate: 0.2
   damageStealRate: 0.25
   ascensionBossUnits:

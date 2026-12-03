@@ -1,0 +1,793 @@
+{
+  "policy": "Individual audio overrides group audio; inherit group audio only when no individual audio is registered. Never replace an unavailable individual audio with a group audio.",
+  "known_groups": {
+    "기본 타격": [
+      "할퀴기",
+      "봉합 주먹",
+      "서린 노질",
+      "절구 비행",
+      "당나귀 박치기",
+      "늦었어!"
+    ],
+    "그림자 베기": [
+      "뼈칼 베기",
+      "낫의 신호"
+    ],
+    "창 돌격": [
+      "창 돌격 (빗나감)"
+    ],
+    "자해": [
+      "칼 던지기"
+    ],
+    "연속 할퀴기": [
+      "시곗바늘"
+    ],
+    "자르기": [
+      "도끼질"
+    ],
+    "화인 각인": [
+      "심판",
+      "훔친 불씨",
+      "인간에게 준 불",
+      "겁화",
+      "아궁이에 넣어라",
+      "끓어라 가마솥",
+      "부싯돌 긋기",
+      "불붙은 책장",
+      "불씨 뱉기",
+      "예언의 속삭임",
+      "도끼의 무게",
+      "뼈의 파열",
+      "계약 집행",
+      "깃털 - 흑",
+      "깃털 - 백"
+    ],
+    "물어뜯기": [
+      "불똥 물기",
+      "깨물기"
+    ],
+    "눈처럼 흰": [
+      "거울 조각",
+      "진눈깨비",
+      "눈발"
+    ],
+    "마법의 약": [
+      "로시난테 (체력회복)",
+      "봇짐 속 빵"
+    ],
+    "꼬리치기": [
+      "꼬리치기-양",
+      "꼬리치기-음양"
+    ],
+    "달궈지는 무대, 감정, 스포트라이트": [
+      "템포 업"
+    ],
+    "배우가 필요한 무대": [
+      "묘지 깨우기",
+      "해골 등불",
+      "눈송이 근위대",
+      "환영을 부르다",
+      "첫 번째 개",
+      "울음"
+    ]
+  },
+  "priority_plan": [
+    {
+      "prefab": "ShadowSlashHitEffect",
+      "skill": "예언의 속삭임",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "ShadowSlashHitEffect",
+      "skill": "해골 등불",
+      "audio": "dragon-studio-dramatic-reverb-thud-631489.mp3",
+      "source": "group",
+      "group": "배우가 필요한 무대",
+      "available": false
+    },
+    {
+      "prefab": "ShadowSlashHitEffect",
+      "skill": "낫의 신호",
+      "audio": "daviddumaisaudio-sword-slash-and-swing-185432.mp3",
+      "source": "group",
+      "group": "그림자 베기",
+      "available": false
+    },
+    {
+      "prefab": "ShadowSlashHitEffect",
+      "skill": "그림자 베기",
+      "audio": "daviddumaisaudio-sword-slash-and-swing-185432.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "ShadowSlashHitEffect",
+      "skill": "눈송이 근위대",
+      "audio": "dragon-studio-dramatic-reverb-thud-631489.mp3",
+      "source": "group",
+      "group": "배우가 필요한 무대",
+      "available": false
+    },
+    {
+      "prefab": "ShadowSlashHitEffect",
+      "skill": "환영을 부르다",
+      "audio": "dragon-studio-dramatic-reverb-thud-631489.mp3",
+      "source": "group",
+      "group": "배우가 필요한 무대",
+      "available": false
+    },
+    {
+      "prefab": "ShadowSlashHitEffect",
+      "skill": "첫 번째 개",
+      "audio": "dragon-studio-dramatic-reverb-thud-631489.mp3",
+      "source": "group",
+      "group": "배우가 필요한 무대",
+      "available": false
+    },
+    {
+      "prefab": "ShadowSlashHitEffect",
+      "skill": "울음",
+      "audio": "dragon-studio-dramatic-reverb-thud-631489.mp3",
+      "source": "group",
+      "group": "배우가 필요한 무대",
+      "available": false
+    },
+    {
+      "prefab": "BloodBurstHitEffect",
+      "skill": "자르기",
+      "audio": "freesound_community-slashkut-108175.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "BloodBurstHitEffect",
+      "skill": "도끼질",
+      "audio": "freesound_community-slashkut-108175.mp3",
+      "source": "group",
+      "group": "자르기",
+      "available": false
+    },
+    {
+      "prefab": "BloodBurstHitEffect",
+      "skill": "심판",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "BloodBurstHitEffect",
+      "skill": "칼 던지기",
+      "audio": "ragecore29-htf-head-or-body-rips-apart-481466.mp3",
+      "source": "group",
+      "group": "자해",
+      "available": false
+    },
+    {
+      "prefab": "BloodBurstHitEffect",
+      "skill": "자해",
+      "audio": "ragecore29-htf-head-or-body-rips-apart-481466.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "BloodBurstHitEffect",
+      "skill": "흡혈",
+      "audio": "universfield-blood-splatter-122253.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "FrostNeedleHit",
+      "skill": "눈처럼 흰",
+      "audio": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "FrostNeedleHit",
+      "skill": "서리 쐐기",
+      "audio": "Glass_Breaking_Bottle_Smash_Mixed.wav",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "FrostNeedleHit",
+      "skill": "서린 노질",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "group",
+      "group": "기본 타격",
+      "available": true
+    },
+    {
+      "prefab": "FrostNeedleHit",
+      "skill": "눈발",
+      "audio": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "source": "group",
+      "group": "눈처럼 흰",
+      "available": false
+    },
+    {
+      "prefab": "FrostNeedleHit",
+      "skill": "거울 조각",
+      "audio": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "source": "group",
+      "group": "눈처럼 흰",
+      "available": false
+    },
+    {
+      "prefab": "FrostNeedleHit",
+      "skill": "진눈깨비",
+      "audio": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "source": "group",
+      "group": "눈처럼 흰",
+      "available": false
+    },
+    {
+      "prefab": "ScratchHitEffect",
+      "skill": "도끼의 무게",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "ScratchHitEffect",
+      "skill": "연속 할퀴기",
+      "audio": "Thrash_Basic_Hit_Triple.wav",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "ScratchHitEffect",
+      "skill": "뼈칼 베기",
+      "audio": "daviddumaisaudio-sword-slash-and-swing-185432.mp3",
+      "source": "group",
+      "group": "그림자 베기",
+      "available": false
+    },
+    {
+      "prefab": "ScratchHitEffect",
+      "skill": "할퀴기",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "group",
+      "group": "기본 타격",
+      "available": true
+    },
+    {
+      "prefab": "ScratchHitEffect",
+      "skill": "시곗바늘",
+      "audio": "Thrash_Basic_Hit_Triple.wav",
+      "source": "group",
+      "group": "연속 할퀴기",
+      "available": true
+    },
+    {
+      "prefab": "ScratchHitEffect",
+      "skill": "깨물기",
+      "audio": "freesound_community-monster-bite-44538.mp3",
+      "source": "group",
+      "group": "물어뜯기",
+      "available": false
+    },
+    {
+      "prefab": "ConfessionImpact",
+      "skill": "자백",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "BoneFenceImpact",
+      "skill": "뼈 울타리",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "FireBookFireBrandHitEffect",
+      "skill": "아궁이에 넣어라",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "FireBookFireBrandHitEffect",
+      "skill": "화인 각인",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "FireBookFireBrandHitEffect",
+      "skill": "인간에게 준 불",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "FireBookFireBrandHitEffect",
+      "skill": "겁화",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "WindmillDuelHit",
+      "skill": "절구 비행",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "group",
+      "group": "기본 타격",
+      "available": true
+    },
+    {
+      "prefab": "WindmillDuelHit",
+      "skill": "풍차와의 결투",
+      "audio": "09_풍차와의_결투[1].wav",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "KitchenKnifeBloodHit",
+      "skill": "자해",
+      "audio": "ragecore29-htf-head-or-body-rips-apart-481466.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "NormalHitEffect",
+      "skill": "깃털-흑",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "NormalHitEffect",
+      "skill": "깃털-백",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "NormalHitEffect",
+      "skill": "봉합 주먹",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "group",
+      "group": "기본 타격",
+      "available": true
+    },
+    {
+      "prefab": "NormalHitEffect",
+      "skill": "뼈의 파열",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "NormalHitEffect",
+      "skill": "당나귀 박치기",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "group",
+      "group": "기본 타격",
+      "available": true
+    },
+    {
+      "prefab": "NormalHitEffect",
+      "skill": "기본 타격",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "NormalHitEffect",
+      "skill": "늦었어!",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "group",
+      "group": "기본 타격",
+      "available": true
+    },
+    {
+      "prefab": "BreakTheEggImpact",
+      "skill": "알을 깨고",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "CurtainCallImpact",
+      "skill": "커튼콜",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "FireBookForbiddenScriptureHitEffect",
+      "skill": "금서 대폭발",
+      "audio": "ForbiddenScripture_LongReverb_Boom.wav",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "FireBookScorchedPageHitEffect",
+      "skill": "불붙은 책장",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "FireBookScorchedPageHitEffect",
+      "skill": "훔친 불씨",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "FireBookScorchedPageHitEffect",
+      "skill": "불씨 뱉기",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "FireBookScorchedPageHitEffect",
+      "skill": "끓어라 가마솥",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "FireBookScorchedPageHitEffect",
+      "skill": "부싯돌 긋기",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "IceLilyHit",
+      "skill": "얼음꽃",
+      "audio": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "WhiteoutHit",
+      "skill": "백야 폭설",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "WhiteoutHit",
+      "skill": "삼도천의 물살",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "WhiteoutHit",
+      "skill": "영원이라는 단어",
+      "audio": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "WhiteoutHit",
+      "skill": "얼음 입맞춤",
+      "audio": "daviddumaisaudio-magical-spell-cast-190272.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "ContractExecutionHitEffect",
+      "skill": "계약 집행",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "MagicPotionHealEffect",
+      "skill": "마법의 약",
+      "audio": "lordsonny-whoosh-cinematic-161021.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "MagicPotionHealEffect",
+      "skill": "봇짐 속 빵",
+      "audio": "lordsonny-whoosh-cinematic-161021.mp3",
+      "source": "group",
+      "group": "마법의 약",
+      "available": false
+    },
+    {
+      "prefab": "FranThunderImpact",
+      "skill": "천둥",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "LightningNightImpact",
+      "skill": "번개의 밤",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "ThunderHitEffect",
+      "skill": "과부하 방전",
+      "audio": "dragon-studio-lightning-strike-386161.mp3",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "ThunderHitEffect",
+      "skill": "천둥",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "FireHitEffect",
+      "skill": "화염난참",
+      "audio": "FireAllSlash_NoWhoosh.wav",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "FireHitEffect",
+      "skill": "깃털",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "FireHitEffect",
+      "skill": "화염참",
+      "audio": "11_화염참[1].wav",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "BreakTheChainsImpact",
+      "skill": "사슬을 끊고",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "BlizzardSleighImpact",
+      "skill": "눈보라 마차",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "LanceGraze",
+      "skill": "창 돌격",
+      "audio": "daviddumaisaudio-sword-slash-with-metal-shield-impact-185433.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "LanceGraze",
+      "skill": "풍차와의 결투",
+      "audio": "09_풍차와의_결투[1].wav",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "PierceHitEffect",
+      "skill": "창 돌격",
+      "audio": "daviddumaisaudio-sword-slash-with-metal-shield-impact-185433.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "PierceHitEffect",
+      "skill": "창찌르기",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "SicEmImpact",
+      "skill": "물어라!",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "HitEffectGazePulse",
+      "skill": "시선",
+      "audio": "01_시선.wav",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "JudgeGavelSlam",
+      "skill": "심판",
+      "audio": "freesound_community-small-explosion-103931.mp3",
+      "source": "group",
+      "group": "화인 각인",
+      "available": false
+    },
+    {
+      "prefab": "SimpleStabHitEffect",
+      "skill": "찌르기",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "RedTargetMark",
+      "skill": "지목",
+      "audio": "06_지목.wav",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "VampireBatSwarmHitEffect",
+      "skill": "피의 박쥐",
+      "audio": "07_피의 박쥐.wav",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "BloodHitEffectSpike",
+      "skill": "피의 가시",
+      "audio": "08_피의 가시.wav",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "BloodDrainHitEffect",
+      "skill": "흡혈",
+      "audio": "universfield-blood-splatter-122253.mp3",
+      "source": "individual",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "HuntingSignalImpact",
+      "skill": "사냥 신호",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "PackClawImpact",
+      "skill": "할퀴기",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "group",
+      "group": "기본 타격",
+      "available": true
+    },
+    {
+      "prefab": "YinYangBlackTailSwipeHitEffect",
+      "skill": "꼬리치기-음",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "YinYangBlackTailSwipeHitEffect",
+      "skill": "꼬리치기-음양",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "group",
+      "group": "꼬리치기",
+      "available": true
+    },
+    {
+      "prefab": "YinYangBodyThrashHitEffect",
+      "skill": "몸부림치기",
+      "audio": "Thrash_Basic_Hit_Triple.wav",
+      "source": "individual",
+      "group": null,
+      "available": true
+    },
+    {
+      "prefab": "TaegukYangImpact",
+      "skill": "태극",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "TaegukYinImpact",
+      "skill": "태극",
+      "audio": null,
+      "source": "unconfirmed",
+      "group": null,
+      "available": false
+    },
+    {
+      "prefab": "YinYangWhiteTailSwipeHitEffect",
+      "skill": "꼬리치기-음양",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "group",
+      "group": "꼬리치기",
+      "available": true
+    },
+    {
+      "prefab": "YinYangWhiteTailSwipeHitEffect",
+      "skill": "꼬리치기-양",
+      "audio": "universfield-power-punch-192118.mp3",
+      "source": "group",
+      "group": "꼬리치기",
+      "available": true
+    }
+  ],
+  "isolated_individual_prefabs": [
+    {
+      "skill": "화염난참",
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/FireAllSlash_IndividualAudio.prefab",
+      "skill_assets": 1
+    },
+    {
+      "skill": "풍차와의 결투",
+      "prefab": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/IndividualAudio/WindmillDuel_IndividualAudio.prefab",
+      "skill_assets": 1
+    }
+  ],
+  "data_basis": "Previously inspected site grouping; current site/download failures may require refreshing later."
+}

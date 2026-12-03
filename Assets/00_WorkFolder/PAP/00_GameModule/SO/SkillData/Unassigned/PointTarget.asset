@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: PointTarget
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uC9C0\uBAA9"
-  skillDescription: "[\uD45C\uC801]\uC73C\uB85C \uC9C0\uC815\uD574 \uD53C\uD574\uB97C
-    50% \uB354 \uBC1B\uAC8C \uD569\uB2C8\uB2E4."
+  skillDescription: "<link=\"target\"><color=#F66>[\uD45C\uC801]</color></link>\uC73C\uB85C \uC9C0\uC815\uD574 \uD53C\uD574\uB97C 50% \uB354 \uBC1B\uAC8C \uD569\uB2C8\uB2E4."
   TargetType: 1
   Cost: 1
   skillCooldown: 1

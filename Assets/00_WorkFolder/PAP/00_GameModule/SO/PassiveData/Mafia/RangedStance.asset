@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RangedStance
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC6D0\uAC70\uB9AC \uC790\uC138"
-  Description: "\uD604\uC7AC \uC790\uC138\uAC00 \"\uC6D0\uAC70\uB9AC\"\n\uC2A4\uD0AC \uC0AC\uC6A9 \uD6C4 50% \uCD94\uAC00 \uD53C\uD574\n\n<size=20><color=#AAAAAA>\"\uCD1D\uC740 \uB0B4\uAC00 \uC801\uC5D0\uAC8C\uC11C \uC0B4\uC758\uB97C \uC228\uAE30\uAE30 \uAC00\uC7A5 \uC88B\uC740 \uB3C4\uAD6C\uC57C, \uC5B4\uB514\uB4E0 \uC228\uACBC\uB2E4 \uC5B4\uB5A4 \uD45C\uC801\uB3C4 \uB9DE\uCD9C \uC218 \uC788\uC5C8\uC9C0.\"</color></size>"
+  Description: "\uD604\uC7AC <link=\"form\"><color=#FF7>[\uC790\uC138]</color></link>\uAC00 \"\uC6D0\uAC70\uB9AC\"\n\uC2A4\uD0AC \uC0AC\uC6A9 \uD6C4 50% \uCD94\uAC00 \uD53C\uD574\n\n<size=20><color=#AAAAAA>\"\uCD1D\uC740 \uB0B4\uAC00 \uC801\uC5D0\uAC8C\uC11C \uC0B4\uC758\uB97C \uC228\uAE30\uAE30 \uAC00\uC7A5 \uC88B\uC740 \uB3C4\uAD6C\uC57C, \uC5B4\uB514\uB4E0 \uC228\uACBC\uB2E4 \uC5B4\uB5A4 \uD45C\uC801\uB3C4 \uB9DE\uCD9C \uC218 \uC788\uC5C8\uC9C0.\"</color></size>"
   Portrait: {fileID: 21300000, guid: 119d540031d0b4549841b42c8338c09d, type: 3}
   dataTrigger:
   - Trigger: 10

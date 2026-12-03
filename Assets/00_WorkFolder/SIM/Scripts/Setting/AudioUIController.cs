@@ -30,20 +30,31 @@ public class AudioUIController : MonoBehaviour
 
     public void OnMasterSliderChanged(float value)
     {
-        AudioManager.Instance.SetMasterVolume(value);
+        if (AudioManager.Instance != null) AudioManager.Instance.SetMasterVolume(value);
+        else SetMixerVolume("MasterVolume", value);
         UpdateIcon(masterIconImage, value);
     }
 
     public void OnBGMSliderChanged(float value)
     {
-        AudioManager.Instance.SetBGMVolume(value);
+        if (AudioManager.Instance != null) AudioManager.Instance.SetBGMVolume(value);
+        else SetMixerVolume("BgmVolume", value);
         UpdateIcon(bgmIconImage, value);
     }
 
     public void OnSFXSliderChanged(float value)
     {
-        AudioManager.Instance.SetSFXVolume(value);
+        if (AudioManager.Instance != null) AudioManager.Instance.SetSFXVolume(value);
+        else SetMixerVolume("SfxVolume", value);
         UpdateIcon(sfxIconImage, value);
+    }
+
+    private static void SetMixerVolume(string parameter, float value)
+    {
+        var audio = Seize.Audio.SeizeAudio.Instance;
+        if (audio != null && audio.SfxGroup != null)
+            audio.SfxGroup.audioMixer.SetFloat(parameter,
+                20f * Mathf.Log10(Mathf.Clamp(value / 100f, .0001f, 1f)));
     }
 
     public void ToggleMasterMute()
