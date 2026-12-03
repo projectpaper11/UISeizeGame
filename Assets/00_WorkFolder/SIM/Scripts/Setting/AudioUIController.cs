@@ -17,11 +17,17 @@ public class AudioUIController : MonoBehaviour
     private float lastBgmVolume = 100f;
     private float lastSfxVolume = 100f;
 
+    private const string MasterKey = "Volume_Master";
+    private const string BgmKey = "Volume_Bgm";
+    private const string SfxKey = "Volume_Sfx";
+    private const float DefaultVolume = 100f;
+
     private void Start()
     {
-        masterSlider.SetValueWithoutNotify(100f);
-        bgmSlider.SetValueWithoutNotify(100f);
-        sfxSlider.SetValueWithoutNotify(100f);
+        // 저장해 둔 볼륨을 불러온다 (처음이면 100)
+        masterSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(MasterKey, DefaultVolume));
+        bgmSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(BgmKey, DefaultVolume));
+        sfxSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(SfxKey, DefaultVolume));
 
         OnMasterSliderChanged(masterSlider.value);
         OnBGMSliderChanged(bgmSlider.value);
@@ -32,18 +38,21 @@ public class AudioUIController : MonoBehaviour
     {
         AudioManager.Instance.SetMasterVolume(value);
         UpdateIcon(masterIconImage, value);
+        PlayerPrefs.SetFloat(MasterKey, value);
     }
 
     public void OnBGMSliderChanged(float value)
     {
         AudioManager.Instance.SetBGMVolume(value);
         UpdateIcon(bgmIconImage, value);
+        PlayerPrefs.SetFloat(BgmKey, value);
     }
 
     public void OnSFXSliderChanged(float value)
     {
         AudioManager.Instance.SetSFXVolume(value);
         UpdateIcon(sfxIconImage, value);
+        PlayerPrefs.SetFloat(SfxKey, value);
     }
 
     public void ToggleMasterMute()

@@ -12,7 +12,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 {
     public class BattleSetup : MonoBehaviour
     {
-        private const float FormationSpacing = 7f;
+        private const float FormationSpacing = 4.5f;
         private const float SummonHorizontalMargin = 2f;
         private const int FinalBossPhaseCostBonus = 3;
         private const float BgmSwapFadeDuration = 0.6f;
@@ -179,7 +179,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         {
             var bonuses = team == Team.Player ? gameData.GetSeizedStats(data) : default;
             int healthBonus = bonuses.health, damageBonus = bonuses.damage;
-            // 적 소환물은 아래 배율로 크는데 플레이어 소환물은 원본 그대로라, 주인공 성장분 일부를 나눠 준다
             Unit.Unit main = SeizeMainManager.Instance ? SeizeMainManager.Instance.mainUnit : null;
             if (isSummon && team == Team.Player && main != null)
             {
@@ -217,10 +216,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
         }
         
-        // 승천 단계별 적 배율 (보스 배율은 최종 보스 두 페이즈에도 적용)
-        private void ApplyAscension(bool bossStage, ref float healthRate, ref float damageRate)
+        private void ApplyAscension(bool bossStage, ref float healthRate, ref float damageRate) =>
+            ApplyAscension(gameData.AscensionLevel, bossStage, ref healthRate, ref damageRate);
+
+        // 유닛 에디터의 예상 수치도 같은 계산을 쓴다
+        public static void ApplyAscension(int ascension, bool bossStage, ref float healthRate, ref float damageRate)
         {
-            int ascension = gameData.AscensionLevel;
             if (ascension >= 1) healthRate *= bossStage ? AscBossHealthRate : AscNormalHealthRate;
             if (ascension >= 2) damageRate *= AscAllDamageRate;
             if (!bossStage) return;

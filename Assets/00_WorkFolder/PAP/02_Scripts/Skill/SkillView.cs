@@ -39,6 +39,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         private Vector3 pivotPos;
         private Vector3 pastOriginPos;
         private const float LerpStrength = 0.2f;
+        private const int OpenSortBoost = 10;   // 선택된 유닛의 스킬 UI가 다른 유닛 UI 위에 오도록
+        private Canvas _canvas;
+        private int _baseSortOrder;
 
         public override bool CanSeizeNow() =>
             viewType == CurrentViewType.Info && base.CanSeizeNow();
@@ -55,6 +58,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
         {
             _skill = skill;
             _rectTrm = openImage.GetComponent<RectTransform>();
+            _canvas = GetComponent<Canvas>();
+            if (_canvas) _baseSortOrder = _canvas.sortingOrder;
             _chainView = Instantiate(chainPrefab, transform.parent);
             _chainView.Initialize(transform.position + new Vector3(2.5f, 0, 0), true);
 
@@ -83,6 +88,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             group.blocksRaycasts = true;
             group.DOFade(1f, 0.3f);
             transform.SetAsLastSibling();
+            if (_canvas) _canvas.sortingOrder = _baseSortOrder + OpenSortBoost;
         }
 
         private void RewriteTexts()
@@ -118,6 +124,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
 
             _isEnable = false;
             group.blocksRaycasts = false;
+            if (_canvas) _canvas.sortingOrder = _baseSortOrder;
         }
 
         public void SetCool(bool isCooldown)

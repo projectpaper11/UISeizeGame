@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: DragonYinYang
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
-  health: 180
-  damage: 7
+  health: 200
+  damage: 8
   cost: 3
   unitName: "\uC74C\uC591"
   profile: {fileID: 9061808645219865664, guid: 315520020242a9b40ad472eff5049b8e, type: 3}
@@ -29,5 +29,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 72d7d4070f4f6b8438db85e3220b9322, type: 2}
   - {fileID: 11400000, guid: ab948bb243e16f740ad96a82fad183c0, type: 2}
   isMain: 0
+  knockbackImmune: 0
+  bgmClip: {fileID: 0}
   behindName: 
   behindDescription: 
+  OpenEffect: {fileID: 0}

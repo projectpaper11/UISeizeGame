@@ -6,6 +6,9 @@ public class ResolutionController : MonoBehaviour
 {
     public TMP_Text screenModeText;
     public TMP_Text resolutionText;
+    public GameObject fullScreenCheck;
+
+    private const string ScreenModeLabel = "전체화면";
 
     private List<Resolution> resolutions = new List<Resolution>();
     private int resIndex = 0;
@@ -71,15 +74,9 @@ public class ResolutionController : MonoBehaviour
     void UpdateUI()
     {
         resolutionText.text = resolutions[resIndex].width + " x " + resolutions[resIndex].height;
-        
-        if (isFullScreen) 
-        {
-            screenModeText.text = "FULL";
-        }
-        else 
-        {
-            screenModeText.text = "NOFULL";
-        }
+        screenModeText.text = ScreenModeLabel;
+        if (fullScreenCheck != null)
+            fullScreenCheck.SetActive(isFullScreen);
     }
 
 }

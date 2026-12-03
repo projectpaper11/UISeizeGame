@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: TheKnight
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
   health: 25
-  damage: 5
-  cost: 4
+  damage: 4
+  cost: 3
   unitName: "\uC11C\uAE00\uD508 \uBAA8\uC2B5\uC758 \uAE30\uC0AC"
   profile: {fileID: 3799390159294738113, guid: c398a5940be20d047821c48de30131db, type: 3}
   skillDatas:
@@ -28,6 +28,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6ee247e62d66f26a7000fac500a663fd, type: 2}
   - {fileID: 11400000, guid: 1cfda32b2feff8c429115cf607180642, type: 2}
   isMain: 0
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uB3C8\uD0A4\uD638\uD14C"
   behindDescription: "\uAFC8\uC744 \uBC84\uB9AC\uB294 \uAC83\uC740 \uBBF8\uCE5C \uC9D3\uC774\uC5C8\uB2E4"
