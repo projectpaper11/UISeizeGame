@@ -245,7 +245,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             if (_frostImmunityTurns > 0) return false;
 
-            // Count the turn lost to Stunt and two recovery turns for this unit.
             _frostImmunityTurns = 3;
             return true;
         }

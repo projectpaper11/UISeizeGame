@@ -96,8 +96,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             DataManager.TryLoad(out RogueLiteData data);
             bool owned = data.Nodes != null && index < data.Nodes.Length && data.Nodes[index];
             descriptionText.text = owned
-                ? $"{descriptions[index]}\n<size=80%>획득함</size>"
-                : $"{descriptions[index]}\n<size=80%>필요 파편 {_needCosts[index]}</size>";
+                ? $"{descriptions[index]}\n<size=80%><color=#AAAAAA>획득함</color></size>"
+                : $"{descriptions[index]}\n<size=80%><color=#F55>필요 파편 {_needCosts[index]}</color></size>";
 
             Vector3 scale = descriptionBar.localScale;
             scale.x = 0f;
