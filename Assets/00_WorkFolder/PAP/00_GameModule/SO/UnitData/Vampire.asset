@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Vampire
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
   health: 45
-  damage: 4
-  cost: 3
+  damage: 6
+  cost: 5
   unitName: "\uD608\uADC0"
   profile: {fileID: 8649286760248634703, guid: c75ddb228eeb99d498e05d223e54de98, type: 3}
   skillDatas:

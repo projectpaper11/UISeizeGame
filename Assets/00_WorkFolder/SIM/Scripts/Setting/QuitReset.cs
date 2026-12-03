@@ -12,6 +12,8 @@ public class QuitReset : MonoBehaviour
 
     public void ResetGame()
     {
+        // 설정창이 열리면 timeScale이 0이 되므로 되돌린 뒤 이동한다
+        Time.timeScale = 1f;
         SceneManager.LoadScene(TitleSceneName);
     }
 }

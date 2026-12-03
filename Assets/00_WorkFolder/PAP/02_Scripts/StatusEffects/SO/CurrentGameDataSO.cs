@@ -64,6 +64,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
             (4, true),
         };
 
+        public static int StageCount => Stages.Length;
+        public static (int level, bool boss) GetStageInfo(int stage) => Stages[stage];
+
         public bool IsBossStage => Stages[Mathf.Clamp(CurrentStage, 0, Stages.Length - 1)].boss;
         public bool IsFinalStage => CurrentStage == Stages.Length - 1;
 

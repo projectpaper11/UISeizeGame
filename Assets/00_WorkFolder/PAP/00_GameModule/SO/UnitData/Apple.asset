@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 55
   damage: 4
-  cost: 2
+  cost: 3
   unitName: "\uBC31\uC124\uACF5\uC8FC"
   profile: {fileID: 4325912785009605711, guid: 614b147e5f425f241a70abc8ee659556, type: 3}
   skillDatas:
@@ -22,9 +22,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d665a4a2e98e46d2af9a0fcf02c2542d, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 17b4b9ebef2590846880b2e52626bd98, type: 2}
-  - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
   - {fileID: 11400000, guid: e43d9acd2bef472e814120fbfe1ddaa3, type: 2}
+  - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
   isMain: 0
+  knockbackImmune: 0
+  bgmClip: {fileID: 0}
   behindName: "\uC0AC\uACFC"
   behindDescription: "\uC18C\uC6D0\uC744 \uB2F4\uC740 \uC0AC\uACFC\uB780\uB2E4, \uD55C
     \uC785 \uBCA0\uC5B4 \uBB3C\uC5B4\uBCF4\uB834."
+  OpenEffect: {fileID: 0}

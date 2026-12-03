@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Karon
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 41
-  damage: 5
-  cost: 3
+  health: 60
+  damage: 4
+  cost: 4
   unitName: "\uCE74\uB860"
   profile: {fileID: 8268327279248310139, guid: 892305b4a7480cc4bb39f6bb0a98aa3b, type: 3}
   skillDatas:
@@ -25,6 +25,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 93783e7d1c6b4031b5ee1ec62f8b6876, type: 2}
   - {fileID: 11400000, guid: 1cfda32b2feff8c429115cf607180642, type: 2}
   isMain: 0
+  knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uBC43\uC0AC\uACF5"
   behindDescription: "\uB098\uB294 \uB108\uD76C\uB97C \uAC15 \uAC74\uB108\uD3B8\uC758
