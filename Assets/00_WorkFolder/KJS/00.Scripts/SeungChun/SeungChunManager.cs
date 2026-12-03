@@ -110,6 +110,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
             _startingRun = true;
             if (level == -1)
             {
+                gameData.PrepareTutorial();
                 mainMenu.FadeLoadScene((int)SceneIndex.Tutorial);
                 gameData.PlayerUnitList = new List<UnitDataSO>()
                 {

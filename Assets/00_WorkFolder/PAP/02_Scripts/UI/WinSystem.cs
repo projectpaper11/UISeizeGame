@@ -43,6 +43,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             crossImpact.transform.DOScale(Vector3.zero, 0.1f);
             _seq = DOTween.Sequence();
             _seq.Append(transform.DOScale(new Vector3(1, 0.1f, 1), 0.25f));
+            if (gameData.IsBossStage)
+            {
+                int addFragment = 30 * (gameData.CurrentLevel - 1);
+                DataManager.TryLoad(out RogueLiteData data);
+                data.ChainPoint += addFragment;
+                DataManager.TrySave(data);
+                bonusText.SetText(gameData.IsFinalStage
+                    ? $"<color=#F55>파편 + {addFragment}"
+                    : $"<color=#F55>파편 + {addFragment}\n\n모든 사슬이 복구 되었다.");
+                _seq.Join(bonusText.DOFade(1f, 0.25f));
+            }
             _seq.Join(group.DOFade(1f,0.5f).SetEase(Ease.InExpo));
             _seq.JoinCallback(() => openFeedback.PlayFeedbacks());
             _seq.Append(transform.DOScale(new Vector3(1, 1, 1), 0.5f).SetEase(Ease.InExpo));
@@ -58,17 +69,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
                 nextImage.transform.DOMoveY(nextImage.transform.position.y - 0.1f, 0.5f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
             });
             
-            if (gameData.IsBossStage)
-            {
-                int addFragment = 30 * (gameData.CurrentLevel - 1);
-                DataManager.TryLoad(out RogueLiteData data);
-                data.ChainPoint += addFragment;
-                DataManager.TrySave(data);
-                bonusText.SetText(gameData.IsFinalStage
-                    ? $"<color=#F55>파편 + {addFragment}"
-                    : $"<color=#F55>파편 + {addFragment}\n\n모든 사슬이 복구 되었다.");
-                _seq.Append(bonusText.DOFade(1f, 0.25f));
-            }
+
         }
 
         private void OnDestroy()

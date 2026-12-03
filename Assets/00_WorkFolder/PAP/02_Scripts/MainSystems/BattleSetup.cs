@@ -18,6 +18,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         private const float BgmSwapFadeDuration = 0.6f;
         private const float PlayerSummonHealthShare = 0.1f;   // 주인공이 기본보다 늘린 최대 체력 중 소환물이 받는 비율
         private const float PlayerSummonDamageShare = 0.5f;   // 주인공이 기본보다 늘린 공격력 중 소환물이 받는 비율
+        private const float AscNormalHealthRate = 1.2f;       // 승천1: 일반 적 최대 체력
+        private const float AscBossHealthRate = 1.05f;        // 승천1: 보스 최대 체력
+        private const float AscAllDamageRate = 1.2f;          // 승천2: 모든 적 공격력
+        private const float AscBossExtraHealthRate = 1.1f;    // 승천3: 보스 최대 체력 추가
+        private const float AscBossDamageRate = 1.15f;        // 승천4: 보스 공격력
 
         [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private Transform playerSpawnPoint;
@@ -188,19 +193,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 bool bossStage = gameData.IsBossStage;
                 float healthRate = balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, bossStage);
                 float damageRate = balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage, bossStage);
-                int ascension = gameData.AscensionLevel;
-
-                if (!bossStage)
-                {
-                    if (ascension >= 1) healthRate *= 1.2f;
-                    if (ascension >= 2) damageRate *= 1.2f;
-                }
-                else
-                {
-                    if (ascension >= 3 && !gameData.IsFinalStage) healthRate *= 1.25f;
-                    if (ascension >= 4) damageRate *= 1.2f;
-                }
-
+                ApplyAscension(bossStage, ref healthRate, ref damageRate);
                 unit.ScaleStats(healthRate, damageRate);
             }
             var view = Instantiate(viewPrefab, position, rotation);
@@ -224,15 +217,27 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
         }
         
+        // 승천 단계별 적 배율 (보스 배율은 최종 보스 두 페이즈에도 적용)
+        private void ApplyAscension(bool bossStage, ref float healthRate, ref float damageRate)
+        {
+            int ascension = gameData.AscensionLevel;
+            if (ascension >= 1) healthRate *= bossStage ? AscBossHealthRate : AscNormalHealthRate;
+            if (ascension >= 2) damageRate *= AscAllDamageRate;
+            if (!bossStage) return;
+            if (ascension >= 3) healthRate *= AscBossExtraHealthRate;
+            if (ascension >= 4) damageRate *= AscBossDamageRate;
+        }
+
         public Unit.Unit CreateBoss(UnitDataSO data, Team team)
         {
             Unit.Unit unit = new Unit.Unit(data, team);
             BalanceDataSO balance = gameData.Balance;
             if (team == Team.Enemy && balance)
             {
+                float healthRate = balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, true);
                 float damageRate = balance.DamageRate(gameData.CurrentLevel, gameData.CurrentStage, true);
-                if (gameData.AscensionLevel >= 4) damageRate *= 1.2f;
-                unit.ScaleStats(balance.HealthRate(gameData.CurrentLevel, gameData.CurrentStage, true), damageRate);
+                ApplyAscension(true, ref healthRate, ref damageRate);
+                unit.ScaleStats(healthRate, damageRate);
             }
 
             UnitView view = Instantiate(bossViewPrefab, new Vector3(0,1,0), Quaternion.identity);

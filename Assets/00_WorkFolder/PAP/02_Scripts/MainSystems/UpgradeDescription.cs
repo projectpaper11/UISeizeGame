@@ -61,16 +61,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     continue;
                 }
                 if (i == 0)
-                    gameData.addHp += 10;
+                    gameData.addHp += 15;
                 if (i == 3 || i == 6)
                     gameData.addHp += 15;
                 if (i == 9)
                     gameData.addHp += 20;
 
-                if (i == 1 || i == 4 || i == 7 || i == 10)
-                    gameData.addDamage += 1;
-                if (i == 11)
+                if (i == 1 || i == 4)
                     gameData.addDamage += 2;
+                if (i == 7 || i == 10 || i == 11)
+                    gameData.addDamage += 1;
 
                 if (i == 2 || i == 5 || i == 8)
                     gameData.addCost += 1;
@@ -80,7 +80,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
                 nodes[i].SetEnable(true);
             }
-            chainPointText.SetText($"파편 : {data.ChainPoint}");
+            chainPointText.SetText($"보유 파편  {data.ChainPoint}");
         }
 
         public void Show(UpgradeHover level)
@@ -94,7 +94,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
             _scaleTween?.Kill();
             _hoveredLevel = level;
-            descriptionText.text = descriptions[index];
+            // 무엇을 얻는지와 함께 비용(또는 이미 얻었는지)을 같이 보여 준다
+            DataManager.TryLoad(out RogueLiteData data);
+            bool owned = data.Nodes != null && index < data.Nodes.Length && data.Nodes[index];
+            descriptionText.text = owned
+                ? $"{descriptions[index]}\n<size=80%>획득함</size>"
+                : $"{descriptions[index]}\n<size=80%>필요 파편 {_needCosts[index]}</size>";
 
             Vector3 scale = descriptionBar.localScale;
             scale.x = 0f;

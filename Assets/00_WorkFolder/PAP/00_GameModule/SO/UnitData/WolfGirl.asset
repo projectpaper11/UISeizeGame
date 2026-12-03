@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WolfGirl
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 110
-  damage: 2
+  damage: 3
   cost: 5
   unitName: "\uD0DC\uB839"
   profile: {fileID: 2911936140834935165, guid: 19455fa1745029a4aa744b76418a0407, type: 3}

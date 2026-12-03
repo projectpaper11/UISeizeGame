@@ -7,8 +7,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
     [CreateAssetMenu(fileName = "Balance data", menuName = "SO/Main/BalanceData", order = 0)]
     public class BalanceDataSO : ScriptableObject
     {
-        // level 은 1부터, stage 는 CurrentGameDataSO 기준 0부터 시작한다.
-        // 배율 = base + (level-1) * perLevel + stage * perStage, 보스 스테이지면 boss 배율을 추가로 곱한다.
 
         [Header("체력")]
         public float healthBaseRate = 0.85f;

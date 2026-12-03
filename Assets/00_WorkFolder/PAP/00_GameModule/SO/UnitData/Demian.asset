@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Demian
   m_EditorClassIdentifier: Assembly-CSharp::_00_Work._02_Scripts.SO.UnitDataSO
   health: 78
-  damage: 1
+  damage: 3
   cost: 5
   unitName: "\uB370\uBBF8\uC548"
   profile: {fileID: 3785882417112685620, guid: 993b99589929823498a840f7ff3b66ea, type: 3}

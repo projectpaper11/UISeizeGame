@@ -99,6 +99,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
 
         public void MarkClearRecorded() => HasRecordedClear = true;
 
+        // 튜토리얼은 이전 판 상태(사슬 소진, 최종 스테이지 강탈 봉인)와 상관없이 항상 강탈할 수 있어야 한다
+        public void PrepareTutorial()
+        {
+            CurrentStage = 0;
+            CurrentLevel = Stages[0].level;
+            currentChainCount = new[] { 2, 2, 2 };
+        }
+
         public (int health, int damage) GetSeizedStats(UnitDataSO data)
         {
             _seizedStats.TryGetValue(data, out var stats);

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 0
   PassiveName: "선견지명"
-  Description: "전투 시작 시 <link=\"patience\"><color=#99F>[보호]</color></link> 2 얻음."
+  Description: "전투 시작 시 <link=\"patience\"><color=#99F>[보호]</color></link> 1 얻음."
   Portrait: {fileID: 21300000, guid: f7f88e4713b143c093aff8cf7c40fb83, type: 3}
   dataTrigger:
   - Trigger: 0
@@ -28,5 +28,5 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
-        addCount: 2
+        addCount: 1
         targetType: 0

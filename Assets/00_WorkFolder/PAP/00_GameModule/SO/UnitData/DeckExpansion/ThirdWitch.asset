@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ThirdWitch
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 26
-  damage: 2
+  damage: 3
   cost: 2
   unitName: "셋째 마녀"
   profile: {fileID: 6121299697807078342, guid: 1e45cfa0301f438681cfb62d898ae3e7, type: 3}

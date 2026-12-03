@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FireBook
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 55
-  damage: 3
+  damage: 4
   cost: 2
   unitName: "\uBD88\uD0C4 \uAE08\uC11C"
   profile: {fileID: 6274111813241970874, guid: eed5446a022a3a846888c47e564fbe69, type: 3}

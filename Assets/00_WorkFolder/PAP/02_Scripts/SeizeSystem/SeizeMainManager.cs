@@ -340,7 +340,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             float rate = balance ? balance.healthStealRate : 0.2f;
             int cap = int.MaxValue;
             if (gameData.AscensionLevel >= 5)
-                cap = Mathf.Min(cap,10);
+                cap = Mathf.Min(cap,60);
 
             int stolen = Mathf.Clamp(Mathf.RoundToInt(target.MaxHealth * rate), 1, Mathf.Max(1, target.Health));
 

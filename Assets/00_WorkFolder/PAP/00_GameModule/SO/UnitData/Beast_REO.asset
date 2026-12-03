@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Beast_REO
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 38
-  damage: 2
+  damage: 3
   cost: 2
   unitName: "\uD45C\uBC94"
   profile: {fileID: 694146797180984909, guid: 21b13ba1ae46ea44d8c614f6aecb8f0d, type: 3}
