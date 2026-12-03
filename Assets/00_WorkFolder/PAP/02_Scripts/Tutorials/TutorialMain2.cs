@@ -3,6 +3,7 @@ using UnityEngine;
 using Febucci.UI;
 using DG.Tweening;
 using System.Collections;
+using Cysharp.Threading.Tasks;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
@@ -87,6 +88,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.Tutorials
             dictGroups[2].DOFade(0f, 0.25f);
             dictGroups[2].blocksRaycasts = false;
             pointer.FadeTarget(true);
+
+            // 진행·스킬 관리·상태효과·승천·조작 설명을 차례로 보여 준다
+            for (int i = 3; i < dictGroups.Length; i++)
+            {
+                dictGroups[i].DOFade(1f, 0.25f).ToUniTask().Forget();
+                dictGroups[i].blocksRaycasts = true;
+                yield return null;
+                dictGroups[i].DOFade(0f, 0.25f).ToUniTask().Forget();
+                dictGroups[i].blocksRaycasts = false;
+            }
             writer.ShowText("목표 : <color=#F55>나아가기</color>");
         }
 
