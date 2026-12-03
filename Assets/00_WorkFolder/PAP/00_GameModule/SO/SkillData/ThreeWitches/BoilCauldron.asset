@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 8
   skillName: "끓어라 가마솥"
-  skillDescription: "모든 적에게 60% 피해.\n<link=\"burn\"><color=#F82>[화상]</color></link> 2 부여"
+  skillDescription: "모든 적에게 120% 피해.\n<link=\"burn\"><color=#F82>[화상]</color></link> 2 부여"
   TargetType: 4
   Cost: 2
   skillCooldown: 1
@@ -32,7 +32,7 @@ MonoBehaviour:
       data: 
         hits: 
           - fixedDamage: 0
-            percent: 60
+            percent: 120
             delay: 0
             isDirection: 1
             vfx: {fileID: 11400000, guid: fdfe3b6b9925cd87205aca81247d65ea, type: 3}
