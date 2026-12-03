@@ -31,6 +31,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private void Update()
         {
             if (TurnManager.Instance.CurrentTeam == Team.Enemy || TurnManager.Instance.IsBusy || !isActive) return;
+            if (!OpenUI.IsOpen && !KeyBindController.IsRebinding && BattleInput.WasPressed(BattleInput.EndTurn))
+            {
+                PassTurnPlayer();
+                return;
+            }
             if (!isScaled && currentHover)
             {
                 transform.DOScale(1.1f, 0.2f);

@@ -29,7 +29,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
   isMain: 0
   knockbackImmune: 0
-  bgmClip: {fileID: 8300000, guid: 8103ab0c3cebb49419ab4f9e8c94d37d, type: 3}
+  bgmClip: {fileID: 0}
   behindName: "\uADC0\uC871"
   behindDescription: "\uD5C8\uAE30\uC9C4 \uB9CC\uCC2C \uC774\uC5C8\uB2E4."
   OpenEffect: {fileID: 0}

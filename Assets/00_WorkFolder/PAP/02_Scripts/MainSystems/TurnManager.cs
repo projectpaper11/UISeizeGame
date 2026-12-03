@@ -312,6 +312,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 IsBusy = true;
                 _battleEnded = true;
                 SelectController.Instance.CloseAll();
+                BattleSetup.Instance.FadeOutBgm();
                 defeatSystem.OpenDefeatFrame();
                 return true ;
             }
@@ -322,6 +323,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 _battleEnded = true;
                 SelectController.Instance.CloseAll();
                 bool clearedRun = gameData.IsFinalStage;
+                BattleSetup.Instance.FadeOutBgm();
                 winSystem.OpenWinFrame(clearedRun);
 
                 gameData.currentChainCount = gameData.currentChainCount.Select(x => x == 1 ? 0 : x).ToArray();

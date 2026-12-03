@@ -2314,7 +2314,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1549.0001, y: 127.00003}
+  m_AnchoredPosition: {x: 1282.0001, y: 127}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &469014491
@@ -2389,7 +2389,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2647.8003, y: -312}
+  m_AnchoredPosition: {x: 2380.8003, y: -312}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &520755748
@@ -3092,7 +3092,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 354, y: -272}
+  m_AnchoredPosition: {x: 87, y: -272}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &781895993
@@ -5170,7 +5170,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2380.8003, y: -312}
+  m_AnchoredPosition: {x: 2647.8003, y: -312}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1273593428
@@ -6259,7 +6259,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2647.8003, y: -312}
+  m_AnchoredPosition: {x: 2380.8003, y: -312}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1658674957
@@ -6423,7 +6423,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 354, y: -272}
+  m_AnchoredPosition: {x: 87, y: -272}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1706203728
@@ -7621,7 +7621,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1549.0001, y: 127.00003}
+  m_AnchoredPosition: {x: 1282.0001, y: 127}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1923063018
@@ -7771,7 +7771,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 87, y: -272}
+  m_AnchoredPosition: {x: 354, y: -272}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1959245272
@@ -7846,7 +7846,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1282.0001, y: 127}
+  m_AnchoredPosition: {x: 1549.0001, y: 127.00003}
   m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1974806703
@@ -8291,15 +8291,15 @@ MonoBehaviour:
   - {fileID: 2099580695}
   - {fileID: 1778729946}
   descriptions:
-  - "\uCCB4\uB825 + 15\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 10"
+  - "\uCD5C\uB300 \uB9C8\uB098 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 10"
   - "\uACF5\uACA9\uB825 + 2\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 10"
+  - "\uCCB4\uB825 + 15\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 10"
   - "\uCD5C\uB300 \uB9C8\uB098 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
+  - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
   - "\uCCB4\uB825 + 15\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
-  - "\uACF5\uACA9\uB825 + 2\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 15"
   - "\uCD5C\uB300 \uB9C8\uB098 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
-  - "\uCCB4\uB825 + 15\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
   - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
-  - "\uCD5C\uB300 \uB9C8\uB098 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 35"
+  - "\uCCB4\uB825 + 15\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 25"
   - "\uCCB4\uB825 + 20\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 30"
   - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 50"
   - "\uACF5\uACA9\uB825 + 1\n\n<color=#F55>\uD544\uC694 \uD30C\uD3B8 50"

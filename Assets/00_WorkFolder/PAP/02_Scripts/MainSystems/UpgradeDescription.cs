@@ -31,9 +31,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private int[] _needCosts =
         {
-            10,10,15,
-            15,15,25,
-            25,25,35,
+            10,10,10,
+            15,15,15,
+            25,25,25,
             30,50,50,
             100
         };
@@ -60,19 +60,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     nodes[i].SetEnable(false);
                     continue;
                 }
-                if (i == 0)
-                    gameData.addHp += 15;
-                if (i == 3 || i == 6)
+                if (i == 2 || i == 5 || i == 8)
                     gameData.addHp += 15;
                 if (i == 9)
                     gameData.addHp += 20;
 
-                if (i == 1 || i == 4)
+                if (i == 1)
                     gameData.addDamage += 2;
-                if (i == 7 || i == 10 || i == 11)
+                if (i == 4 || i == 7 || i == 10 || i == 11)
                     gameData.addDamage += 1;
 
-                if (i == 2 || i == 5 || i == 8)
+                if (i == 0 || i == 3 || i == 6)
                     gameData.addCost += 1;
 
                 if (i == 12)
