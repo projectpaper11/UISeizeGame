@@ -245,7 +245,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             if (_frostImmunityTurns > 0) return false;
 
-            _frostImmunityTurns = 3;
+            _frostImmunityTurns = 2; // 얼어붙은 턴 + 서리가 쌓이지 않는 1턴
             return true;
         }
 

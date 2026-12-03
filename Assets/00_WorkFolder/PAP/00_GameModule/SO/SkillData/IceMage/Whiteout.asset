@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 16
   skillName: "\uBC31\uC57C \uD3ED\uC124"
-  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 90% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 3 \uBD80\uC5EC"
+  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 120% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 3 \uBD80\uC5EC"
   TargetType: 4
   Cost: 3
-  skillCooldown: 3
+  skillCooldown: 2
   beforeSoloEffects:
   - rid: 101
   - rid: 102
@@ -46,7 +46,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 90
+          percent: 120
           delay: 0
           isDirection: 1
           vfx: {fileID: 11400000, guid: f828d0ae843f449eb68c83ab1cb3b045, type: 3}

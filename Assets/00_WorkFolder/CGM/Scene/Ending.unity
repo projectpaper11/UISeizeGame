@@ -119,6 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1 &650680439
 GameObject:
   m_ObjectHideFlags: 0
@@ -301,6 +302,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1 &1416701839
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,9 +315,12 @@ GameObject:
   - component: {fileID: 1416701842}
   - component: {fileID: 1416701841}
   - component: {fileID: 1416701840}
+<<<<<<< Updated upstream
   - component: {fileID: 1416701843}
   - component: {fileID: 1416701844}
   - component: {fileID: 1416701845}
+=======
+>>>>>>> Stashed changes
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -396,6 +402,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< Updated upstream
 --- !u!114 &1416701843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1656,10 +1663,15 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 4
+=======
+>>>>>>> Stashed changes
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1416701842}
+<<<<<<< Updated upstream
   - {fileID: 650680443}
   - {fileID: 737927741}
+=======
+>>>>>>> Stashed changes

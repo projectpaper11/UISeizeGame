@@ -140,6 +140,30 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
         }
 
+        // 승천 초기화: 얻은 노드를 모두 해제하고 쓴 파편을 돌려준다
+        public void ResetAllNodes()
+        {
+            DataManager.TryLoad(out RogueLiteData data);
+            int refund = 0;
+            for (int i = 0; i < data.Nodes.Length && i < _needCosts.Length; i++)
+            {
+                if (!data.Nodes[i]) continue;
+                refund += _needCosts[i];
+                data.Nodes[i] = false;
+            }
+
+            if (refund == 0)
+            {
+                NotifyTexts("초기화할 승천 노드가 없습니다.");
+                return;
+            }
+
+            data.ChainPoint += refund;
+            DataManager.TrySave(data);
+            CalculateBonus();
+            NotifyTexts($"승천 초기화 완료. (파편 {refund} 반환)");
+        }
+
         private void LateUpdate()
         {
             if (_hoveredLevel != null)

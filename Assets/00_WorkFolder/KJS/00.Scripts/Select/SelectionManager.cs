@@ -26,7 +26,8 @@ public class SelectionManager : MonoBehaviour
     [SerializeField] private LevelUnitListData levelUnitData;
 
     [SerializeField] private TextMeshProUGUI repairText;
-    
+    [SerializeField] private TextMeshProUGUI bossCountText;
+
     private Queue<FrameSelection> _randomQueue;
     private int index;
     private LevelUnitDataSO[] currentUnits;
@@ -34,6 +35,8 @@ public class SelectionManager : MonoBehaviour
     {
         if (!currentGameDataSO.HasStartedRun)
             currentGameDataSO.StartRun(0);
+
+        ShowBossCount();
 
         if (currentGameDataSO.IsBossStage)
         {
@@ -89,6 +92,29 @@ public class SelectionManager : MonoBehaviour
             _rects[i].gameObject.SetActive(i < currentUnits.Length);
             if (i < currentUnits.Length) _rects[i].MakeProfileAndInitialize(currentUnits[i]);
         }
+    }
+
+    // 지금 몇 막인지, 보스까지 전투가 몇 번 남았는지 (이번 전투 포함)
+    private void ShowBossCount()
+    {
+        if (!bossCountText) return;
+
+        int stage = currentGameDataSO.CurrentStage;
+        int act = 1;
+        for (int i = 0; i < stage; i++)
+            if (CurrentGameDataSO.GetStageInfo(i).boss) act++;
+
+        int bossStage = stage;
+        while (bossStage < CurrentGameDataSO.StageCount - 1 && !CurrentGameDataSO.GetStageInfo(bossStage).boss)
+            bossStage++;
+
+        int left = bossStage - stage;
+        if (currentGameDataSO.IsFinalStage)
+            bossCountText.SetText($"{act}막  ·  최종 보스");
+        else if (left == 0)
+            bossCountText.SetText($"{act}막  ·  보스 전투");
+        else
+            bossCountText.SetText($"{act}막  ·  보스까지 <color=#F55>{left}</color>전투");
     }
 
     private void SetupBossStage()
