@@ -58,6 +58,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
             currentCharacter.damage = originCharacter.damage;
             currentCharacter.skillDatas = originCharacter.skillDatas.ToList();
             currentCharacter.passiveDatas = originCharacter.passiveDatas.ToList();
+            currentCharacter.cost = originCharacter.cost;
 
             currentCharacter.health += addHp;
             currentCharacter.damage += addDamage;
@@ -92,13 +93,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
 
         public void AdvanceStage()
         {
-            if (addChain == 1)
-                currentChainCount = new[] { 2, 2, 2, AscensionLevel >= 6 ? 1 : 2 };
-            else
-                currentChainCount = new[] { 2, 2, AscensionLevel >= 6 ? 1 : 2 };
-            
+
             CurrentStage = Mathf.Min(CurrentStage + 1, Stages.Length - 1);
+            int beforeLevel = CurrentLevel;
             CurrentLevel = Stages[CurrentStage].level;
+            if (beforeLevel != CurrentLevel)
+            {
+                if (addChain == 1)
+                    currentChainCount = new[] { 2, 2, 2, AscensionLevel >= 6 ? 1 : 2 };
+                else
+                    currentChainCount = new[] { 2, 2, AscensionLevel >= 6 ? 1 : 2 };
+            }
+
+            if (IsFinalStage)
+            {
+                currentChainCount = new[] { 0, 0, 0 };
+            }
         }
     }
 }

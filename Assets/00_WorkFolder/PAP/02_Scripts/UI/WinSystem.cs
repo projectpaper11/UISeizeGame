@@ -60,11 +60,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             
             if (gameData.IsBossStage)
             {
-                int addFragment = 30 * (gameData.CurrentStage + 1);
+                int addFragment = 30 * (gameData.CurrentLevel + 1);
                 DataManager.TryLoad(out RogueLiteData data);
                 data.ChainPoint += addFragment;
                 DataManager.TrySave(data);
-                bonusText.SetText($"파편 + {addFragment}\n\n<color=#F55>모든 사슬이 복구 되었다.");
+                bonusText.SetText($"<color=#F55>파편 + {addFragment}");
                 _seq.Append(bonusText.DOFade(1f, 0.25f));
             }
         }

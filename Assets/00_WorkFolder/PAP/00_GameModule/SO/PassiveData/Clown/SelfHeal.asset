@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: SelfHeal
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   PassiveName: "\uC790\uC544\uC2E4\uD604"
-  Description: "[\ud134 \uc885\ub8cc \uc2dc \uccb4\ub825 30% \uc774\ud558] \ud604\uc7ac \uccb4\ub825\uacfc \uc783\uc740 \uccb4\ub825 \ubc18\uc804 (\uc804\ud22c\ub2f9 2\ud68c)"
+  Description: "[\uD134 \uC885\uB8CC \uC2DC \uCCB4\uB825 30% \uC774\uD558] \uD604\uC7AC
+    \uCCB4\uB825\uACFC \uC783\uC740 \uCCB4\uB825 \uBC18\uC804 (\uC804\uD22C\uB2F9
+    1\uD68C)"
   Portrait: {fileID: 21300000, guid: 25e111561c3f0444a9b5365de23cce95, type: 3}
   dataTrigger:
   - Trigger: 2
@@ -35,4 +37,4 @@ MonoBehaviour:
     - rid: 3456594197167210580
       type: {class: RequireUseLimit, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
       data:
-        limit: 2
+        limit: 1

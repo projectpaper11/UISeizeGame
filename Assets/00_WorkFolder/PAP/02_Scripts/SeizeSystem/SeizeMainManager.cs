@@ -52,7 +52,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         [SerializeField] private MMF_Player pullPlayer;
         private const float MultiChainIntensity = 1.3f;   
         private const float HookTwist = 14f;             
-        private const float PullChainJitter = 4f; 
+        private const float PullChainJitter = 4f;
+
+        // 파동(ShockwaveEffect): Pause 0.2초 후 링 시작, 링 중심이 강탈 UI(좌측 중앙)에 닿는 시점이 시작 후 약 0.66~0.72초
+        private const float DropDelay = 0.66f;
+        private const float DropStagger = 0.02f;
+        private const float DropShakeDuration = 0.25f;
+        private const float DropShakeRatio = 0.012f;
+        private const float DropHopRatio = 0.04f;
+        private const float DropHopDuration = 0.18f;
+        private const float DropFallRatio = 1.2f;
+        private const float DropFallDuration = 0.7f;
+        private const float DropMaxSpin = 120f;
+        private bool _sealed;
 
         public bool CurrentEnable { get; private set; }
         private bool _canInteract = true;
@@ -81,10 +93,34 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             }
             ChangeChain();
         }
-        
+
         private void Start()
         {
             _button = FindFirstObjectByType<SeizeButton>();
+            if (BattleSetup.Instance.GameData.IsFinalStage)
+            {
+                _sealed = true;
+                for (int i = 0; i < costVisuals.Length; i++)
+                    DropUI(costVisuals[i].transform, DropDelay + DropStagger * i);
+                if (_button != null)
+                    DropUI(_button.transform, DropDelay + DropStagger * costVisuals.Length);
+            }
+        }
+
+        private static void DropUI(Transform trm, float delay)
+        {
+            Canvas canvas = trm.GetComponentInParent<Canvas>();
+            RectTransform root = canvas != null ? canvas.rootCanvas.transform as RectTransform : null;
+            float height = root != null ? root.rect.height * root.lossyScale.y : Screen.height;
+            float startY = trm.position.y;
+
+            DOTween.Sequence().SetLink(trm.gameObject).SetDelay(delay)
+                .Append(trm.DOShakePosition(DropShakeDuration, height * DropShakeRatio, 20, 90f, false, true))
+                .Append(trm.DOMoveY(startY + height * DropHopRatio, DropHopDuration).SetEase(Ease.OutQuad))
+                .Append(trm.DOMoveY(startY - height * DropFallRatio, DropFallDuration).SetEase(Ease.InQuad))
+                .Join(trm.DORotate(new Vector3(0f, 0f, Random.Range(-DropMaxSpin, DropMaxSpin)), DropFallDuration,
+                    RotateMode.LocalAxisAdd).SetEase(Ease.InQuad))
+                .OnComplete(() => trm.gameObject.SetActive(false));
         }
 
         private void ChangeChain()
@@ -126,6 +162,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
 
         public bool CanInteract()
         {
+            if (_sealed) return false;
             if (!_canInteract) return false;
             if (TurnManager.Instance.CurrentTeam == Team.Enemy) return false;
             if (mainUnit.IsStunt) return false;
@@ -284,14 +321,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         {
             BalanceDataSO balance = Balance;
             float rate = balance ? balance.damageStealRate : 0.25f;
-            int cap = balance ? balance.damageStealPermanentCapPerBattle : 2;
 
             int stolen = target.Damage > 0 ? Mathf.Clamp(Mathf.RoundToInt(target.Damage * rate), 1, target.Damage) : 0;
 
             target.Damage -= stolen;
             unit.Damage += stolen;
 
-            int permanent = Mathf.Min(stolen, Mathf.Max(0, cap - _permanentDamageGained));
+            int permanent = stolen;
             gameData.AddSeizedStats(unit.Data, damage: permanent);
             _permanentDamageGained += permanent;
 
@@ -302,10 +338,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         {
             BalanceDataSO balance = Balance;
             float rate = balance ? balance.healthStealRate : 0.2f;
-            float permanentRate = balance ? balance.healthStealPermanentRate : 0.5f;
-            int cap = balance ? balance.healthStealPermanentCapPerBattle : 12;
+            int cap = int.MaxValue;
             if (gameData.AscensionLevel >= 5)
-                cap = Mathf.Min(cap, 9);
+                cap = Mathf.Min(cap,10);
 
             int stolen = Mathf.Clamp(Mathf.RoundToInt(target.MaxHealth * rate), 1, Mathf.Max(1, target.Health));
 
@@ -317,7 +352,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             unit.MaxHealth += stolen;
             unit.TakeHeal(stolen, ctx);
 
-            int permanent = Mathf.Min(Mathf.RoundToInt(stolen * permanentRate), Mathf.Max(0, cap - _permanentHealthGained));
+            int permanent = Mathf.Min(Mathf.RoundToInt(stolen * 1), Mathf.Max(0, cap - _permanentHealthGained));
             gameData.AddSeizedStats(unit.Data, health: permanent);
             _permanentHealthGained += permanent;
 

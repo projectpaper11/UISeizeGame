@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Beast_WOLF
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 38
-  damage: 5
+  damage: 4
   cost: 2
   unitName: "\uB291\uB300"
   profile: {fileID: 6135237197516433336, guid: 08a8934cc0cb63a40b6fef6a180e30f2, type: 3}

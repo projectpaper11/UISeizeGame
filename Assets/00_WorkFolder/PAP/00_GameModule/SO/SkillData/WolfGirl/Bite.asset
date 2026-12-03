@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: Bite
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uAE68\uBB3C\uAE30"
-  skillDescription: "60%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608
-    3 \uBD80\uC5EC"
+  skillDescription: "90%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608 3 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
   skillCooldown: 0
@@ -49,7 +48,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 60
+          percent: 90
           delay: 0
           isDirection: 1
           vfx: {fileID: 5366762785407360876, guid: 198bc914dbf768d418d21a06ad443efd, type: 3}

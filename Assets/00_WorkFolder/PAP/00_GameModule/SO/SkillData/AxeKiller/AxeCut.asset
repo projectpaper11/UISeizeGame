@@ -13,8 +13,7 @@ MonoBehaviour:
   m_Name: AxeCut
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uB3C4\uB07C\uC9C8"
-  skillDescription: "50% \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608
-    \uBD80\uC5EC"
+  skillDescription: "60% \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608 \uBD80\uC5EC"
   TargetType: 1
   Cost: 1
   skillCooldown: 0
@@ -49,7 +48,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 50
+          percent: 60
           delay: 0
           isDirection: 1
           vfx: {fileID: 11400000, guid: 9a1bf6f766f240e097e3eff9c9669956, type: 3}

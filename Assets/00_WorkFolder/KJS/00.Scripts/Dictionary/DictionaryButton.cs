@@ -61,7 +61,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             hoverTween?.Kill();
             hoverTween = null;
             rect.localScale = normalScale;
-            text.DOColor(Color.white, HoverDuration);
+            text.color = Color.white;
         }
 
         public void Open()

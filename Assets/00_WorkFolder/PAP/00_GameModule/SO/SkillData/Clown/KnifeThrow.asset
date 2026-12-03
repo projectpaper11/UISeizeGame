@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: KnifeThrow
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uCE7C \uB358\uC9C0\uAE30"
-  skillDescription: "80%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608 2 \uBD80\uC5EC"
+  skillDescription: "100%\uC758 \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uCD9C\uD608 2 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
   skillCooldown: 0
@@ -48,7 +48,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 80
+          percent: 100
           delay: 0
           isDirection: 1
           vfx: {fileID: 11400000, guid: 9a1bf6f766f240e097e3eff9c9669956, type: 3}

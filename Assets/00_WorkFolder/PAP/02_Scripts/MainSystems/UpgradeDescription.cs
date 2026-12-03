@@ -128,10 +128,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 {
                     gameData.chainPoint -= _needCosts[index];
                     data.ChainPoint = gameData.chainPoint;
+                    data.Nodes[index] = true;
                     DataManager.TrySave(data);
                     CalculateBonus();
-
-
                 }
                 else
                 {

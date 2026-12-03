@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: MonsterGirl
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 120
-  damage: 3
+  health: 95
+  damage: 4
   cost: 5
   unitName: "\uD504\uB791"
   profile: {fileID: 6777210574069456079, guid: 46a6678436009c74295d921e29a26338, type: 3}
@@ -26,6 +26,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8a5a126cb850a024f8eb30a132e3472c, type: 2}
   - {fileID: 11400000, guid: ab948bb243e16f740ad96a82fad183c0, type: 2}
   isMain: 0
+  bgmClip: {fileID: 0}
   behindName: "\uAD34\uBB3C"
-  behindDescription: "\uADF8 \uAD34\uBB3C\uC740 \uCC3D\uC870\uC8FC\uB97C \uAC08\uB9DD
-    \uD588\uB2E4.\n\uAC08\uB9DD\uC758 \uB05D\uC740 \uD30C\uBA78 \uC774\uC5C8\uC744\uAE4C?"
+  behindDescription: "\uAD34\uBB3C\uC740 \uCC3D\uC870\uC8FC\uB97C \uAC08\uB9DD \uD588\uB2E4.\n\uAC08\uB9DD\uC758
+    \uB05D\uC740 \uD30C\uBA78 \uC774\uC5C8\uC744\uAE4C?"
+  OpenEffect: {fileID: 0}

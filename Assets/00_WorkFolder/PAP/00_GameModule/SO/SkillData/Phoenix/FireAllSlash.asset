@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FireAllSlash
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uD654\uC5FC\uB09C\uCC38"
-  skillDescription: "100%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uD654\uC0C1 2 \uBD80\uC5EC"
+  skillDescription: "110%\uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.\n\uD654\uC0C1 3 \uBD80\uC5EC"
   TargetType: 4
   Cost: 4
   skillCooldown: 2
@@ -33,7 +33,7 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
-        addCount: 2
+        addCount: 3
     - rid: 3456594125931675745
       type: {class: FeedbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
@@ -54,7 +54,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 100
+          percent: 110
           delay: 0
           isDirection: 1
           vfx: {fileID: 4687373904486308234, guid: e3dad16ec07b1c049b865e28e1d2b9f8, type: 3}
