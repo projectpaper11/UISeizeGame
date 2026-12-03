@@ -52,7 +52,61 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             {
                 OnCancel();
             }
+
+            HandleHotkeys();
         }
+
+        #region Hotkeys
+        private void HandleHotkeys()
+        {
+            if (OpenUI.IsOpen || KeyBindController.IsRebinding) return;
+            if (!selectGroup.blocksRaycasts) return;
+            if (TurnManager.Instance.CurrentTeam != Team.Player || TurnManager.Instance.IsBusy) return;
+
+            if (BattleInput.WasPressed(BattleInput.NextUnit))
+            {
+                SelectNextUnit();
+                return;
+            }
+
+            for (int i = 0; i < BattleInput.Skills.Length; i++)
+            {
+                if (!BattleInput.WasPressed(BattleInput.Skills[i])) continue;
+                SelectSkillByIndex(i);
+                return;
+            }
+        }
+
+        // 선택된 유닛이 없으면 첫 번째, 있으면 다음 유닛으로 바꾼다 (마지막 다음은 처음)
+        private void SelectNextUnit()
+        {
+            List<Unit.Unit> units = TurnManager.Instance.GetUnits(Team.Player, true)
+                .Where(x => !x.IsDead && SequenceManager.Instance.UnitViews.ContainsKey(x))
+                .ToList();
+            if (units.Count == 0) return;
+
+            if (_currentSkill != null) CancelSkill();
+
+            int next = (units.IndexOf(_currentUnit) + 1) % units.Count;
+            Unit.Unit unit = units[next];
+            SelectCaster(unit, SequenceManager.Instance.UnitViews[unit]);
+        }
+
+        // 선택된 유닛의 스킬을 위에서부터 index 번째로 고른다
+        private void SelectSkillByIndex(int index)
+        {
+            if (_currentUnit == null || _currentView == null || _currentView.UnitUI == null) return;
+
+            List<SkillView> views = _currentView.UnitUI.SkillViews.Values
+                .Where(v => v != null)
+                .OrderByDescending(v => v.SlotPos.y)
+                .ToList();
+            if (index >= views.Count) return;
+
+            if (_currentSkill != null) CancelSkill();
+            views[index].SkillClick();
+        }
+        #endregion
 
         public void HoverSkillView(SkillInstance inst, CurrentViewType viewType)
         {

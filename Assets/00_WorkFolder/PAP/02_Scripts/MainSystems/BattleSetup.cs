@@ -4,6 +4,7 @@ using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
@@ -16,6 +17,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         private const float SummonHorizontalMargin = 2f;
         private const int FinalBossPhaseCostBonus = 3;
         private const float BgmSwapFadeDuration = 0.6f;
+        private const float BgmEndFadeDuration = 1.5f;
         private const float PlayerSummonHealthShare = 0.1f;   // 주인공이 기본보다 늘린 최대 체력 중 소환물이 받는 비율
         private const float PlayerSummonDamageShare = 0.5f;   // 주인공이 기본보다 늘린 공격력 중 소환물이 받는 비율
         private const float AscNormalHealthRate = 1.2f;       // 승천1: 일반 적 최대 체력
@@ -258,6 +260,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
 
             return unit;
+        }
+
+        // 승리·패배 창이 뜰 때 전투 BGM을 서서히 끈다
+        public void FadeOutBgm()
+        {
+            if (!bgmSource) return;
+            bgmSource.DOKill();
+            bgmSource.DOFade(0f, BgmEndFadeDuration).SetEase(Ease.OutQuad)
+                .OnComplete(() => bgmSource.Stop())
+                .ToUniTask().Forget();
         }
 
         private void SwapBgm(AudioClip clip)

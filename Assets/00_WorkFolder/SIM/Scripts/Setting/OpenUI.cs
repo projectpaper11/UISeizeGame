@@ -11,11 +11,15 @@ public class OpenUI : MonoBehaviour
     [SerializeField] private float moveDuration = 0.3f;
     [SerializeField] private float offScreenX = -1920f;
     [SerializeField] private float onScreenX = 0f;
+    [SerializeField] private KeyBindController keyBindController;
 
     private bool isOpen = false;
 
     // 씬을 넘어 유지되는 설정창 하나 (메인 메뉴 '설정' 버튼이 이걸로 연다)
     public static OpenUI Instance { get; private set; }
+
+    // 설정창이 열려 있는 동안은 전투 단축키를 막는다
+    public static bool IsOpen => Instance != null && Instance.isOpen;
 
     private void Awake()
     {
@@ -45,6 +49,7 @@ public class OpenUI : MonoBehaviour
     {
         if (!isOpen) return;
         isOpen = false;
+        CloseKeyBind();
         Time.timeScale = 1f;
         uiRectTransform.DOKill();
         uiRectTransform.anchoredPosition = new Vector2(offScreenX, uiRectTransform.anchoredPosition.y);
@@ -55,7 +60,20 @@ public class OpenUI : MonoBehaviour
     {
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
         if (!isOpen && SelectController.CancelFrame == Time.frameCount) return;
+        // 키 변경 중 ESC는 변경 취소로만 쓴다
+        if (KeyBindController.IsRebinding || KeyBindController.RebindEndFrame == Time.frameCount) return;
+        // 조작창이 열려 있으면 ESC는 조작창만 닫는다
+        if (isOpen && keyBindController != null && keyBindController.IsOpen)
+        {
+            keyBindController.Close();
+            return;
+        }
         ToggleUI();
+    }
+
+    private void CloseKeyBind()
+    {
+        if (keyBindController != null) keyBindController.Close();
     }
 
     public void ButtonQuit()
@@ -66,6 +84,7 @@ public class OpenUI : MonoBehaviour
     private void ToggleUI()
     {
         isOpen = !isOpen;
+        if (!isOpen) CloseKeyBind();
 
         Time.timeScale = isOpen ? 0f : 1f;
 

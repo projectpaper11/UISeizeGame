@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 8
   skillName: "부싯돌 긋기"
-  skillDescription: "적 하나에게 50% 피해.\n<link=\"burn\"><color=#F82>[화상]</color></link> 1 부여"
+  skillDescription: "적 하나에게 50% 피해.\n<link=\"burn\"><color=#F82>[화상]</color></link> 2 부여"
   TargetType: 1
   Cost: 1
   skillCooldown: 0
@@ -47,7 +47,7 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
         targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
-        addCount: 1
+        addCount: 2
         targetType: 1
     - rid: 103
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
