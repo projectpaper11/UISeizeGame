@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: Scheherazade
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 120
+  damage: 7
+  cost: 6
+  unitName: "셰에라자드"
+  profile: {fileID: 6121299697807078342, guid: ed0542ec7351491fa55cac3912ab54cf, type: 3}
+  skillDatas:
+  - {fileID: 11400000, guid: 5a08ce1c2fac451898d919571235350a, type: 2}
+  - {fileID: 11400000, guid: 1c46c21072cd4e74bf995fb4d4bf8ef1, type: 2}
+  - {fileID: 11400000, guid: 9b9518c909404661a8d6330d6a2ea7ea, type: 2}
+  - {fileID: 11400000, guid: b0e97aad1c0940c783d1fad9fd02ea92, type: 2}
+  passiveDatas:
+  - {fileID: 11400000, guid: 9c8f06fdd80a42d08d7751defdb2383e, type: 2}
+  - {fileID: 11400000, guid: 3fdde917455b4fc1a0dca9d98ec3dbb1, type: 2}
+  - {fileID: 11400000, guid: 883be7cd013dc584d92e1090e75fffb5, type: 2}
+  - {fileID: 11400000, guid: ab948bb243e16f740ad96a82fad183c0, type: 2}
+  - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}
+  isMain: 0
+  knockbackImmune: 0
+  bgmClip: {fileID: 0}
+  behindName: "천일야화"
+  behindDescription: "날이 밝으면 죽을 운명이었다. 그래서 그녀는 이야기를 멈추지 않았다.\n천하룻밤이 지나도록."
+  OpenEffect: {fileID: 0}

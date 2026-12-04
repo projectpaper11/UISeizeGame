@@ -14,6 +14,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public int addCount;
         public TargetType targetType = TargetType.Opponent;
         public bool onlySummons;
+        public bool requiresPreviousHit;
         public override bool Apply(EffectContext effectContext)
         {
             Unit.Unit target = null;

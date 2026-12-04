@@ -1,0 +1,408 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 400000}
+  - component: {fileID: 11400000}
+  - component: {fileID: 11400001}
+  m_Layer: 0
+  m_Name: BlizzardSleighImpact
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400000
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+  Feedbacks: []
+  FeedbacksList:
+  - rid: 4320712
+  - rid: 4320714
+  InitializationMode: 1
+  AutoInitialization: 1
+  SafeMode: 3
+  AutoPlayOnStart: 0
+  AutoPlayOnEnable: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 4320712
+      type: {class: MMF_Events, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
+      data:
+        Active: 1
+        UniqueID: 4320712
+        Label: Animate skill strokes
+        OriginalLabel: Animate skill strokes
+        ChannelMode: 0
+        Channel: 0
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          PlayCount: 0
+          LimitPlayCount: 0
+          MaxPlayCount: 3
+          SetPlayCountToZeroOnReset: 0
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        AutomaticShakerSetupButton:
+          ButtonText: 
+        Owner: {fileID: 11400000}
+        DebugActive: 0
+        PlayEvents:
+          m_PersistentCalls:
+            m_Calls:
+            - m_Target: {fileID: 11400001}
+              m_TargetAssemblyTypeName: _00_WorkFolder.PAP._02_Scripts.Effect.SkillStrokeVfx, Assembly-CSharp
+              m_MethodName: Play
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+        StopEvents:
+          m_PersistentCalls:
+            m_Calls: []
+        InitializationEvents:
+          m_PersistentCalls:
+            m_Calls: []
+        ResetEvents:
+          m_PersistentCalls:
+            m_Calls: []
+    - rid: 4320714
+      type: {class: MMF_Sound, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
+      data:
+        Active: 1
+        UniqueID: 927870967
+        Label: Skill Audio
+        OriginalLabel: 
+        ChannelMode: 0
+        Channel: 0
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          PlayCount: 0
+          LimitPlayCount: 0
+          MaxPlayCount: 3
+          SetPlayCountToZeroOnReset: 0
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        AutomaticShakerSetupButton:
+          ButtonText: Automatic Shaker Setup
+        Owner: {fileID: 11400000}
+        DebugActive: 0
+        Sfx: {fileID: 8300000, guid: 4b0f46f086e64ca983d939b7cd59634d, type: 3}
+        RandomSfx: []
+        TestPlayButton:
+          ButtonText: Debug Play Sound
+        TestStopButton:
+          ButtonText: Debug Stop Sound
+        PlayMethod: 2
+        PoolSize: 10
+        UseLegacyEventsMode: 0
+        StopSoundOnFeedbackStop: 1
+        MinVolume: 0.8
+        MaxVolume: 0.8
+        MinPitch: 1
+        MaxPitch: 1
+        SfxAudioMixerGroup: {fileID: -7867424038866107404, guid: 8b9bdd83fc3cfe44cbef6f013e0672d9, type: 2}
+        Priority: 128
+        PanStereo: 0
+        SpatialBlend: 0
+        DopplerLevel: 1
+        Spread: 0
+        RolloffMode: 0
+        MinDistance: 1
+        MaxDistance: 500
+        UseCustomRolloffCurve: 0
+        CustomRolloffCurve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        UseSpatialBlendCurve: 0
+        SpatialBlendCurve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        UseReverbZoneMixCurve: 0
+        ReverbZoneMixCurve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        UseSpreadCurve: 0
+        SpreadCurve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+--- !u!114 &11400001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8263e55816396f44bda41e24ef33bc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.Effect.SkillStrokeVfx
+  material: {fileID: 2100000, guid: 7a49da38f02742f4af9d9a4cab6cc197, type: 2}
+  offset: {x: 0, y: 0.8}
+  shake: 0
+  layers:
+  - shape: 12
+    color: {r: 0.2, g: 0.3294, b: 0.5451, a: 1}
+    offset: {x: -0.63, y: -0.45}
+    travel: {x: 1.46, y: 0.77}
+    size: {x: 4.9, y: 1.6}
+    angle: 174
+    spin: 0
+    delay: 0
+    duration: 0.45
+    endScale: 1.32
+  - shape: 12
+    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 1}
+    offset: {x: -0.7, y: -0.44}
+    travel: {x: 1.5, y: 0.74}
+    size: {x: 4.5, y: 1.25}
+    angle: 166
+    spin: 0
+    delay: 0
+    duration: 0.41
+    endScale: 1.35
+  - shape: 8
+    color: {r: 1, g: 0.9647, b: 0.9412, a: 1}
+    offset: {x: 0.62, y: 0.1}
+    travel: {x: 0, y: 0}
+    size: {x: 1.57, y: 1.11}
+    angle: -21
+    spin: 0
+    delay: 0.03
+    duration: 0.24
+    endScale: 0.37
+  - shape: 4
+    color: {r: 1, g: 0.9647, b: 0.9412, a: 0.92}
+    offset: {x: 0.3172, y: 0.1906}
+    travel: {x: 0.9875, y: 0.5933}
+    size: {x: 0.23, y: 0.18}
+    angle: 31
+    spin: 26
+    delay: 0.07
+    duration: 0.38
+    endScale: 0.48
+  - shape: 4
+    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 0.92}
+    offset: {x: 0.0864, y: 0.3598}
+    travel: {x: 0.3138, y: 1.3069}
+    size: {x: 0.35, y: 0.27}
+    angle: 76.49896794919948
+    spin: -39
+    delay: 0.095
+    duration: 0.46
+    endScale: 0.48
+  - shape: 4
+    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 0.92}
+    offset: {x: -0.185, y: 0.3204}
+    travel: {x: -0.7681, y: 1.3302}
+    size: {x: 0.23, y: 0.36}
+    angle: 120.00292716619005
+    spin: 52
+    delay: 0.12
+    duration: 0.54
+    endScale: 0.48
+  - shape: 4
+    color: {r: 1, g: 0.9647, b: 0.9412, a: 0.92}
+    offset: {x: -0.3612, y: 0.0801}
+    travel: {x: -1.1247, y: 0.2495}
+    size: {x: 0.35, y: 0.18}
+    angle: 167.49345308208473
+    spin: -65
+    delay: 0.07
+    duration: 0.38
+    endScale: 0.48
+  - shape: 4
+    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 0.92}
+    offset: {x: -0.3236, y: -0.1795}
+    travel: {x: -1.1753, y: -0.6518}
+    size: {x: 0.23, y: 0.27}
+    angle: 209.0127498946203
+    spin: 78
+    delay: 0.095
+    duration: 0.46
+    endScale: 0.48
+  - shape: 4
+    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 0.92}
+    offset: {x: -0.0739, y: -0.3625}
+    travel: {x: -0.3068, y: -1.505}
+    size: {x: 0.35, y: 0.36}
+    angle: 258.47760978325357
+    spin: -91
+    delay: 0.12
+    duration: 0.54
+    endScale: 0.48
+  - shape: 4
+    color: {r: 1, g: 0.9647, b: 0.9412, a: 0.92}
+    offset: {x: 0.1739, y: -0.3266}
+    travel: {x: 0.5415, y: -1.0168}
+    size: {x: 0.23, y: 0.18}
+    angle: 298.0363160591605
+    spin: 104
+    delay: 0.07
+    duration: 0.38
+    endScale: 0.48
+  - shape: 4
+    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 0.92}
+    offset: {x: 0.3637, y: -0.0678}
+    travel: {x: 1.3213, y: -0.2462}
+    size: {x: 0.35, y: 0.27}
+    angle: 349.4446318159327
+    spin: -117
+    delay: 0.095
+    duration: 0.46
+    endScale: 0.48

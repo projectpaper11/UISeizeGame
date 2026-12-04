@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: Climax
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 4
+  PassiveName: "이야기의 절정"
+  Description: "<link=\"combo\"><color=#FD5>[연격]</color></link>이 5가 될 때마다 모든 적에게 <link=\"target\"><color=#F66>[표적]</color></link> 부여\n\n<size=20><color=#AAAAAA>\"하지만 가장 놀라운 이야기는 아직 시작도 하지 않았답니다.\"</color></size>"
+  Portrait: {fileID: 21300000, guid: fdd0aa1849c24ef7ab8dd7ccbc473acd, type: 3}
+  dataTrigger:
+  - Trigger: 15
+    targetType: 4
+    Effects:
+    - {rid: 101}
+    - {rid: 102}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: dcd2a9010e7a4441bdd1f7d8acb10980, type: 2}
+        amount: 5
+        checkCaster: 1
+        exactAmount: 1
+    - rid: 102
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: e03935cf14d2e5d4ea09d3db0e6f2d27, type: 2}
+        addCount: 1
+        targetType: 1

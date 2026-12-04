@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: RatSwarm
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 12
+  damage: 3
+  cost: 2
+  unitName: "쥐 떼"
+  profile: {fileID: 6121299697807078342, guid: 4d20a796392642d2b3b8b64bf2d4ecb6, type: 3}
+  skillDatas:
+  - {fileID: 11400000, guid: dcebf8ba94df42189ae3e55ed7c0765c, type: 2}
+  passiveDatas: []
+  isMain: 0
+  knockbackImmune: 0
+  bgmClip: {fileID: 0}
+  behindName: "쥐 떼"
+  behindDescription: "피리 소리를 따라 몰려나온 하멜른의 쥐 떼. 무엇이든 갉아먹습니다."
+  OpenEffect: {fileID: 0}

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: TraitorsEnd
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 17
+  skillName: "배신자의 최후"
+  skillDescription: "적 하나에게 120% 피해.\n대상의 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1당 피해량 + 10%.\n대상의 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1당 피해량 + 10%"
+  TargetType: 1
+  Cost: 3
+  skillCooldown: 2
+  battleUseLimit: 0
+  beforeSoloEffects: []
+  skillEffects:
+  - {rid: 101}
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 120
+          delay: 0
+          isDirection: 1
+          vfx: {fileID: 11400000, guid: b6169c0ec9cb4755a3ea0f38a9e86a86, type: 3}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
+          onHitStatus: {fileID: 0}
+          onHitStacks: 0
+          modifiers:
+          - {rid: 102}
+          - {rid: 103}
+          lastModifiers: []
+          attackPercentPerAlliedSummon: 0
+          countedSummonType: {fileID: 0}
+          requiredAllyForOnHitStatus: {fileID: 0}
+        suppressHitPassives: 0
+    - rid: 102
+      type: {class: StackScaledDamageModifier, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.DamageModifiers, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
+        percent: 10
+        checkCaster: 0
+    - rid: 103
+      type: {class: StackScaledDamageModifier, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.DamageModifiers, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
+        percent: 10
+        checkCaster: 0

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: TraitorsLake
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 17
+  PassiveName: "배신자의 호수"
+  Description: "<link=\"bleeding\"><color=#A00>[출혈]</color></link>이 있는 적에게 <link=\"frost\"><color=#AEC9F5>[서리]</color></link>를 부여할 때마다 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1 추가 부여\n\n<size=20><color=#AAAAAA>배신한 자들은 피눈물마저 얼어붙은 호수 속에 갇혀 있었다.</color></size>"
+  Portrait: {fileID: 21300000, guid: bc861bfec76c4b919c4eb366c5b2a169, type: 3}
+  dataTrigger:
+  - Trigger: 6
+    targetType: 1
+    Effects:
+    - {rid: 101}
+    - {rid: 102}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
+        amount: 1
+        checkCaster: 0
+        exactAmount: 0
+    - rid: 102
+      type: {class: StatusPlusStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
+        isProportional: 0
+        addCount: 1

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: Audience
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 34
+  PassiveName: "이야기꾼의 청중"
+  Description: "[턴 시작 시] 아군 소환물 1기당 <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 1 얻음\n\n<size=20><color=#AAAAAA>왕은 다음 이야기가 궁금해 오늘도 칼을 거두었다.</color></size>"
+  Portrait: {fileID: 21300000, guid: cb04b2a416fa409d87dc3d2f825380e4, type: 3}
+  dataTrigger:
+  - Trigger: 1
+    targetType: 0
+    Effects:
+    - {rid: 101}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: SummonCountScaling, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
+        addCount: 1

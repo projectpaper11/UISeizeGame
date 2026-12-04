@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: Icarus
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 70
+  damage: 7
+  cost: 4
+  unitName: "이카로스"
+  profile: {fileID: 6121299697807078342, guid: db3bd92ab9174a2cba91260791cccf5b, type: 3}
+  skillDatas:
+  - {fileID: 11400000, guid: f914c01c436f49acaa5c28acea95e902, type: 2}
+  - {fileID: 11400000, guid: 1afc4fd9c6f645b29e669212a0d50e9e, type: 2}
+  - {fileID: 11400000, guid: 36a1c7d9a2ce44378f35490f3e46427a, type: 2}
+  passiveDatas:
+  - {fileID: 11400000, guid: 91198976c6bc4af2b577e0dfd02525a0, type: 2}
+  - {fileID: 11400000, guid: c68479ca299d4a829ba9f8f71bc5cfeb, type: 2}
+  - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
+  isMain: 0
+  knockbackImmune: 0
+  bgmClip: {fileID: 0}
+  behindName: "밀랍 날개"
+  behindDescription: "\"너무 높이 날지 마라. 태양이 밀랍을 녹일 것이다.\"\n소년은 아버지의 말을 잊을 만큼 높이 날았다."
+  OpenEffect: {fileID: 0}
