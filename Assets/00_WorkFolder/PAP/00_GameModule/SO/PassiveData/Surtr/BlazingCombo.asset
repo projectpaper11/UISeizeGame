@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: BlazingCombo
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 12
+  PassiveName: "타오르는 연격"
+  Description: "<link=\"combo\"><color=#FD5>[연격]</color></link>이 3, 6, 9가 될 때마다 모든 적에게 <link=\"burn\"><color=#F82>[화상]</color></link> 2 부여\n\n<size=20><color=#AAAAAA>불칼이 한 번 휘둘릴 때마다 세계수의 가지가 하나씩 불탔다.</color></size>"
+  Portrait: {fileID: 21300000, guid: 4b87d0fa7ca54d739195132042b557dc, type: 3}
+  dataTrigger:
+  - Trigger: 15
+    targetType: 4
+    Effects:
+    - {rid: 101}
+    - {rid: 102}
+  - Trigger: 15
+    targetType: 4
+    Effects:
+    - {rid: 103}
+    - {rid: 104}
+  - Trigger: 15
+    targetType: 4
+    Effects:
+    - {rid: 105}
+    - {rid: 106}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: dcd2a9010e7a4441bdd1f7d8acb10980, type: 2}
+        amount: 3
+        checkCaster: 1
+        exactAmount: 1
+    - rid: 102
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+        addCount: 2
+        targetType: 1
+    - rid: 103
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: dcd2a9010e7a4441bdd1f7d8acb10980, type: 2}
+        amount: 6
+        checkCaster: 1
+        exactAmount: 1
+    - rid: 104
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+        addCount: 2
+        targetType: 1
+    - rid: 105
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: dcd2a9010e7a4441bdd1f7d8acb10980, type: 2}
+        amount: 9
+        checkCaster: 1
+        exactAmount: 1
+    - rid: 106
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+        addCount: 2
+        targetType: 1

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: RedRhythm
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 5
+  PassiveName: "붉은 리듬"
+  Description: "<link=\"combo\"><color=#FD5>[연격]</color></link>이 3, 6이 될 때마다 모든 적에게 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>구두는 저 혼자 춤추며 아이를 들판과 가시덤불 너머로 끌고 갔다.</color></size>"
+  Portrait: {fileID: 21300000, guid: 62d70f424a804228b13a88ad8ea4ea79, type: 3}
+  dataTrigger:
+  - Trigger: 15
+    targetType: 4
+    Effects:
+    - {rid: 101}
+    - {rid: 102}
+  - Trigger: 15
+    targetType: 4
+    Effects:
+    - {rid: 103}
+    - {rid: 104}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: dcd2a9010e7a4441bdd1f7d8acb10980, type: 2}
+        amount: 3
+        checkCaster: 1
+        exactAmount: 1
+    - rid: 102
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
+        addCount: 1
+        targetType: 1
+    - rid: 103
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: dcd2a9010e7a4441bdd1f7d8acb10980, type: 2}
+        amount: 6
+        checkCaster: 1
+        exactAmount: 1
+    - rid: 104
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
+        addCount: 1
+        targetType: 1

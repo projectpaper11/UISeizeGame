@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: RedShoes
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 50
+  damage: 5
+  cost: 3
+  unitName: "빨간 구두"
+  profile: {fileID: 6121299697807078342, guid: 112fdc56aa1b44dbbbaec2eb14d06650, type: 3}
+  skillDatas:
+  - {fileID: 11400000, guid: 7bcc2a51e1a449b58e4cc17fcac08392, type: 2}
+  - {fileID: 11400000, guid: c0096b1e99b7487c8c5c241a91f23d2d, type: 2}
+  - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
+  passiveDatas:
+  - {fileID: 11400000, guid: b5ad007038224e6396b3100826e50b2a, type: 2}
+  - {fileID: 11400000, guid: 99fe45675de8f95438db44082655994c, type: 2}
+  isMain: 0
+  knockbackImmune: 0
+  bgmClip: {fileID: 0}
+  behindName: "카렌"
+  behindDescription: "구두는 멈추지 않았다. 낮에도 밤에도, 비가 와도 해가 떠도.\n아이는 끝내 망나니를 찾아가 발을 잘라 달라고 빌었다."
+  OpenEffect: {fileID: 0}

@@ -1,0 +1,549 @@
+{
+  "이미지": [
+    {
+      "id": "MatchGirl",
+      "category": "profile",
+      "name": "성냥팔이 소녀",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/MatchGirl.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA barefoot little girl in a snowy alley, apron pockets stuffed with matches, holding one freshly struck match; the lit side of her face glows orange while the other half of her body is frosted white, icicles hanging from her hair tips.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\WhiteRabbit.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "sha256": "f53b5ab5f2e2d513afd53c47584b726cd30ebade455e0185a1a960bf1b6ede14"
+    },
+    {
+      "id": "RedShoes",
+      "category": "profile",
+      "name": "빨간 구두",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/RedShoes.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA pair of glossy red enamel shoes dancing by themselves with knife-sharp heels, blood-stained white stockinged legs up to the knees, above which a black ribboned skirt dissolves into smoke.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\Apparition.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "sha256": "7387607ad4933b6fd25de248c32a60d48fac6de07aef282daad03d1a1606552d",
+      "refinementPrompt": "Remove the entire detached ivory broken helmet/armor at the top and all connections to it. There is absolutely no head, no helmet, chest, mask or upper body. Center and reframe ONLY the two identical red dancing shoes with blade heels on two stockinged legs that end near the knees, the ribboned black skirt right above it dissolving naturally into just two thin black wisps. Let the scarlet shoes and two differently articulated dancing ankles dominate and become larger. Keep the original bold Wicked Chain ink lines and ivory-white with strong red accent. Transparent background everywhere outside the actual hard-edged art, no gradient backing or vignette. Vertical cutout; show both entire shoes."
+    },
+    {
+      "id": "PiedPiper",
+      "category": "profile",
+      "name": "피리 부는 사나이",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/PiedPiper.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA tall gaunt handsome piper in a half-yellow half-red jester coat and feathered hat, eyes closed playing a long pipe, an unnaturally long smile, a line of red-eyed rats crawling out from under his coat.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\Tinderbox.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "sha256": "9282c37720501e747ab1fc279945e4ad03202c4db8cd9de8884ee18c2203c6a0"
+    },
+    {
+      "id": "Morozko",
+      "category": "profile",
+      "name": "모로즈코",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/Morozko.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nAn old winter spirit crouching atop a fir tree, a floor-length beard made of icicle bundles, blue fur coat, ice staff, pupil-less white eyes, trees cracking where he snaps his fingers.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\BabaYaga.png"
+      ],
+      "width": 1199,
+      "height": 1312,
+      "sha256": "f384420a255a4cb5fa9c30e7c6a478b811dc297132f187f2caad99c6742d7605"
+    },
+    {
+      "id": "LittleMermaid",
+      "category": "profile",
+      "name": "인어공주",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/LittleMermaid.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA girl whose fish scales are half peeled into human legs, standing on a floor of upright blades with blood pooling at her feet, long teal hair dripping and freezing, a glowing shell at her throat instead of a voice, a silver dagger held behind her back.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\SnowQueen.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "sha256": "02d147e4143698fb03c8c1414836add53fe601ef580c55a0fb591cba85166ec0",
+      "faceRevisionPrompt": "Edit the FIRST reference original Unity cutout. Only redraw the face and immediate hair around the head. The SECOND image is reference just for the project's original artist's distinctive 2D flat ink face and line quality. Keep a new recognizable facial identity, do not reuse the other character's facial features, colors or hairstyle. Self-contained expressive, intentional game anime draftsmanship: clean large black line shapes, continuous confident outlines with a little deliberate taper, tightly edited dark cut shapes, clean well placed eyelids, one matte crisp shadow plane, near-white skin, readable attractive face at portrait thumbnail size. No rendering gradients, skin texture, shiny specular patches, tiny lash patterns, noisy details, glossy eyes or puppet-like round cartoon eyes. Keep all body, hands, props, costume, pose, camera, scale, edges and placement of the first sprite. Keep the original native RGBA with absolutely no translucent haze or dark fill around the silhouette and on all four canvas edges. Whole-height portrait, no cropping. Calm, alluring adult mermaid with a soft long narrow almond eye, muted green iris, collected gaze slightly down to screen-left, and a subtle straight mouth. Give her a distinctly narrow lower eyelid and broad tidal teal side-fringe hiding part of the far eyebrow. Use a minimal pointed but gently shaped chin and a clean sweep of large dark teal locks set off by one icy pale lock at her temple. This is a human face with the same style of controlled flat colored planes as the game. Remove the ice spikes at crown level to show the sculpted silhouette of hair. Keep the existing far shoulder hair edges and drips.",
+      "faceStyleReference": "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Blue Wizzard.png"
+    },
+    {
+      "id": "JekyllHyde",
+      "category": "profile",
+      "name": "지킬과 하이드",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/JekyllHyde.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nOne man split vertically: the left half a neat gentleman with top hat, tailcoat and monocle holding a bubbling green potion, the right half a hunched hairy brute gripping a broken heavy cane, the seam between them a zigzag stitched line.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\Tinderbox.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "sha256": "0aa1d657847b5f796aeafff882d2d07f1fc54c629e64f409ea6e3fa243363a0d"
+    },
+    {
+      "id": "Icarus",
+      "category": "profile",
+      "name": "이카로스",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/Icarus.png",
+      "transparent": true,
+      "prompt": "Generate a NEW portrait from scratch for the same 2D dark literary turn-based game as the supplied references. The references show the game's existing hand-designed anime ink silhouette aesthetic and line economy. Use their shared STYLE only, never draw their characters, faces, possessions or costumes. Rendering must be crisp opaque outlined shapes and flat matte cell shadow, low detail and large clean silhouette. Strong graphic outline with hard tapered black interior strokes, one shadow plane per major form, near-white skin with toned violet-gray hard shadow, no peach wash and no textural gradients. Charcoal/black/neutral whites take most of the frame with muted but discernible accent colors on hero motifs. Draw a genuinely attractive anime protagonist with intentional distinct elegant eyes and one controlled stylized shadow plane on the face, not oversized shiny irises, realistic nose rendering, glossy textures or a doll face. Keep hands physically coherent: each visible hand has a natural wrist and exactly one thumb and four fingers; hiding realistically behind a prop is allowed. No small decorative noise, heavy background FX, environmental backdrop, mechanical frame, lettering, halo bloom, or floor shadow. Single full-body vertical Unity character sprite, real transparent PNG around and between shapes, alpha 0 at all edges and corners, centered, entire design contained with small margins. Portrait aspect approximately 2:3 (1024x1536). Icarus, an original handsome youthful adult male from Greek myth. Full-figure ascending diagonal, torso reaching upward, left knee drawn in like pushing off into the air, head angled gently up toward a small pitch-black solar disc just behind his crown. A pair of huge wax-and-feather wings sweeps up and out in broad dark/light blocks, with soft off-white wax and a few restrained cinnabar flames on the outer tips. One arm extends upward along the movement with a natural five-finger silhouette at a readable gentle angle, other arm partially hidden behind his body with relaxed shoulder. Fresh recognisable face, dark ash-bronze hair swept back in three or four big angular locks with an open forehead, near-white pale skin, narrowed clear amber eyes and quiet excitement. A simple charcoal one-shoulder short Greek tunic over fitted folded trousers or knee-length fabric with dark leather sandals, one rust-orange sash. A few flat pale wax scuffs on forearms, just one simple harness shape implying handmade wings. Build a fresh clean silhouette using the diagonal of wings, one raised arm and cape hem, not a cloak or chain motif. Keep the complete wings and limbs in frame.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/AxeKiller.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Demian.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "sha256": "b5f91e10339bbb10cc7422d7867d0706a80158af3332e441f54387eea0f252d6"
+    },
+    {
+      "id": "WickedWitch",
+      "category": "profile",
+      "name": "서쪽 마녀",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/WickedWitch.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA gaunt one-eyed witch whose single eye is like a telescope, a pointed golden cap, black cloak glowing like embers inside, an umbrella-shaped staff sparking flames, a bat-winged monkey crouching on her shoulder.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\BabaYaga.png"
+      ],
+      "width": 1086,
+      "height": 1448,
+      "sha256": "5991dfdd6234205797892f520a85c3244525eddea78b356b89db53971cfef62a"
+    },
+    {
+      "id": "Ahab",
+      "category": "profile",
+      "name": "에이해브 선장",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/Ahab.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA huge sea captain with a whalebone peg leg, torn captain's coat flapping, a white scar splitting his face vertically, a bundle of bloody harpoons on his back aiming a roped harpoon, the giant eye of a white whale in the waves behind him.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\Tinderbox.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "sha256": "b21a9206048018370fd626b91fe13926f0b45f1836a8025780adce80879752eb"
+    },
+    {
+      "id": "Scheherazade",
+      "category": "profile",
+      "name": "셰에라자드",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/Scheherazade.png",
+      "transparent": true,
+      "prompt": "Generate a NEW portrait from scratch for the same 2D dark literary turn-based game as the supplied references. The references show the game's existing hand-designed anime ink silhouette aesthetic and line economy. Use their shared STYLE only, never draw their characters, faces, possessions or costumes. Rendering must be crisp opaque outlined shapes and flat matte cell shadow, low detail and large clean silhouette. Strong graphic outline with hard tapered black interior strokes, one shadow plane per major form, near-white skin with toned violet-gray hard shadow, no peach wash and no textural gradients. Charcoal/black/neutral whites take most of the frame with muted but discernible accent colors on hero motifs. Draw a genuinely attractive anime protagonist with intentional distinct elegant eyes and one controlled stylized shadow plane on the face, not oversized shiny irises, realistic nose rendering, glossy textures or a doll face. Keep hands physically coherent: each visible hand has a natural wrist and exactly one thumb and four fingers; hiding realistically behind a prop is allowed. No small decorative noise, heavy background FX, environmental backdrop, mechanical frame, lettering, halo bloom, or floor shadow. Single full-body vertical Unity character sprite, real transparent PNG around and between shapes, alpha 0 at all edges and corners, centered, entire design contained with small margins. Portrait aspect approximately 2:3 (1024x1536). Scheherazade, entirely new design. Elegant adult woman sitting low in a slanted pose with one knee raised and rest of body trailing into a simple folded robe. A giant open book lies across the raised knee, the hand holding the lower edge has a natural thumb and supporting fingers. Her other relaxed hand supports a modest antique golden lamp at shoulder level; the top smoke becomes a narrow graphic crescent blade beside the face, just one integrated smoke shape. Keep luxury understated, one long off-white veil, high charcoal bodice and large clean dusky pine-teal panels below. Dark layered side part with two simple locks framing the face, clear quiet smiling young-adult anime face turned in elegant three-quarter view, amber-dark eyes, a clean upper lid with sparse lower line. Keep her eyes and face easily visible in the upper third, and her knee and veil create a strong identifiable silhouette. Clothing motifs simplified and mature.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Vampire.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Blue Wizzard.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "sha256": "4212584a47ccd9b7f4bd1e99887fc202f77041dc4e6040ecbe9ca2baae77b2e5"
+    },
+    {
+      "id": "Dis",
+      "category": "profile",
+      "name": "디스",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/Dis.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA giant frozen chest-deep in an icy lake with three faces (red, yellow, black), human legs sticking out of each mouth, six bat-like wings spread behind raising a blizzard, tears and blood frozen under his chins.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\SkullLantern.png"
+      ],
+      "width": 1021,
+      "height": 1540,
+      "sha256": "0259df5778bd60a98c9962341b5b164ea81a1db332d7365a615b38d604ee15c9"
+    },
+    {
+      "id": "Surtr",
+      "category": "profile",
+      "name": "수르트",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/Surtr.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA giant in black armor of hardened lava with orange light leaking from cracks, a crown of flame instead of a head and a shadowed face, a flaming sword as tall as himself on his shoulder, embers burning world-tree roots below.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\SkullLantern.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "sha256": "fe8bab6cdb1ad912470edb2ea2a5bf5d239e0f1ffb6daf246a850bbd821b060b"
+    },
+    {
+      "id": "RatSwarm",
+      "category": "profile",
+      "name": "쥐 떼",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/RatSwarm.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA clump of five or six gray rats with tangled tails and red eyes, the center rat holding a tiny pipe in its mouth.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\WolfPack.png"
+      ],
+      "width": 1154,
+      "height": 1363,
+      "sha256": "998a02b0bef80e9e195144463eadf6df6fcc9bf77041bde976ecbf3300cb6b17"
+    },
+    {
+      "id": "WingedMonkey",
+      "category": "profile",
+      "name": "날개 달린 원숭이",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/WingedMonkey.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA small monkey with bat wings, red vest and tiny hat, hooked claws spread.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\TeacupDog.png"
+      ],
+      "width": 1208,
+      "height": 1302,
+      "sha256": "e7ea27fa58f289a5a902261f2c58d1e98e8c1c5ac5c1d1d0d6a61eb2511e3892"
+    },
+    {
+      "id": "LampJinn",
+      "category": "profile",
+      "name": "램프의 정령",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/LampJinn.png",
+      "transparent": true,
+      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA blue giant upper body whose lower half is lamp smoke, gold bracelets on its arms, arms crossed, sneering.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\Apparition.png"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "sha256": "7fcd0604646120453d2dfe83f78e3a55a39e8fd06b3f5f747c3c26b70c147b82"
+    },
+    {
+      "id": "StoveVision",
+      "category": "passive",
+      "name": "난로의 환영",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/StoveVision.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 성냥불 속 놋쇠 난로.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "507a21a329641a0e74a0b52d5cf3e64c213843ac713abb624ef6a4b5dcea1a29"
+    },
+    {
+      "id": "RedRhythm",
+      "category": "passive",
+      "name": "붉은 리듬",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/RedRhythm.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 춤추는 빨간 구두 한 짝과 음표.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "23a5f2e36eeb01963e8305ae8232dfe28e17f719a5fd156353014ff97d9138b5"
+    },
+    {
+      "id": "PipeCall",
+      "category": "passive",
+      "name": "피리 소리",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/PipeCall.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 피리와 줄지은 쥐 꼬리.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "d34fd23a5082d3a12019c5c140ae2d6acda08a765ff06de4b88171e611a0b304"
+    },
+    {
+      "id": "Frostbite",
+      "category": "passive",
+      "name": "동상",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/Frostbite.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 갈라진 얼음 손가락과 핏방울.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "7c65210b0688a23f2bbad5b65dcbc98111d7053afdfca9791abd1e7ed9da6d7c"
+    },
+    {
+      "id": "BladePain",
+      "category": "passive",
+      "name": "칼날의 고통",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BladePain.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 칼날 위의 맨발.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "5d53471e19c8b43a0a8e871b274c35eecd16ed816de9863f2215248b9ec004ab"
+    },
+    {
+      "id": "SeaFoam",
+      "category": "passive",
+      "name": "물거품이 되어",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/SeaFoam.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 물거품으로 흩어지는 비늘.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "2eee663053058b073ca1cc1d5ff8ce0367c8705014eb104d08d5412902679306"
+    },
+    {
+      "id": "TwoFaces",
+      "category": "passive",
+      "name": "두 얼굴",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/TwoFaces.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 반으로 갈라진 가면.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "c39ee9b949dfc198519e9c653755675b4af1200428f0ce1b7397a8ad7f0188de"
+    },
+    {
+      "id": "RepressedNature",
+      "category": "passive",
+      "name": "억눌린 본성",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/RepressedNature.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 부러진 지팡이를 쥔 털 난 손.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "4ad2e2e60053c255802fccf79d953f58d638bd4e1f280c18c79cdc155c4b65a7"
+    },
+    {
+      "id": "MeltingWax",
+      "category": "passive",
+      "name": "녹아내리는 밀랍",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/MeltingWax.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 녹아내리는 깃털.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "5913cdf0b026ea6df3efd94929314c11b45db8e1edc6ef27f5f515a694fbeffc"
+    },
+    {
+      "id": "SunHeat",
+      "category": "passive",
+      "name": "태양의 열기",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/SunHeat.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 검은 태양 원반.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "fdc7fa113070ba0d66ea82958ce5523dbfefcbd650c34586c97fa5e04841beee"
+    },
+    {
+      "id": "ThreeCommands",
+      "category": "passive",
+      "name": "세 번의 명령",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/ThreeCommands.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 황금 모자.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "bb58728df6dd86a0cadec09bca1f151fd6b7db2ef0b9394f3a7b7d4b228e30d8"
+    },
+    {
+      "id": "MonkeyGrudge",
+      "category": "passive",
+      "name": "원숭이의 원한",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/MonkeyGrudge.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 불타는 박쥐 날개.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "2cbae0c12b036dee573a535aeb14278ea58b2c76f33c1d9bee81228dd3454a18"
+    },
+    {
+      "id": "Obsession",
+      "category": "passive",
+      "name": "집념",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/Obsession.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 피 묻은 작살.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "1d3d90f7401edeebb221b6cf05542052d98257d8931a8767cc9f73cbddda2467"
+    },
+    {
+      "id": "HarpoonerInstinct",
+      "category": "passive",
+      "name": "작살잡이의 본능",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/HarpoonerInstinct.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 밧줄 감긴 작살촉과 붉은 눈.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "624e3fe32da51ea3dc6abeb2fc3ede32b26f71ebf68aee6238a1ed4a70d8874f"
+    },
+    {
+      "id": "WhaleHatred",
+      "category": "passive",
+      "name": "흰 고래를 향한 증오",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/WhaleHatred.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 흰 고래의 눈.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "4eda92e6450acd7cd45fd1063a5c3639d008519f555bf6499f3a126891f1c0ba"
+    },
+    {
+      "id": "Climax",
+      "category": "passive",
+      "name": "이야기의 절정",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/Climax.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 펼쳐진 책과 초승달 칼.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "ea17951cdd910d85729bc88b82ea8407f36d800e137b29332715039ac028539f"
+    },
+    {
+      "id": "Audience",
+      "category": "passive",
+      "name": "이야기꾼의 청중",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/Audience.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 램프 연기 속 세 개의 눈.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "76b9eb7fecaefcd11b160bc8cfc7703ee17dd4312da50bfa7f0750ce6632e70d"
+    },
+    {
+      "id": "TraitorsLake",
+      "category": "passive",
+      "name": "배신자의 호수",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/TraitorsLake.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 얼음 속에 갇힌 핏방울.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "7594a7b11f0d5675922c0942ba71b0880b0d9174ccb25f8c0fc875c60fe89b4c"
+    },
+    {
+      "id": "KingInIce",
+      "category": "passive",
+      "name": "얼음 속의 왕",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/KingInIce.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 얼음 위 세 개의 입.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "8e26aeb20bcf923cf0c880713c68102cec3fd84fefbb7054009f10c7c6010586"
+    },
+    {
+      "id": "SixWings",
+      "category": "passive",
+      "name": "여섯 날개",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/SixWings.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 여섯 장의 박쥐 날개와 눈보라.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "d692f64a2a56f31c4de607ee85aa57b656bd4807031951b77367a67e6a2e5002"
+    },
+    {
+      "id": "BlazingCombo",
+      "category": "passive",
+      "name": "타오르는 연격",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BlazingCombo.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 세 번 그어진 불칼 자국.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "d2f7d4b55c9142c8fce90cd7bf7bc2c1da5b7bc620e9739c2f0345c765a78a32"
+    },
+    {
+      "id": "MuspelHeat",
+      "category": "passive",
+      "name": "무스펠의 열기",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/MuspelHeat.png",
+      "transparent": false,
+      "prompt": "Passive skill icon, 2:1 wide, dark purple-black flat background with one diagonal accent light, a single bold symbol in thick black outline flat cel-shaded style, no text.\nSubject: 용암 갑주 조각.\nMatch the angular anime flat ink and opaque deep-black background of the reference game passive. Design an evocative close-up illustration with one dominant motif readable in a small card, clean hard-edge near-white light shapes and restrained characteristic accent. Avoid decorative frames, text, logos and stray ornament. Full bleed composition in a wide 2:1 aspect ratio.",
+      "styleReferences": [
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\DeckExpansion\\PocketWatch.png",
+        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Passives\\BalanceRework\\ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "b2d8198e339709fc4a7eee8471f501f2c3c9e306266b97ca268e56c583ba1672"
+    }
+  ]
+}

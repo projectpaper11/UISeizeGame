@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: FlameSword
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 12
+  skillName: "불칼 휘두르기"
+  skillDescription: "적 하나에게 60% 피해.\n명중 시 <link=\"burn\"><color=#F82>[화상]</color></link> 1 부여"
+  TargetType: 1
+  Cost: 1
+  skillCooldown: 0
+  battleUseLimit: 0
+  beforeSoloEffects: []
+  skillEffects:
+  - {rid: 101}
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 60
+          delay: 0
+          isDirection: 1
+          vfx: {fileID: 11400000, guid: 254a913374944f289d8bff70cccbb252, type: 3}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
+          onHitStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+          onHitStacks: 1
+          modifiers: []
+          lastModifiers: []
+          attackPercentPerAlliedSummon: 0
+          countedSummonType: {fileID: 0}
+          requiredAllyForOnHitStatus: {fileID: 0}
+        suppressHitPassives: 0

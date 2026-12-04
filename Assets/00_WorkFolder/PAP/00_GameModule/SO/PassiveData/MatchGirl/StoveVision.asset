@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: StoveVision
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 24
+  PassiveName: "난로의 환영"
+  Description: "<link=\"burn\"><color=#F82>[화상]</color></link>이 있는 적을 명중 시 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>성냥불 속에서 반짝이는 놋쇠 난로가 보였다. 불이 꺼지자 난로도 사라졌다.</color></size>"
+  Portrait: {fileID: 21300000, guid: c4e2fc34e6dd405496271bc09ac9c384, type: 3}
+  dataTrigger:
+  - Trigger: 4
+    targetType: 1
+    Effects:
+    - {rid: 101}
+    - {rid: 102}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        targetEffect: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+        amount: 1
+        checkCaster: 0
+        exactAmount: 0
+    - rid: 102
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
+        addCount: 1
+        targetType: 1

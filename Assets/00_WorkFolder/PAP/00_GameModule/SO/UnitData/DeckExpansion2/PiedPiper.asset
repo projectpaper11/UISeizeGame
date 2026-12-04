@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: PiedPiper
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 45
+  damage: 5
+  cost: 3
+  unitName: "피리 부는 사나이"
+  profile: {fileID: 6121299697807078342, guid: a2f49dd08413480493c0b98dad1ebd67, type: 3}
+  skillDatas:
+  - {fileID: 11400000, guid: c9ffafea687c4c1c847154a9a6542905, type: 2}
+  - {fileID: 11400000, guid: 49c69d77f57a42a1962bfbbff8702976, type: 2}
+  - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
+  passiveDatas:
+  - {fileID: 11400000, guid: 2b62de35f4c44857ad635d616e61e635, type: 2}
+  - {fileID: 11400000, guid: 1cfda32b2feff8c429115cf607180642, type: 2}
+  isMain: 0
+  knockbackImmune: 0
+  bgmClip: {fileID: 0}
+  behindName: "하멜른"
+  behindDescription: "약속한 금화를 받지 못한 사나이는 다시 피리를 불었다.\n이번에 따라나선 것은 쥐가 아니라 아이들이었다."
+  OpenEffect: {fileID: 0}

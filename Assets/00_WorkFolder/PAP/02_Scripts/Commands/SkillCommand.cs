@@ -127,6 +127,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
                 {
                     if (effect is DamageEffect attack)
                         lastAttackLanded = attack.ApplyWithHitResult(effectContext);
+                    else if (effect is StatusEffect { requiresPreviousHit: true } &&
+                             (lastAttackLanded != true || target.Health <= 0 || target.IsDead))
+                        continue;
                     else if (effect is not KnockbackEffect || lastAttackLanded != false)
                         effect.Apply(effectContext);
                 }

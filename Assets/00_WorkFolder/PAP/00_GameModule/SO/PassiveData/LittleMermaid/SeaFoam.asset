@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: SeaFoam
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 0
+  PassiveName: "물거품이 되어"
+  Description: "[체력 50% 이하가 되면 전투 중 한 번] 디버프를 모두 제거하고 <link=\"patience\"><color=#99F>[보호]</color></link> 2 얻음\n\n<size=20><color=#AAAAAA>해가 떠오르자 아이의 몸은 바다 위의 물거품이 되었다.</color></size>"
+  Portrait: {fileID: 21300000, guid: 50feadbdf03540b28e3ef6092e244130, type: 3}
+  dataTrigger:
+  - Trigger: 13
+    targetType: 0
+    Effects:
+    - {rid: 101}
+    - {rid: 102}
+    - {rid: 103}
+    - {rid: 104}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: RequireHealthPercent, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        percent: 50
+    - rid: 102
+      type: {class: RequireUseLimit, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        limit: 1
+    - rid: 103
+      type: {class: CleanseDebuffsEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        maxCount: 0
+    - rid: 104
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: b1f928a599a4e854c94e1d1d0279eb66, type: 2}
+        addCount: 2
+        targetType: 1

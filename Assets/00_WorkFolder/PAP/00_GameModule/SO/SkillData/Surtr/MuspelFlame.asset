@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: MuspelFlame
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 8
+  skillName: "무스펠의 불길"
+  skillDescription: "모든 적에게 50% 피해.\n명중 시 <link=\"burn\"><color=#F82>[화상]</color></link> 2 부여"
+  TargetType: 4
+  Cost: 2
+  skillCooldown: 1
+  battleUseLimit: 0
+  beforeSoloEffects: []
+  skillEffects:
+  - {rid: 101}
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 50
+          delay: 0
+          isDirection: 0
+          vfx: {fileID: 11400000, guid: a7938022f8f142b5b7ac9a3050c1035f, type: 3}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
+          onHitStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+          onHitStacks: 2
+          modifiers: []
+          lastModifiers: []
+          attackPercentPerAlliedSummon: 0
+          countedSummonType: {fileID: 0}
+          requiredAllyForOnHitStatus: {fileID: 0}
+        suppressHitPassives: 0

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c981efd82a5458093b52797c8a60c93, type: 3}
+  m_Name: Snatch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
+  deckTag: 0
+  skillName: "낚아채기"
+  skillDescription: "적 하나에게 90% 피해."
+  TargetType: 1
+  Cost: 2
+  skillCooldown: 0
+  battleUseLimit: 0
+  beforeSoloEffects: []
+  skillEffects:
+  - {rid: 101}
+  afterSoloEffects: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: DamageEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        hits:
+        - fixedDamage: 0
+          percent: 90
+          delay: 0
+          isDirection: 1
+          vfx: {fileID: 5366762785407360876, guid: 3d4402a51c674d9fa5a9c08499acc42a, type: 3}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
+          onHitStatus: {fileID: 0}
+          onHitStacks: 0
+          modifiers: []
+          lastModifiers: []
+          attackPercentPerAlliedSummon: 0
+          countedSummonType: {fileID: 0}
+          requiredAllyForOnHitStatus: {fileID: 0}
+        suppressHitPassives: 0

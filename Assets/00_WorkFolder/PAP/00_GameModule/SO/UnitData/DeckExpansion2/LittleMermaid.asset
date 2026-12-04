@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
+  m_Name: LittleMermaid
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
+  health: 80
+  damage: 6
+  cost: 4
+  unitName: "인어공주"
+  profile: {fileID: 6121299697807078342, guid: 38064a7f9ecf48daafb3be5f710cd122, type: 3}
+  skillDatas:
+  - {fileID: 11400000, guid: f580720b37d24b09b93c497fa4149b65, type: 2}
+  - {fileID: 11400000, guid: ab617138ba1341ec9a3452a7ad97682a, type: 2}
+  - {fileID: 11400000, guid: adfefdfc63434f24af70283f59696598, type: 2}
+  passiveDatas:
+  - {fileID: 11400000, guid: a259f16556e34698b361ef3c44c38c3a, type: 2}
+  - {fileID: 11400000, guid: a90f90af5fc34244827bad310c06c98b, type: 2}
+  - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
+  isMain: 0
+  knockbackImmune: 0
+  bgmClip: {fileID: 0}
+  behindName: "물거품"
+  behindDescription: "왕자를 찌르면 다시 바다로 돌아갈 수 있었다.\n아이는 단검을 바다에 던지고, 스스로 물거품이 되었다."
+  OpenEffect: {fileID: 0}

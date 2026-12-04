@@ -17,3 +17,7 @@ Group priority: individual registered clip first; otherwise group representative
 Latest site update: Confession individual sound and current basic-hit / whiteout / snow-white group assignments applied to 14 prefab assets. See SiteAudioUpdate.json.
 
 PierceHitEffect (창찌르기) and SimpleStabHitEffect (찌르기) use the Shadow Slash audio as requested. Owner and Sfx routing validated; no Play Mode test.
+
+## 덱 확장 2차
+
+신규 스킬 39개 중 39개에 스킬 전용 클립을 연결했다. 나머지 0개는 음원 칸을 비웠다. 분리한 프리팹의 피드백은 OnDemand 방식으로 OurGame/Sfx에 출력된다. 기존 시각 피드백 및 각 타격과 시전의 연결을 정적으로 검증했다. 스킬별 출처와 라이선스, 미연결 목록은 [DeckExpansion2Audio.json](DeckExpansion2Audio.json)에 있다.
