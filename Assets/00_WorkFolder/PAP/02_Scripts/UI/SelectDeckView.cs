@@ -31,6 +31,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             public TextMeshProUGUI nameText;
         }
 
+        // 전투 강탈 사슬과 같은 모양: 온전(2) / 금 감(1) / 끊어짐(0)
+        [Serializable]
+        private class ChainSlot
+        {
+            public GameObject root;
+            public GameObject full;
+            public GameObject half;
+            public GameObject spent;
+        }
+
         [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private Button openButton;
         [SerializeField] private Button closeButton;
@@ -40,6 +50,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         [Header("목록")]
         [SerializeField] private SkillSlot[] skillSlots;
         [SerializeField] private PassiveSlot[] passiveSlots;
+
+        [Header("잔여 사슬")]
+        [SerializeField] private ChainSlot[] chainSlots;
 
         [Header("스킬 설명 (전투 하단 설명 바)")]
         [SerializeField] private CanvasGroup skillDetail;
@@ -104,6 +117,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         private void Refresh()
         {
+            RefreshChains();
+
             if (!_unit)
             {
                 statText.SetText("아직 덱이 없습니다.");
@@ -132,6 +147,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
                 passiveSlots[i].nameText.SetText(passive.PassiveName);
                 passiveSlots[i].portrait.sprite = passive.Portrait;
                 passiveSlots[i].portrait.enabled = passive.Portrait;
+            }
+        }
+
+        // 사슬 수(3개, 해금 시 4개)만큼만 보여 주고 각 사슬의 남은 상태를 표시한다
+        private void RefreshChains()
+        {
+            int[] chains = gameData.currentChainCount;
+            for (int i = 0; i < chainSlots.Length; i++)
+            {
+                bool exists = i < chains.Length;
+                chainSlots[i].root.SetActive(exists);
+                if (!exists) continue;
+                chainSlots[i].full.SetActive(chains[i] == 2);
+                chainSlots[i].half.SetActive(chains[i] == 1);
+                chainSlots[i].spent.SetActive(chains[i] <= 0);
             }
         }
 
