@@ -80,6 +80,13 @@ namespace Seize.Audio
             PlayFeel(config.victory, .8f, 0);
         }
 
+        public void PlayStatusActivation(AudioClip clip) => PlayFeel(clip, .8f, 0);
+
+        public void PlayAllyTurnStart() => PlayFeel(config.allyTurnStart, .8f, 0);
+        public void PlaySkillDenied() => PlayFeel(config.skillDenied, .8f, 0);
+        public void PlayUnitDeath() => PlayFeel(config.unitDeath, .8f, 0);
+        public void PlayUnitVanish() => PlayFeel(config.unitVanish, .8f, 0);
+
         private void PlayFeel(AudioClip clip, float volume, float delay)
         {
             if (!clip || !config.sfxGroup) return;

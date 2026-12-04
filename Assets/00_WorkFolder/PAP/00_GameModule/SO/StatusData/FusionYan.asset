@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData.FusionYan
   EffectName: "\uD569\uC77C - \uC591"
   EffectIcon: {fileID: 21300000, guid: 2930ff3695def3045b85e00b27360883, type: 3}
+  activationSound: {fileID: 8300000, guid: 638dd6cb008615a151e4fe2be6abff76, type: 3}
   MaxStack: 3
   Temp: 0
   IsDebuff: 0

@@ -9,6 +9,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects
         public abstract string GetDescription(StatusInstance inst);
         public abstract string DefaultDescription();
         public Sprite EffectIcon;
+        [SerializeField] private AudioClip activationSound;
+        public AudioClip ActivationSound => activationSound;
         public int MaxStack = 99;
         public virtual bool ShowMaxStackInDescription => true;
         public bool Temp;

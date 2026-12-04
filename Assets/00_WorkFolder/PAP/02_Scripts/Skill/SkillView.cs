@@ -3,6 +3,7 @@ using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.Skill.Select;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
+using Seize.Audio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -167,7 +168,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill
             if (!_isEnable) return;
             if (viewType == CurrentViewType.Use)
             {
-                if (!SelectController.Instance.SkillSelect(_skill)) return;
+                if (!SelectController.Instance.SkillSelect(_skill))
+                    SeizeAudio.Instance?.PlaySkillDenied();
             }
             else if (viewType == CurrentViewType.Info)
             {
