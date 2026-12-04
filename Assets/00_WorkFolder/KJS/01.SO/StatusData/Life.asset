@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.EffectData.Life
   EffectName: "\uC0DD\uBA85\uCCB4"
   EffectIcon: {fileID: -2754893567902000999, guid: 76cb55fb47476714a947d59f7963f26f, type: 3}
+  activationSound: {fileID: 8300000, guid: 9e3a15df6162cec6492c9fad523a41aa, type: 3}
   MaxStack: 99
   Temp: 0
   IsDebuff: 0

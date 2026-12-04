@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Shield
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData.Shield
   EffectName: "\uBCF4\uD638\uB9C9"
-  EffectIcon: {fileID: -4219667615955243262, guid: 66395937cae3c1e47b7db90d7d3ee425, type: 3}
+  EffectIcon: {fileID: 2389193319765324094, guid: 3fa221d7c80b4d7439586790c1ea746a, type: 3}
+  activationSound: {fileID: 8300000, guid: 55f609fbd8aa3f646a478a72a914644c, type: 3}
   MaxStack: 999
   Temp: 0
   IsDebuff: 0

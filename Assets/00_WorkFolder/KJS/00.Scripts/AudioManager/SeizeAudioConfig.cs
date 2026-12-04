@@ -12,6 +12,12 @@ namespace Seize.Audio
         public AudioClip mainMenuMusic;
         public AudioClip defeatLoop;
         public AudioClip victory;
+        [Header("Battle Effects")]
+        public AudioClip allyTurnStart;
+        public AudioClip skillDenied;
+        public AudioClip unitDeath;
+        public AudioClip unitVanish;
+        [Header("Playback")]
         public bool mainMenuMusicOnly = true;
         [Range(0, 1)] public float menuVolume = .5f;
         [Range(0, 1)] public float defeatVolume = .45f;

@@ -17,6 +17,10 @@ MonoBehaviour:
   mainMenuMusic: {fileID: 8300000, guid: 9b0261d3d7f6510e86548523faeb864d, type: 3}
   defeatLoop: {fileID: 8300000, guid: 4873bc4b94e15dd2b62094ad9c4c9a65, type: 3}
   victory: {fileID: 8300000, guid: 9dd9411023c556efb8048141e976984a, type: 3}
+  allyTurnStart: {fileID: 8300000, guid: 5bd907b015fb41ef42043b84b50a5d7a, type: 3}
+  skillDenied: {fileID: 8300000, guid: e4ac51fe6123f3747a24663aa97bc7a8, type: 3}
+  unitDeath: {fileID: 8300000, guid: 8cf9066479e1390d0a45a69bfd07ba55, type: 3}
+  unitVanish: {fileID: 8300000, guid: 754f9c521a4300e154474fd7cdafda0d, type: 3}
   mainMenuMusicOnly: 1
   menuVolume: 0.5
   defeatVolume: 0.45
