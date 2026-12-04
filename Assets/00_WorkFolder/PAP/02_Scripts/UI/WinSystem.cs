@@ -41,22 +41,41 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         
         public void OpenWinFrame(bool clearedRun)
         {
-            if (Seize.Audio.SeizeAudio.Instance) Seize.Audio.SeizeAudio.Instance.PlayVictory();
             _clearedRun = clearedRun;
+            // 튜토리얼(targetScene 지정)은 파편을 주지 않는다
+            bool isRun = targetScene == SceneIndex.NULL;
+            int addFragment = !isRun ? 0 : gameData.IsBossStage
+                ? BossFragmentPerLevel * (gameData.CurrentLevel - 1)
+                : NormalFragmentPerLevel * gameData.CurrentLevel;
+            if (addFragment > 0)
+            {
+                DataManager.TryLoad(out RogueLiteData data);
+                data.ChainPoint += addFragment;
+                DataManager.TrySave(data);
+            }
+
+            // 최종 보스: 승리 창(X 연출) 없이 바로 페이드 후 엔딩씬으로
+            if (clearedRun)
+            {
+                if (FadeManager.Instance != null)
+                    FadeManager.Instance.FadeInMoveNextScene((int)SceneIndex.Ending);
+                else
+                    SceneManager.LoadSceneAsync((int)SceneIndex.Ending);
+                return;
+            }
+
+            if (Seize.Audio.SeizeAudio.Instance) Seize.Audio.SeizeAudio.Instance.PlayVictory();
             crossImpact.DOFade(1f, 0f);
             crossImpact.transform.DOScale(Vector3.zero, 0.1f);
             _seq = DOTween.Sequence();
             _seq.Append(transform.DOScale(new Vector3(1, 0.1f, 1), 0.25f));
-            int addFragment = gameData.IsBossStage
-                ? BossFragmentPerLevel * (gameData.CurrentLevel - 1)
-                : NormalFragmentPerLevel * gameData.CurrentLevel;
-            DataManager.TryLoad(out RogueLiteData data);
-            data.ChainPoint += addFragment;
-            DataManager.TrySave(data);
-            bonusText.SetText(gameData.IsBossStage && !gameData.IsFinalStage
-                ? $"<color=#F55>파편 + {addFragment}\n\n모든 사슬이 복구 되었다."
-                : $"<color=#F55>파편 + {addFragment}");
-            _seq.Join(bonusText.DOFade(1f, 0.25f));
+            if (bonusText)
+            {
+                bonusText.SetText(gameData.IsBossStage && !gameData.IsFinalStage
+                    ? $"<color=#F55>파편 + {addFragment}\n\n모든 사슬이 복구 되었다."
+                    : $"<color=#F55>파편 + {addFragment}");
+                _seq.Join(bonusText.DOFade(1f, 0.25f));
+            }
             _seq.Join(group.DOFade(1f,0.5f).SetEase(Ease.InExpo));
             _seq.JoinCallback(() => openFeedback.PlayFeedbacks());
             _seq.Append(transform.DOScale(new Vector3(1, 1, 1), 0.5f).SetEase(Ease.InExpo));

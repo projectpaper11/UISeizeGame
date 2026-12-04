@@ -31,9 +31,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         private int[] _needCosts =
         {
-            10,10,15,
-            15,15,25,
-            25,25,35,
+            10,10,10,
+            15,15,15,
+            25,25,25,
             30,50,50,
             100
         };
@@ -60,19 +60,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     nodes[i].SetEnable(false);
                     continue;
                 }
-                if (i == 0)
-                    gameData.addHp += 15;
-                if (i == 3 || i == 6)
+                if (i == 2 || i == 5 || i == 8)
                     gameData.addHp += 15;
                 if (i == 9)
                     gameData.addHp += 20;
 
-                if (i == 1 || i == 4)
+                if (i == 1)
                     gameData.addDamage += 2;
-                if (i == 7 || i == 10 || i == 11)
+                if (i == 4 || i == 7 || i == 10 || i == 11)
                     gameData.addDamage += 1;
 
-                if (i == 2 || i == 5 || i == 8)
+                if (i == 0 || i == 3 || i == 6)
                     gameData.addCost += 1;
 
                 if (i == 12)
@@ -98,8 +96,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             DataManager.TryLoad(out RogueLiteData data);
             bool owned = data.Nodes != null && index < data.Nodes.Length && data.Nodes[index];
             descriptionText.text = owned
-                ? $"{descriptions[index]}\n<size=80%>획득함</size>"
-                : $"{descriptions[index]}\n<size=80%>필요 파편 {_needCosts[index]}</size>";
+                ? $"{descriptions[index]}\n<size=80%><color=#AAAAAA>획득함</color></size>"
+                : $"{descriptions[index]}\n<size=80%><color=#F55>필요 파편 {_needCosts[index]}</color></size>";
 
             Vector3 scale = descriptionBar.localScale;
             scale.x = 0f;
@@ -140,6 +138,30 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                     NotifyTexts($"파편이 부족합니다. (필요 파편 : {_needCosts[index] - gameData.chainPoint})");
                 }
             }
+        }
+
+        // 승천 초기화: 얻은 노드를 모두 해제하고 쓴 파편을 돌려준다
+        public void ResetAllNodes()
+        {
+            DataManager.TryLoad(out RogueLiteData data);
+            int refund = 0;
+            for (int i = 0; i < data.Nodes.Length && i < _needCosts.Length; i++)
+            {
+                if (!data.Nodes[i]) continue;
+                refund += _needCosts[i];
+                data.Nodes[i] = false;
+            }
+
+            if (refund == 0)
+            {
+                NotifyTexts("초기화할 승천 노드가 없습니다.");
+                return;
+            }
+
+            data.ChainPoint += refund;
+            DataManager.TrySave(data);
+            CalculateBonus();
+            NotifyTexts($"승천 초기화 완료. (파편 {refund} 반환)");
         }
 
         private void LateUpdate()

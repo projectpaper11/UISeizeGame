@@ -9,6 +9,7 @@
         Dictionary = 3,
         Tutorial = 4,
         Tutorial2 = 5,
-        Ascension = 6
+        Ascension = 6,
+        Ending = 7
     }
 }

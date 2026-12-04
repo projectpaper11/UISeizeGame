@@ -125,7 +125,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                             target = GetUnits(unit.CurrentTeam, true);
                             break;
                         case TargetType.Opponent:
-                            target.Add(_units.Where(x => x.CurrentTeam == Team.Player).ToList()[0]);
+                            // 플레이어 쪽 살아 있는 유닛 중 랜덤으로 노린다
+                            List<Unit.Unit> opponents = _units.Where(x => x.CurrentTeam == Team.Player && x.Health > 0 && !x.IsDead).ToList();
+                            if (opponents.Count > 0)
+                                target.Add(opponents[Random.Range(0, opponents.Count)]);
                             break;
                         case TargetType.AllEnemies:
                             target = _units.Where(x => x.CurrentTeam != unit.CurrentTeam).ToList();
@@ -314,6 +317,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 IsBusy = true;
                 _battleEnded = true;
                 SelectController.Instance.CloseAll();
+                BattleSetup.Instance.FadeOutBgm();
                 defeatSystem.OpenDefeatFrame();
                 return true ;
             }
@@ -324,6 +328,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 _battleEnded = true;
                 SelectController.Instance.CloseAll();
                 bool clearedRun = gameData.IsFinalStage;
+                BattleSetup.Instance.FadeOutBgm();
                 winSystem.OpenWinFrame(clearedRun);
 
                 gameData.currentChainCount = gameData.currentChainCount.Select(x => x == 1 ? 0 : x).ToArray();

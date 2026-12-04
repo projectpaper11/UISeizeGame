@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 40
   skillName: "첫 번째 개"
-  skillDescription: "필드의 빈 아군 자리에 [찻잔 눈의 개] 1기 소환 (최대 2기)"
+  skillDescription: "필드의 빈 아군 자리에 [찻잔 눈의 개] 1기 소환 (최대 3기)"
   TargetType: 0
   Cost: 2
   skillCooldown: 1

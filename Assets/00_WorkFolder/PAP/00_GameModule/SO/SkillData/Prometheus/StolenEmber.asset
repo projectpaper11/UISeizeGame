@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 8
   skillName: "훔친 불씨"
-  skillDescription: "적 하나에게 80% 피해.\n<link=\"burn\"><color=#F82>[화상]</color></link> 3 부여"
+  skillDescription: "적 하나에게 100% 피해.\n<link=\"burn\"><color=#F82>[화상]</color></link> 4 부여"
   TargetType: 1
   Cost: 2
   skillCooldown: 0
@@ -32,7 +32,7 @@ MonoBehaviour:
       data: 
         hits: 
           - fixedDamage: 0
-            percent: 80
+            percent: 100
             delay: 0
             isDirection: 1
             vfx: {fileID: 11400000, guid: fdfe3b6b9925cd87205aca81247d65ea, type: 3}
@@ -47,7 +47,7 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
         targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
-        addCount: 3
+        addCount: 4
         targetType: 1
     - rid: 103
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}

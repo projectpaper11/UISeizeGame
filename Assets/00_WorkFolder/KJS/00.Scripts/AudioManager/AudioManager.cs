@@ -1,8 +1,4 @@
-﻿using System;
-using System.Threading;
-using _00_WorkFolder.PAP._02_Scripts.Factory;
-using UnityEngine;
-using UnityEngine.InputSystem;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using Task = System.Threading.Tasks.Task;
 
@@ -16,7 +12,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
         [SerializeField] private BgmSO bgmData;
         [SerializeField] private SfxSO sfxData;
         [SerializeField] GameObject sfxPrefab;
-        CancellationToken cancellationToken = new CancellationToken();
         
         private void Awake()
         {

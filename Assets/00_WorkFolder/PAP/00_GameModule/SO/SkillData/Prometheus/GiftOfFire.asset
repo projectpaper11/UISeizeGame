@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 8
   skillName: "인간에게 준 불"
-  skillDescription: "모든 적에게 <link=\"burn\"><color=#F82>[화상]</color></link> 4 부여"
+  skillDescription: "모든 적에게 <link=\"burn\"><color=#F82>[화상]</color></link> 8 부여"
   TargetType: 4
   Cost: 3
   skillCooldown: 2
@@ -35,5 +35,5 @@ MonoBehaviour:
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
         targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
-        addCount: 4
+        addCount: 8
         targetType: 1
