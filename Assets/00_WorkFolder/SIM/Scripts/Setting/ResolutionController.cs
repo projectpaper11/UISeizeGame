@@ -16,23 +16,52 @@ public class ResolutionController : MonoBehaviour
     private int resIndex = 0;
     private bool isFullScreen;
 
-    private void Start()
+    // 게임이 켜질 때 16:9가 아니면 모니터에 들어가는 가장 큰 16:9 해상도로 맞춘다
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void ApplyStartupResolution()
     {
+        if (Application.isEditor) return;
+        if (IsSixteenNine(Screen.width, Screen.height)) return;   // 이미 16:9면(설정에서 고른 값 포함) 그대로 둔다
+
+        List<Resolution> list = BuildSixteenNineList();
+        int maxWidth = Display.main.systemWidth;
+        int maxHeight = Display.main.systemHeight;
+        bool fullScreen = Screen.fullScreen;
+        Resolution best = list[0];
+        foreach (Resolution res in list)
+        {
+            // 창 모드는 제목 표시줄이 들어갈 수 있게 모니터 높이보다 작은 것만 고른다
+            bool fits = res.width <= maxWidth && (fullScreen ? res.height <= maxHeight : res.height < maxHeight);
+            if (fits && res.width * res.height >= best.width * best.height)
+                best = res;
+        }
+        Screen.SetResolution(best.width, best.height, Screen.fullScreenMode);
+    }
+
+    private static List<Resolution> BuildSixteenNineList()
+    {
+        var list = new List<Resolution>();
         foreach (Resolution res in Screen.resolutions)
         {
             if (!IsSixteenNine(res.width, res.height)) continue;
-            if (!resolutions.Exists(r => r.width == res.width && r.height == res.height))
+            if (!list.Exists(r => r.width == res.width && r.height == res.height))
             {
-                resolutions.Add(res);
+                list.Add(res);
             }
         }
 
         // 모니터가 16:9 해상도를 하나도 알려 주지 않으면 기본 16:9 해상도로 채운다
-        if (resolutions.Count == 0)
+        if (list.Count == 0)
         {
-            resolutions.Add(new Resolution { width = 1280, height = 720 });
-            resolutions.Add(new Resolution { width = 1920, height = 1080 });
+            list.Add(new Resolution { width = 1280, height = 720 });
+            list.Add(new Resolution { width = 1920, height = 1080 });
         }
+        return list;
+    }
+
+    private void Start()
+    {
+        resolutions = BuildSixteenNineList();
 
         // 지금 해상도가 목록에 없으면 가장 큰 16:9 해상도를 보여 준다
         resIndex = resolutions.Count - 1;
