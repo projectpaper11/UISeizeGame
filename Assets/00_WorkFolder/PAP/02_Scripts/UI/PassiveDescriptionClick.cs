@@ -9,6 +9,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
     public class PassiveDescriptionClick : MonoBehaviour, IPointerClickHandler
     {
         public event Action<string, string> OnLinkClicked;
+        public event Action<string, Vector2, Camera> OnLinkClickedAt;
         
         TextMeshProUGUI _tmp;
 
@@ -24,11 +25,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             if (idx == -1)
             {
                 OnLinkClicked?.Invoke(null, null);
+                OnLinkClickedAt?.Invoke(null, eventData.position, cam);
                 return;
             }
 
             TMP_LinkInfo info = _tmp.textInfo.linkInfo[idx];
-            OnLinkClicked?.Invoke(info.GetLinkID(), info.GetLinkText());
+            string linkId = info.GetLinkID();
+            OnLinkClicked?.Invoke(linkId, info.GetLinkText());
+            OnLinkClickedAt?.Invoke(linkId, eventData.position, cam);
         }
         
         
