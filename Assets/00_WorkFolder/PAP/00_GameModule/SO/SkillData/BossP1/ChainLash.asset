@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ChainLash
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uC0AC\uC2AC \uCC44\uCC0D"
-  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 100% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"onefragile\"><color=#F99>[\uC77C\uC2DC \uCDE8\uC57D]</color></link> 2 \uBD80\uC5EC"
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 130% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"onefragile\"><color=#F99>[\uC77C\uC2DC \uCDE8\uC57D]</color></link> 2 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
   skillCooldown: 0
@@ -31,7 +31,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 100
+          percent: 130
           delay: 0.1
           isDirection: 1
           vfx: {fileID: 11400000, guid: 0f71939b32b646a6a748754c773fef2f, type: 3}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EndOfBirth
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uD0DC\uB3D9\uC758 \uB05D"
-  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 120% \uD53C\uD574."
+  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 170% \uD53C\uD574."
   TargetType: 4
   Cost: 4
   skillCooldown: 2
@@ -41,7 +41,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 120
+          percent: 170
           delay: 0.15
           isDirection: 0
           vfx: {fileID: 11400000, guid: 5400accffae74ee496e31d4d5d2f6b83, type: 3}

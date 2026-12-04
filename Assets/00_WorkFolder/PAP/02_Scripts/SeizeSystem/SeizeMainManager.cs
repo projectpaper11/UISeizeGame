@@ -472,7 +472,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
 
         public bool CanSeizePassive(PassiveInstance passive)
         {
-            if (gameData.IsBossStage || passive?._unit == null || passive._unit.CurrentTeam == Team.Player) return false;
+            if (passive?._unit == null || passive._unit.CurrentTeam == Team.Player) return false;
             return !mainUnit.PassiveInstances.Contains(passive);
         }
     }

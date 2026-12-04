@@ -114,7 +114,7 @@ public class SelectionManager : MonoBehaviour
         else if (left == 0)
             bossCountText.SetText($"{act}막  ·  고위험");
         else
-            bossCountText.SetText($"{act}막  ·  고위험군 진입까지..<color=#F55>{left}</color> 남음");
+            bossCountText.SetText($"{act}막  ·  고위험군 진입 <color=#F55>{left}</color> 남음");
     }
 
     private void SetupBossStage()

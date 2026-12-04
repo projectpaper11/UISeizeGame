@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EchoOfTheCurse
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uC800\uC8FC\uC758 \uC794\uD5A5"
-  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 80% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"oneweakness\"><color=#F11>[\uC77C\uC2DC \uC57D\uD654]</color></link> 2 \uBD80\uC5EC"
+  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 100% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"oneweakness\"><color=#F11>[\uC77C\uC2DC \uC57D\uD654]</color></link> 2 \uBD80\uC5EC"
   TargetType: 4
   Cost: 3
   skillCooldown: 2
@@ -40,7 +40,7 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 80
+          percent: 100
           delay: 0.12
           isDirection: 0
           vfx: {fileID: 11400000, guid: e9846f51d7e449c78020449df7de569e, type: 3}
