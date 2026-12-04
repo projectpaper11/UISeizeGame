@@ -15,14 +15,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
         private readonly float _delay;
         private readonly float _duration;
         private readonly float _height;
+        private readonly FeedbackAction _arrivalFeedback;
 
-        public SummonEntranceAction(GameObject profile, Transform mount, float delay, float duration, float height)
+        public SummonEntranceAction(GameObject profile, Transform mount, float delay, float duration, float height,
+            FeedbackAction arrivalFeedback = null)
         {
             _profile = profile;
             _mount = mount;
             _delay = delay;
             _duration = duration;
             _height = height;
+            _arrivalFeedback = arrivalFeedback;
             _profile.SetActive(false);
         }
 
@@ -39,6 +42,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
             float settle = _duration - drop;
             _mount.SetLocalPositionAndRotation(origin + Vector3.up * _height,
                 rotation * Quaternion.Euler(0f, 0f, -9f));
+            _arrivalFeedback?.GetEarlySkillSound()?.Invoke();
             _profile.SetActive(true);
 
             try

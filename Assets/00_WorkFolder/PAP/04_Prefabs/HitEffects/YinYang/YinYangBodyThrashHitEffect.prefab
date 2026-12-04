@@ -915,7 +915,7 @@ MonoBehaviour:
         Active: 1
         UniqueID: 927870967
         Label: Skill Audio
-        OriginalLabel: 
+        OriginalLabel:
         ChannelMode: 0
         Channel: 0
         MMChannelDefinition: {fileID: 0}
@@ -983,7 +983,7 @@ MonoBehaviour:
           ButtonText: Automatic Shaker Setup
         Owner: {fileID: 11400000}
         DebugActive: 0
-        Sfx: {fileID: 8300000, guid: 12bff88f8c7058eaa20052ce5b14a25f, type: 3}
+        Sfx: {fileID: 8300000, guid: 077422634127f5548abd0e9cd6a7dbe6, type: 3}
         RandomSfx: []
         TestPlayButton:
           ButtonText: Debug Play Sound

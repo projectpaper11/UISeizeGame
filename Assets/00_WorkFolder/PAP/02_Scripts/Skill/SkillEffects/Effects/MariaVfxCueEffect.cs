@@ -4,6 +4,7 @@ using _00_WorkFolder.PAP._02_Scripts.Effect.Units;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using Cysharp.Threading.Tasks;
+using Seize.Audio;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
@@ -15,6 +16,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public Material material;
         public Texture2D artwork;
         public Texture2D brushBurst;
+        public AudioClip skillSound;
         public bool reverse;
         [Min(0)] public float wait;
 
@@ -25,7 +27,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 !sequence.UnitViews.TryGetValue(context.target, out var target))
                 return true;
 
-            sequence.Append(new CueAction(caster.transform, target.transform, cue, material, artwork, brushBurst, reverse));
+            sequence.Append(new CueAction(caster.transform, target.transform, cue, material, artwork, brushBurst, reverse, skillSound));
             if (wait > 0f) sequence.AppendInterval(wait);
             return true;
         }
@@ -39,9 +41,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             private readonly Texture2D artwork;
             private readonly Texture2D brushBurst;
             private readonly bool reverse;
+            private readonly AudioClip skillSound;
 
             public CueAction(Transform caster, Transform target, MariaBattleVfx.Cue cue, Material material, Texture2D artwork,
-                Texture2D brushBurst, bool reverse)
+                Texture2D brushBurst, bool reverse, AudioClip skillSound)
             {
                 this.caster = caster;
                 this.target = target;
@@ -50,6 +53,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 this.artwork = artwork;
                 this.brushBurst = brushBurst;
                 this.reverse = reverse;
+                this.skillSound = skillSound;
             }
 
             public override UniTask Play(SequenceManager sequence)
@@ -119,6 +123,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
                 }
 
                 MariaBattleVfx.Spawn(cue, material, artwork, brushBurst, origin, destination, reverse, finalBossModel);
+                if (skillSound && SeizeAudio.Instance)
+                    SeizeAudio.Instance.PlaySkillSound(skillSound, .8f);
                 return UniTask.CompletedTask;
             }
 

@@ -31,7 +31,7 @@ MonoBehaviour:
       data:
         unitData: {fileID: 11400000, guid: 53158da0c5dd8909b8993d1e08e49133, type: 2}
         maxActivePerCaster: 3
-        player: {fileID: 11400000, guid: 8a3cb9f05fe0f74bb557ba4c790b2051, type: 3}
+        player: {fileID: 11400000, guid: da1d10e151bd4f0898bf9b4cc9741dbd, type: 3}
         entranceDelay: 0.10
         entranceDuration: 0.44
         entranceHeight: -1.3

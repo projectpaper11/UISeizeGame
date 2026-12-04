@@ -146,9 +146,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             return bounds.center;
         }
 
-        public PresentAction PrepareSummonEntrance(float delay, float duration, float height)
+        public PresentAction PrepareSummonEntrance(float delay, float duration, float height, FeedbackAction arrivalFeedback = null)
         {
-            return new SummonEntranceAction(_profile.gameObject, profileTrm, delay, duration, height);
+            return new SummonEntranceAction(_profile.gameObject, profileTrm, delay, duration, height, arrivalFeedback);
         }
 
         public void DrawMaxCost()

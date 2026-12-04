@@ -58,7 +58,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
         }
 
         private static bool IsMenuMusicScene() =>
-            SceneManager.GetActiveScene().name is "MainMenu" or "Seungchun";
+            SceneManager.GetActiveScene().name is "MainMenu" or "Dictionary Scene" or "Seungchun";
 
         public void PlayBGM(BgmData bgm)
         {

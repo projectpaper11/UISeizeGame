@@ -47,6 +47,7 @@ MonoBehaviour:
     - rid: 105
       type: {class: MariaVfxCueEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
+        skillSound: {fileID: 8300000, guid: f7a7db50fe79bd043815a05c30254074, type: 3}
         cue: 0
         material: {fileID: 2100000, guid: 7a49da38f02742f4af9d9a4cab6cc197, type: 2}
         artwork: {fileID: 2800000, guid: b1383f3723c9492cbeb8cf66f92e9efd, type: 3}

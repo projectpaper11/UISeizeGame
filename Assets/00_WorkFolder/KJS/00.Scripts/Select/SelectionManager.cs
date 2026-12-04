@@ -5,6 +5,7 @@ using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00.Scripts.Select;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Seize.Audio;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
@@ -152,6 +153,7 @@ public class SelectionManager : MonoBehaviour
     private async UniTaskVoid ShowFrames()
     {
         await UniTask.DelayFrame(2, cancellationToken: this.GetCancellationTokenOnDestroy());
+        if (!isActiveAndEnabled) return;
 
         Sequence seq = DOTween.Sequence().SetLink(gameObject);
         int i = 0;

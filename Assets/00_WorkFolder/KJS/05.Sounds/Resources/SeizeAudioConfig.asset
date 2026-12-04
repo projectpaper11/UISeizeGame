@@ -21,6 +21,12 @@ MonoBehaviour:
   skillDenied: {fileID: 8300000, guid: e4ac51fe6123f3747a24663aa97bc7a8, type: 3}
   unitDeath: {fileID: 8300000, guid: 8cf9066479e1390d0a45a69bfd07ba55, type: 3}
   unitVanish: {fileID: 8300000, guid: 754f9c521a4300e154474fd7cdafda0d, type: 3}
+  selectChainSlide: {fileID: 8300000, guid: 34057f0b5e1602d4dbc5294049895323, type: 3}
+  selectFrameCatch: {fileID: 8300000, guid: 0995577cc09b04e41848e9befcc337ac, type: 3}
+  selectChainRattle: {fileID: 8300000, guid: a5ff1ec1607930d46beeb9fd9f9ebb1e, type: 3}
+  selectChainImpact: {fileID: 8300000, guid: a8d9ebcba4b4d3f45abf6c3f963548f6, type: 3}
+  selectChainBreak: {fileID: 8300000, guid: bc7bc6418ed68444ca902adf10de58bf, type: 3}
+  selectFrameFall: {fileID: 8300000, guid: 8de9d3679a957cd49948d46f5b04e7f2, type: 3}
   mainMenuMusicOnly: 1
   menuVolume: 0.5
   defeatVolume: 0.45

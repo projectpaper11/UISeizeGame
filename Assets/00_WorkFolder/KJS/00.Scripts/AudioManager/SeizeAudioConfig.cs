@@ -17,6 +17,13 @@ namespace Seize.Audio
         public AudioClip skillDenied;
         public AudioClip unitDeath;
         public AudioClip unitVanish;
+        [Header("Select Scene Effects")]
+        public AudioClip selectChainSlide;
+        public AudioClip selectFrameCatch;
+        public AudioClip selectChainRattle;
+        public AudioClip selectChainImpact;
+        public AudioClip selectChainBreak;
+        public AudioClip selectFrameFall;
         [Header("Playback")]
         public bool mainMenuMusicOnly = true;
         [Range(0, 1)] public float menuVolume = .5f;

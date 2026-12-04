@@ -16,6 +16,7 @@ namespace Seize.Audio
         private SeizeAudioConfig config;
         private AudioSource defeat;
         private AudioSource skillSounds;
+        private AudioSource selectSounds;
         private Coroutine defeatRoutine;
         private bool defeated, victoryPlayed;
         private float duck = 1f;
@@ -43,6 +44,8 @@ namespace Seize.Audio
             defeat.outputAudioMixerGroup = config.sfxGroup;
             skillSounds = NewSource("Skill Effects", false);
             skillSounds.outputAudioMixerGroup = config.sfxGroup;
+            selectSounds = NewSource("Select Effects", false);
+            selectSounds.outputAudioMixerGroup = config.sfxGroup;
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
@@ -64,6 +67,7 @@ namespace Seize.Audio
             defeatRoutine = null;
             defeat.Stop();
             skillSounds.Stop();
+            selectSounds.Stop();
             defeated = false;
             victoryPlayed = false;
             RestoreVolumes();
@@ -91,6 +95,19 @@ namespace Seize.Audio
         public void PlayUnitDeath() => PlayFeel(config.unitDeath, .5f, 0);
         public void PlayUnitVanish() => PlayFeel(config.unitVanish, .5f, 0);
 
+        internal void PlaySelectChainSlide() => PlaySelectSound(config.selectChainSlide, .45f);
+        internal void PlaySelectFrameCatch() => PlaySelectSound(config.selectFrameCatch, .6f);
+        internal void PlaySelectChainRattle() => PlaySelectSound(config.selectChainRattle, .4f);
+        internal void PlaySelectChainImpact() => PlaySelectSound(config.selectChainImpact, .55f);
+        internal void PlaySelectChainBreak() => PlaySelectSound(config.selectChainBreak, .45f);
+        internal void PlaySelectFrameFall() => PlaySelectSound(config.selectFrameFall, .45f);
+
+        private void PlaySelectSound(AudioClip clip, float volume)
+        {
+            if (clip && config.sfxGroup)
+                selectSounds.PlayOneShot(clip, volume);
+        }
+
         internal bool CanPlaySkillSoundEarly(MMF_Sound sound) =>
             sound != null && sound.Active && sound.Sfx && config.sfxGroup &&
             sound.SfxAudioMixerGroup == config.sfxGroup &&
@@ -100,11 +117,16 @@ namespace Seize.Audio
 
         internal bool TryPlaySkillSoundEarly(MMF_Sound sound)
         {
-            if (!MMFeedbacks.GlobalMMFeedbacksActive || !MMF_Sound.FeedbackTypeAuthorized ||
-                !CanPlaySkillSoundEarly(sound))
+            return CanPlaySkillSoundEarly(sound) && PlaySkillSound(sound.Sfx, sound.MinVolume);
+        }
+
+        internal bool PlaySkillSound(AudioClip clip, float volume)
+        {
+            if (!clip || !skillSounds || !config.sfxGroup ||
+                !MMFeedbacks.GlobalMMFeedbacksActive || !MMF_Sound.FeedbackTypeAuthorized)
                 return false;
 
-            skillSounds.PlayOneShot(sound.Sfx, sound.MinVolume);
+            skillSounds.PlayOneShot(clip, volume);
             return true;
         }
 

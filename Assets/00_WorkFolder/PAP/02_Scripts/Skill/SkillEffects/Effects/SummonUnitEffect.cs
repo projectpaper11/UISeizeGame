@@ -17,6 +17,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public UnitDataSO unitData;
         [Min(0)] public int maxActivePerCaster;
         public MMF_Player player;
+        public MMF_Player arrivalFeedback;
         public float entranceDelay;
         public float entranceDuration;
         public float entranceHeight;
@@ -46,12 +47,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             unit.SummonedOnTurn = TurnManager.Instance.CurrentTurn;
             var sequence = SequenceManager.Instance;
             var view = sequence.UnitViews[unit];
+            FeedbackAction arrival = null;
+            if (arrivalFeedback && sequence.UnitViews.TryGetValue(caster, out var casterView))
+                arrival = new FeedbackAction(arrivalFeedback, casterView.transform, casterView.transform.rotation);
             if (player)
                 sequence.Append(new FeedbackAction(player, view.transform.position, Quaternion.identity));
             if (entranceDuration > 0f)
-                sequence.Append(view.PrepareSummonEntrance(entranceDelay, entranceDuration, entranceHeight));
+                sequence.Append(view.PrepareSummonEntrance(entranceDelay, entranceDuration, entranceHeight, arrival));
 
             unit.TriggerPassives(PassiveTrigger.OnBattleStarted, new PassiveContext());
+            if (arrival != null)
+                sequence.Append(arrival);
             if (sequence.UnitViews.TryGetValue(unit, out view))
                 view.StatusFrameView.Refresh(unit.StatusInstances);
             return true;

@@ -22,8 +22,7 @@ MonoBehaviour:
   beforeSoloEffects: []
   skillEffects:
   - {rid: 101}
-  afterSoloEffects:
-  - {rid: 102}
+  afterSoloEffects: []
   references:
     version: 2
     RefIds:
@@ -33,11 +32,7 @@ MonoBehaviour:
         unitData: {fileID: 11400000, guid: 2f7b1bad91434edf82d7ba510fc09146, type: 2}
         maxActivePerCaster: 3
         player: {fileID: 0}
+        arrivalFeedback: {fileID: 11400000, guid: 8a2505fc6f514e16a9da703e6d3c9d1d, type: 3}
         entranceDelay: 0
         entranceDuration: 0.35
         entranceHeight: -1
-    - rid: 102
-      type: {class: FeedbackTargetEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
-      data:
-        speed: 1
-        player: {fileID: 11400000, guid: 8a2505fc6f514e16a9da703e6d3c9d1d, type: 3}
