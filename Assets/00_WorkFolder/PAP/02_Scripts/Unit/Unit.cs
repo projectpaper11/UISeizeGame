@@ -187,22 +187,25 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 return null;
 
             StatusInstance instance = StatusInstances.Find(x => x.Data == status);
-            if (instance != null)
+            bool isNewStatus = instance == null;
+            int previousStacks = instance?.Stacks ?? 0;
+            if (isNewStatus)
             {
-                instance.Stacks += count;
+                instance = new StatusInstance(status, this) { Stacks = count };
+                StatusInstances.Add(instance);
             }
             else
             {
-                instance = new StatusInstance(status,this)
-                {
-                    Stacks = count
-                };
-                StatusInstances.Add(instance);
-                if (instance.Stacks > 0)
-                {
-                    var received = new PassiveContext(sender, 0, instance, instance.Stacks) { IsReflection = isReflection };
-                    TriggerPassives(PassiveTrigger.OnChangeStatus, received);
-                }
+                instance.Stacks += count;
+            }
+
+            if (previousStacks <= 0 && instance.Stacks > 0 && status.ActivationSound)
+                SequenceManager.Instance.Append(new StatusActivationSoundAction(status.ActivationSound));
+
+            if (isNewStatus && instance.Stacks > 0)
+            {
+                var received = new PassiveContext(sender, 0, instance, instance.Stacks) { IsReflection = isReflection };
+                TriggerPassives(PassiveTrigger.OnChangeStatus, received);
             }
 
             StatusContext ctx = new StatusContext()

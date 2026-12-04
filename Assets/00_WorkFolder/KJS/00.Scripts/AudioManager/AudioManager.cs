@@ -50,7 +50,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
             var settings = Resources.Load<Seize.Audio.SeizeAudioConfig>("SeizeAudioConfig");
             if (settings == null || bgmSource == null) return;
             bgmSource.outputAudioMixerGroup = settings.bgmGroup;
-            if (SceneManager.GetActiveScene().name != "MainMenu")
+            if (!IsMenuMusicScene())
             {
                 bgmSource.Stop();
                 return;
@@ -62,9 +62,12 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
             PlayBGM(new BgmData(settings.mainMenuMusic.name, settings.menuVolume, 1f));
         }
 
+        private static bool IsMenuMusicScene() =>
+            SceneManager.GetActiveScene().name is "MainMenu" or "Seungchun";
+
         public void PlayBGM(BgmData bgm)
         {
-            if (Seize.Audio.SeizeAudio.MainMenuMusicOnly && SceneManager.GetActiveScene().name != "MainMenu") return;
+            if (Seize.Audio.SeizeAudio.MainMenuMusicOnly && !IsMenuMusicScene()) return;
             if (string.IsNullOrEmpty(bgm.BGMName) ||
                 !bgmData.bgmClipDict.TryGetValue(bgm.BGMName, out AudioClip clip))
             {

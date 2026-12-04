@@ -11,6 +11,7 @@ using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Febucci.UI;
 using MoreMountains.Feedbacks;
+using Seize.Audio;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -205,6 +206,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             _uiOpenViews.Remove(this);
             RefreshSorting();
             _unit.SetDead();
+            SeizeAudio.Instance?.PlayUnitDeath();
             Destroy(StatusFrameView);
             TurnManager.Instance.MoveToDead(_unit);
             foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
@@ -220,6 +222,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public void Vanish(System.Action onComplete)
         {
             DG.Tweening.Sequence seq = DOTween.Sequence().SetLink(gameObject);
+            seq.InsertCallback(VanishDelay, () => SeizeAudio.Instance?.PlayUnitVanish());
             foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
                 seq.Insert(VanishDelay, sr.DOFade(0f, VanishDuration));
             foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>())

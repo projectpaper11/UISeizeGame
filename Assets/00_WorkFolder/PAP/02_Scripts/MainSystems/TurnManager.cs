@@ -14,6 +14,7 @@ using _00_WorkFolder.PAP._02_Scripts.Unit;
 using Cysharp.Threading.Tasks;
 using Febucci.UI;
 using MoreMountains.Feedbacks;
+using Seize.Audio;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
@@ -61,6 +62,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 }
                 
                 turnWriter.ShowText(CurrentTurn.ToString());
+                SeizeAudio.Instance?.PlayAllyTurnStart();
                 SelectController.Instance.ReturnAll();
             }
             turnPass.PassTurnCount(CurrentTurn, team);
