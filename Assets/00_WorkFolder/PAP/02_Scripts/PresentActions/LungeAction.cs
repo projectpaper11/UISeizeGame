@@ -18,7 +18,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
         }
         public override async UniTask Play(SequenceManager sequence)
         {
-            await _unitView.Lunge(_position,_speed);
+            await _unitView.Lunge(_position, _speed, sequence.GetNextSkillSound());
         }
     }
 }

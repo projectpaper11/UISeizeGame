@@ -62,9 +62,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 }
                 
                 turnWriter.ShowText(CurrentTurn.ToString());
-                SeizeAudio.Instance?.PlayAllyTurnStart();
                 SelectController.Instance.ReturnAll();
             }
+            if (team is Team.Player or Team.Enemy)
+                SeizeAudio.Instance?.PlayTurnStart();
             turnPass.PassTurnCount(CurrentTurn, team);
             PublicCostManager.Instance.ChangeTeamCost(CurrentTeam, CurrentTurn);
             

@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using Cysharp.Threading.Tasks;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.SO;
+using _00_WorkFolder.SIM.Scripts.Setting;
 using DG.Tweening;
 using UnityEngine.UI;
 using TMPro;

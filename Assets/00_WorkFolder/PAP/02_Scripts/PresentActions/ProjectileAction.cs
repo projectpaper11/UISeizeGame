@@ -25,7 +25,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
         public override async UniTask Play(SequenceManager sequence)
         {
             Projectile player = Object.Instantiate(_prefab,_startPosition,Quaternion.identity);
-            await player.FireProjectile(_startPosition,_position, _duration,_easeType);
+            await player.FireProjectile(_startPosition, _position, _duration, _easeType, sequence.GetNextSkillSound());
         }
     }
 }

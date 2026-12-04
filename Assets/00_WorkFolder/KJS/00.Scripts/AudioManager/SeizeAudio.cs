@@ -15,6 +15,7 @@ namespace Seize.Audio
         public UnityEngine.Audio.AudioMixerGroup BgmGroup => config.bgmGroup;
         private SeizeAudioConfig config;
         private AudioSource defeat;
+        private AudioSource skillSounds;
         private Coroutine defeatRoutine;
         private bool defeated, victoryPlayed;
         private float duck = 1f;
@@ -40,6 +41,8 @@ namespace Seize.Audio
             DontDestroyOnLoad(gameObject);
             defeat = NewSource("Defeat Static Loop", true);
             defeat.outputAudioMixerGroup = config.sfxGroup;
+            skillSounds = NewSource("Skill Effects", false);
+            skillSounds.outputAudioMixerGroup = config.sfxGroup;
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
@@ -60,11 +63,12 @@ namespace Seize.Audio
             if (defeatRoutine != null) StopCoroutine(defeatRoutine);
             defeatRoutine = null;
             defeat.Stop();
+            skillSounds.Stop();
             defeated = false;
             victoryPlayed = false;
             RestoreVolumes();
             foreach (var player in GetComponentsInChildren<MMF_Player>(true)) Destroy(player.gameObject);
-            var musicManager = _00_WorkFolder.KJS._00.Scripts.AudioManager.AudioManager.instance;
+            var musicManager = _00_WorkFolder.KJS._00.Scripts.AudioManager.AudioManager.Instance;
             if (musicManager != null) musicManager.SyncMainMenuMusic();
         }
 
@@ -77,15 +81,32 @@ namespace Seize.Audio
         {
             if (defeated || victoryPlayed) return;
             victoryPlayed = true;
-            PlayFeel(config.victory, .8f, 0);
+            PlayFeel(config.victory, .5f, 0);
         }
 
-        public void PlayStatusActivation(AudioClip clip) => PlayFeel(clip, .8f, 0);
+        public void PlayStatusActivation(AudioClip clip) => PlayFeel(clip, .5f, 0);
 
-        public void PlayAllyTurnStart() => PlayFeel(config.allyTurnStart, .8f, 0);
-        public void PlaySkillDenied() => PlayFeel(config.skillDenied, .8f, 0);
-        public void PlayUnitDeath() => PlayFeel(config.unitDeath, .8f, 0);
-        public void PlayUnitVanish() => PlayFeel(config.unitVanish, .8f, 0);
+        public void PlayTurnStart() => PlayFeel(config.allyTurnStart, .8f, 0);
+        public void PlaySkillDenied() => PlayFeel(config.skillDenied, .5f, 0);
+        public void PlayUnitDeath() => PlayFeel(config.unitDeath, .5f, 0);
+        public void PlayUnitVanish() => PlayFeel(config.unitVanish, .5f, 0);
+
+        internal bool CanPlaySkillSoundEarly(MMF_Sound sound) =>
+            sound != null && sound.Active && sound.Sfx && config.sfxGroup &&
+            sound.SfxAudioMixerGroup == config.sfxGroup &&
+            sound.Timing.InitialDelay == 0f && !sound.Timing.RepeatForever &&
+            sound.Timing.NumberOfRepeats == 0 && sound.Chance == 100f &&
+            sound.MinVolume == sound.MaxVolume && sound.MinPitch == 1f && sound.MaxPitch == 1f;
+
+        internal bool TryPlaySkillSoundEarly(MMF_Sound sound)
+        {
+            if (!MMFeedbacks.GlobalMMFeedbacksActive || !MMF_Sound.FeedbackTypeAuthorized ||
+                !CanPlaySkillSoundEarly(sound))
+                return false;
+
+            skillSounds.PlayOneShot(sound.Sfx, sound.MinVolume);
+            return true;
+        }
 
         private void PlayFeel(AudioClip clip, float volume, float delay)
         {

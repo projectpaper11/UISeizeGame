@@ -6,7 +6,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
 {
     public class AudioManager : MonoBehaviour
     {
-        public static AudioManager instance;
+        public static AudioManager Instance;
         private AudioSource bgmSource;
         public AudioSource BgmSource => bgmSource;
         [SerializeField] private BgmSO bgmData;
@@ -15,9 +15,9 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
         
         private void Awake()
         {
-            if (instance == null)
+            if (Instance == null)
             {
-                instance = this;
+                Instance = this;
                 DontDestroyOnLoad(gameObject);
     
                 bgmSource = GetComponent<AudioSource>();
@@ -98,7 +98,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
 
         private void OnDestroy()
         {
-            if (instance == this) instance = null;
+            if (Instance == this) Instance = null;
         }
         
 
