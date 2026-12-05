@@ -20,6 +20,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         private AbstractDictionaryData discoveries;
         private int pageIndex;
 
+        protected GameObject ItemPanel => itemPanel;
+
         private int PageCount => slots.Length == 0 || catalogEntries.Length == 0
             ? 0
             : 1 + (catalogEntries.Length - 1) / slots.Length;
