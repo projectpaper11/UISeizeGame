@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Frost
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData.Frost
   EffectName: "\uC11C\uB9AC"
-  EffectIcon: {fileID: 21300000, guid: 8eaccad16a744deea45d033199ecfba8, type: 3}
-  actionBlockStatus: {fileID: 11400000, guid: b342aaadb899c9e40897081c86ed10dc, type: 2}
-  frozenShell: {fileID: 21300000, guid: cb4729be87936b61d5793cd5e3a61996, type: 3}
-  freezeImpact: {fileID: 11400000, guid: 1b4fb0fe87844162a7f41adb41e5fc4c, type: 3}
+  EffectIcon: {fileID: 21300000, guid: 53d5699d4fe1e4b43a7f9c9845d6ed08, type: 3}
   activationSound: {fileID: 8300000, guid: 6dc4214ef22bc9d44d546e1ee2300565, type: 3}
   MaxStack: 10
   Temp: 0
   IsDebuff: 1
+  actionBlockStatus: {fileID: 11400000, guid: b342aaadb899c9e40897081c86ed10dc, type: 2}
+  frozenShell: {fileID: 21300000, guid: cb4729be87936b61d5793cd5e3a61996, type: 3}
+  freezeImpact: {fileID: 11400000, guid: 1b4fb0fe87844162a7f41adb41e5fc4c, type: 3}
