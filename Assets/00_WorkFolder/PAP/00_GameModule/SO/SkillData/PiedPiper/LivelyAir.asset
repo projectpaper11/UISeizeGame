@@ -17,7 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 40% 피해.\n아군 소환물 전체에 <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 1 부여"
   TargetType: 1
   Cost: 1
-  castSound: {fileID: 8300000, guid: fb70e8ea79da5cbfa9c21075400c80da, type: 3}
+  castSound: {fileID: 0}
   impactStyle: 4
   skillCooldown: 0
   battleUseLimit: 0

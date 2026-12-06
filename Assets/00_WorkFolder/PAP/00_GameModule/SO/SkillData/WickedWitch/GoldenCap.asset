@@ -40,4 +40,4 @@ MonoBehaviour:
       type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
-        interval: 0.31
+        interval: 0.27

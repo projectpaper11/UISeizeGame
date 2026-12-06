@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 32
   skillName: "\uBB18\uC9C0 \uAE68\uC6B0\uAE30"
-  skillDescription: "\uD544\uB4DC\uC758 \uBE48 \uC544\uAD70 \uC790\uB9AC\uC5D0 [\uD574\uACE8 \uBCD1\uC0AC] 1\uAE30 \uC18C\uD658 (\uCD5C\uB300 3\uAE30)"
+  skillDescription: "\uD544\uB4DC\uC758 \uBE48 \uC544\uAD70 \uC790\uB9AC\uC5D0 [\uD574\uACE8 \uBCD1\uC0AC] 1\uAE30 \uC18C\uD658 (\uCD5C\uB300 2\uAE30)"
   TargetType: 0
   Cost: 2
   skillCooldown: 2
@@ -30,7 +30,7 @@ MonoBehaviour:
       type: {class: SummonUnitEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         unitData: {fileID: 11400000, guid: 53158da0c5dd8909b8993d1e08e49133, type: 2}
-        maxActivePerCaster: 3
+        maxActivePerCaster: 2
         player: {fileID: 11400000, guid: da1d10e151bd4f0898bf9b4cc9741dbd, type: 3}
         entranceDelay: 0.10
         entranceDuration: 0.44

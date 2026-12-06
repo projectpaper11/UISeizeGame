@@ -17,7 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 120% 피해.\n대상의 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1당 피해량 + 10%.\n대상의 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1당 피해량 + 10%"
   TargetType: 1
   Cost: 3
-  castSound: {fileID: 8300000, guid: 68933c2feb91548b9d31eee33f3ddd8b, type: 3}
+  castSound: {fileID: 0}
   impactStyle: 4
   skillCooldown: 2
   battleUseLimit: 0
@@ -68,7 +68,7 @@ MonoBehaviour:
       type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
-        interval: 0.25
+        interval: 0.19
     - rid: 105
       type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:

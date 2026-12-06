@@ -22,6 +22,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private const float HoldTime = 0.5f;
         private const float ShakeAmplitude = 0.17f;
         private Sequence _seq;
+        internal bool IsAnimating => _seq != null && _seq.IsActive();
 
         private void Awake()
         {

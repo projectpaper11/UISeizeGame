@@ -17,7 +17,7 @@ MonoBehaviour:
   skillDescription: "모든 적에게 50% 피해.\n명중 시 <link=\"burn\"><color=#F82>[화상]</color></link> 2 부여"
   TargetType: 4
   Cost: 2
-  castSound: {fileID: 8300000, guid: 7e86eeb0e5cc9a8475678305f63201c5, type: 3}
+  castSound: {fileID: 0}
   impactStyle: 2
   skillCooldown: 1
   battleUseLimit: 0

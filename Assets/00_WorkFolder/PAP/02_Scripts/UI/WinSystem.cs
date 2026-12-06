@@ -1,6 +1,7 @@
 using _00_WorkFolder.KJS._00.Scripts.SeungChun;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
+using _00_WorkFolder.PAP._02_Scripts.Tutorials;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
@@ -16,6 +17,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
     {
         private const int NormalFragmentPerLevel = 5;
         private const int BossFragmentPerLevel = 30;
+        private const float BonusRevealDelay = 0.15f;
+        private const float BonusFadeSeconds = 0.25f;
+        private const float BonusCountSeconds = 0.45f;
+        private const float BackingAlpha = 0.85f;
+        private const float BackingStartWidth = 0.4f;
+        private const float BackingHeightOneLine = 120f;
+        private const float BackingHeightTwoLines = 200f;
+        private const string ChainRestoredLine = "\n<size=35%> \n</size><size=85%><color=#E6E6E6>모든 사슬이 복구되었다.</color></size>";
 
         [SerializeField] private CanvasGroup group;
         [SerializeField] private Image circleGradient;
@@ -26,7 +35,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         [SerializeField] private SceneIndex targetScene = SceneIndex.NULL;
         [SerializeField] private TextMeshProUGUI bonusText;
+        [SerializeField] private Image bonusBacking;
         [SerializeField] private CurrentGameDataSO gameData;
+        [SerializeField] private TutorialMain2 tutorial;
 
 
         private Sequence _seq;
@@ -74,21 +85,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             crossImpact.transform.DOScale(Vector3.zero, 0.1f);
             _seq = DOTween.Sequence();
             _seq.Append(transform.DOScale(new Vector3(1, 0.1f, 1), 0.25f));
-            if (bonusText)
-            {
-                bonusText.SetText(gameData.IsBossStage && !gameData.IsFinalStage
-                    ? $"<color=#F55>파편 + {addFragment}\n\n모든 사슬이 복구되었다."
-                    : $"<color=#F55>파편 + {addFragment}");
-                _seq.Join(bonusText.DOFade(1f, 0.25f));
-            }
             _seq.Join(group.DOFade(1f,0.5f).SetEase(Ease.InExpo));
             _seq.JoinCallback(() => openFeedback.PlayFeedbacks());
             _seq.Append(transform.DOScale(new Vector3(1, 1, 1), 0.5f).SetEase(Ease.InExpo));
             _seq.Join(circleGradient.DOFade(0.2f,0.5f).SetEase(Ease.InExpo));
             _seq.AppendCallback(() => shakeFeedback.PlayFeedbacks());
+            float landedAt = _seq.Duration(false);
             _seq.Append(crossImpact.DOFade(0f,0.5f).SetEase(Ease.OutCubic));
             _seq.Join(crossImpact.transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutCubic));
             _seq.Join(nextImage.DOColor(Color.white, 0.5f).SetEase(Ease.OutCubic));
+            // 승리 배너가 내려앉은 뒤에 보상 문구를 따로 띄워 눈에 들어오게 한다
+            if (bonusText)
+                InsertBonusReveal(landedAt + BonusRevealDelay, addFragment,
+                    gameData.IsBossStage && !gameData.IsFinalStage ? ChainRestoredLine : "");
             _seq.AppendCallback(() => _canContinue = true);
             _seq.AppendCallback(() =>
             {
@@ -98,6 +107,25 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             
 
         }
+
+        private void InsertBonusReveal(float at, int fragment, string chainLine)
+        {
+            bonusText.SetText(FormatBonus(0, chainLine));
+            _seq.Insert(at, bonusText.DOFade(1f, BonusFadeSeconds));
+            _seq.Insert(at, DOTween.To(() => 0, value => bonusText.SetText(FormatBonus(value, chainLine)),
+                fragment, BonusCountSeconds).SetEase(Ease.OutCubic));
+
+            if (!bonusBacking)
+                return;
+            var backing = bonusBacking.rectTransform;
+            backing.sizeDelta = new Vector2(backing.sizeDelta.x,
+                chainLine.Length > 0 ? BackingHeightTwoLines : BackingHeightOneLine);
+            _seq.Insert(at, bonusBacking.DOFade(BackingAlpha, BonusFadeSeconds));
+            _seq.Insert(at, backing.DOScaleX(1f, BonusFadeSeconds).From(BackingStartWidth).SetEase(Ease.OutCubic));
+        }
+
+        private static string FormatBonus(int fragment, string chainLine) =>
+            $"<size=125%>파편 <color=#FF5A5A>+{fragment}</color></size>{chainLine}";
 
         private void OnDestroy()
         {
@@ -117,6 +145,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         private async UniTaskVoid ContinueAsync()
         {
+            if (tutorial)
+                await tutorial.ShowAfterVictory().ToUniTask(cancellationToken: this.GetCancellationTokenOnDestroy());
+
             if (_interludeLines != null && StoryInterlude.Instance != null)
                 await StoryInterlude.Instance.PlayAsync(_interludeLines);
 

@@ -17,7 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 40% 피해.\n명중 시 <link=\"burn\"><color=#F82>[화상]</color></link> 1, <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1 부여"
   TargetType: 1
   Cost: 1
-  castSound: {fileID: 8300000, guid: 19bbe49d160d484e989737544c9286f8, type: 3}
+  castSound: {fileID: 0}
   impactStyle: 2
   skillCooldown: 0
   battleUseLimit: 0

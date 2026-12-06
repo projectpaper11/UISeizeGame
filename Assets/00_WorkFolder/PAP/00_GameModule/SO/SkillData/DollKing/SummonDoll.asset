@@ -15,7 +15,7 @@ MonoBehaviour:
   deckTag: 32
   skillName: "\uBC30\uC6B0\uAC00 \uD544\uC694\uD55C \uBB34\uB300"
   skillDescription: "\uD544\uB4DC\uC758 \uBE48 \uC544\uAD70 \uC790\uB9AC\uC5D0 [\uC904\uC778\uD615]
-    1\uAE30 \uC18C\uD658 (\uCD5C\uB300 3\uAE30)"
+    1\uAE30 \uC18C\uD658 (\uCD5C\uB300 2\uAE30)"
   TargetType: 0
   Cost: 2
   skillCooldown: 0
@@ -31,7 +31,7 @@ MonoBehaviour:
       type: {class: SummonUnitEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         unitData: {fileID: 11400000, guid: e963f50ec3aea167f563df51d0060863, type: 2}
-        maxActivePerCaster: 3
+        maxActivePerCaster: 2
         player: {fileID: 11400000, guid: 019c8925ab1a1a1dc65f239c2dbf974c, type: 3}
         entranceDelay: 0.105
         entranceDuration: 0.28

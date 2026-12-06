@@ -17,7 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 160% 피해.\n자신의 <link=\"burn\"><color=#F82>[화상]</color></link> 1당 피해량 + 10%"
   TargetType: 1
   Cost: 3
-  castSound: {fileID: 8300000, guid: fb70e8ea79da5cbfa9c21075400c80da, type: 3}
+  castSound: {fileID: 0}
   skillCooldown: 2
   battleUseLimit: 0
   beforeSoloEffects: []
@@ -60,7 +60,7 @@ MonoBehaviour:
       type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
-        interval: 0.25
+        interval: 0.18
     - rid: 104
       type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:

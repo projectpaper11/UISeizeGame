@@ -439,7 +439,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         #region PointerEvents
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.button != PointerEventData.InputButton.Left) return;
+            if (BattleInput.TutorialGuideOpen || eventData.button != PointerEventData.InputButton.Left) return;
             if (TurnManager.Instance.CurrentTeam == Team.Enemy) return;
             if (TurnManager.Instance.IsBusy) return;
             if (_unit.IsDead) return;

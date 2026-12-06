@@ -1,4 +1,5 @@
 ﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
+using _00_WorkFolder.PAP._02_Scripts.Tutorials;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
@@ -8,12 +9,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 {
     public class TurnEndButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
+        [SerializeField] private TutorialMain2 tutorial;
+
         private bool isActive = true;
+        private bool CanPass => isActive && TurnManager.Instance.CurrentTeam != Team.Enemy &&
+            !TurnManager.Instance.IsBusy && (!tutorial || (tutorial.CanStartTurn && !BattleInput.TutorialGuideOpen));
         private bool currentHover = false;
         private bool isScaled = false;
         public void PassTurnPlayer()
         {
-            if (TurnManager.Instance.CurrentTeam == Team.Enemy || TurnManager.Instance.IsBusy || !isActive) return;
+            if (!CanPass) return;
             transform.DOScale(1.0f, 0.2f);
             isScaled = false;
             TurnManager.Instance.EndTurn();
@@ -30,7 +35,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         private void Update()
         {
-            if (TurnManager.Instance.CurrentTeam == Team.Enemy || TurnManager.Instance.IsBusy || !isActive) return;
+            if (!CanPass) return;
             if (!OpenUI.IsOpen && !KeyBindController.IsRebinding && BattleInput.WasPressed(BattleInput.EndTurn))
             {
                 PassTurnPlayer();

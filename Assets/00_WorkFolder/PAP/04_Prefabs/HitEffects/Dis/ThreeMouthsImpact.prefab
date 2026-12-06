@@ -307,7 +307,7 @@ MonoBehaviour:
     size: {x: 3.6026955, y: 3.534}
     angle: 0
     rotation: -17.04
-    delay: 0.145
+    delay: 0.025
     duration: 0.83
     startScale: 0.64
     endScale: 1.39
@@ -321,7 +321,7 @@ MonoBehaviour:
     size: {x: 3.6026955, y: 3.534}
     angle: 8
     rotation: -24
-    delay: 0.2
+    delay: 0.08
     duration: 0.73
     startScale: 0.51
     endScale: 1.23
@@ -335,7 +335,7 @@ MonoBehaviour:
     size: {x: 3.6026955, y: 3.534}
     angle: 8
     rotation: -24
-    delay: 0.275
+    delay: 0.155
     duration: 0.27
     startScale: 0.81
     endScale: 1.15
@@ -349,7 +349,7 @@ MonoBehaviour:
     size: {x: 3.6026955, y: 3.534}
     angle: 22
     rotation: -18.96
-    delay: 0.41
+    delay: 0.29
     duration: 0.74
     startScale: 0.67
     endScale: 1.43
@@ -363,7 +363,7 @@ MonoBehaviour:
     size: {x: 0.7883017, y: 0.5581657}
     angle: -29.4582462
     rotation: 81.6776786
-    delay: 0.3748403
+    delay: 0.25484
     duration: 0.5531549
     startScale: 0.8874353
     endScale: 0.6980385
@@ -377,7 +377,7 @@ MonoBehaviour:
     size: {x: 0.7017168, y: 0.4968583}
     angle: -5.459919
     rotation: 44.1148856
-    delay: 0.2865699
+    delay: 0.16657
     duration: 0.5543896
     startScale: 0.6911574
     endScale: 0.979315
@@ -391,7 +391,7 @@ MonoBehaviour:
     size: {x: 0.8036238, y: 0.5690146}
     angle: -23.8999312
     rotation: -148.3246215
-    delay: 0.41413
+    delay: 0.29413
     duration: 0.4407284
     startScale: 0.7645561
     endScale: 0.7129364
@@ -405,7 +405,7 @@ MonoBehaviour:
     size: {x: 0.7199868, y: 0.5097946}
     angle: 42.432782
     rotation: 35.3052239
-    delay: 0.2710836
+    delay: 0.151084
     duration: 0.4656594
     startScale: 0.9670441
     endScale: 0.5810944
@@ -419,7 +419,7 @@ MonoBehaviour:
     size: {x: 0.4060522, y: 0.2875097}
     angle: -6.4833752
     rotation: 23.5848969
-    delay: 0.3779669
+    delay: 0.257967
     duration: 0.4789931
     startScale: 0.9368434
     endScale: 0.5936054
@@ -433,7 +433,7 @@ MonoBehaviour:
     size: {x: 0.5925984, y: 0.4195959}
     angle: 24.7210447
     rotation: 100.1995166
-    delay: 0.3077506
+    delay: 0.187751
     duration: 0.6225801
     startScale: 0.7361251
     endScale: 0.4896459
@@ -447,7 +447,7 @@ MonoBehaviour:
     size: {x: 0.4667131, y: 0.3304613}
     angle: 98.7961907
     rotation: -24.7681938
-    delay: 0.2864102
+    delay: 0.16641
     duration: 0.445814
     startScale: 0.6899847
     endScale: 0.7110639
@@ -461,7 +461,7 @@ MonoBehaviour:
     size: {x: 0.4748784, y: 0.3362429}
     angle: 150.4597725
     rotation: 144.2763188
-    delay: 0.4344035
+    delay: 0.314404
     duration: 0.6426826
     startScale: 0.7127169
     endScale: 1.0734529
@@ -475,7 +475,7 @@ MonoBehaviour:
     size: {x: 0.4112786, y: 0.2912104}
     angle: 181.7018053
     rotation: -176.3633179
-    delay: 0.334433
+    delay: 0.214433
     duration: 0.5492515
     startScale: 0.8138638
     endScale: 0.6669023

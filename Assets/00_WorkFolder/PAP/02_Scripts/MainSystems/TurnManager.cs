@@ -32,6 +32,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public Team CurrentTeam { get; private set; } = Team.Ready;
         
         public bool IsBusy { get; private set; }
+        internal bool BattleEnded => _battleEnded;
         
         public int CurrentTurn { get; private set; }
         

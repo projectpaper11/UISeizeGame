@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 40
   skillName: "첫 번째 개"
-  skillDescription: "필드의 빈 아군 자리에 [찻잔 눈의 개] 1기 소환 (최대 3기)"
+  skillDescription: "필드의 빈 아군 자리에 [찻잔 눈의 개] 1기 소환 (최대 2기)"
   TargetType: 0
   Cost: 2
   skillCooldown: 1
@@ -29,7 +29,7 @@ MonoBehaviour:
       type: {class: SummonUnitEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 
         unitData: {fileID: 11400000, guid: f0ca92c874ae4fbeac2a4f302a6e8431, type: 2}
-        maxActivePerCaster: 3
+        maxActivePerCaster: 2
         player: {fileID: 0}
         arrivalFeedback: {fileID: 11400000, guid: 7360c7b14bb13c2f7a16c72513c7ac6d, type: 3}
         entranceDelay: 0

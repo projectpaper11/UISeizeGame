@@ -17,7 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 60% 피해.\n<link=\"combo\"><color=#FD5>[연격]</color></link> 1당 피해량 + 25%.\n명중 시 <link=\"burn\"><color=#F82>[화상]</color></link> 3 부여"
   TargetType: 1
   Cost: 4
-  castSound: {fileID: 8300000, guid: 7e86eeb0e5cc9a8475678305f63201c5, type: 3}
+  castSound: {fileID: 0}
   impactStyle: 2
   skillCooldown: 3
   battleUseLimit: 0

@@ -17,7 +17,7 @@ MonoBehaviour:
   skillDescription: "모든 적에게 60% 피해.\n명중 시 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1 부여"
   TargetType: 4
   Cost: 2
-  castSound: {fileID: 8300000, guid: 6dc4214ef22bc9d44d546e1ee2300565, type: 3}
+  castSound: {fileID: 0}
   impactStyle: 3
   skillCooldown: 1
   battleUseLimit: 0

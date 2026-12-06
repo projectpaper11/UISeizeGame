@@ -999,7 +999,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7954968669068823086}
-  - {fileID: 4776281238798812390}
   - {fileID: 698031115737394120}
   - {fileID: 7893898101947510410}
   - {fileID: 5299514244764516336}
@@ -3045,11 +3044,11 @@ Transform:
   m_GameObject: {fileID: 6054384939990784245}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.09, y: 5.2809997, z: 0}
+  m_LocalPosition: {x: -0.69000006, y: 0.06099987, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 724657806184287064}
+  m_Father: {fileID: 698031115737394120}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7419105966011137546
 SpriteRenderer:
@@ -3806,7 +3805,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4776281238798812390}
   m_Father: {fileID: 724657806184287064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -4078,7 +4078,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.000050008297, y: 0.017858885}
+  m_Offset: {x: -0.27783206, y: 0.12228641}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -4088,7 +4088,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 0.8}
+  m_Size: {x: 1.9557643, y: 1.0088551}
   m_EdgeRadius: 0
 --- !u!1 &7249676810054709365
 GameObject:

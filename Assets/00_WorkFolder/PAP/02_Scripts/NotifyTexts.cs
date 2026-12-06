@@ -20,6 +20,12 @@ namespace _00_WorkFolder.PAP._02_Scripts
             "필드에 자리가 없습니다."
         };
 
+        public static string[] MaxSummonNotify =
+        {
+            "더 부를 수 없습니다.",
+            "소환물은 최대 2기까지입니다."
+        };
+
         public static string[] StuntNotify =
         {
             "몸이 움직이지 않습니다.",

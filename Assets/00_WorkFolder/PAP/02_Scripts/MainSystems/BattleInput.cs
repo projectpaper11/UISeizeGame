@@ -19,6 +19,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public static InputActionMap Map => InputSystem.actions?.FindActionMap(MapName);
 
         private static bool _loaded;
+        internal static bool TutorialGuideOpen { get; set; }
 
         public static InputAction Find(string actionName)
         {
@@ -28,13 +29,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         public static bool WasPressed(string actionName)
         {
+            if (TutorialGuideOpen) return false;
             InputAction action = Find(actionName);
             return action != null && action.WasPressedThisFrame();
         }
 
         // 도메인 리로드를 끈 경우에도 플레이할 때마다 다시 불러오게 한다
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetLoaded() => _loaded = false;
+        private static void ResetLoaded()
+        {
+            _loaded = false;
+            TutorialGuideOpen = false;
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Load()

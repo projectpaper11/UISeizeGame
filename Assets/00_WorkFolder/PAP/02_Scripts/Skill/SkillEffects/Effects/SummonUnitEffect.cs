@@ -25,8 +25,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
         public override bool CanUse(Unit.Unit caster)
         {
             var battle = BattleSetup.Instance;
-            if (caster == null || !battle || !HasRoomUnderLimit(caster))
+            if (caster == null || !battle)
                 return false;
+
+            if (!HasRoomUnderLimit(caster))
+            {
+                NotifyUI.Instance.ShowNotify(NotifyTexts.RandomRollStrings(NotifyTexts.MaxSummonNotify), SequenceManager.Instance.UnitViews[caster].transform.position);
+                return false;
+            }
 
             if (battle.CanSummon(unitData, caster.CurrentTeam))
                 return true;
@@ -63,8 +69,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             return true;
         }
 
+        private const int MaxSummonsPerCaster = 2;
+
         private bool HasRoomUnderLimit(Unit.Unit caster) =>
-            maxActivePerCaster == 0 || GetLivingSummons(caster, unitData).Count() < maxActivePerCaster;
+            GetLivingAlliedSummons(caster, onlyOwnedSummons: true).Count() < MaxSummonsPerCaster &&
+            (maxActivePerCaster == 0 || GetLivingSummons(caster, unitData).Count() < maxActivePerCaster);
 
         internal static IEnumerable<Unit.Unit> GetLivingSummons(Unit.Unit caster, UnitDataSO data) =>
             GetLivingAlliedSummons(caster, onlyOwnedSummons: true).Where(unit => unit.Data == data);
