@@ -36,7 +36,7 @@ MonoBehaviour:
             percent: 30
             delay: 0
             isDirection: 1
-            vfx: {fileID: 5366762785407360876, guid: 198bc914dbf768d418d21a06ad443efd, type: 3}
+            vfx: {fileID: 5366762785407360876, guid: 75f45b7d979940798323b94fe0cb1ace, type: 3}
             missVfx: {fileID: 0}
             freeNextUseOnMiss: 0
             onHitStatus: {fileID: 0}
@@ -57,7 +57,7 @@ MonoBehaviour:
             percent: 30
             delay: 0
             isDirection: 1
-            vfx: {fileID: 5366762785407360876, guid: 198bc914dbf768d418d21a06ad443efd, type: 3}
+            vfx: {fileID: 5366762785407360876, guid: 049f173b27f74681994801dfe3ffcd81, type: 3}
             missVfx: {fileID: 0}
             freeNextUseOnMiss: 0
             onHitStatus: {fileID: 0}

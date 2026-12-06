@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: SfxSO
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.AudioManager.SfxSO
   sfxClipList:
-  - {fileID: 8300000, guid: 8ad403f13bc6243c4aadcc0a8348e389, type: 3}
+  - {fileID: 8300000, guid: 3dd52164665eace4a91d02af4ac14b76, type: 3}
+  - {fileID: 8300000, guid: f2b604fd8bc03b244a6f717d072189a0, type: 3}

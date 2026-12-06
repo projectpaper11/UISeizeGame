@@ -100,10 +100,18 @@ namespace _00_WorkFolder.AJH.Script
                     Dummy = main != null ? owners.FirstOrDefault(u => !u.isMain) : null,
                     Boss = main == null && (owners[0].unitName == "마리아" || owners[0].unitName == "어머니"),
                     File = Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g)),
+                    // 소환물이 있어야 의미가 있는 스킬은 시전 유닛의 소환 스킬을 먼저 써서 소환물을 깔아 둔다
+                    PreSummons = IsSummonSkill(skill)
+                        ? new List<SkillDataSO>()
+                        : (main ?? owners[0]).skillDatas
+                            .Where(s => s != null && s != skill && IsSummonSkill(s)).ToList(),
                 });
             }
             return jobs;
         }
+
+        private static bool IsSummonSkill(SkillDataSO skill) =>
+            skill.skillEffects != null && skill.skillEffects.Any(e => e is _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects.SummonUnitEffect);
     }
 
     public class SkillClipRecorder : MonoBehaviour
@@ -115,6 +123,7 @@ namespace _00_WorkFolder.AJH.Script
             public UnitDataSO Dummy;    // 주인공 시전 시 맞을 상대
             public bool Boss;
             public string File;
+            public List<SkillDataSO> PreSummons = new();
         }
 
         public static bool Running { get; private set; }
@@ -222,6 +231,27 @@ namespace _00_WorkFolder.AJH.Script
             foreach (var u in TurnManager.Instance.GetUnits()) Prepare(u, u == hero);
             SequenceManager.Instance.Play().Forget();
             yield return WaitSequence(5f);
+
+            // 소환물 깔기 (녹화 전에 소환 스킬을 두 번씩)
+            if (job.PreSummons.Count > 0 && RequiresSummons(job.Skill))
+            {
+                for (int n = 0; n < 2; n++)
+                    foreach (var summon in job.PreSummons)
+                    {
+                        caster.Cost = GUnit.MaxCostLimit;
+                        try { new SkillCommand(caster, new List<GUnit> { caster }, new SkillInstance(summon, caster)).Execute(); }
+                        catch (Exception e) { Status($"pre-summon fail {job.File}: {e.Message}"); }
+                        SequenceManager.Instance.Play().Forget();
+                        yield return WaitSequence(8f);
+                    }
+                // 적의 뼈의 파열처럼 '소환된 지 몇 턴 지난 소환물'을 요구하는 스킬을 위해 소환 턴을 앞당김
+                foreach (var u in TurnManager.Instance.GetUnits())
+                    if (u.Summoner != null) u.SummonedOnTurn = TurnManager.Instance.CurrentTurn - 5;
+                foreach (var u in TurnManager.Instance.GetUnits()) Prepare(u, u == hero);
+                SequenceManager.Instance.Play().Forget();
+                yield return WaitSequence(5f);
+                Status($"summons ready {job.File}: units={TurnManager.Instance.GetUnits().Count()}");
+            }
             yield return Wait(0.6f);
 
             var all = TurnManager.Instance.GetUnits();
@@ -258,6 +288,16 @@ namespace _00_WorkFolder.AJH.Script
             yield return null;
 
             Encode(job.File);
+        }
+
+        // 소환물 수에 따라 효과가 달라지거나 소환물을 소모하는 스킬
+        private static bool RequiresSummons(SkillDataSO skill)
+        {
+            string path = AssetDatabase.GetAssetPath(skill);
+            string text = string.IsNullOrEmpty(path) ? "" : File.ReadAllText(path);
+            return text.Contains("SacrificeSkeletonEffect") || text.Contains("AlliedSummon") ||
+                   System.Text.RegularExpressions.Regex.IsMatch(text, @"attackPercentPerAlliedSummon: [1-9]") ||
+                   (skill.skillDescription ?? "").Contains("소환물") || (skill.skillDescription ?? "").Contains("해골 병사");
         }
 
         private IEnumerator WaitSequence(float timeout)

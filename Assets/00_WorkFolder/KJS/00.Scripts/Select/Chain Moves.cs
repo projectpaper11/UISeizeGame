@@ -4,6 +4,7 @@ using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00.Scripts.Select;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
+using Seize.Audio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -146,6 +147,7 @@ public class ChainMoves : MonoBehaviour
     private void OnHoverEnter()
     {
         if (!_landed) return;
+        SeizeAudio.Instance?.PlaySelectChainRattle();
         RattleChains(hoverRattle);
         Transform lift = frameSelection.DropTarget;   // 프레임과 같이 매달린 묶음
         lift.DOComplete();
@@ -225,6 +227,7 @@ public class ChainMoves : MonoBehaviour
     // 걸려 있던 사슬을 끊는다. 선택 안 된 칸은 프레임까지 떨어지며 사라진다
     private void BreakChains(bool isSelected)
     {
+        SeizeAudio.Instance?.PlaySelectChainBreak();
         if (chainBreakEffect != null)
         {
             Vector3 breakPoint = FrameTopWorld();
@@ -282,6 +285,7 @@ public class ChainMoves : MonoBehaviour
     {
         Sequence seq = DOTween.Sequence().SetLink(gameObject);
         seq.Append(_frame.DOShakePosition(0.15f, CanvasToWorld(10f), 20));
+        seq.AppendCallback(() => SeizeAudio.Instance?.PlaySelectFrameFall());
         seq.Append(_frame.DOMoveY(_frame.position.y - CanvasToWorld(vanishFallDistance), vanishDuration).SetEase(Ease.InQuad));
         seq.Join(_frame.DOLocalRotate(new Vector3(0f, 0f, Random.Range(-vanishAngle, vanishAngle)), vanishDuration).SetEase(Ease.InQuad));
 
@@ -375,6 +379,7 @@ public class ChainMoves : MonoBehaviour
     // 매달린 사슬이 덜컹이고, 옆 칸도 같이 울리고, 화면이 짧게 흔들린다
     private void Impact(Vector2 pushDir, Vector2 attachLocal)
     {
+        SeizeAudio.Instance?.PlaySelectChainImpact();
         // 겹치는 펀치끼리 위치가 밀리지 않게 이전 것은 끝까지 마무리하고 새로 건다
         _punchPos?.Complete();
         _punchRot?.Complete();

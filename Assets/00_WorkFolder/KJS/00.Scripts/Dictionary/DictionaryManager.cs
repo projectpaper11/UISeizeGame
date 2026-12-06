@@ -26,11 +26,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         [Header("UI")]
         [SerializeField] private RectTransform title;
         [SerializeField] private RectTransform bar;
-        
-        private void OnEnable()
-        {
-            
-        }
 
         private void Awake()
         {
@@ -118,15 +113,10 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         
         #region UI
         
-        public void OpenDictionary()
-        {
-            dictionary.gameObject.SetActive(true);
-        }
+        public void OpenDictionary() => dictionary.gameObject.SetActive(true);
         
-        public void CloseDictionary()
-        {
-            dictionary.gameObject.SetActive(false);
-        }
+        
+        public void CloseDictionary() => dictionary.gameObject.SetActive(false);
         
         #endregion
     }

@@ -4,6 +4,7 @@ using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.UI;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Seize.Audio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -100,11 +101,13 @@ namespace _00.Scripts.Select
         // 사슬에 매달린 채 내려오다 살짝 지나쳤다가(OutBack) 걸리고, 걸린 반동으로 한 번 흔들린다
         public void ShowDownFrame()
         {
+            SeizeAudio.Instance?.PlaySelectChainSlide();
             OnShowDownStarted?.Invoke();
             DropTarget.DOLocalMoveY(dropY, dropDuration)
                 .SetEase(Ease.OutBack, dropOvershoot)
                 .OnComplete(() =>
                 {
+                    SeizeAudio.Instance?.PlaySelectFrameCatch();
                     _target.DOPunchRotation(new Vector3(0f, 0f, catchSwing), 0.8f, 5, 0.6f);
                     OnShownDown?.Invoke();
                 });

@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {
@@ -15,6 +16,13 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         private void Awake()
         {
             dictionaryView = GetComponentInParent<SkillDictionaryView>();
+
+            // 슬롯 클릭 시 Skill Panel(영상) 열기 — 씬에서 버튼 onClick이 비어 있어도 동작하도록
+            if (TryGetComponent<Button>(out var button))
+            {
+                button.onClick.RemoveListener(OpenItem);
+                button.onClick.AddListener(OpenItem);
+            }
         }
 
         public override void Reset(string id, string description, Sprite image, GameObject itemPanel)
@@ -61,6 +69,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             skillName.text = Id;
             skillDescription.text = Description;
             itemPanel.SetActive(true);
+            if (dictionaryView != null)
+                dictionaryView.ShowVideo(this, Id);
         }
     }
 }

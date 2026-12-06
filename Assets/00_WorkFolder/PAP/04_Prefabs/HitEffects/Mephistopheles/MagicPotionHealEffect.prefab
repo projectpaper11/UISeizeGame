@@ -749,8 +749,8 @@ MonoBehaviour:
         PoolSize: 10
         UseLegacyEventsMode: 0
         StopSoundOnFeedbackStop: 1
-        MinVolume: 0.8
-        MaxVolume: 0.8
+        MinVolume: 0.65
+        MaxVolume: 0.65
         MinPitch: 1
         MaxPitch: 1
         SfxAudioMixerGroup: {fileID: -7867424038866107404, guid: 8b9bdd83fc3cfe44cbef6f013e0672d9, type: 2}

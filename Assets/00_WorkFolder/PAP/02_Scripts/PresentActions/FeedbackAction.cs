@@ -1,6 +1,8 @@
 ﻿using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using MoreMountains.Feedbacks;
+using Seize.Audio;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
@@ -14,6 +16,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
         private readonly Transform _directionSource;
         private readonly bool _useTransform;
         private readonly float _destroyDelay;
+        private int _earlySoundIndex = -1;
         public FeedbackAction(MMF_Player prefab, Vector3 position, Quaternion rotation)
         {
             _prefab = prefab;
@@ -30,6 +33,31 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
             _rotation = rotation;
             _destroyDelay = destroyDelay;
         }
+
+        internal TweenCallback GetEarlySkillSound()
+        {
+            var audio = SeizeAudio.Instance;
+            if (!audio || !_prefab || !_prefab.gameObject.activeSelf || !_prefab.CanPlay ||
+                _prefab.OnlyPlayIfWithinRange || _prefab.InitialDelay != 0f ||
+                _prefab.ChanceToPlay != 100f || _prefab.FeedbacksList == null)
+                return null;
+
+            int soundIndex = _prefab.FeedbacksList.FindIndex(feedback => feedback is MMF_Sound { Label: "Skill Audio" });
+            if (soundIndex < 0)
+                return null;
+
+            var sound = (MMF_Sound)_prefab.FeedbacksList[soundIndex];
+            if (!audio.CanPlaySkillSoundEarly(sound))
+                return null;
+
+            return () =>
+            {
+                if (_earlySoundIndex < 0 && (!_useTransform || _transform) && audio &&
+                    audio.TryPlaySkillSoundEarly(sound))
+                    _earlySoundIndex = soundIndex;
+            };
+        }
+
         public override UniTask Play(SequenceManager sequence)
         {
             if (!_prefab || (_useTransform && !_transform))
@@ -45,6 +73,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.PresentActions
             }
 
             MMF_Player player = Object.Instantiate(_prefab, position, rotation);
+            if (_earlySoundIndex >= 0)
+                player.FeedbacksList[_earlySoundIndex].Active = false;
             player.PlayFeedbacks();
             if (_destroyDelay > 0f)
                 Object.Destroy(player.gameObject, _destroyDelay);

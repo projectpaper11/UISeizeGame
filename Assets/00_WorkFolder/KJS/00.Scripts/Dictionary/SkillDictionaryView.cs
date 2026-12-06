@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Video;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {
@@ -15,7 +16,19 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         [SerializeField] private TextMeshProUGUI previewCooldown;
         [SerializeField] private TextMeshProUGUI previewDescription;
 
+        [Serializable]
+        public struct SkillClip
+        {
+            public SkillDataSO skill;
+            public VideoClip clip;
+        }
+
+        [Header("스킬 사용 영상 (슬롯 클릭 시 Skill Panel 가운데에서 재생)")]
+        [SerializeField] private SkillVideoPreview videoPreview;
+        [SerializeField] private SkillClip[] skillClips = Array.Empty<SkillClip>();
+
         private SkillItem hoveredSlot;
+        private SkillItem pinnedSlot;
 
         protected override void OnEnable()
         {
@@ -24,12 +37,15 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                     text => string.Equals(text.gameObject.name, "SkillCooltime", StringComparison.OrdinalIgnoreCase));
 
             hoveredSlot = null;
+            pinnedSlot = null;
             SetPreview(null);
             base.OnEnable();
         }
 
         internal void ShowPreview(SkillItem slot, string skillName)
         {
+            if (pinnedSlot != null)
+                return;
             if (previewName == null && previewCost == null && previewCooldown == null && previewDescription == null)
                 return;
 
@@ -40,11 +56,43 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         internal void ClearPreview(SkillItem slot)
         {
-            if (hoveredSlot != slot)
+            if (pinnedSlot != null || hoveredSlot != slot)
                 return;
 
             hoveredSlot = null;
             SetPreview(null);
+        }
+
+        // 영상 패널이 열려 있는 동안 아래 설명(이름/코스트/쿨다운/설명)을 클릭한 스킬로 고정
+        private void Update()
+        {
+            if (pinnedSlot == null || (ItemPanel != null && ItemPanel.activeInHierarchy))
+                return;
+
+            pinnedSlot = null;
+            hoveredSlot = null;
+            SetPreview(null);
+        }
+
+        internal void ShowVideo(SkillItem slot, string skillName)
+        {
+            pinnedSlot = null;
+            ShowPreview(slot, skillName);
+            pinnedSlot = slot;
+
+            if (videoPreview == null)
+                return;
+
+            VideoClip clip = null;
+            foreach (var entry in skillClips)
+            {
+                if (entry.skill != null && entry.clip != null && entry.skill.skillName == skillName)
+                {
+                    clip = entry.clip;
+                    break;
+                }
+            }
+            videoPreview.Play(clip);
         }
 
         private void SetPreview(SkillDataSO skill)

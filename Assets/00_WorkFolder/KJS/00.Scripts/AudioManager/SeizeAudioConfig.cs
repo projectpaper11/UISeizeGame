@@ -36,6 +36,15 @@ namespace Seize.Audio
         public AudioClip seizeGainHealth;
         public AudioClip seizeGainAttack;
         public AudioClip seizeGainCost;
+        [Header("Select Scene Effects")]
+        public AudioClip selectChainSlide;
+        [Tooltip("사슬이 흘러내리는 동안 이음매 없이 반복되는 소리")]
+        public AudioClip selectChainFlow;
+        public AudioClip selectFrameCatch;
+        public AudioClip selectChainRattle;
+        public AudioClip selectChainImpact;
+        public AudioClip selectChainBreak;
+        public AudioClip selectFrameFall;
         [Header("Playback")]
         public bool mainMenuMusicOnly = true;
         [Range(0, 1)] public float menuVolume = .5f;

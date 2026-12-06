@@ -42,6 +42,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         private const float DimBrightness = 0.4f;
         private const float VanishDelay = 0.6f;
         private const float VanishDuration = 0.3f;
+        private const float VanishSoundLead = 0.08f;
         private static readonly HashSet<UnitView> _uiOpenViews = new HashSet<UnitView>();
         private static readonly int MaterialColorProperty = Shader.PropertyToID("_Color");
         private SpriteRenderer[] _dimSprites;
@@ -145,9 +146,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             return bounds.center;
         }
 
-        public PresentAction PrepareSummonEntrance(float delay, float duration, float height)
+        public PresentAction PrepareSummonEntrance(float delay, float duration, float height, FeedbackAction arrivalFeedback = null)
         {
-            return new SummonEntranceAction(_profile.gameObject, profileTrm, delay, duration, height);
+            return new SummonEntranceAction(_profile.gameObject, profileTrm, delay, duration, height, arrivalFeedback);
         }
 
         public void DrawMaxCost()
@@ -222,7 +223,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public void Vanish(System.Action onComplete)
         {
             DG.Tweening.Sequence seq = DOTween.Sequence().SetLink(gameObject);
-            seq.InsertCallback(VanishDelay, () => SeizeAudio.Instance?.PlayUnitVanish());
+            seq.InsertCallback(VanishDelay - VanishSoundLead, () => SeizeAudio.Instance?.PlayUnitVanish());
             foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
                 seq.Insert(VanishDelay, sr.DOFade(0f, VanishDuration));
             foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>())
@@ -253,11 +254,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         
         #region FeedbackMoveset
 
-        public async UniTask Lunge(Vector3 pos, float speed)
+        public async UniTask Lunge(Vector3 pos, float speed, TweenCallback playSound = null)
         {
             _sortBoost = LungeSortBoost;
             RefreshSorting();
-            await transform.DOMove(pos, 0.35f * 1/speed).SetEase(Ease.InQuart).AsyncWaitForCompletion();
+            Tween motion = transform.DOMove(pos, 0.35f / speed).SetEase(Ease.InQuart);
+            await SequenceManager.WithSkillSoundLead(motion, playSound).AsyncWaitForCompletion();
         }
 
         public async UniTask Return(Vector3 pos, float speed)

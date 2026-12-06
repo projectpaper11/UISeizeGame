@@ -18,6 +18,8 @@ namespace Seize.Audio
         public UnityEngine.Audio.AudioMixerGroup BgmGroup => config.bgmGroup;
         private SeizeAudioConfig config;
         private AudioSource defeat;
+        private AudioSource skillSounds;
+        private AudioSource selectSounds;
         private Coroutine defeatRoutine;
         private bool defeated, victoryPlayed;
         private float duck = 1f;
@@ -43,7 +45,16 @@ namespace Seize.Audio
         private const float EnemyTurnVolume = .75f;
         private const float WindowOpenVolume = .5f;   // 창 열기·스킬 선택은 자주 나니 약하게
         private const float SkillSelectVolume = .3f;
-        private AudioSource seizePull, seizeGain;
+        private const float FlowVolume = .45f;        // 선택 씬: 사슬이 흘러내리는 동안 계속 '스르르륵'
+        private const float FlowFadeIn = .2f;
+        private const float FlowFadeOut = .12f;       // 마지막 프레임이 걸리면 짧게 끊어 '덜컥'만 남긴다
+        private const float BreakVolume = .45f;       // 사슬이 끊길 때 강탈 사슬 소리를 낮게
+        private const float BreakPitchMin = .8f;
+        private const float BreakPitchMax = .95f;
+        private const float HoverRattleVolume = .35f; // 선택 씬 마우스 올림: 강탈 사슬 소리를 약하게, 음높이는 조금씩 다르게
+        private const float HoverPitchMin = .95f;
+        private const float HoverPitchMax = 1.1f;
+        private AudioSource seizePull, seizeGain, selectSlide;
         private readonly AudioSource[] tings = new AudioSource[TingVoices];
         private int nextTing;
 
@@ -77,6 +88,13 @@ namespace Seize.Audio
             }
             // 미리 불러오지 않는 클립이라 첫 재생이 늦지 않게 올려 둔다
             if (config.seizePull) config.seizePull.LoadAudioData();
+            skillSounds = NewSource("Skill Effects", false);
+            skillSounds.outputAudioMixerGroup = config.sfxGroup;
+            selectSounds = NewSource("Select Effects", false);
+            selectSounds.outputAudioMixerGroup = config.sfxGroup;
+            selectSlide = NewSource("Select Chain Flow", true);
+            selectSlide.outputAudioMixerGroup = config.sfxGroup;
+            if (config.selectChainFlow) config.selectChainFlow.LoadAudioData();
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
@@ -148,11 +166,15 @@ namespace Seize.Audio
             defeat.Stop();
             seizePull.DOKill();
             seizePull.Stop();   // 반복 재생이라 강탈 도중 씬이 바뀌어도 남지 않게
+            skillSounds.Stop();
+            selectSounds.Stop();
+            selectSlide.DOKill();
+            selectSlide.Stop();
             defeated = false;
             victoryPlayed = false;
             RestoreVolumes();
             foreach (var player in GetComponentsInChildren<MMF_Player>(true)) Destroy(player.gameObject);
-            var musicManager = _00_WorkFolder.KJS._00.Scripts.AudioManager.AudioManager.instance;
+            var musicManager = _00_WorkFolder.KJS._00.Scripts.AudioManager.AudioManager.Instance;
             if (musicManager != null) musicManager.SyncMainMenuMusic();
         }
 
@@ -168,7 +190,7 @@ namespace Seize.Audio
             PlayFeel(config.victory, VictoryVolume, 0);
         }
 
-        public void PlayStatusActivation(AudioClip clip) => PlayFeel(clip, .8f, 0);
+        public void PlayStatusActivation(AudioClip clip) => PlayFeel(clip, .5f, 0);
 
         public void PlayAllyTurnStart() => PlayFeel(config.allyTurnStart, .8f, 0);
         public void PlayEnemyTurnStart() => PlayFeel(config.enemyTurnStart, EnemyTurnVolume, 0, EnemyTurnPitch);
@@ -177,6 +199,66 @@ namespace Seize.Audio
         public void PlaySkillDenied() => PlayFeel(config.skillDenied, .8f, 0);
         public void PlayUnitDeath() => PlayFeel(config.unitDeath, .8f, 0);
         public void PlayUnitVanish() => PlayFeel(config.unitVanish, .8f, 0);
+
+        internal void PlaySelectChainSlide() => PlaySelectSound(config.selectChainSlide, .45f);
+        internal void PlaySelectFrameCatch() => PlaySelectSound(config.selectFrameCatch, .6f);
+        internal void PlaySelectChainRattle() => PlaySelectSound(config.selectChainRattle, .4f);
+        internal void PlaySelectChainImpact() => PlaySelectSound(config.selectChainImpact, .55f);
+        internal void PlaySelectChainBreak() => PlaySelectSound(config.selectChainBreak, .45f);
+        internal void PlaySelectFrameFall() => PlaySelectSound(config.selectFrameFall, .45f);
+
+        internal void PlaySelectHover() =>
+            PlayVoice(config.seizeRattle, Random.Range(HoverPitchMin, HoverPitchMax), HoverRattleVolume);
+
+        internal void PlaySelectBreak() =>
+            PlayVoice(config.seizeRattle, Random.Range(BreakPitchMin, BreakPitchMax), BreakVolume);
+
+        // 선택 씬에 사슬이 흘러내리는 동안 하나로 이어지는 '스르르륵'. 프레임들은 그 위로 차례로 '덜컥' 걸린다
+        internal void StartSelectFlow()
+        {
+            AudioClip clip = config.selectChainFlow;
+            if (!clip) return;
+            selectSlide.DOKill();
+            selectSlide.clip = clip;
+            selectSlide.volume = 0f;
+            selectSlide.Play();
+            selectSlide.DOFade(FlowVolume * duck, FlowFadeIn).ToUniTask().Forget();
+        }
+
+        internal void StopSelectFlow()
+        {
+            if (!selectSlide.isPlaying) return;
+            selectSlide.DOKill();
+            selectSlide.DOFade(0f, FlowFadeOut).OnComplete(selectSlide.Stop).ToUniTask().Forget();
+        }
+
+        private void PlaySelectSound(AudioClip clip, float volume)
+        {
+            if (clip && config.sfxGroup)
+                selectSounds.PlayOneShot(clip, volume);
+        }
+
+        internal bool CanPlaySkillSoundEarly(MMF_Sound sound) =>
+            sound != null && sound.Active && sound.Sfx && config.sfxGroup &&
+            sound.SfxAudioMixerGroup == config.sfxGroup &&
+            sound.Timing.InitialDelay == 0f && !sound.Timing.RepeatForever &&
+            sound.Timing.NumberOfRepeats == 0 && sound.Chance == 100f &&
+            sound.MinVolume == sound.MaxVolume && sound.MinPitch == 1f && sound.MaxPitch == 1f;
+
+        internal bool TryPlaySkillSoundEarly(MMF_Sound sound)
+        {
+            return CanPlaySkillSoundEarly(sound) && PlaySkillSound(sound.Sfx, sound.MinVolume);
+        }
+
+        internal bool PlaySkillSound(AudioClip clip, float volume)
+        {
+            if (!clip || !skillSounds || !config.sfxGroup ||
+                !MMFeedbacks.GlobalMMFeedbacksActive || !MMF_Sound.FeedbackTypeAuthorized)
+                return false;
+
+            skillSounds.PlayOneShot(clip, volume);
+            return true;
+        }
 
         private void PlayFeel(AudioClip clip, float volume, float delay, float pitch = 1f)
         {

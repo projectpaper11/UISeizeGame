@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.SO;
+using _00_WorkFolder.PAP._02_Scripts.UI;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -28,6 +29,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         [SerializeField] private CanvasGroup skillDetails;
         [SerializeField] private TextMeshProUGUI skillName;
         [SerializeField] private TextMeshProUGUI skillDescription;
+        [SerializeField] private DetailDescriptionFrame statusTooltip;
 
         private TextMeshProUGUI[] textFields;
         private Vector2[] textPositions;
@@ -48,6 +50,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             panelRect = (RectTransform)transform;
             panelPosition = panelRect.anchoredPosition;
             textFields = new[] { monsterName, passiveHeading, skillHeading, description };
+            BindStatusLinks(passiveDescription);
+            BindStatusLinks(skillDescription);
             textPositions = new Vector2[textFields.Length];
             for (int i = 0; i < textFields.Length; i++)
                 if (textFields[i] != null)
@@ -96,6 +100,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             if (!isActiveAndEnabled || exitMotion != null)
                 return;
 
+            statusTooltip?.ClearPanel();
             var viewport = (RectTransform)panelRect.parent;
             float exitX = DictionaryPreviewEntrance.OffscreenPosition(panelRect, viewport, fromLeft: true).x;
             exitMotion = panelRect.DOAnchorPosX(exitX, 0.34f)
@@ -107,6 +112,18 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                     gameObject.SetActive(false);
                 })
                 .OnKill(() => exitMotion = null);
+        }
+
+        private void BindStatusLinks(TextMeshProUGUI text)
+        {
+            if (statusTooltip != null && text != null && text.TryGetComponent<PassiveDescriptionClick>(out var links))
+                links.OnLinkClickedAt += ShowStatusTooltip;
+        }
+
+        private void ShowStatusTooltip(string linkId, Vector2 screenPosition, Camera eventCamera)
+        {
+            if (visibleDetails != null && exitMotion == null)
+                statusTooltip.ShowLinkedStatus(linkId, screenPosition, eventCamera);
         }
 
         private static void ResetScroll(ScrollRect scroll)
@@ -243,6 +260,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         private void HideDetails()
         {
+            statusTooltip?.ClearPanel();
             detailMotion?.Kill();
             if (visibleDetails == null)
                 return;
