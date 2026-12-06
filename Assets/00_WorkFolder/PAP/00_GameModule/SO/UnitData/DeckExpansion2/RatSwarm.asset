@@ -24,5 +24,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "쥐 떼"
-  behindDescription: "피리 소리를 따라 몰려나온 하멜른의 쥐 떼. 무엇이든 갉아먹습니다."
+  behindDescription: "피리 소리가 울리자 하멜른의 쥐들이 강으로 몰려갔다.\n그 피리는 그날 한 번 더 불렸다."
   OpenEffect: {fileID: 0}

@@ -59,7 +59,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Tutorials
             yield return null;
             dictGroups[0].DOFade(0f, 0.25f);
             dictGroups[0].blocksRaycasts = false;
-            writer.ShowText("목표 : 시작");
+            writer.ShowText("목표 : 턴 종료");
             pointer.ScalingTarget(new Vector3(1f, 1f, 1f));
             pointer.MoveTargetPosition(targetPointers[2].position);
             currentNeed = () => TurnManager.Instance.CurrentTurn == 1;

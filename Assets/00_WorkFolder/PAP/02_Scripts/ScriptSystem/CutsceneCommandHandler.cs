@@ -19,7 +19,8 @@ namespace MainSystems.WriteSystem
         public TypewriterByCharacter writer;
         [SerializeField] private Transform targetParent;
         [SerializeField] private RectTransform cutscenePanel;
-        
+        [SerializeField] private GameObject skipButton;
+
         [Header("Data")]
         public Dictionary<int, GameObject> Objects = new Dictionary<int, GameObject>();
 
@@ -51,10 +52,29 @@ namespace MainSystems.WriteSystem
 
         private void Update()
         {
-            if (Mouse.current.leftButton.wasPressedThisFrame)
+            bool clicked = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+            bool keyPressed = Keyboard.current != null &&
+                              (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame);
+            if (clicked || keyPressed)
             {
                 NextScript().Forget();
             }
+        }
+
+        // Skip 버튼: 남은 대사를 건너뛰고 컷신을 바로 끝낸다
+        public void SkipCutscene()
+        {
+            if (_currentSequence == null) return;
+            _currentSequence = null;
+
+            foreach (GameObject obj in Objects.Values)
+            {
+                if (obj != null) Destroy(obj);
+            }
+            Objects.Clear();
+
+            CloseDialogue();
+            OnEndCutscene?.Invoke();
         }
         
         private async UniTaskVoid NextScript()
@@ -73,7 +93,7 @@ namespace MainSystems.WriteSystem
 
         public async UniTask NextSequence()
         {
-            if (!_currentSequence.MoveNext()) return;
+            if (_currentSequence == null || !_currentSequence.MoveNext()) return;
             Command command = _currentSequence.Current;
             await command.CommandData.ExecuteAsync(this, command.Info, this.destroyCancellationToken);
         }
@@ -93,7 +113,8 @@ namespace MainSystems.WriteSystem
 
         public void RemoveObject(int index)
         {
-            Destroy(Objects[index]);
+            if (!Objects.TryGetValue(index, out GameObject obj)) return;
+            if (obj != null) Destroy(obj);
             Objects[index] = null;
         }
 
@@ -104,6 +125,7 @@ namespace MainSystems.WriteSystem
 
         public void CloseDialogue()
         {
+            if (skipButton != null) skipButton.SetActive(false);
             cutscenePanel.DOAnchorPos(closedPosition, 1f);
         }
     }

@@ -26,12 +26,21 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
         [SerializeField] private UnitDataSO tutoChar;
         [SerializeField] private UnitDataSO tutoTarget;
 
+        [Header("처음 온 사람에게는 숨길 것 (파편, 노드 초기화, 업그레이드 노드)")]
+        [SerializeField] private GameObject[] hideOnFirstVisit;
+
         public int CurrentLevel { get; private set; }
         private int _maxUnlockedLevel;
         private bool _startingRun;
 
         private void Awake()
         {
+            // 프롤로그를 아직 안 깬 사람에게는 메타 시스템을 숨겨서 "프롤로그"만 눈에 띄게 한다
+            bool firstVisit = TryLoad(out ClearData data) && data.ClearCount == 0;
+            foreach (GameObject obj in hideOnFirstVisit)
+            {
+                if (obj != null) obj.SetActive(!firstVisit);
+            }
         }
 
         public static void RecordClear(CurrentGameDataSO gameData)

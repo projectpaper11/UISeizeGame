@@ -30,6 +30,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uC0AC\uC2E0"
-  behindDescription: "\uD574\uACE8\uC758 \uB208\uC5D0 \uBE44\uCE5C \uACF5\uD5C8\uB294
-    \uC8FD\uC74C\uC744 \uB098\uD0C0\uB0B8\uB2E4."
+  behindDescription: "사신은 누구에게나 공평하게 찾아왔다.\n그래서 아무도 그를 반기지 않았다."
   OpenEffect: {fileID: 0}

@@ -57,8 +57,9 @@ namespace _00_WorkFolder.KJS._00.Scripts.AudioManager
             PlayBGM(new BgmData(settings.mainMenuMusic.name, settings.menuVolume, 1f));
         }
 
+        // 도감은 메인메뉴에서 들어가는 화면이라 메인메뉴 음악을 끊지 않고 이어서 튼다
         private static bool IsMenuMusicScene() =>
-            SceneManager.GetActiveScene().name is "MainMenu" or "Seungchun";
+            SceneManager.GetActiveScene().name is "MainMenu" or "Seungchun" or "Dictionary Scene";
 
         public void PlayBGM(BgmData bgm)
         {

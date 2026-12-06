@@ -40,7 +40,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Tutorials
             {
                 targetData
             };
-            writer.ShowText("대상을 강탈 하세요.");
+            writer.ShowText("대상을 강탈하세요.");
         }
     }
 }

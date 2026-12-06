@@ -24,5 +24,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "램프의 정령"
-  behindDescription: "낡은 램프에서 피어난 정령. 문지른 자의 소원을 들어줍니다."
+  behindDescription: "천 년 동안 램프 속에 갇혀 있던 정령.\n남의 소원을 들어줄 때마다 제 소원은 하나씩 미뤄졌다."
   OpenEffect: {fileID: 0}

@@ -24,6 +24,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uC6B8\uD0C0\uB9AC"
-  behindDescription: "\uBC14\uBC14 \uC57C\uAC00\uC758 \uC6B8\uD0C0\uB9AC\uC5D0\uC11C
-    \uBF51\uD600 \uB098\uC628 \uD574\uACE8 \uB4F1\uBD88. \uBD88\uC528\uB97C \uBC49\uC2B5\uB2C8\uB2E4."
+  behindDescription: "바바 야가의 울타리에서 뽑혀 나온 해골.\n밤이 되면 빈 눈구멍에 불이 켜졌다."
   OpenEffect: {fileID: 0}

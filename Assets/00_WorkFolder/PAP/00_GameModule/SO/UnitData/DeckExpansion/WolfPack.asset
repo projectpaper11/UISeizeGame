@@ -24,6 +24,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uBB34\uB9AC"
-  behindDescription: "\uD0DC\uB839\uC758 \uC6B8\uC74C\uC5D0 \uBAA8\uC778 \uB291\uB300\uB4E4.
-    \uD53C \uB0C4\uC0C8\uB97C \uC887\uC2B5\uB2C8\uB2E4."
+  behindDescription: "태령의 울음이 들리면 늑대들은 어디서든 모여들었다.\n무리를 떠난 늑대는 살아남지 못했다."
   OpenEffect: {fileID: 0}

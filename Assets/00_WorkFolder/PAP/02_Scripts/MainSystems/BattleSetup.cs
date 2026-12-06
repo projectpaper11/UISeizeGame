@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using _00_WorkFolder.KJS._00.Scripts.Dictionary;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.SO;
+using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using Cysharp.Threading.Tasks;
@@ -15,18 +16,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
     {
         private const float FormationSpacing = 4.5f;
         private const float SummonHorizontalMargin = 2f;
-        private const int FinalBossPhaseCostBonus = 3;
+        private const int FinalBossPhaseCostBonus = 4;
         private const float BgmSwapFadeDuration = 0.6f;
         private const float BgmEndFadeDuration = 1.5f;
         private const float PlayerSummonHealthShare = 0.1f;   // 주인공이 기본보다 늘린 최대 체력 중 소환물이 받는 비율
         private const float PlayerSummonDamageShare = 0.5f;   // 주인공이 기본보다 늘린 공격력 중 소환물이 받는 비율
-        private const float AscNormalHealthRate = 1.2f;       // 승천1: 일반 적 최대 체력
-        private const float AscBossHealthRate = 1.05f;        // 승천1: 보스 최대 체력
-        private const float AscAllDamageRate = 1.2f;          // 승천2: 모든 적 공격력
-        private const float AscBossExtraHealthRate = 1.1f;    // 승천3: 보스 최대 체력 추가
-        private const float AscBossDamageRate = 1.15f;        // 승천4: 보스 공격력
+        private const float AscNormalHealthRate = 1.3f;       // 승천1: 일반 적 최대 체력
+        private const float AscBossHealthRate = 1.1f;         // 승천1: 보스 최대 체력
+        private const float AscAllDamageRate = 1.25f;         // 승천2: 모든 적 공격력
+        private const float AscBossExtraHealthRate = 1.15f;   // 승천3: 보스 최대 체력 추가
+        private const float AscBossDamageRate = 1.2f;         // 승천4: 보스 공격력
         private const int AscManaCapLevel = 5;                // 승천5: 플레이어 최대 마나 상한
-        private const int AscPlayerManaCap = 4;
+        private const int AscPlayerManaCap = 5;
 
         [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private Transform playerSpawnPoint;
@@ -258,6 +259,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
             if (team == Team.Enemy)
                 SwapBgm(data.bgmClip);
+            if (team == Team.Enemy && TurnManager.Instance.CurrentTurn > 0 && StoryInterlude.Instance != null)
+                StoryInterlude.Instance.OnBossSpawned(data);
 
             if (team == Team.Enemy && HasFinalBossCostBonus && !_finalBossSecondPhaseCostGranted)
             {

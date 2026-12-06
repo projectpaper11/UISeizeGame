@@ -25,6 +25,8 @@ MonoBehaviour:
   passiveDatas:
   - {fileID: 11400000, guid: 7cf565e49db04d7ea2c80b9b6399142d, type: 2}
   - {fileID: 11400000, guid: 317dc7d0f287422c9c21c3806e2b11ea, type: 2}
+  - {fileID: 11400000, guid: 6e39f73b59de48fb94131b3a3bb3e80a, type: 2}
+  - {fileID: 11400000, guid: b598018ef4c74b64bb02e944f99ee74f, type: 2}
   - {fileID: 11400000, guid: ab948bb243e16f740ad96a82fad183c0, type: 2}
   - {fileID: 11400000, guid: 67a6410f6679f844bba5b13974c2163f, type: 2}
   - {fileID: 11400000, guid: eeb7204f454a4ce48a0cc4d16c7dc7e5, type: 2}

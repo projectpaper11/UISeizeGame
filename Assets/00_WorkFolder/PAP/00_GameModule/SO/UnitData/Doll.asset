@@ -24,6 +24,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uC904\uC778\uD615"
-  behindDescription: "\uC778\uD615\uC0AC\uAC00 \uC2E4\uB85C \uC6C0\uC9C1\uC774\uB294
-    \uC778\uD615\uC785\uB2C8\uB2E4."
+  behindDescription: "실이 당기는 대로 웃고, 실이 당기는 대로 울었다.\n인형은 한 번도 제 마음대로 움직여 본 적이 없었다."
   OpenEffect: {fileID: 0}

@@ -32,9 +32,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uCD94\uC704"
-  behindDescription: "\uAC00\uC7A5 \uCD94\uC6E0\uB358 \uC5B4\uB290\uB0A0,\n\uB208
-    \uC18D\uC5D0 \uD30C\uBB3B\uD78C \uD55C \uC18C\uB140\uAC00 \uC788\uC5C8\uB2E4.\n\uC8FC\uBCC0\uC740
-    \uC18C\uB140\uC5D0\uAC8C \uC628\uAE30\uB97C \uB098\uB220\uC8FC\uC9C0 \uC54A\uC558\uACE0
-    ,\n\uC18C\uB140\uB294 \uADF8\uB300\uB85C \uB0C9\uAE30 \uC18D\uC5D0 \uC78A\uD600\uC838
-    \uAC14\uB2E4."
+  behindDescription: "가장 추웠던 어느 날,\n눈 속에 파묻힌 한 소녀가 있었다.\n주변은 소녀에게 온기를 나눠 주지 않았고,\n소녀는 그대로 냉기 속에 잊혀 갔다."
   OpenEffect: {fileID: 0}

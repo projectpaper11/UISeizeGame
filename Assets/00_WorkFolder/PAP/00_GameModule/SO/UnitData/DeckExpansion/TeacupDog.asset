@@ -23,5 +23,5 @@ MonoBehaviour:
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "첫 번째 개"
-  behindDescription: "부싯깃 통에서 불려 나온 개. 커다란 눈에 불씨가 일렁입니다."
+  behindDescription: "부싯깃 통을 한 번 그으면 찻잔만 한 눈의 개가 나타났다.\n개는 주인이 누구든 상관하지 않았다."
   OpenEffect: {fileID: 0}

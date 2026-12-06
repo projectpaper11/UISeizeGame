@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: ???
-  DialogueText: "\uC5B4\uB290\uB0A0\uACFC\uB3C4 \uB2E4\uB974\uC9C0 \uC54A\uC740 \uD558\uB8E8\uC600\uB2E4."
+  Name: "나"
+  DialogueText: "어릴 적, 엄마는 밤마다 책을 읽어 주었다."
 --- !u!114 &-6966754553773955773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -414,6 +414,9 @@ MonoBehaviour:
   - {fileID: 1819584613948193357}
   - {fileID: -6966754553773955773}
   - {fileID: 6489468182344259664}
+  - {fileID: 9100000000000000001}
+  - {fileID: 9100000000000000003}
+  - {fileID: 9100000000000000005}
 --- !u!114 &2381838937770870
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -426,8 +429,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: ?..
-  DialogueText: ...
+  Name: "???"
+  DialogueText: "시즈야. 네가 잃어버린 것들은 전부 이야기 속에 있단다."
 --- !u!114 &228191623509643873
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -440,9 +443,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: ???
-  DialogueText: "\uC774 \uC0B6\uC5D0 \uC218\uAE0D\uD55C \uB098 \uC790\uC2E0\uC774
-    \uC2EB\uC5B4\uC84C\uB2E4."
+  Name: "나"
+  DialogueText: "하지만 책장을 덮으면, 언제나 같은 하루였다."
 --- !u!114 &394419585062170603
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -455,8 +457,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: "\uC18C\uB140"
-  DialogueText: '!@#!'
+  Name: "소녀"
+  DialogueText: "가까이 가지 마. 기분 나빠."
 --- !u!114 &505464172271658101
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -469,8 +471,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: ???
-  DialogueText: "\uB05D\uB0B4\uC790."
+  Name: "나"
+  DialogueText: "이런 삶을 받아들인 내가 싫어졌다."
 --- !u!114 &558891885531884388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -508,7 +510,7 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null
       connections:
       - fieldName: prev
-        node: {fileID: 6207119533245235081}
+        node: {fileID: 9100000000000000001}
         reroutePoints: []
       _direction: 1
       _connectionType: 1
@@ -530,8 +532,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: ...
-  DialogueText: ...
+  Name: "???"
+  DialogueText: "사슬을 따라 올라오렴. 빼앗긴 만큼, 되찾아 오렴."
 --- !u!114 &1743681522746520601
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -544,8 +546,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: ???
-  DialogueText: "\uC774\uC73D\uACE0 \uB098\uB294 \uB450 \uB208\uC744 \uAC10\uC558\uB2E4."
+  Name: "나"
+  DialogueText: "나는 두 눈을 감았다."
 --- !u!114 &1819584613948193357
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -605,8 +607,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: "\uC18C\uB144"
-  DialogueText: '!#@!'
+  Name: "소년"
+  DialogueText: "저 녀석, 오늘도 혼자네."
 --- !u!114 &1904148395284891439
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -619,8 +621,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: ??.
-  DialogueText: ...
+  Name: "???"
+  DialogueText: "……아직은 아니다."
 --- !u!114 &2632922047936812636
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -633,8 +635,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: ???
-  DialogueText: "\uB2E8 \uD55C\uC21C\uAC04\uC758 \uB9DD\uC124\uC784\uB3C4 \uC5C6\uC5C8\uB2E4."
+  Name: "나"
+  DialogueText: "……끝내자."
 --- !u!114 &3047593636729676265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -694,8 +696,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: ???
-  DialogueText: ...
+  Name: "나"
+  DialogueText: "단 한순간의 망설임도 없었다."
 --- !u!114 &4573007917034684490
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -849,8 +851,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
   m_Name: Dialogue
   m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
-  Name: ???
-  DialogueText: "\uB098\uB294 \uBC84\uB824\uC84C\uB2E4."
+  Name: "나"
+  DialogueText: "이야기 속으로 도망치는 날이 늘었다.\n그곳에서는 아무도 나를 비웃지 않았다."
 --- !u!114 &5707126658518181553
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -888,7 +890,7 @@ MonoBehaviour:
         Culture=neutral, PublicKeyToken=null
       connections:
       - fieldName: next
-        node: {fileID: 558891885531884388}
+        node: {fileID: 9100000000000000005}
         reroutePoints: []
       _direction: 0
       _connectionType: 0
@@ -1093,3 +1095,186 @@ MonoBehaviour:
   Info:
     Index: 0
     Enable: 0
+--- !u!114 &9100000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 1048, y: -360}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 9100000000000000001}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 558891885531884388}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 9100000000000000001}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 9100000000000000003}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 9100000000000000002}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &9100000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: "나"
+  DialogueText: "백설공주, 성냥팔이 소녀, 인어공주……\n슬픈 이야기일수록 엄마 목소리는 따뜻했다."
+--- !u!114 &9100000000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 1848, y: -360}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 9100000000000000003}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 9100000000000000001}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 9100000000000000003}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 9100000000000000005}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 9100000000000000004}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &9100000000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: "나"
+  DialogueText: "그리고 어느 날, 엄마는 돌아오지 않았다."
+--- !u!114 &9100000000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de83414ff3097409a9403681a283b6, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.Graph.CommandNode
+  graph: {fileID: 11400000}
+  position: {x: 2648, y: -360}
+  ports:
+    keys:
+    - prev
+    - next
+    values:
+    - _fieldName: prev
+      _node: {fileID: 9100000000000000005}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: next
+        node: {fileID: 9100000000000000003}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: next
+      _node: {fileID: 9100000000000000005}
+      _typeQualifiedName: MainSystems.ScriptSystem.Graph.Flow, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: prev
+        node: {fileID: 6207119533245235081}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 1
+      _typeConstraint: 2
+      _dynamic: 0
+  CommandData: {fileID: 9100000000000000006}
+  Info:
+    Index: 0
+    Enable: 0
+--- !u!114 &9100000000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb19a4c3c6b04e70b5fb5dc1e108520c, type: 3}
+  m_Name: Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::MainSystems.ScriptSystem.DialogueCommandSO
+  Name: "나"
+  DialogueText: "나는 버려졌다."

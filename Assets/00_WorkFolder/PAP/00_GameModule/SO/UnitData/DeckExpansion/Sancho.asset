@@ -24,5 +24,5 @@ MonoBehaviour:
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "동행"
-  behindDescription: "기사의 뒤를 따라온 산초. 봇짐 속 빵을 나눕니다."
+  behindDescription: "기사가 풍차에 달려들 때도 산초는 곁에 있었다.\n봇짐 속 마지막 빵도 반으로 나누었다."
   OpenEffect: {fileID: 0}

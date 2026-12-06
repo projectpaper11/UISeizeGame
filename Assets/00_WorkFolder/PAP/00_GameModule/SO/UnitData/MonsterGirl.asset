@@ -34,6 +34,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uAD34\uBB3C"
-  behindDescription: "\uAD34\uBB3C\uC740 \uCC3D\uC870\uC8FC\uB97C \uAC08\uB9DD \uD588\uB2E4.\n\uAC08\uB9DD\uC758
-    \uB05D\uC740 \uD30C\uBA78 \uC774\uC5C8\uC744\uAE4C?"
+  behindDescription: "괴물은 창조주를 갈망했다.\n갈망의 끝은 파멸이었을까?"
   OpenEffect: {fileID: 0}

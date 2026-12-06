@@ -28,7 +28,7 @@ MonoBehaviour:
       type: {class: SummonUnitEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         unitData: {fileID: 11400000, guid: c1615c6ee5954a9daf8c8b6dfa776f29, type: 2}
-        maxActivePerCaster: 3
+        maxActivePerCaster: 2
         player: {fileID: 11400000, guid: 8a3cb9f05fe0f74bb557ba4c790b2051, type: 3}
         entranceDelay: 0.1
         entranceDuration: 0.44

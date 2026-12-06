@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 17
   PassiveName: "동상"
-  Description: "<link=\"frost\"><color=#AEC9F5>[서리]</color></link>가 3 이상인 적을 명중 시 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>손끝부터 하얗게 얼더니, 이내 살갗이 갈라져 붉은 것이 배어 나왔다.</color></size>"
+  Description: "<link=\"frost\"><color=#AEC9F5>[서리]</color></link>가 있는 적을 명중 시 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 2 부여\n\n<size=20><color=#AAAAAA>손끝부터 하얗게 얼더니, 이내 살갗이 갈라져 붉은 것이 배어 나왔다.</color></size>"
   Portrait: {fileID: 21300000, guid: 6904db2020d24d89a77ae1c68a5fd5ec, type: 3}
   dataTrigger:
   - Trigger: 4
@@ -29,12 +29,12 @@ MonoBehaviour:
       type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
       data:
         targetEffect: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
-        amount: 3
+        amount: 1
         checkCaster: 0
         exactAmount: 0
     - rid: 102
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
-        addCount: 1
+        addCount: 2
         targetType: 1

@@ -24,5 +24,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "날개 달린 원숭이"
-  behindDescription: "황금 모자의 주문에 묶인 원숭이. 하늘에서 낚아챕니다."
+  behindDescription: "황금 모자의 주문에 묶인 원숭이들.\n명령은 세 번이면 끝나는 줄 알았다."
   OpenEffect: {fileID: 0}

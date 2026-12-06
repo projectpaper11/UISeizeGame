@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: GrandmasEmbrace
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 0
+  PassiveName: "할머니의 품"
+  Description: "[체력 50% 이하가 되면 전투 중 한 번] 체력 15 회복\n\n<size=20><color=#AAAAAA>마지막 성냥불 속에서 할머니가 두 팔을 벌렸다.</color></size>"
+  Portrait: {fileID: 21300000, guid: aafdc00cc6f5405f879a864ac7147bac, type: 3}
+  dataTrigger:
+  - Trigger: 13
+    targetType: 0
+    Effects:
+    - {rid: 101}
+    - {rid: 102}
+    - {rid: 103}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: RequireHealthPercent, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        percent: 50
+    - rid: 102
+      type: {class: RequireUseLimit, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
+      data:
+        limit: 1
+    - rid: 103
+      type: {class: HealEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        amount: 15

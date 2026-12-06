@@ -24,6 +24,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uB208\uC1A1\uC774"
-  behindDescription: "\uB208\uC758 \uC5EC\uC655\uC774 \uBE5A\uC740 \uC791\uC740 \uADFC\uC704\uBCD1.
-    \uB0A0\uCE74\uB85C\uC6B4 \uB208\uBC1C\uC744 \uB0A0\uB9BD\uB2C8\uB2E4."
+  behindDescription: "눈의 여왕이 빚은 작은 병사.\n녹지 않으려고 늘 여왕 곁에만 있었다."
   OpenEffect: {fileID: 0}

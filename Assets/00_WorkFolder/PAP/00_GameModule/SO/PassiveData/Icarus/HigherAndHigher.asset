@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59c98474dd604c2e954f487825f5f3ae, type: 3}
+  m_Name: HigherAndHigher
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
+  deckTag: 10
+  PassiveName: "높이, 더 높이"
+  Description: "[턴 시작 시] 자신에게 <link=\"burn\"><color=#F82>[화상]</color></link> 1, <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 1 얻음\n\n<size=20><color=#AAAAAA>아버지의 목소리는 바람 소리에 묻혀 들리지 않았다.</color></size>"
+  Portrait: {fileID: 21300000, guid: 8e90feadceb84a88b3ebd32c1d1d7aaf, type: 3}
+  dataTrigger:
+  - Trigger: 1
+    targetType: 0
+    Effects:
+    - {rid: 101}
+    - {rid: 102}
+  references:
+    version: 2
+    RefIds:
+    - rid: 101
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
+        addCount: 1
+        targetType: 1
+    - rid: 102
+      type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        targetStatus: {fileID: 11400000, guid: c706fd993863e6e4cbd04c27ce57cb87, type: 2}
+        addCount: 1
+        targetType: 1

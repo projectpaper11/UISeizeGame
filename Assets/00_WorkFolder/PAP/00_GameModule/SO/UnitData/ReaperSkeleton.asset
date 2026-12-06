@@ -24,6 +24,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uD574\uACE8 \uBCD1\uC0AC"
-  behindDescription: "\uC0AC\uC2E0\uC774 \uBB34\uB364\uC5D0\uC11C \uAE68\uC6B4 \uD574\uACE8
-    \uBCD1\uC0AC. \uBF08\uCE7C\uB85C \uC2F8\uC6C1\uB2C8\uB2E4."
+  behindDescription: "사신의 부름에 무덤에서 일어난 병사.\n누구를 위해 싸우는지는 오래전에 잊었다."
   OpenEffect: {fileID: 0}

@@ -31,5 +31,4 @@ MonoBehaviour:
   isMain: 0
   bgmClip: {fileID: 0}
   behindName: "\uAD11\uB300"
-  behindDescription: "\uC9DC\uC794! \uAC00\uC2B4\uC774 \uD130\uC9C8 \uC815\uB3C4\uB85C
-    \uC2A4\uB9B4 \uB118\uCE58\uB294 \uC1FC\uD0C0\uC784\uC774\uC57C~!"
+  behindDescription: "짜잔! 가슴이 터질 정도로 스릴 넘치는 쇼타임이야~!\n웃음소리가 커질수록 객석은 비어 갔다."

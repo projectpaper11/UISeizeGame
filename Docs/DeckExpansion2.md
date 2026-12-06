@@ -5710,3 +5710,1243 @@
 - `Docs/DeckExpansion2-ImagePrompts.json`
 - `Docs/DeckExpansion2.md`
 - `Docs/DeckExpansion2Audio.json`
+
+## 패시브 상향 (2026-12-04)
+
+적 AI가 첫 턴에 스킬 2~3개밖에 못 써서 연격 문턱 3·5·9 패시브가 거의 발동하지 않았다. 그래서 아래 11개 PassiveDataSO의 수치와 설명을 고쳤다. 기획서 `Docs/DeckExpansion2_Spec.md`도 같이 고쳤다.
+
+| 패시브 | 이전 | 이후 |
+|---|---|---|
+| 붉은 리듬 (`RedShoes/RedRhythm`) | 연격 3, 6 → 모든 적 출혈 1 | 연격 2, 4, 6 → 모든 적 출혈 2 (트리거 3개, rid 105·106 추가) |
+| 피리 소리 (`PiedPiper/PipeCall`) | 연격 3, 6 → 쥐 떼 소환 | 연격 2, 4 → 쥐 떼 소환 |
+| 동상 (`Morozko/Frostbite`) | 서리 3 이상 적 명중 → 출혈 1 | 서리 있는 적 명중 → 출혈 2 |
+| 두 얼굴 (`JekyllHyde/TwoFaces`) | 연격 3 → 힘 1 | 연격 2, 4 → 힘 1 (트리거 2개, rid 103·104 추가) |
+| 억눌린 본성 (`JekyllHyde/RepressedNature`) | 피격 시 일시 힘 1 | 피격 시 일시 힘 2 |
+| 태양의 열기 (`Icarus/SunHeat`) | 화상 대상 피해 +25% | +40% |
+| 집념 (`Ahab/Obsession`) | 출혈 6 이상 대상 피해 +40% | +50% |
+| 이야기의 절정 (`Scheherazade/Climax`) | 연격 5 → 모든 적 표적 | 연격 3 → 모든 적 표적 |
+| 얼음 속의 왕 (`Dis/KingInIce`) | 행동 불가 대상 명중 → 출혈 3 | 서리 5 이상 대상 명중 → 출혈 2 (조건 상태를 서리로 교체) |
+| 타오르는 연격 (`Surtr/BlazingCombo`) | 연격 3, 6, 9 → 모든 적 화상 2 | 연격 2, 4, 6 → 모든 적 화상 2 |
+| 무스펠의 열기 (`Surtr/MuspelHeat`) | 화상 있는 적에게 받는 피해 -25% | -35% |
+
+## 2차 보강 (2026-12-05)
+
+### 소환 상한
+
+신규 소환 효과 6곳에서 소환자당 같은 종류의 살아 있는 소환물 상한을 3기에서 2기로 낮췄다.
+
+| 에셋 | 효과 수 | 상한 | 설명문 |
+|---|---|---|---|
+| `SkillData/PiedPiper/RatcatcherTune.asset` | 1 | 3 → 2 | `(최대 3기)` → `(최대 2기)` |
+| `SkillData/WickedWitch/GoldenCap.asset` | 1 | 3 → 2 | `(최대 3기)` → `(최대 2기)` |
+| `SkillData/Scheherazade/RubTheLamp.asset` | 1 | 3 → 2 | `(최대 3기)` → `(최대 2기)` |
+| `PassiveData/PiedPiper/PipeCall.asset` | 2 | 3 → 2 | `(최대 3기)` → `(최대 2기)` |
+| `PassiveData/WickedWitch/ThreeCommands.asset` | 1 | 3 → 2 | 기존 설명 유지 |
+
+### 신규 패시브 명세 대조
+
+기획서 13-2와 저장한 에셋을 트리거 번호, 대상, 효과 순서와 필드, 덱 태그, 설명문 및 플레이버까지 대조했다. 아래 표는 확인된 값이다. 상태 링크와 줄바꿈을 포함한 실제 문자열은 각 JSON에 기록했다.
+
+| 유닛 | 패시브 | Trigger | 대상 | deckTag | 효과 순서 및 필드 | 표시 설명 |
+|---|---|---|---|---|---|---|
+| 성냥팔이 소녀 | 불씨 하나 | 4 | 1 | 24 | `RequireStatusEffect{targetEffect=서리, amount=1, checkCaster=0, exactAmount=0}` → `StatusEffect{targetStatus=화상, addCount=1, targetType=1}` | [서리]가 있는 적을 명중 시 [화상] 1 부여 |
+| 성냥팔이 소녀 | 할머니의 품 | 13 | 0 | 0 | `RequireHealthPercent{percent=50}` → `RequireUseLimit{limit=1}` → `HealEffect{amount=15}` | [체력 50% 이하가 되면 전투 중 한 번] 체력 15 회복 |
+| 빨간 구두 | 핏빛 무대 | 4 | 1 | 1 | `RequireStatusModifierDamage{targetEffect=출혈, percent=25, minStacks=1}` | [출혈]이 있는 적을 명중 시 피해량 + 25% |
+| 빨간 구두 | 칼날 굽 | 3 | 1 | 1 | `StatusEffect{targetStatus=출혈, addCount=1, targetType=1}` | 피격 시 공격자에게 [출혈] 1 부여 |
+| 피리 부는 사나이 | 역병 | 16 | 1 | 32 | `SummonHitApplyStatus{targetStatus=일시 약화, addCount=1}` | 아군 소환물이 명중하면 대상에게 [일시 약화] 1 부여 |
+| 피리 부는 사나이 | 행진 | 1 | 0 | 36 | `SummonCountScaling{targetStatus=신속, addCount=1}` | [턴 시작 시] 아군 소환물 1기당 [신속] 1 얻음 |
+| 모로즈코 | 얼음 수염 | 3 | 0 | 16 | `RequireStatusModifierTakeDamage{targetEffect=서리, percent=-25}` | [서리]가 있는 적에게 받는 피해량 - 25% |
+| 모로즈코 | 겨울 숲 | 0 | 4 | 16 | `StatusEffect{targetStatus=서리, addCount=2, targetType=1}` | [전투 시작 시] 모든 적에게 [서리] 2 부여 |
+| 인어공주 | 바다 마녀의 거래 | 0 | 0 | 3 | `StatusEffect{targetStatus=힘, addCount=2, targetType=1}` → `StatusEffect{targetStatus=출혈, addCount=2, targetType=1}` | [전투 시작 시] [힘] 2와 [출혈] 2 얻음 |
+| 지킬과 하이드 | 완전한 변신 | 13 | 0 | 2 | `RequireHealthPercent{percent=50}` → `RequireUseLimit{limit=1}` → `StatusEffect{targetStatus=힘, addCount=2, targetType=1}` → `StatusEffect{targetStatus=신속, addCount=2, targetType=1}` | [체력 50% 이하가 되면 전투 중 한 번] [힘] 2, [신속] 2 얻음 |
+| 이카로스 | 높이, 더 높이 | 1 | 0 | 10 | `StatusEffect{targetStatus=화상, addCount=1, targetType=1}` → `StatusEffect{targetStatus=일시 힘, addCount=1, targetType=1}` | [턴 시작 시] 자신에게 [화상] 1, [일시 힘] 1 얻음 |
+| 서쪽 마녀 | 불붙은 발톱 | 16 | 1 | 40 | `SummonHitApplyStatus{targetStatus=화상, addCount=1}` | 아군 소환물이 명중하면 대상에게 [화상] 1 부여 |
+| 에이해브 선장 | 고래 뼈 의족 | 1 | 0 | 2 | `RequireUseLimit{limit=3}` → `StatusEffect{targetStatus=보호, addCount=1, targetType=1}` | [턴 시작 시] [보호] 1 얻음 (전투 중 3회) |
+| 셰에라자드 | 하룻밤 더 | 2 | 0 | 0 | `HealEffect{amount=8}` | [턴 종료 시] 체력 8 회복 |
+| 셰에라자드 | 다음 장 | 1 | 0 | 4 | `StatusEffect{targetStatus=신속, addCount=1, targetType=1}` | [턴 시작 시] [신속] 1 얻음 |
+| 디스 | 코키토스의 얼음 | 3 | 0 | 16 | `RequireStatusModifierTakeDamage{targetEffect=서리, percent=-30}` | [서리]가 있는 적에게 받는 피해량 - 30% |
+| 수르트 | 불의 거인 | 0 | 4 | 8 | `StatusEffect{targetStatus=화상, addCount=3, targetType=1}` | [전투 시작 시] 모든 적에게 [화상] 3 부여 |
+| 수르트 | 라그나로크 | 17 | 4 | 8 | `StatusEffect{targetStatus=화상, addCount=5, targetType=1}` | [사망 시] 모든 적에게 [화상] 5 부여 |
+
+### 신규 PassiveDataSO 트리거 JSON
+
+#### 불씨 하나 (OneSpark)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/MatchGirl/OneSpark.asset`
+
+```json
+{
+  "deckTag": 24,
+  "PassiveName": "불씨 하나",
+  "Description": "<link=\"frost\"><color=#AEC9F5>[서리]</color></link>가 있는 적을 명중 시 <link=\"burn\"><color=#F82>[화상]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>언 손끝에 성냥을 대자 작은 불씨가 옮겨 붙었다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "74fb177f386e4aa4a0f4b7d36c9cbc6a",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 4,
+      "targetType": 1,
+      "Effects": [
+        {
+          "rid": 101
+        },
+        {
+          "rid": 102
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "RequireStatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetEffect": {
+            "fileID": 11400000,
+            "guid": "858f837f3cb645bbbe1e0dd7268a6fbe",
+            "type": 2
+          },
+          "amount": 1,
+          "checkCaster": 0,
+          "exactAmount": 0
+        }
+      },
+      {
+        "rid": 102,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "32a97d352d3627f40ab67f150845b2de",
+            "type": 2
+          },
+          "addCount": 1,
+          "targetType": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 할머니의 품 (GrandmasEmbrace)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/MatchGirl/GrandmasEmbrace.asset`
+
+```json
+{
+  "deckTag": 0,
+  "PassiveName": "할머니의 품",
+  "Description": "[체력 50% 이하가 되면 전투 중 한 번] 체력 15 회복\n\n<size=20><color=#AAAAAA>마지막 성냥불 속에서 할머니가 두 팔을 벌렸다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "aafdc00cc6f5405f879a864ac7147bac",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 13,
+      "targetType": 0,
+      "Effects": [
+        {
+          "rid": 101
+        },
+        {
+          "rid": 102
+        },
+        {
+          "rid": 103
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "RequireHealthPercent",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "percent": 50
+        }
+      },
+      {
+        "rid": 102,
+        "type": {
+          "class": "RequireUseLimit",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "limit": 1
+        }
+      },
+      {
+        "rid": 103,
+        "type": {
+          "class": "HealEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "amount": 15
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 핏빛 무대 (BloodStage)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/RedShoes/BloodStage.asset`
+
+```json
+{
+  "deckTag": 1,
+  "PassiveName": "핏빛 무대",
+  "Description": "<link=\"bleeding\"><color=#A00>[출혈]</color></link>이 있는 적을 명중 시 피해량 + 25%\n\n<size=20><color=#AAAAAA>구두가 지나간 자리마다 붉은 발자국이 찍혔다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "b8ebe37f74114992b0c6e19523853dcb",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 4,
+      "targetType": 1,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "RequireStatusModifierDamage",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetEffect": {
+            "fileID": 11400000,
+            "guid": "ee8d9db9b65ea714ca78db08064723f0",
+            "type": 2
+          },
+          "percent": 25,
+          "minStacks": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 칼날 굽 (BladedHeels)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/RedShoes/BladedHeels.asset`
+
+```json
+{
+  "deckTag": 1,
+  "PassiveName": "칼날 굽",
+  "Description": "피격 시 공격자에게 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>가까이 다가온 자는 뾰족한 굽에 발등을 찍혔다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "ba9b11742e114796b499d480502323aa",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 3,
+      "targetType": 1,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "ee8d9db9b65ea714ca78db08064723f0",
+            "type": 2
+          },
+          "addCount": 1,
+          "targetType": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 역병 (Plague)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/PiedPiper/Plague.asset`
+
+```json
+{
+  "deckTag": 32,
+  "PassiveName": "역병",
+  "Description": "아군 소환물이 명중하면 대상에게 <link=\"oneweakness\"><color=#C9F>[일시 약화]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>쥐 떼가 지나간 마을에는 병이 돌았다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "70c95b788a7d4f1f80f82f0dfc7185e1",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 16,
+      "targetType": 1,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "SummonHitApplyStatus",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "181404068e3c4c743a51aef693d2980d",
+            "type": 2
+          },
+          "addCount": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 행진 (March)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/PiedPiper/March.asset`
+
+```json
+{
+  "deckTag": 36,
+  "PassiveName": "행진",
+  "Description": "[턴 시작 시] 아군 소환물 1기당 <link=\"swift\"><color=#FF8>[신속]</color></link> 1 얻음\n\n<size=20><color=#AAAAAA>쥐들은 피리 장단에 맞춰 발을 맞췄다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "0d36b4200be64ddf83f0ebd13ff4380b",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 1,
+      "targetType": 0,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "SummonCountScaling",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "eb0e618a365a12a4e88314c4c44855b8",
+            "type": 2
+          },
+          "addCount": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 얼음 수염 (IcicleBeard)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Morozko/IcicleBeard.asset`
+
+```json
+{
+  "deckTag": 16,
+  "PassiveName": "얼음 수염",
+  "Description": "<link=\"frost\"><color=#AEC9F5>[서리]</color></link>가 있는 적에게 받는 피해량 - 25%\n\n<size=20><color=#AAAAAA>고드름 수염에 닿은 주먹은 그대로 얼어붙었다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "3f1a1f8c437a4fe4a326390e30916cb8",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 3,
+      "targetType": 0,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "RequireStatusModifierTakeDamage",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetEffect": {
+            "fileID": 11400000,
+            "guid": "858f837f3cb645bbbe1e0dd7268a6fbe",
+            "type": 2
+          },
+          "percent": -25
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 겨울 숲 (WinterForest)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Morozko/WinterForest.asset`
+
+```json
+{
+  "deckTag": 16,
+  "PassiveName": "겨울 숲",
+  "Description": "[전투 시작 시] 모든 적에게 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 2 부여\n\n<size=20><color=#AAAAAA>숲에 들어선 순간, 입김마저 하얗게 얼었다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "6996bc67a3fd4c96a19e3259bb4b2495",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 0,
+      "targetType": 4,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "858f837f3cb645bbbe1e0dd7268a6fbe",
+            "type": 2
+          },
+          "addCount": 2,
+          "targetType": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 바다 마녀의 거래 (SeaWitchBargain)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/LittleMermaid/SeaWitchBargain.asset`
+
+```json
+{
+  "deckTag": 3,
+  "PassiveName": "바다 마녀의 거래",
+  "Description": "[전투 시작 시] <link=\"strength\"><color=#F99>[힘]</color></link> 2와 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 2 얻음\n\n<size=20><color=#AAAAAA>목소리를 내어 주고 다리를 얻었다. 걸음마다 칼날이 박혔다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "cc94eb06bea042b0a1b6547373e0c089",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 0,
+      "targetType": 0,
+      "Effects": [
+        {
+          "rid": 101
+        },
+        {
+          "rid": 102
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "aadd84dda38ceed4ea67f821172596b7",
+            "type": 2
+          },
+          "addCount": 2,
+          "targetType": 1
+        }
+      },
+      {
+        "rid": 102,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "ee8d9db9b65ea714ca78db08064723f0",
+            "type": 2
+          },
+          "addCount": 2,
+          "targetType": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 완전한 변신 (FullTransformation)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/JekyllHyde/FullTransformation.asset`
+
+```json
+{
+  "deckTag": 2,
+  "PassiveName": "완전한 변신",
+  "Description": "[체력 50% 이하가 되면 전투 중 한 번] <link=\"strength\"><color=#F99>[힘]</color></link> 2, <link=\"swift\"><color=#FF8>[신속]</color></link> 2 얻음\n\n<size=20><color=#AAAAAA>그날 이후 지킬은 다시 돌아오지 못했다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "db21ebb3a8404329baf81654f434aaf5",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 13,
+      "targetType": 0,
+      "Effects": [
+        {
+          "rid": 101
+        },
+        {
+          "rid": 102
+        },
+        {
+          "rid": 103
+        },
+        {
+          "rid": 104
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "RequireHealthPercent",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "percent": 50
+        }
+      },
+      {
+        "rid": 102,
+        "type": {
+          "class": "RequireUseLimit",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "limit": 1
+        }
+      },
+      {
+        "rid": 103,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "aadd84dda38ceed4ea67f821172596b7",
+            "type": 2
+          },
+          "addCount": 2,
+          "targetType": 1
+        }
+      },
+      {
+        "rid": 104,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "eb0e618a365a12a4e88314c4c44855b8",
+            "type": 2
+          },
+          "addCount": 2,
+          "targetType": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 높이, 더 높이 (HigherAndHigher)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Icarus/HigherAndHigher.asset`
+
+```json
+{
+  "deckTag": 10,
+  "PassiveName": "높이, 더 높이",
+  "Description": "[턴 시작 시] 자신에게 <link=\"burn\"><color=#F82>[화상]</color></link> 1, <link=\"onestrength\"><color=#F99>[일시 힘]</color></link> 1 얻음\n\n<size=20><color=#AAAAAA>아버지의 목소리는 바람 소리에 묻혀 들리지 않았다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "8e90feadceb84a88b3ebd32c1d1d7aaf",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 1,
+      "targetType": 0,
+      "Effects": [
+        {
+          "rid": 101
+        },
+        {
+          "rid": 102
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "32a97d352d3627f40ab67f150845b2de",
+            "type": 2
+          },
+          "addCount": 1,
+          "targetType": 1
+        }
+      },
+      {
+        "rid": 102,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "c706fd993863e6e4cbd04c27ce57cb87",
+            "type": 2
+          },
+          "addCount": 1,
+          "targetType": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 불붙은 발톱 (BurningClaws)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/WickedWitch/BurningClaws.asset`
+
+```json
+{
+  "deckTag": 40,
+  "PassiveName": "불붙은 발톱",
+  "Description": "아군 소환물이 명중하면 대상에게 <link=\"burn\"><color=#F82>[화상]</color></link> 1 부여\n\n<size=20><color=#AAAAAA>원숭이들의 발톱에는 마녀의 불씨가 묻어 있었다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "ee65e7547ee34ca89563257f11ab6086",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 16,
+      "targetType": 1,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "SummonHitApplyStatus",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "32a97d352d3627f40ab67f150845b2de",
+            "type": 2
+          },
+          "addCount": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 고래 뼈 의족 (WhalebonePeg)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Ahab/WhalebonePeg.asset`
+
+```json
+{
+  "deckTag": 2,
+  "PassiveName": "고래 뼈 의족",
+  "Description": "[턴 시작 시] <link=\"patience\"><color=#99F>[보호]</color></link> 1 얻음 (전투 중 3회)\n\n<size=20><color=#AAAAAA>고래가 앗아 간 다리 대신, 그는 고래의 뼈로 섰다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "c7f79d42de5542d19a74e5ae9953926e",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 1,
+      "targetType": 0,
+      "Effects": [
+        {
+          "rid": 101
+        },
+        {
+          "rid": 102
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "RequireUseLimit",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "limit": 3
+        }
+      },
+      {
+        "rid": 102,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "b1f928a599a4e854c94e1d1d0279eb66",
+            "type": 2
+          },
+          "addCount": 1,
+          "targetType": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 하룻밤 더 (OneMoreNight)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Scheherazade/OneMoreNight.asset`
+
+```json
+{
+  "deckTag": 0,
+  "PassiveName": "하룻밤 더",
+  "Description": "[턴 종료 시] 체력 8 회복\n\n<size=20><color=#AAAAAA>이야기가 끝나지 않는 한, 그녀에게는 내일이 있었다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "496653c43f6a4433b56ea4ea680aa512",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 2,
+      "targetType": 0,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "HealEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "amount": 8
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 다음 장 (NextChapter)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Scheherazade/NextChapter.asset`
+
+```json
+{
+  "deckTag": 4,
+  "PassiveName": "다음 장",
+  "Description": "[턴 시작 시] <link=\"swift\"><color=#FF8>[신속]</color></link> 1 얻음\n\n<size=20><color=#AAAAAA>\"그런데 그 다음에 무슨 일이 있었는지 아시나요?\"</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "172e875e5a5a408c80ee231dcb4a2512",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 1,
+      "targetType": 0,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "eb0e618a365a12a4e88314c4c44855b8",
+            "type": 2
+          },
+          "addCount": 1,
+          "targetType": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 코키토스의 얼음 (CocytusIce)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Dis/CocytusIce.asset`
+
+```json
+{
+  "deckTag": 16,
+  "PassiveName": "코키토스의 얼음",
+  "Description": "<link=\"frost\"><color=#AEC9F5>[서리]</color></link>가 있는 적에게 받는 피해량 - 30%\n\n<size=20><color=#AAAAAA>호수의 얼음은 그 무엇도 지옥의 밑바닥에 닿지 못하게 했다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "40daea84410941b7a21abac6f93095c2",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 3,
+      "targetType": 0,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "RequireStatusModifierTakeDamage",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetEffect": {
+            "fileID": 11400000,
+            "guid": "858f837f3cb645bbbe1e0dd7268a6fbe",
+            "type": 2
+          },
+          "percent": -30
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 불의 거인 (FireGiant)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Surtr/FireGiant.asset`
+
+```json
+{
+  "deckTag": 8,
+  "PassiveName": "불의 거인",
+  "Description": "[전투 시작 시] 모든 적에게 <link=\"burn\"><color=#F82>[화상]</color></link> 3 부여\n\n<size=20><color=#AAAAAA>그가 일어서자 하늘 끝까지 불티가 날렸다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "11ca6a2e102e452296b2c3b77ca9eb73",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 0,
+      "targetType": 4,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "32a97d352d3627f40ab67f150845b2de",
+            "type": 2
+          },
+          "addCount": 3,
+          "targetType": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+#### 라그나로크 (Ragnarok)
+
+경로 `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Surtr/Ragnarok.asset`
+
+```json
+{
+  "deckTag": 8,
+  "PassiveName": "라그나로크",
+  "Description": "[사망 시] 모든 적에게 <link=\"burn\"><color=#F82>[화상]</color></link> 5 부여\n\n<size=20><color=#AAAAAA>거인이 쓰러진 뒤에도 세계는 계속 불탔다.</color></size>",
+  "Portrait": {
+    "fileID": 21300000,
+    "guid": "0b71dab1b5984359b8990c6d62e15830",
+    "type": 3
+  },
+  "dataTrigger": [
+    {
+      "Trigger": 17,
+      "targetType": 4,
+      "Effects": [
+        {
+          "rid": 101
+        }
+      ]
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 101,
+        "type": {
+          "class": "StatusEffect",
+          "ns": "_00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects",
+          "asm": "Assembly-CSharp"
+        },
+        "data": {
+          "targetStatus": {
+            "fileID": 11400000,
+            "guid": "32a97d352d3627f40ab67f150845b2de",
+            "type": 2
+          },
+          "addCount": 5,
+          "targetType": 1
+        }
+      }
+    ]
+  }
+}
+```
+
+### 유닛별 최종 패시브 순서
+
+| 유닛 | `passiveDatas` 순서 |
+|---|---|
+| 성냥팔이 소녀 | 난로의 환영 → 불씨 하나 → 할머니의 품 → 체력 I |
+| 빨간 구두 | 붉은 리듬 → 핏빛 무대 → 칼날 굽 → 순환 I |
+| 피리 부는 사나이 | 피리 소리 → 역병 → 행진 → 체력 I |
+| 모로즈코 | 동상 → 얼음 수염 → 겨울 숲 → 체력 I |
+| 인어공주 | 칼날의 고통 → 물거품이 되어 → 바다 마녀의 거래 → 체력 II |
+| 지킬과 하이드 | 두 얼굴 → 억눌린 본성 → 완전한 변신 → 강력함 I → 체력 I |
+| 이카로스 | 높이, 더 높이 → 녹아내리는 밀랍 → 태양의 열기 → 체력 II |
+| 서쪽 마녀 | 세 번의 명령 → 원숭이의 원한 → 불붙은 발톱 → 체력 I |
+| 에이해브 선장 | 집념 → 작살잡이의 본능 → 흰 고래를 향한 증오 → 고래 뼈 의족 → 강력함 II → 체력 III |
+| 셰에라자드 | 이야기의 절정 → 이야기꾼의 청중 → 하룻밤 더 → 다음 장 → 순환 III → 체력 III → 강력함 I |
+| 디스 | 배신자의 호수 → 얼음 속의 왕 → 여섯 날개 → 코키토스의 얼음 → 체력 III → 강력함 II |
+| 수르트 | 타오르는 연격 → 무스펠의 열기 → 불의 거인 → 라그나로크 → 체력 III → 순환 II → 강력함 I |
+
+### 정적 검증 및 도감
+
+- 새 패시브 18개에서 효과 클래스·네임스페이스, 상태·스크립트·초상화 GUID, rid 참조 및 .meta를 확인했다. 새 패시브 이름은 각각 프로젝트 전체에서 한 번만 발견됐다.
+- 유닛 12종의 passiveDatas 외 데이터가 작업 전과 같은지 바이트 단위로 비교했다. 기존 패시브 참조 및 상대 순서도 확인했다.
+- 소환 효과 6곳 모두 상한 2를 확인했다. 피리 소리는 상한 2곳과 상한 설명만 바꿨고, 그 외 기존 상향 패시브 10개는 작업 전 내용과 일치했다.
+- 기획서, C#, 몬스터 카탈로그의 작업 전 파일과 현재 파일이 일치했다. 변경된 씬에는 패시브 도감 리스트 항목만 추가했다.
+- 신규 아이콘 18장은 동일한 가져오기 설정의 Sprite Single이다. 기획서의 상징을 살리고 검은 배경에 각 패시브의 소재와 색, 구도를 다르게 그렸다. 배경을 가르는 직선 장식은 사용하지 않았다. 영문 이미지 생성 프롬프트와 해시는 이미지 매니페스트에 추가했다.
+
+| 씬 | 기존 항목 | 신규 등록 | 등록 후 |
+|---|---|---|---|
+| `Assets/00_WorkFolder/KJS/03.Scenes/Dictionary Scene.unity` | 143 | 18 | 161 |
+| `Assets/00_WorkFolder/PAP/01_Scenes/BattleScene.unity` | 143 | 18 | 161 |
+| `Assets/00_WorkFolder/PAP/01_Scenes/TutorialScene.unity` | 143 | 18 | 161 |
+| `Assets/00_WorkFolder/PAP/01_Scenes/TutorialScene2.unity` | 143 | 18 | 161 |
+
+4개 씬의 기존 도감 항목은 앞부분 순서까지 그대로이며, 마지막 18개가 기획서 13-2 순서와 일치하고 각 신규 GUID는 파일마다 정확히 한 번씩 나온다.
+
+### 플레이 확인 체크리스트
+
+- [ ] 할머니의 품과 완전한 변신이 생존 상태에서 체력 50% 이하가 됐을 때 전투당 한 번만 발동하는지 확인한다.
+- [ ] 수르트 사망 직후 라그나로크가 모든 적에게 화상 5를 부여하는지 확인한다.
+- [ ] 행진이 생존한 아군 소환물 수에 맞춰 신속을 얻는지 확인한다.
+- [ ] 높이, 더 높이가 첫 턴에 먼저 실행돼 같은 턴에 녹아내리는 밀랍을 발동시키는지 확인한다.
+- [ ] 필드 공간이 충분한 상태에서 신규 소환이 소환자당 두 번째까지 가능하고 세 번째는 막히는지 확인한다.
+
+플레이 모드의 발동 장면은 이 구현에서 직접 확인하지 않았다.
+
+### 생성·수정 파일 전체 경로
+
+#### 신규 패시브 및 아이콘
+
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/MatchGirl/OneSpark.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/MatchGirl/OneSpark.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/OneSpark.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/OneSpark.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/MatchGirl/GrandmasEmbrace.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/MatchGirl/GrandmasEmbrace.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/GrandmasEmbrace.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/GrandmasEmbrace.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/RedShoes/BloodStage.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/RedShoes/BloodStage.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BloodStage.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BloodStage.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/RedShoes/BladedHeels.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/RedShoes/BladedHeels.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BladedHeels.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BladedHeels.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/PiedPiper/Plague.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/PiedPiper/Plague.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/Plague.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/Plague.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/PiedPiper/March.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/PiedPiper/March.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/March.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/March.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Morozko/IcicleBeard.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Morozko/IcicleBeard.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/IcicleBeard.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/IcicleBeard.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Morozko/WinterForest.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Morozko/WinterForest.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/WinterForest.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/WinterForest.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/LittleMermaid/SeaWitchBargain.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/LittleMermaid/SeaWitchBargain.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/SeaWitchBargain.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/SeaWitchBargain.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/JekyllHyde/FullTransformation.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/JekyllHyde/FullTransformation.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/FullTransformation.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/FullTransformation.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Icarus/HigherAndHigher.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Icarus/HigherAndHigher.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/HigherAndHigher.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/HigherAndHigher.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/WickedWitch/BurningClaws.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/WickedWitch/BurningClaws.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BurningClaws.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BurningClaws.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Ahab/WhalebonePeg.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Ahab/WhalebonePeg.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/WhalebonePeg.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/WhalebonePeg.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Scheherazade/OneMoreNight.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Scheherazade/OneMoreNight.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/OneMoreNight.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/OneMoreNight.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Scheherazade/NextChapter.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Scheherazade/NextChapter.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/NextChapter.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/NextChapter.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Dis/CocytusIce.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Dis/CocytusIce.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/CocytusIce.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/CocytusIce.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Surtr/FireGiant.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Surtr/FireGiant.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/FireGiant.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/FireGiant.png.meta`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Surtr/Ragnarok.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/Surtr/Ragnarok.asset.meta`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/Ragnarok.png`
+- `Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/Ragnarok.png.meta`
+
+#### 기존 파일 수정
+
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/SkillData/PiedPiper/RatcatcherTune.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/SkillData/WickedWitch/GoldenCap.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/SkillData/Scheherazade/RubTheLamp.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/PiedPiper/PipeCall.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/PassiveData/WickedWitch/ThreeCommands.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/MatchGirl.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/RedShoes.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/PiedPiper.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/Morozko.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/LittleMermaid.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/JekyllHyde.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/Icarus.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/WickedWitch.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/Ahab.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/Scheherazade.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/Dis.asset`
+- `Assets/00_WorkFolder/PAP/00_GameModule/SO/UnitData/DeckExpansion2/Surtr.asset`
+- `Docs/DeckExpansion2-ImagePrompts.json`
+- `Assets/00_WorkFolder/KJS/03.Scenes/Dictionary Scene.unity`
+- `Assets/00_WorkFolder/PAP/01_Scenes/BattleScene.unity`
+- `Assets/00_WorkFolder/PAP/01_Scenes/TutorialScene.unity`
+- `Assets/00_WorkFolder/PAP/01_Scenes/TutorialScene2.unity`
+- `Docs/DeckExpansion2.md`

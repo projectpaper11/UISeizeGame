@@ -24,6 +24,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uC608\uC5B8"
-  behindDescription: "\uAC00\uB9C8\uC1A5 \uC5F0\uAE30\uC5D0\uC11C \uB5A0\uC624\uB978
-    \uD658\uC601. \uC2E4\uD604\uB420 \uB9D0\uC744 \uC18D\uC0AD\uC785\uB2C8\uB2E4."
+  behindDescription: "가마솥 연기 속에서 떠오른 머리가 앞날을 속삭였다.\n들은 자는 그 말에서 벗어나지 못했다."
   OpenEffect: {fileID: 0}

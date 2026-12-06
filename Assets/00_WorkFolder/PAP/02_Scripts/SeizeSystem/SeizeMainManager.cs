@@ -12,6 +12,7 @@ using _00_WorkFolder.PAP._02_Scripts.UI;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
+using Seize.Audio;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -140,12 +141,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             else SeizeHighlight.ClearAll();
         }
 
-        public async UniTask InteractSkill()
+        // playSound: 사슬을 쏘면서 모드가 꺼질 때는 사슬 소리와 겹치지 않게 끈다
+        public async UniTask InteractSkill(bool playSound = true)
         {
             if (!CanInteract()) return;
             _canInteract = false;
             CurrentEnable = !CurrentEnable;
             _button.SeizeChangeMode();
+            if (playSound) SeizeAudio.Instance?.PlaySeizeMode(CurrentEnable);
             if (CurrentEnable)
             {
                 SequenceManager.Instance.UnitViews[mainUnit].ChangeCharacter(1);
@@ -200,7 +203,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
             _fromDrag = false;
             _toRect = seize is MonoSeize mono ? mono.ChainHitRect(toTrm) : toTrm.rect;
             StopAllHover();
-            InteractSkill().Forget();
+            InteractSkill(false).Forget();
             SelectController.Instance.DisableAll();
             chainCount = Mathf.Min(chainCount, chainTransforms.Length);
 
@@ -213,6 +216,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                 dragged.sizeDelta = new Vector2(dragged.sizeDelta.x, length);
                 PlaySparkle(hitWorld);
                 PlayHookImpact(hitWorld, toTrm, chainCount);
+                SeizeAudio.Instance?.PlaySeizeHook();
                 firstFly = 1;
             }
 
@@ -226,11 +230,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                 bool firstHook = !fromDrag && i == firstFly;
 
                 trm.sizeDelta = new Vector2(trm.sizeDelta.x, 0f);
-                trm.DOSizeDelta(new Vector2(trm.sizeDelta.x, length), Random.Range(0.1f,0.2f))
+                trm.DOSizeDelta(new Vector2(trm.sizeDelta.x, length), Random.Range(0.1f, 0.2f))
                     .SetEase(Ease.OutCubic).OnComplete(() =>
                     {
                         PlaySparkle(toWorld);
-                        if (firstHook) PlayHookImpact(toWorld, toTrm, chainCount);
+                        // 첫 사슬은 '촤르르 칭칭칭', 나머지 사슬은 걸릴 때마다 '칭'
+                        if (firstHook)
+                        {
+                            PlayHookImpact(toWorld, toTrm, chainCount);
+                            SeizeAudio.Instance?.PlaySeizeHook();
+                        }
+                        else SeizeAudio.Instance?.PlaySeizeTing();
                     }).ToUniTask().Forget();
 
                 await UniTask.Delay(fromDrag ? Random.Range(10, 50) : Random.Range(10, 120));
@@ -274,7 +284,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                 await UniTask.WaitForEndOfFrame();
             }
 
-            PlayGainImpact(fromDrag);
+            PlayGainImpact(fromDrag, seizeType);
             effectPlayer.PlayFeedbacks();
             SelectController.Instance.EnableAll();
             for (int i = 0; i < chainCount; i++)
@@ -442,15 +452,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
         {
             if (pullPlayer != null)
                 pullPlayer.PlayFeedbacks(toTrm.TransformPoint(toTrm.rect.center), ImpactIntensity(chainCount));
+            SeizeAudio.Instance?.PlaySeizePull();
             for (int i = 0; i < chainCount; i++)
                 Punch(chainTransforms[i], new Vector3(0.6f, 0f, 0f), 0.3f);
         }
 
-        private void PlayGainImpact(bool fromDrag)
+        private void PlayGainImpact(bool fromDrag, SeizeType seizeType)
         {
             Unit.UnitView view = SequenceManager.Instance.UnitViews[mainUnit];
             PlaySparkle(fromDrag ? DragAnchorWorld() : view.transform.position);
             view.SeizeGain();
+            SeizeAudio.Instance?.PlaySeizeGain(seizeType);
         }
 
         private static void Twist(Transform trm, float angle, float duration)

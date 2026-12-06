@@ -12,6 +12,9 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
         private Tween _tween;
         private SeungChunDescription _description;
 
+        // Color는 0~1 범위다. 예전 값 (255, 245, 124)는 흰색으로 잘려서 색이 안 바뀌었다
+        private static readonly Color HoverColor = new Color(1f, 245f / 255f, 124f / 255f);
+
         private void Awake()
         {
             rect = GetComponent<RectTransform>();
@@ -25,7 +28,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.SeungChun
             _tween?.Kill();
             _tween = DOTween.Sequence().Append(rect.DORotate(new Vector3(0f, 0f, 180f), 0.3f, RotateMode.FastBeyond360)
                     .SetEase(Ease.OutCubic)).Join(rect.DOScale(1.2f, 0.2f).SetEase(Ease.OutCubic))
-                .Join(_image.DOColor(new Color(255, 245, 124), 0.2f).SetEase(Ease.OutCubic)).SetLink(gameObject);
+                .Join(_image.DOColor(HoverColor, 0.2f).SetEase(Ease.OutCubic)).SetLink(gameObject);
         }
 
         public void OnPointerExit(PointerEventData eventData)

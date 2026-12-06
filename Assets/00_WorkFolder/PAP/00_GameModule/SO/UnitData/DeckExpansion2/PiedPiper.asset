@@ -23,6 +23,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 214f43576725583499aee0d544faf30b, type: 2}
   passiveDatas:
   - {fileID: 11400000, guid: 2b62de35f4c44857ad635d616e61e635, type: 2}
+  - {fileID: 11400000, guid: a8baabb68f794fd897f1412f901d7e43, type: 2}
+  - {fileID: 11400000, guid: d5918076970b45dc81fc5b8cfacd3efc, type: 2}
   - {fileID: 11400000, guid: 1cfda32b2feff8c429115cf607180642, type: 2}
   isMain: 0
   knockbackImmune: 0

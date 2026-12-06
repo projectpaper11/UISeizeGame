@@ -1,6 +1,7 @@
 using _00_WorkFolder.KJS._00.Scripts.SeungChun;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
 using TMPro;
@@ -31,6 +32,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private Sequence _seq;
         private bool _canContinue;
         private bool _clearedRun;
+        private string[] _interludeLines; // 보스를 이긴 뒤 다음 화면으로 가기 전에 보여 줄 막간 대사
         private void Awake()
         {
             group.alpha = 0;
@@ -64,6 +66,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
                 return;
             }
 
+            // 스테이지가 넘어가기 전에 몇 번째 보스였는지 확인해 둔다
+            _interludeLines = isRun && StoryInterlude.Instance != null ? StoryInterlude.LinesAfterBoss(gameData) : null;
+
             if (Seize.Audio.SeizeAudio.Instance) Seize.Audio.SeizeAudio.Instance.PlayVictory();
             crossImpact.DOFade(1f, 0f);
             crossImpact.transform.DOScale(Vector3.zero, 0.1f);
@@ -72,7 +77,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             if (bonusText)
             {
                 bonusText.SetText(gameData.IsBossStage && !gameData.IsFinalStage
-                    ? $"<color=#F55>파편 + {addFragment}\n\n모든 사슬이 복구 되었다."
+                    ? $"<color=#F55>파편 + {addFragment}\n\n모든 사슬이 복구되었다."
                     : $"<color=#F55>파편 + {addFragment}");
                 _seq.Join(bonusText.DOFade(1f, 0.25f));
             }
@@ -107,6 +112,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             if (!_canContinue || Mouse.current?.leftButton.wasPressedThisFrame != true) return;
 
             _canContinue = false;
+            ContinueAsync().Forget();
+        }
+
+        private async UniTaskVoid ContinueAsync()
+        {
+            if (_interludeLines != null && StoryInterlude.Instance != null)
+                await StoryInterlude.Instance.PlayAsync(_interludeLines);
+
             if (_clearedRun)
                 SeungChunManager.RecordClear(BattleSetup.Instance.GameData);
             else if(targetScene != SceneIndex.NULL)
@@ -116,13 +129,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
                 data.ClearCount++;
                 SeungChunManager.TrySave(data);
             }
-            nextImage.transform.DOScale(new Vector3(1.5f, 1.5f, 1.5f), 0.4f).SetEase(Ease.OutCubic);
-            nextImage.DOColor(Color.clear, 0.4f).SetEase(Ease.OutCubic);
+            nextImage.transform.DOScale(new Vector3(1.5f, 1.5f, 1.5f), 0.4f).SetEase(Ease.OutCubic).ToUniTask().Forget();
+            nextImage.DOColor(Color.clear, 0.4f).SetEase(Ease.OutCubic).ToUniTask().Forget();
             int nextScene = targetScene == SceneIndex.NULL ? (int)(_clearedRun ? SceneIndex.MainMenu : SceneIndex.Select) : (int)targetScene;
             if (FadeManager.Instance != null)
                 FadeManager.Instance.FadeInMoveNextScene(nextScene);
             else
-                SceneManager.LoadSceneAsync(nextScene);
+                SceneManager.LoadSceneAsync(nextScene).ToUniTask().Forget();
         }
     }
 }

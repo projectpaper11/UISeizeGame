@@ -16,11 +16,22 @@ MonoBehaviour:
   bgmGroup: {fileID: -4602426076016747447, guid: 8b9bdd83fc3cfe44cbef6f013e0672d9, type: 2}
   mainMenuMusic: {fileID: 8300000, guid: 9b0261d3d7f6510e86548523faeb864d, type: 3}
   defeatLoop: {fileID: 8300000, guid: 4873bc4b94e15dd2b62094ad9c4c9a65, type: 3}
-  victory: {fileID: 8300000, guid: 9dd9411023c556efb8048141e976984a, type: 3}
+  victory: {fileID: 8300000, guid: 21e36ffb70425903b8169ec1ebfa4595, type: 3}
   allyTurnStart: {fileID: 8300000, guid: 5bd907b015fb41ef42043b84b50a5d7a, type: 3}
+  enemyTurnStart: {fileID: 8300000, guid: 5bd907b015fb41ef42043b84b50a5d7a, type: 3}
   skillDenied: {fileID: 8300000, guid: e4ac51fe6123f3747a24663aa97bc7a8, type: 3}
   unitDeath: {fileID: 8300000, guid: 8cf9066479e1390d0a45a69bfd07ba55, type: 3}
   unitVanish: {fileID: 8300000, guid: 754f9c521a4300e154474fd7cdafda0d, type: 3}
+  uiWindowOpen: {fileID: 8300000, guid: 6448e9f3a4f343c189858e91b81f9534, type: 3}
+  uiSkillSelect: {fileID: 8300000, guid: 41877ec0c38e43b4a0d51ad346463aa8, type: 3}
+  seizeRattle: {fileID: 8300000, guid: 40a5ff78095a4739afddc8dbdbfbc7a6, type: 3}
+  seizeClink: {fileID: 8300000, guid: ddc5dcdf23ed4f379767015150fcdc6f, type: 3}
+  seizePull: {fileID: 8300000, guid: 34057f0b5e1602d4dbc5294049895323, type: 3}
+  seizeGainSkill: {fileID: 8300000, guid: 81cf0726095119f44a2701672cacfb14, type: 3}
+  seizeGainStatus: {fileID: 8300000, guid: 4431955a1c38e4c4fabaa2251fcba0ee, type: 3}
+  seizeGainHealth: {fileID: 8300000, guid: 531faa2b2d5f4f9419a0a66dc5098f13, type: 3}
+  seizeGainAttack: {fileID: 8300000, guid: d15c8d600499f7c4a9c49fa2f70adb46, type: 3}
+  seizeGainCost: {fileID: 8300000, guid: 7400d6c07635d907437284e23cd36168, type: 3}
   mainMenuMusicOnly: 1
   menuVolume: 0.5
   defeatVolume: 0.45

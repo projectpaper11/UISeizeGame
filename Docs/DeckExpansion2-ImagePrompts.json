@@ -12,7 +12,8 @@
       ],
       "width": 1024,
       "height": 1536,
-      "sha256": "f53b5ab5f2e2d513afd53c47584b726cd30ebade455e0185a1a960bf1b6ede14"
+      "sha256": "076c9f854ea311b4ad878b0791dbc8a8a8c2f1f8d2851b14bda75577ed516027",
+      "skinToneRefinementPrompt": "Edit the FIRST supplied image, the original exact source asset. The SECOND image is only a palette guide for skin. Change only exposed human skin in the first image to neutral porcelain white with muted cool gray-violet cel shadows, preserving all original crisp pixel edges and the exact local anatomy and placement. preserve only the original compact match flame and its own local pale orange highlight, keep original framing and worn garments. This is a transparent cutout PNG used as a Unity sprite. Retain the precise alpha channel from image ONE: all currently empty space surrounding the character and between their limbs and the composition is true RGBA alpha 0, absolutely no smeared shaded backdrop pixels, haze, vignette, or cast shadow. Image one’s background remains fully transparent, especially all four corners. Do not trace or use the second image's background. Preserve the exact cutout pose, scale, crop, composition, wardrobe, hair, face, props and original 1024x1536 aspect."
     },
     {
       "id": "RedShoes",
@@ -20,14 +21,14 @@
       "name": "빨간 구두",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/RedShoes.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA pair of glossy red enamel shoes dancing by themselves with knife-sharp heels, blood-stained white stockinged legs up to the knees, above which a black ribboned skirt dissolves into smoke.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "Draw an entirely NEW full character portrait for the game's next set. Use the first original HANABI sprite for its matte near-white shapes, decisively cut angular black outlines and vivid accents concentrated at the tips, and the second original SEIZE sprite for its flow, sharp thin facial strokes and oversized quiet charcoal shapes. The references instruct art language only; invent the individual face, body, pose, outfit and silhouette in the subject. Do not copy their appearance. Add SUBTLE controlled real ink-brush texture only at 1 to 3 edge tips (coat hems, smoke or ice), a few delicate dry bristle lines and angular pigment breaks as accents. Keep the main surface cinematic matte 2D inked cel art with one hard shadow tone; no fully painterly canvas, no plastic, no bland generic anime face. Strong profile readability, thin clear eyelids, pale neutral white skin for humans, muted but distinct colors, fewer long fabric shapes and fewer wrinkles. Hands must have anatomically connected palm, thumb and four fingers and natural grip. Exact single connected cutout where possible. Vertical, complete silhouette with alpha 0 transparent surrounding and corners, slight margins. No poster, background, shading wash, text, floor cast-shadow or graphic UI. Cursed red shoes, full icon-like portrait of the two disembodied feet in ivory stockings cut off below knee, twirling in a precise scissors-step silhouette, one clear high-heel in front and the other swept up behind. Two vivid deep cinnabar shoes, same enamel shape, minimal strap and blade-sharp heel. A very simple charcoal triangular piece of skirt with one knot frays into TWO brief textured black brush ends. Nothing above the skirt; no head, hands, torso, mask, or torso-like ribbons. Only one or two muted crimson smudges on stockings. The two shoes carry the visual.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\Apparition.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Pheonix.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Character.png"
       ],
       "width": 1024,
       "height": 1536,
-      "sha256": "7387607ad4933b6fd25de248c32a60d48fac6de07aef282daad03d1a1606552d",
-      "refinementPrompt": "Remove the entire detached ivory broken helmet/armor at the top and all connections to it. There is absolutely no head, no helmet, chest, mask or upper body. Center and reframe ONLY the two identical red dancing shoes with blade heels on two stockinged legs that end near the knees, the ribboned black skirt right above it dissolving naturally into just two thin black wisps. Let the scarlet shoes and two differently articulated dancing ankles dominate and become larger. Keep the original bold Wicked Chain ink lines and ivory-white with strong red accent. Transparent background everywhere outside the actual hard-edged art, no gradient backing or vignette. Vertical cutout; show both entire shoes."
+      "sha256": "154ec696fee67a18626b9e66752e461533ce67a9205180e1c1e49e0d4da9e75f"
     },
     {
       "id": "PiedPiper",
@@ -35,13 +36,14 @@
       "name": "피리 부는 사나이",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/PiedPiper.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA tall gaunt handsome piper in a half-yellow half-red jester coat and feathered hat, eyes closed playing a long pipe, an unnaturally long smile, a line of red-eyed rats crawling out from under his coat.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "Draw an entirely NEW full character portrait for the game's next set. Use the first original HANABI sprite for its matte near-white shapes, decisively cut angular black outlines and vivid accents concentrated at the tips, and the second original SEIZE sprite for its flow, sharp thin facial strokes and oversized quiet charcoal shapes. The references instruct art language only; invent the individual face, body, pose, outfit and silhouette in the subject. Do not copy their appearance. Add SUBTLE controlled real ink-brush texture only at 1 to 3 edge tips (coat hems, smoke or ice), a few delicate dry bristle lines and angular pigment breaks as accents. Keep the main surface cinematic matte 2D inked cel art with one hard shadow tone; no fully painterly canvas, no plastic, no bland generic anime face. Strong profile readability, thin clear eyelids, pale neutral white skin for humans, muted but distinct colors, fewer long fabric shapes and fewer wrinkles. Hands must have anatomically connected palm, thumb and four fingers and natural grip. Exact single connected cutout where possible. Vertical, complete silhouette with alpha 0 transparent surrounding and corners, slight margins. No poster, background, shading wash, text, floor cast-shadow or graphic UI. Full-figure Pied Piper of Hamelin. Distinct thin handsome adult male with closed, slightly sly eyes and sober angular pale face shaped by one large ink shadow. One crooked golden ochre cap with a single pale feather, one crimson shoulder area and yellow-ochre planes on a tall tailored coat. Shirt and slim slacks neutral charcoal. The large diagonal silhouette of ONE sweeping coat-tail ends in one dry-brush tip. Sleek long wooden pipe at his mouth with two correctly placed hands naturally wrapping it, all visible digits physically plausible. Two tiny dark rat silhouettes at his heels, tucked together. Make the young man clean at a glance: cap, pipe, two-color coat, two rats only. White near-neutral skin, fluttering coat motion without microfolds or jester frills.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\Tinderbox.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Pheonix.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Character.png"
       ],
       "width": 1024,
       "height": 1536,
-      "sha256": "9282c37720501e747ab1fc279945e4ad03202c4db8cd9de8884ee18c2203c6a0"
+      "sha256": "91367cc51824dc8fcad8c74863939c0cce8c65883da29176da12264b5b929eda"
     },
     {
       "id": "Morozko",
@@ -49,13 +51,14 @@
       "name": "모로즈코",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/Morozko.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nAn old winter spirit crouching atop a fir tree, a floor-length beard made of icicle bundles, blue fur coat, ice staff, pupil-less white eyes, trees cracking where he snaps his fingers.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "Draw an entirely NEW full character portrait for the game's next set. Use the first original HANABI sprite for its matte near-white shapes, decisively cut angular black outlines and vivid accents concentrated at the tips, and the second original SEIZE sprite for its flow, sharp thin facial strokes and oversized quiet charcoal shapes. The references instruct art language only; invent the individual face, body, pose, outfit and silhouette in the subject. Do not copy their appearance. Add SUBTLE controlled real ink-brush texture only at 1 to 3 edge tips (coat hems, smoke or ice), a few delicate dry bristle lines and angular pigment breaks as accents. Keep the main surface cinematic matte 2D inked cel art with one hard shadow tone; no fully painterly canvas, no plastic, no bland generic anime face. Strong profile readability, thin clear eyelids, pale neutral white skin for humans, muted but distinct colors, fewer long fabric shapes and fewer wrinkles. Hands must have anatomically connected palm, thumb and four fingers and natural grip. Exact single connected cutout where possible. Vertical, complete silhouette with alpha 0 transparent surrounding and corners, slight margins. No poster, background, shading wash, text, floor cast-shadow or graphic UI. Old winter spirit in an asymmetrically crouched complete figure. Eyes opaque white and expression stern. An enormously long broad white beard fans into THREE coarse dry-brushed taper shapes and doubles as a distinctive snow-gust silhouette. No individually drawn hairs. Luxuriously simple charcoal-to-frost-blue coat two block masses with white broad cuffs; one hand holds an upright dark ice staff with one chipped diamond edge. Other hand at knee covered by large cuff. One short angular spruce perch under the boot. Soft gray-blue subtle feathered ink dust only at beard tips, outside edge still reads completely. Calm and frozen, no surrounding trees, ice shards or foliage.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\BabaYaga.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Pheonix.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Character.png"
       ],
-      "width": 1199,
-      "height": 1312,
-      "sha256": "f384420a255a4cb5fa9c30e7c6a478b811dc297132f187f2caad99c6742d7605"
+      "width": 1086,
+      "height": 1448,
+      "sha256": "c9c5c85f79fc8e352b7d94d1caa95de7197a80c59dff00f8a001c42f3a667821"
     },
     {
       "id": "LittleMermaid",
@@ -69,7 +72,8 @@
       ],
       "width": 1024,
       "height": 1536,
-      "sha256": "02d147e4143698fb03c8c1414836add53fe601ef580c55a0fb591cba85166ec0",
+      "sha256": "8bbfbe811abe44591105d6b6a4b3ef8d4206fd17410361a84d261daf194cfbad",
+      "skinToneRefinementPrompt": "Direct localized color edit on the FIRST image, which is the exact original game cutout sprite. The SECOND preview supplies only the desired near-white skin hue. Copy the first sprite, keep the original hair curls, ink strokes, fins, clothes, both legs and all their exact silhouettes and placement, original ice or glass points, and exact 1024x1536 framing. Change only the exposed human skin base to neutral porcelain white and the skin shadow color to pale lavender gray. Preserve the red scratch marks and cyan highlights on costume. Keep the precise true alpha channel of image one, transparent alpha 0 all around and between the hair and limbs, empty all four corners, without even translucent black wash, ambiance, noise, vignette, shadows, punchout or floor. Especially retain the transparent gaps where nothing is painted, exact original silhouettes. Stay extremely close to the first image's crisp composition and anatomy, using the second only for the color of her skin.",
       "faceRevisionPrompt": "Edit the FIRST reference original Unity cutout. Only redraw the face and immediate hair around the head. The SECOND image is reference just for the project's original artist's distinctive 2D flat ink face and line quality. Keep a new recognizable facial identity, do not reuse the other character's facial features, colors or hairstyle. Self-contained expressive, intentional game anime draftsmanship: clean large black line shapes, continuous confident outlines with a little deliberate taper, tightly edited dark cut shapes, clean well placed eyelids, one matte crisp shadow plane, near-white skin, readable attractive face at portrait thumbnail size. No rendering gradients, skin texture, shiny specular patches, tiny lash patterns, noisy details, glossy eyes or puppet-like round cartoon eyes. Keep all body, hands, props, costume, pose, camera, scale, edges and placement of the first sprite. Keep the original native RGBA with absolutely no translucent haze or dark fill around the silhouette and on all four canvas edges. Whole-height portrait, no cropping. Calm, alluring adult mermaid with a soft long narrow almond eye, muted green iris, collected gaze slightly down to screen-left, and a subtle straight mouth. Give her a distinctly narrow lower eyelid and broad tidal teal side-fringe hiding part of the far eyebrow. Use a minimal pointed but gently shaped chin and a clean sweep of large dark teal locks set off by one icy pale lock at her temple. This is a human face with the same style of controlled flat colored planes as the game. Remove the ice spikes at crown level to show the sculpted silhouette of hair. Keep the existing far shoulder hair edges and drips.",
       "faceStyleReference": "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Blue Wizzard.png"
     },
@@ -79,13 +83,14 @@
       "name": "지킬과 하이드",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/JekyllHyde.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nOne man split vertically: the left half a neat gentleman with top hat, tailcoat and monocle holding a bubbling green potion, the right half a hunched hairy brute gripping a broken heavy cane, the seam between them a zigzag stitched line.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "Create a completely NEW 2D transparent sprite with the first existing HANABI art's sharply designed matte face and angular high-contrast outlines and the second existing SEIZE art's economical silhouette, layered dark blocks and crisp small human fingers. References are STYLE only; invent the character. Make him a distinctly handsome literary-game portrait, deliberate narrowed eyes, near-white skin, coherent natural anatomy at both wrist connections and visibly correct thumb where not occluded. Mild dry brush near the metamorphosis only, most fills solid cutouts with one angular shadow per area. No gradients, fake highlights, backdrop, floor shadow or excess details. Full-length single figure centered in a true alpha-zero PNG cutout around every edge, portrait aspect around 1024×1536. New Dr. Jekyll and Mr Hyde. One body half physically overtaken, and a single visible handsome, refined ADULT DOCTOR'S FACE, soft-sharp long oval and dark composed slate eyes; his mouth pressed closed as if hiding pain, neat straight brows, one plain antique round gold monocle. NEAT short dark blue-gray hair with combed side part, smooth contour, moderate sideburns, same hue throughout. Head facing three-quarter right and tilted down to study his vial. The distant jaw and one eye's shadow turn subtly sharper and the right shoulder hunches higher while a dark angular bust transformation fades in small black brush strokes down JUST that upper arm. No stitched face, no vertical face split, no two-tone hair or exaggerated bad-guy grin. Dress in a mid-length dark petrol-blue Victorian physician coat with two generous calm shapes, pale shirt and cool gray cravat, full gloves and unpatterned straight pants. HOLD the single translucent green vial with an understated left hand gently cupping around its thick lower body, one distinguishable thumb opposite four short fingers wrapping cylinder, logical wrist. His curved plain cane is held against the opposite forearm, low hand with a natural inturned grip. Clean full figure and a slight in-motion lean. Keep fold count very small. Not a modern white lab coat, no crimson, no flashy badges, no top circus hat. One whole handsome haunted man.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\Tinderbox.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Pheonix.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Character.png"
       ],
       "width": 1024,
       "height": 1536,
-      "sha256": "0aa1d657847b5f796aeafff882d2d07f1fc54c629e64f409ea6e3fa243363a0d"
+      "sha256": "1827377e5d130d2e91d450d12480cff0617a86b927377bfdc115a22455da3b05"
     },
     {
       "id": "Icarus",
@@ -100,7 +105,8 @@
       ],
       "width": 1024,
       "height": 1536,
-      "sha256": "b5f91e10339bbb10cc7422d7867d0706a80158af3332e441f54387eea0f252d6"
+      "sha256": "8a0f90993b07150efb50e693c88112c66efb98bab355c7d7e626a180fda71f4b",
+      "skinToneRefinementPrompt": "Edit the FIRST supplied image, the original exact source asset. The SECOND image is only a palette guide for skin. Change only exposed human skin in the first image to neutral porcelain white with muted cool gray-violet cel shadows, preserving all original crisp pixel edges and the exact local anatomy and placement. keep the original flat, sharp-edged black eclipse disc behind his head and no haze at all outside the figure or disc. This is a transparent cutout PNG used as a Unity sprite. Retain the precise alpha channel from image ONE: all currently empty space surrounding the character and between their limbs and the composition is true RGBA alpha 0, absolutely no smeared shaded backdrop pixels, haze, vignette, or cast shadow. Image one’s background remains fully transparent, especially all four corners. Do not trace or use the second image's background. Preserve the exact cutout pose, scale, crop, composition, wardrobe, hair, face, props and original 1024x1536 aspect."
     },
     {
       "id": "WickedWitch",
@@ -108,13 +114,15 @@
       "name": "서쪽 마녀",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/WickedWitch.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA gaunt one-eyed witch whose single eye is like a telescope, a pointed golden cap, black cloak glowing like embers inside, an umbrella-shaped staff sparking flames, a bat-winged monkey crouching on her shoulder.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "Draw an entirely NEW full character portrait for the game's next set. Use the first original HANABI sprite for its matte near-white shapes, decisively cut angular black outlines and vivid accents concentrated at the tips, and the second original SEIZE sprite for its flow, sharp thin facial strokes and oversized quiet charcoal shapes. The references instruct art language only; invent the individual face, body, pose, outfit and silhouette in the subject. Do not copy their appearance. Add SUBTLE controlled real ink-brush texture only at 1 to 3 edge tips (coat hems, smoke or ice), a few delicate dry bristle lines and angular pigment breaks as accents. Keep the main surface cinematic matte 2D inked cel art with one hard shadow tone; no fully painterly canvas, no plastic, no bland generic anime face. Strong profile readability, thin clear eyelids, pale neutral white skin for humans, muted but distinct colors, fewer long fabric shapes and fewer wrinkles. Hands must have anatomically connected palm, thumb and four fingers and natural grip. Exact single connected cutout where possible. Vertical, complete silhouette with alpha 0 transparent surrounding and corners, slight margins. No poster, background, shading wash, text, floor cast-shadow or graphic UI. Original long-faced, gaunt adult old witch with one telescope lens as eye. Large folded pale old-gold hat, strong straight spine, her near-white silver hair only a few angular strands. Choose an upright complete figure and two major cloak planes, neutral soot-black with one ochre lining. One long umbrella-handled staff with a bead of vermilion-fire at the tip, not obscuring her face. Coarse dry brush at hem of cloak dissolves into one burnt charcoal tail, one flame edge dry. Feet visible under hem. Thin elderly expression with one shrewd eye shape; clean close-to-face hood. No creature on shoulders, no wing shapes, no frill, no extra props. Three reads: conical hat, eye, umbrella staff.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\BabaYaga.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Pheonix.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Character.png"
       ],
-      "width": 1086,
-      "height": 1448,
-      "sha256": "5991dfdd6234205797892f520a85c3244525eddea78b356b89db53971cfef62a"
+      "width": 1027,
+      "height": 1532,
+      "sha256": "f06d4b0c9a69d18c95174a7c9ac06c5b4ec6c23dd5ff6860a3dd844e8998c18c",
+      "skinToneRefinementPrompt": "COLOR CORRECTION ONLY on this exact existing Wicked Chain game character sprite. The only edit is the witch's face, exposed throat and her two hands on the broom; keep the warm amber monocle and hat exactly. Replace the yellow-beige, salmon or pink peach in the skin base with the existing game's porcelain off-white (neutral near-white around #f0eff3) and translate ONLY skin midtones/shadows into subdued neutral cool gray-violet, preserving the exact value structure and hard cel edges. Keep the artwork's original brushwork, angular contours, every black line on the face and hand, age, facial expression, hand anatomy and finger positions, composition, crop, framing, size, objects, background, all other hues and lighting. This is a tightly localized saturation/hue edit, same original artwork with the skin palette swapped. No new detail, no global color correction, no restyling, no edge glow. Keep the full original figure, margins and true alpha 0 in all empty areas. No new background, ground plane or shadow."
     },
     {
       "id": "Ahab",
@@ -122,13 +130,15 @@
       "name": "에이해브 선장",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/Ahab.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA huge sea captain with a whalebone peg leg, torn captain's coat flapping, a white scar splitting his face vertically, a bundle of bloody harpoons on his back aiming a roped harpoon, the giant eye of a white whale in the waves behind him.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "New original dark literary game single complete character cutout. Use current game's bold disciplined flat anime ink and brush art as a method. Invent new forms and colors, use clear white or faded accent only in important spots, keep one large sharply divided matte shadow per part, add dry brush only at a few edge tips. Avoid extra accessories, patterned details and dense clothing folds. All of the void around silhouette has true transparent alpha zero, full figure or complete ice creature with adequate margin at every edge. No text, gradient fields, platform or backdrop. Captain AHAB as a markedly nautical very mature human, a broad stocky adult sea captain in a compact three-quarter stance. A small crushed dark 19th century naval visor cap with a short brim. Give him short gray-black cropped at the neck, blunt gray temples, small abbreviated dockworker stubble ONLY, and a long straight pale diagonal scar across one weathered cheek and stern near eye. No long hair or long white beard. Wear a cool dark navy captain coat in a very broad uninterrupted shape with a tiny faded brick-red line at one lapel and a simple white neckcloth. Wide planted base with a distinctive vertical white WHALEBONE peg leg from one knee down and a boot on the other foot. One single diagonal heavy harpoon in a relaxed left hand at natural five-digit grip, rope wrapping near the wrist and a small faded bolt at tip. A single ghostly pale whale eye like a translucent curved brush mark close behind one shoulder, no waves or eye-shaped facial additions. Turn one restrained navy coat hem into a dry paint edge. Recognizable sea captain with a distinctive plain stern face and thick body, not a mage.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\Tinderbox.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Pheonix.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Character.png"
       ],
-      "width": 1024,
-      "height": 1536,
-      "sha256": "b21a9206048018370fd626b91fe13926f0b45f1836a8025780adce80879752eb"
+      "width": 1047,
+      "height": 1502,
+      "sha256": "ab58aef3f142bd9ba1a6fc717d9b0bf8f83b6c180c01429a9fe071ae9238a8f2",
+      "skinToneRefinementPrompt": "COLOR CORRECTION ONLY on this exact existing Wicked Chain game character sprite. The only edit is the exposed elderly captain's face, ear, nose and harpoon-gripping hand including fingers. Replace the yellow-beige, salmon or pink peach in the skin base with the existing game's porcelain off-white (neutral near-white around #f0eff3) and translate ONLY skin midtones/shadows into subdued neutral cool gray-violet, preserving the exact value structure and hard cel edges. Keep the artwork's original brushwork, angular contours, every black line on the face and hand, age, facial expression, hand anatomy and finger positions, composition, crop, framing, size, objects, background, all other hues and lighting. This is a tightly localized saturation/hue edit, same original artwork with the skin palette swapped. No new detail, no global color correction, no restyling, no edge glow. Keep the full original figure, margins and true alpha 0 in all empty areas. No new background, ground plane or shadow."
     },
     {
       "id": "Scheherazade",
@@ -151,13 +161,14 @@
       "name": "디스",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/Dis.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA giant frozen chest-deep in an icy lake with three faces (red, yellow, black), human legs sticking out of each mouth, six bat-like wings spread behind raising a blizzard, tears and blood frozen under his chins.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "New original dark literary game single complete character cutout. Use current game's bold disciplined flat anime ink and brush art as a method. Invent new forms and colors, use clear white or faded accent only in important spots, keep one large sharply divided matte shadow per part, add dry brush only at a few edge tips. Avoid extra accessories, patterned details and dense clothing folds. All of the void around silhouette has true transparent alpha zero, full figure or complete ice creature with adequate margin at every edge. No text, gradient fields, platform or backdrop. A single immense Dantean occult ice giant, no human-like hair, cloth or beard. Make it a single charcoal icebound monster emerging only from the chest up. Its three large clear angular theatrical faces, left deep muted brick red, center pale antique ochre, right coal charcoal with cool ivory plane, attach to one great geometric shoulder mass, with their own eye pair and wide deep simple empty mouths. Optional tiny boot-like abstract tassel form at each mouth's bottom hinting at folklore, no explicit detail. Six distinct winter pinions behind it three per side, shaped as short broad black ink plumes crossed by simple blue-white frost tips; counted individually with their own separation. Not membrane wings, and don't introduce wings scattered like confetti. Wings are background to the strongly visible masks. Two great bands of unadorned ice sheathe dark chest. No exposed muscles, hands, decorative lines, jewelry, hair, long capes or garments. Two short paint paste frosty wisps. Fewer sharp big forms, cold, graphic, terrifying statue.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\SkullLantern.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/ShadowCharacter.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/DragonYinYang.png"
       ],
-      "width": 1021,
-      "height": 1540,
-      "sha256": "0259df5778bd60a98c9962341b5b164ea81a1db332d7365a615b38d604ee15c9"
+      "width": 1448,
+      "height": 1086,
+      "sha256": "bd8161d6aa0db4e651271030c2c82970aff4a114d7fbe29de9be403154e86e7f"
     },
     {
       "id": "Surtr",
@@ -165,13 +176,15 @@
       "name": "수르트",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/Surtr.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA giant in black armor of hardened lava with orange light leaking from cracks, a crown of flame instead of a head and a shadowed face, a flaming sword as tall as himself on his shoulder, embers burning world-tree roots below.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "New original dark literary game single complete character cutout. Use current game's bold disciplined flat anime ink and brush art as a method. Invent new forms and colors, use clear white or faded accent only in important spots, keep one large sharply divided matte shadow per part, add dry brush only at a few edge tips. Avoid extra accessories, patterned details and dense clothing folds. All of the void around silhouette has true transparent alpha zero, full figure or complete ice creature with adequate margin at every edge. No text, gradient fields, platform or backdrop. Surtr from Norse myth, completely nonhuman basalt armor and flame, a single heavy tall armored fire giant. His head is an EMPTY jet-black angular armored void under a single three-tongued vermilion-orange flame crown made of dry ink. It is literally hollow with no skin, hair, whisker, mustache, white beard or human face. Huge plain dark gray shoulder plates each in ONE shadow and ONE large matte diagonal plane. Black rectangular hips and giant rigid angular greaves, no hanging robes. Across one shoulder a broad two-hued ochre-orange flame sword points cleanly away from his face, gripped in one narrow armored gauntlet. Only two short molten traces across chest, no branching cracks; one small warm dry pigment tick at sword tip and one at the crown. Clearly distinct crown against black armor. Generous margins, whole sword and feet fully visible, no scattered particles, no horizon or roots.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\SkullLantern.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/ShadowCharacter.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/SkullLantern.png"
       ],
-      "width": 1024,
-      "height": 1536,
-      "sha256": "fe8bab6cdb1ad912470edb2ea2a5bf5d239e0f1ffb6daf246a850bbd821b060b"
+      "width": 1055,
+      "height": 1491,
+      "sha256": "79bd5b5b19c5271f02b5454ce8dbdbdd7997d4e21d8093b43b14177894692b32",
+      "armorFlameRefinementPrompt": "Targeted edit of the supplied transparent game sprite of Surtr for Wicked Chain. Keep the exact character design, standing pose, proportions and full head-to-toe framing. Preserve the hollow pitch-black faceless helmet, its shorter flame crown, stone-like angular pauldrons, charcoal and muted violet-black polygonal armor, and the lowered orange sword on screen left with the original hand grip. Keep the original width, height and margins in the frame. Make the actual armor visibly burn. Put bright orange and red flames rooted in fissures along the top edge of both shoulder plates, each rising in its own sharply tapered asymmetric lick, curling slightly across each shoulder without covering its plate geometry. Turn the existing chest slits into slightly wider visibly burning cracks, with a small pale golden hot core and broken ember-orange edges. Add a short hooked flame lapping from the outward edge of the screen-right gauntlet and warm reflected light on the nearby metal edges. Add only a few isolated pointed sparks very close to these attached flames. Strong enough to read when reduced. Follow source's simple angular 2D ink contours, hard planar cel shading and sharp negative spaces. Add subtle dry-brush wisps only along some flame tips. Keep lower armor readable as the original dark broad shape, no trails behind character, and no huge fiery aura. No extra features, accessories, facial features or text. Entire silhouette, blade tip, boots and flames must be within canvas. True transparent alpha in empty areas all the way out to edges, no floor/no background."
     },
     {
       "id": "RatSwarm",
@@ -179,13 +192,14 @@
       "name": "쥐 떼",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/RatSwarm.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA clump of five or six gray rats with tangled tails and red eyes, the center rat holding a tiny pipe in its mouth.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "Redraw a SINGLE ANIMAL / animal group Unity sprite in the style of the supplied ANIMAL sprites from Wicked Chain. Follow the game's flat gray and near-white inked color shapes, strong dark tapered matte outlines, concentrated muted colors and introduce only a tiny dry-ink brush accent at 1–2 tail or feather edges. No glossy 3D, lots of small lines, or big cartoon eyes. There are ZERO people or portraits present, animals only. Complete clear true alpha zero at the borders with no platform or ground shadows and no text. The entire single portrait is exactly FIVE small actual gray rats. Design a balanced cluster of animals on no background: a big light gray rat in the center holding a thin ivory wood whistle just in its teeth, one dark gray rat lower left, a gray rat to the right, and two more dark rats behind showing faces. Each animal has a clear rodent ear and tapered long snout and a tiny dark reddish eye. They all look outward as if ready to scurry. Their long dark red tails overlap in a continuous taper shape at the base. Simple triangular bodies with only one pointed cheek tuft apiece. Use visibly non-human pure animal anatomy, keep the five shapes unified. NO humans, no handler, no clothes, no hat, no large vertical figure behind them. Low wide pack silhouette, fully visible with moderate margin and transparent backdrop.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\WolfPack.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/TeacupDog.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/WolfPack.png"
       ],
-      "width": 1154,
-      "height": 1363,
-      "sha256": "998a02b0bef80e9e195144463eadf6df6fcc9bf77041bde976ecbf3300cb6b17"
+      "width": 1536,
+      "height": 1024,
+      "sha256": "f719388cabb8a08b50ea69fe406ca9c14e118ed9f72f7ef6b44838b0e1c5c26a"
     },
     {
       "id": "WingedMonkey",
@@ -193,13 +207,14 @@
       "name": "날개 달린 원숭이",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/WingedMonkey.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA small monkey with bat wings, red vest and tiny hat, hooked claws spread.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "Redraw a SINGLE ANIMAL / animal group Unity sprite in the style of the supplied ANIMAL sprites from Wicked Chain. Follow the game's flat gray and near-white inked color shapes, strong dark tapered matte outlines, concentrated muted colors and introduce only a tiny dry-ink brush accent at 1–2 tail or feather edges. No glossy 3D, lots of small lines, or big cartoon eyes. There are ZERO people or portraits present, animals only. Complete clear true alpha zero at the borders with no platform or ground shadows and no text. A single animal monster and NOTHING else: a lean dark charcoal-gray long-tailed macaque with TWO light gray feathered raven wings attached neatly between the shoulders, swooping with hind feet tucked. A compact readable simian muzzle, pale tiny eyes, one cheek tuft. Defining visuals are a short subdued garnet vest and long bent monkey tail, one small simple matching cap. TWO obvious fully feathered bird wings, coarse dark tips on three wide long feathers and one faded ivory plane on each, no membranes, web, bats, or spikes. Both front limbs small and bent, one outlined wrist coherent when visible. Absolutely no human or handler, no room, no other animals. One strong stand-alone animal sprite centered.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\TeacupDog.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/TeacupDog.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion/WolfPack.png"
       ],
-      "width": 1208,
-      "height": 1302,
-      "sha256": "e7ea27fa58f289a5a902261f2c58d1e98e8c1c5ac5c1d1d0d6a61eb2511e3892"
+      "width": 1367,
+      "height": 1151,
+      "sha256": "4d0d6b4424d7dfb98206aa41ec61ddcd93127f13f923f5a7e07c461ce2733088"
     },
     {
       "id": "LampJinn",
@@ -207,13 +222,14 @@
       "name": "램프의 정령",
       "path": "Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/LampJinn.png",
       "transparent": true,
-      "prompt": "Game character portrait for a dark literary card battler. Bold uniform thick black outlines, flat cel shading with one hard shadow tone, sharp angular jagged shapes, high contrast, limited palette of white, black and gray plus 1-2 accent colors. Anime-style sharp features for humans; surreal monstrous reinterpretation for fairy-tale motifs. Full body, front or 3/4 view, centered, transparent background, no ground shadow, no text.\nA blue giant upper body whose lower half is lamp smoke, gold bracelets on its arms, arms crossed, sneering.\nMatch the supplied existing Wicked Chain cutout art. Use an isolated true transparent canvas with tonal near-white skin where applicable. Keep clear large forms, crisp angular shapes, strong selective blacks with detail legible, and gently subdued but distinct accent hues. Include the complete silhouette and props with breathing room, no frame, no text. Use natural anatomy at wrists and exactly five fingers per visible human hand, with grip believable. Depict setting and props only as compact stylized pieces attached to the subject composition and leave the surrounding field transparent. Portrait aspect ratio as reference.",
+      "prompt": "Draw an entirely NEW full character portrait for the game's next set. Use the first original HANABI sprite for its matte near-white shapes, decisively cut angular black outlines and vivid accents concentrated at the tips, and the second original SEIZE sprite for its flow, sharp thin facial strokes and oversized quiet charcoal shapes. The references instruct art language only; invent the individual face, body, pose, outfit and silhouette in the subject. Do not copy their appearance. Add SUBTLE controlled real ink-brush texture only at 1 to 3 edge tips (coat hems, smoke or ice), a few delicate dry bristle lines and angular pigment breaks as accents. Keep the main surface cinematic matte 2D inked cel art with one hard shadow tone; no fully painterly canvas, no plastic, no bland generic anime face. Strong profile readability, thin clear eyelids, pale neutral white skin for humans, muted but distinct colors, fewer long fabric shapes and fewer wrinkles. Hands must have anatomically connected palm, thumb and four fingers and natural grip. Exact single connected cutout where possible. Vertical, complete silhouette with alpha 0 transparent surrounding and corners, slight margins. No poster, background, shading wash, text, floor cast-shadow or graphic UI. An old occult lamp spirit, original supernatural summon, completely made of dark indigo and blue-gray brush smoke, never a blue human man. One antique bronze very simple oil lamp with sharp spout near the bottom. A single slender dark smoke ribbon forms TWO slightly angular shoulders and a grand hood made of rising dry ink, with an empty dark face and TWO narrow gold eyes like cracks. Upper silhouette has two abstract smoke bands crossing as if folded, two plain brass bracelets hover on them. Eliminate hands, muscle, hair, skin and realistic facial anatomy. Keep a recognizable gentle Arabic engraved curve on lamp only, small dull gold headpiece integrated into smoke if needed, dark magic royal posture. At most 3 flowing brush masses, enough bright blue-gray shapes to read against dark gray game UI. No outlying mists, no separate pieces, all connected as one clear occult summoning silhouette.",
       "styleReferences": [
-        "C:\\Develop\\UnityProject\\UISeizeGame\\Assets\\00_WorkFolder\\PAP\\03_Sprites\\Profile\\DeckExpansion\\Apparition.png"
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Pheonix.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/Character.png"
       ],
       "width": 1024,
       "height": 1536,
-      "sha256": "7fcd0604646120453d2dfe83f78e3a55a39e8fd06b3f5f747c3c26b70c147b82"
+      "sha256": "065484b1b35565fcb48a463f3f9b2aea4975fe5e54fce7889e932047a16c6aa3"
     },
     {
       "id": "StoveVision",
@@ -228,7 +244,8 @@
       ],
       "width": 1774,
       "height": 887,
-      "sha256": "507a21a329641a0e74a0b52d5cf3e64c213843ac713abb624ef6a4b5dcea1a29"
+      "sha256": "c3b4eb2ed4ce4058f76e15c6419689af1634e3a6b886046c24190ac61fdf6edc",
+      "skinToneRefinementPrompt": "COLOR CORRECTION ONLY on this exact existing Wicked Chain game wide passive illustration. The only edit is only the exposed hand and fingers holding the matchstick entering from bottom left; leave the stove and its warm flame colors intact. Replace the yellow-beige, salmon or pink peach in the skin base with the existing game's porcelain off-white (neutral near-white around #f0eff3) and translate ONLY skin midtones/shadows into subdued neutral cool gray-violet, preserving the exact value structure and hard cel edges. Keep the artwork's original brushwork, angular contours, every black line on the face and hand, age, facial expression, hand anatomy and finger positions, composition, crop, framing, size, objects, background, all other hues and lighting. This is a tightly localized saturation/hue edit, same original artwork with the skin palette swapped. No new detail, no global color correction, no restyling, no edge glow. Retain the original opaque dark background and exact 2:1 horizontal image."
     },
     {
       "id": "RedRhythm",
@@ -333,7 +350,8 @@
       ],
       "width": 1774,
       "height": 887,
-      "sha256": "4ad2e2e60053c255802fccf79d953f58d638bd4e1f280c18c79cdc155c4b65a7"
+      "sha256": "3160fe3fe40d1cabae030befd268077cf74c5ccede349ebecfbd619a1ac04662",
+      "skinToneRefinementPrompt": "COLOR CORRECTION ONLY on this exact existing Wicked Chain game wide passive illustration. The only edit is only the visible exposed skin of the fist and fingers gripping the cane; keep the gold cane, crimson sleeve and purple backdrop. Replace the yellow-beige, salmon or pink peach in the skin base with the existing game's porcelain off-white (neutral near-white around #f0eff3) and translate ONLY skin midtones/shadows into subdued neutral cool gray-violet, preserving the exact value structure and hard cel edges. Keep the artwork's original brushwork, angular contours, every black line on the face and hand, age, facial expression, hand anatomy and finger positions, composition, crop, framing, size, objects, background, all other hues and lighting. This is a tightly localized saturation/hue edit, same original artwork with the skin palette swapped. No new detail, no global color correction, no restyling, no edge glow. Retain the original opaque dark background and exact 2:1 horizontal image."
     },
     {
       "id": "MeltingWax",
@@ -544,6 +562,259 @@
       "width": 1774,
       "height": 887,
       "sha256": "b2d8198e339709fc4a7eee8471f501f2c3c9e306266b97ca268e56c583ba1672"
+    },
+    {
+      "id": "OneSpark",
+      "category": "passive",
+      "name": "불씨 하나",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/OneSpark.png",
+      "transparent": false,
+      "prompt": "Create the original Wicked Chain wide passive illustration One Spark (no letters). Use the FIRST supplied image for the identity of our Match Girl: pale white hair, charcoal-and-red worn hood, cool porcelain-white skin, layered indie-anime ink. SECOND image ManaPower is the reference for the fine face and contour drawing, elegant shared game print style, dynamic but broad flat ink planes; do not draw its witch, star, patterns or streaks. Fresh intimate waist-up side-three-quarter composition: Match Girl occupies the left third in the black void, leaning in and cupping a realistically tiny burning match with a natural loose pinch below her face. Her hands are small and consistent with the figure, no giant hand, no prominent isolated finger. Her opposite hand edges into silhouette beneath the flame to shelter it, fingertips have a little soft ice-blue frost. A tiny sharp golden spark from the match is about to settle on one frosted tip, clean dark space around that moment. It reads as a tense story moment rather than a simple hand icon, with the ember the brightest focus. Small match clearly visible, taper naturally shaped incisive ivory and red flame, short ivory light on lashes/knuckles. Precisely flat black opaque backdrop across the complete right half and behind her, no stripes, slashes, lines, vignettes, rim aura, border or scenery. One bold cut shadow color, highly economical shapes, accurate hands and eyes, close to the visual family of both provided reference images. Wide 2:1 aspect, 1774 x 887 desired.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Profile/DeckExpansion2/MatchGirl.png",
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/ManaPower.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "2a2899973d78514f1f4bb037f4492d8a15e49f2e82c4a57df6b768e5c3ff8791"
+    },
+    {
+      "id": "GrandmasEmbrace",
+      "category": "passive",
+      "name": "할머니의 품",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/GrandmasEmbrace.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: A single tall, irregular amber match-flame encloses the silhouette of an elderly woman with both arms open. She reads immediately as a kindly grandmother from her bun, gentle posture and wide sleeves. Close up with black void on both sides. A small restrained orange core, the figure is flat black. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/Mephistopheles/BloodPact.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "cbb32dafa23c185b112b9315ed4cf33054036b843da45845d07805fe5970c267"
+    },
+    {
+      "id": "BloodStage",
+      "category": "passive",
+      "name": "핏빛 무대",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BloodStage.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: Overhead crop of a nearly-black charcoal wooden stage with a few broad, broken grain shapes well below the silhouette threshold. Four vivid red shoe prints curve away across the stage in a natural trail. Strong sole silhouettes, no foreground border or edges stretching across the frame. Most of the frame is still black. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/SnowBloodDrops.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "22dfcf762a96b4dcd389b3a01c8bbfe7d9b777a33c599a8969ca4f286b210a49"
+    },
+    {
+      "id": "BladedHeels",
+      "category": "passive",
+      "name": "칼날 굽",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BladedHeels.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: An extreme three-quarter side close-up of one elegant scarlet lacquered dance shoe and its threatening knife-like stiletto heel. Let the red shoe's upper come in close from the upper right, blade-shaped heel cuts clearly down near center. Ivory blade glint and broad black cut shadows. Keep the focus on the heel, against empty black. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/PocketWatch.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "56ac843ee736ce4db01370a347ac2936b8a6d84ae7491fb88568ee36559339fd"
+    },
+    {
+      "id": "Plague",
+      "category": "passive",
+      "name": "역병",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/Plague.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: A compact huddle of sharp rodent silhouettes, around three distinct rats with mouse ears and red eyes, emerging out of a turn of green-black pestilent smoke. Put most of the swarm in the lower left, let the few thick smoke curls rise from their paws. Black void surrounds the entire huddle. No room or floor decoration. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/Mephistopheles/BlackPoodle.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "365609edce16589827e62d03f40030ecb9e7fb32adc30c679c7b4cfca17c0df6"
+    },
+    {
+      "id": "March",
+      "category": "passive",
+      "name": "행진",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/March.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: Three or four legible rats file past in side profile from largest to smallest along a shallow curving composition, each with a distinct stride. The first rat leans into followership as one narrow real piper's instrument enters from upper left. One small organic breath-note shape at pipe tip. Empty black surrounds the figures, no stripe under them. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/BalanceRework/ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "a99e332e4f8b797198a8e073ff55460c1b4adc634e439ba803aa416cc2e1fceb"
+    },
+    {
+      "id": "IcicleBeard",
+      "category": "passive",
+      "name": "얼음 수염",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/IcicleBeard.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: In an extreme crop, a large pointed porcelain-white beard emerges from black and breaks into a bundled cascade of short pointed icicles, one overlapping pale cyan shadow family. Show just a fraction of a winter spirit's chin above it. The mass of the beard comes from the upper left and takes the whole center. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/BalanceRework/WinterTestament.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "251ff036de2036dc63c279fccfd85f374c70c7757c229db8e0d632d938e83d59"
+    },
+    {
+      "id": "WinterForest",
+      "category": "passive",
+      "name": "겨울 숲",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/WinterForest.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: Several sparse snow-laden conifers frame a central opening in a black forest. Icy muted blue and near-white snow on the fir branches, rendered with 2-3 crisp coat-like planes. A short visible puff of breath rises near the foreground and leads into the opening. No sky gradient, blank black between trees. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/ManaWater.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "c29f4574547d62be7cebd35dc7a35fed1b928fdc22b6c664dabbab49c7dc64e2"
+    },
+    {
+      "id": "SeaWitchBargain",
+      "category": "passive",
+      "name": "바다 마녀의 거래",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/SeaWitchBargain.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: An open shell necklace floats toward the left from a cropped porcelain-white hand as an ivory pair of lower legs stands on sparse silver knife points at right. A bold curve of the broken necklace cord links the exchange naturally. One sea-teal shell, faint wine red at a blade point, black space around it. Symbolic, no explicit injury details. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/Mephistopheles/BloodPact.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "e86c40a066bcec8f4b2aec4d6dffb5faf6bb69a2f730178239c704b407e76a50"
+    },
+    {
+      "id": "FullTransformation",
+      "category": "passive",
+      "name": "완전한 변신",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/FullTransformation.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: Close up on one anatomical shaggy transformative hand bursting upward out of a single cracked green glass potion bottle at the threshold of transformation. Charcoal claws and strong dark green glass planes, a controlled few gold-green shards near the neck, black all around. Thumb and four joined fingers, broad deliberate contours rather than realistic detail. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion/BoilingCauldron.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "91905bd9b652aa6370647e6da58370f461c6a01cd6960ad0e760aafaa1b84450"
+    },
+    {
+      "id": "HigherAndHigher",
+      "category": "passive",
+      "name": "높이, 더 높이",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/HigherAndHigher.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: One ivory feather wing made of candle wax sweeps steeply up toward a small pitch-black solar disc edged in ecru. The rising wing is cropped large at lower left, distinct amber flames cling to the highest tips. A small offset wax drop and bold clothing-like black cuts through the feather shapes. No straight graphic trail, only organic flare attached to the wing. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/BurnSpray.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "eb539e3ee9b82c78b402e01dc38d533e19b4f4e3808c0d58f3a92f80ab47ae06"
+    },
+    {
+      "id": "BurningClaws",
+      "category": "passive",
+      "name": "불붙은 발톱",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/BurningClaws.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: One charcoal simian paw swiping from the upper left with three foremost claw tips catching compact red-orange flames. Show the paw joints in a single stylized silhouette, one violet-gray light plane. Organically taper the attached tips of fire into the black void. No extra paw or wings. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/BurnSpray.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "12c464db0db23e6a1d1520686ef260c9ec277a0364f0f54ec7c1466049c71cdf"
+    },
+    {
+      "id": "WhalebonePeg",
+      "category": "passive",
+      "name": "고래 뼈 의족",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/WhalebonePeg.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: A dark blue captain's coat hem with a single intricate enough ivory whalebone peg leg stomping onto the ship planks. Close-up from deck level, just a few jagged board fragments beneath the peg create the sense of contact. The peg is the only bright object, with two simple cast shadow shapes. Black space above and to the left. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/BalanceRework/ThreeHorsemen.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "5107143b3384d619724ba194b8e6a5187bdc23829de6bba68b99454a9c783f4f"
+    },
+    {
+      "id": "OneMoreNight",
+      "category": "passive",
+      "name": "하룻밤 더",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/OneMoreNight.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: One open storybook lies low and quiet in deep black. A few cool ivory-cyan reflections on the actual page planes carry the suggestion of dawn. The book's full silhouette is small but readable in the lower center and the open black above gives it a hushed composition. No rays, frames, lamps or lettering. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/ManaWater.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "462945c4de4dc39b8b5faa735253199c8fe28adaaab64fe02cadae7e5c1edea7"
+    },
+    {
+      "id": "NextChapter",
+      "category": "passive",
+      "name": "다음 장",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/NextChapter.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: A tightly cropped open storybook with a single warm ivory and muted-gold page turning forward in a bold curled sweep, big from left to right. On the moving page are very few tiny illegible gold figures or marks, not real lettering. Black full-bleed behind, expressive large tapered brush shapes in the paper rather than decorative motion tracks. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/Mephistopheles/BloodPact.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "fb2a5f9489247787dea26b33f3dd8d4496082b83eb39a78346030d84a269e28d"
+    },
+    {
+      "id": "CocytusIce",
+      "category": "passive",
+      "name": "코키토스의 얼음",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/CocytusIce.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: A low perspective of the frozen Cocytus lake, made from a few huge angular blue-white plates emerging from pure black. Thick pieces visibly split at a bold crooked zigzag fracture wide enough to read, shallow ice shadows cool violet blue. Asymmetrical foreground, empty black lake beyond. No straight horizon or accent line. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/ManaWater.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "d009f40ae0b02473c0b6f59ff8bd070baa996177e30ff74dd3491d2b86dbe6ff"
+    },
+    {
+      "id": "FireGiant",
+      "category": "passive",
+      "name": "불의 거인",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/FireGiant.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: A distant fire giant rising from an irregular black depth, two huge charcoal-black shoulder planes and a near-black faceless visor carved by the warm light of one serrated orange flame crown. A few flame tips and an elbow emerge lower on the right from the darkness, no engulfing flame aura. A cropped bold silhouette on opaque pure black. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/BurnHouse.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "1ed21f6b7bfea19c4b3662adcc38818563ea62603fc512643b14eb2e17481c17"
+    },
+    {
+      "id": "Ragnarok",
+      "category": "passive",
+      "name": "라그나로크",
+      "path": "Assets/00_WorkFolder/PAP/03_Sprites/Passives/DeckExpansion2/Ragnarok.png",
+      "transparent": false,
+      "prompt": "Original illustrated passive card for the same Korean indie game Wicked Chain as the supplied existing asset. Study this reference for drawing language only, do not repeat its subject. Exact new art direction: One wide asymmetric World Tree silhouette breaking at the trunk and toppling. Its forked branches engulfed in several compact angular burning orange and ivory tongues, with broad black gaps between branches. Dramatically cropped branch at upper right. The whole tree reads alone against pure black. Draw as a bold editorial anime/ink illustration with physically connected shapes, exceptionally well designed silhouette, big flat single-step cel shadows, decisive variable-width black contour lines and clean near-white plus localized vivid accent. Match the reference’s economical lines, hand-drawn graphic cuts and sharp pointed forms, with a tiny bit of dry ink only at natural tips. No glossy generic AI finish, excessive facets, intricate textures or background clutter. Full-bleed 1774 x 887 wide 2:1 card. Background is opaque pure BLACK (#050505 or darker) and stays black to all canvas edges except cropped subject. Use negative space. Absolutely no straight or diagonal decorative stripes, streaks, border, separators, spotlights, backlight bars, banners, slanted panels, or colored bands behind the subject. Do not add any generic background accent shape. The only marks allowed emerge from the actual objects depicted. No text or UI.",
+      "styleReferences": [
+        "C:/Develop/UnityProject/UISeizeGame/Assets/00_WorkFolder/PAP/03_Sprites/Passives/BurnHouse.png"
+      ],
+      "width": 1774,
+      "height": 887,
+      "sha256": "198033318510f3f2e012c80f69e7b1d5a89e895637eaa79faaf7c95bf2c726ea"
     }
   ]
 }

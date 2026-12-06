@@ -7,6 +7,7 @@ using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using DG.Tweening;
+using Seize.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -270,6 +271,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             
             _currentEnemyView = view;
             _currentEnemyView.CharacterUIOpen();
+            SeizeAudio.Instance?.PlayWindowOpen();
         }
         
         private void SelectCaster(Unit.Unit unit, UnitView view)
@@ -285,6 +287,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             
             _currentView.CharacterUIOpen();
             _currentView.CharacterScaleOpen();
+            SeizeAudio.Instance?.PlayWindowOpen();
             PushCancel(CancelLayer.Caster, CancelUnit);
         }
 
@@ -304,7 +307,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             _currentView.CharacterUIClose();
             _currentView.DrawNeedCost(instance.CurrentCost);
             CursorManager.Instance.ActiveTarget();
-            
+            SeizeAudio.Instance?.PlaySkillSelect();
+
             PushCancel(CancelLayer.Skill, CancelSkill);
             return true;
         }

@@ -33,6 +33,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 8300000, guid: af751d42d61ecb344a5e63fae4144b06, type: 3}
   behindName: "\uADF9\uBCF8\uAC00"
-  behindDescription: "\uADF9\uBCF8\uAC00\uB294 \uADF9\uBCF8\uC744 \uC9E0\uB2E4 \uBAA8\uB4E0
-    \uAC83\uC774 \uADF8\uC758 \uBC14\uB78C\uB300\uB85C \uB9DE\uCDB0 \uD758\uB7EC\uAC04\uB2E4"
+  behindDescription: "모든 것이 그가 쓴 극본대로 흘러갔다.\n무대 위 누구도 대사를 바꿀 수 없었다."
   OpenEffect: {fileID: 0}

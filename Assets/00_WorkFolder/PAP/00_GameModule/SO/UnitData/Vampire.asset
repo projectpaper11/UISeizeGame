@@ -31,5 +31,5 @@ MonoBehaviour:
   knockbackImmune: 0
   bgmClip: {fileID: 0}
   behindName: "\uADC0\uC871"
-  behindDescription: "\uD5C8\uAE30\uC9C4 \uB9CC\uCC2C \uC774\uC5C8\uB2E4."
+  behindDescription: "만찬은 매일 밤 열렸다.\n아무리 마셔도 허기는 채워지지 않았다."
   OpenEffect: {fileID: 0}

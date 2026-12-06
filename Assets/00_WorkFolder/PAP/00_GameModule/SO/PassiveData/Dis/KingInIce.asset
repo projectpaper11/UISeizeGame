@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.PassiveDataSO
   deckTag: 17
   PassiveName: "얼음 속의 왕"
-  Description: "<link=\"stunt\"><color=#BBB>[행동 불가]</color></link> 상태인 적을 명중 시 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 3 부여\n\n<size=20><color=#AAAAAA>얼어붙은 자는 도망칠 수 없었고, 입은 쉬지 않았다.</color></size>"
+  Description: "<link=\"frost\"><color=#AEC9F5>[서리]</color></link>가 5 이상인 적을 명중 시 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 2 부여\n\n<size=20><color=#AAAAAA>얼어붙은 자는 도망칠 수 없었고, 입은 쉬지 않았다.</color></size>"
   Portrait: {fileID: 21300000, guid: 93b312bf87c94605837350071c585f16, type: 3}
   dataTrigger:
   - Trigger: 4
@@ -28,13 +28,13 @@ MonoBehaviour:
     - rid: 101
       type: {class: RequireStatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect, asm: Assembly-CSharp}
       data:
-        targetEffect: {fileID: 11400000, guid: b342aaadb899c9e40897081c86ed10dc, type: 2}
-        amount: 1
+        targetEffect: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
+        amount: 5
         checkCaster: 0
         exactAmount: 0
     - rid: 102
       type: {class: StatusEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
-        addCount: 3
+        addCount: 2
         targetType: 1

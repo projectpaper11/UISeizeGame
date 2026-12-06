@@ -44,6 +44,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public async UniTaskVoid BeginTurn(Team team)
         {
             IsBusy = true;
+            // 막간 대사가 나오는 동안에는 다음 턴을 시작하지 않는다
+            await UniTask.WaitUntil(() => !StoryInterlude.IsPlaying);
             CurrentTeam = team;
             SelectController.Instance.CloseAll();
             if (team == Team.Player)
@@ -64,6 +66,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                 turnWriter.ShowText(CurrentTurn.ToString());
                 SeizeAudio.Instance?.PlayAllyTurnStart();
                 SelectController.Instance.ReturnAll();
+            }
+            else if (team == Team.Enemy)
+            {
+                SeizeAudio.Instance?.PlayEnemyTurnStart();
             }
             turnPass.PassTurnCount(CurrentTurn, team);
             PublicCostManager.Instance.ChangeTeamCost(CurrentTeam, CurrentTurn);
