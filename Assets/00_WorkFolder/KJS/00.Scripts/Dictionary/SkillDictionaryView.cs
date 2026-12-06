@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.Video;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
@@ -31,6 +32,21 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         private SkillItem hoveredSlot;
         private SkillItem pinnedSlot;
+        private Button backButton;
+
+        private void Awake()
+        {
+            // 영상 패널을 뒤로 가기 버튼 아래에 두어, 영상이 떠 있어도 뒤로 가기 버튼 호버/클릭이 되게 함
+            foreach (Transform child in transform)
+                if (child.name == "Exit" && child.TryGetComponent(out backButton))
+                    break;
+            if (backButton == null || ItemPanel == null)
+                return;
+
+            ItemPanel.transform.SetParent(transform, false);
+            ItemPanel.transform.SetSiblingIndex(backButton.transform.GetSiblingIndex());
+            backButton.gameObject.AddComponent<DictionaryItemBack>().view = this;
+        }
 
         protected override void OnEnable()
         {
@@ -64,6 +80,10 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         // 영상 패널이 열려 있는 동안 아래 설명(이름/코스트/쿨다운/설명)을 클릭한 스킬로 고정
         private void Update()
         {
+            // 영상이 열려 있는 동안 뒤로 가기는 영상만 닫음 (도감 페이지 닫기는 막음)
+            if (backButton != null)
+                backButton.interactable = !IsItemOpen;
+
             if (pinnedSlot == null || (ItemPanel != null && ItemPanel.activeInHierarchy))
                 return;
 

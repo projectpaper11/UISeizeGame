@@ -21,6 +21,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         private int pageIndex;
 
         protected GameObject ItemPanel => itemPanel;
+        public bool IsItemOpen => itemPanel != null && itemPanel.activeSelf;
 
         private int PageCount => slots.Length == 0 || catalogEntries.Length == 0
             ? 0
@@ -55,6 +56,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         private void OnDisable()
         {
+            CloseItem();
+
             if (previousButton != null)
                 previousButton.onClick.RemoveListener(PreviousPage);
             if (nextButton != null)

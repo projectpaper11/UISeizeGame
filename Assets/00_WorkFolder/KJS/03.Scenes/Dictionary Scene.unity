@@ -2106,18 +2106,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 255117500}
   m_CullTransparentMesh: 1
---- !u!114 &272634961
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000001000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bb30dc14047fb84bad5002ee6ffcfba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.UIRotateOnHover
 --- !u!1 &311641888
 GameObject:
   m_ObjectHideFlags: 0
@@ -13422,7 +13410,6 @@ GameObject:
   - component: {fileID: 2000001005}
   - component: {fileID: 2000001004}
   - component: {fileID: 2000001003}
-  - component: {fileID: 272634961}
   - component: {fileID: 2000001002}
   m_Layer: 5
   m_Name: Exit
@@ -13430,7 +13417,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2000001001
 RectTransform:
   m_ObjectHideFlags: 0
