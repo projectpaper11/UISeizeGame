@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 12
   skillName: "세계를 태우는 불"
-  skillDescription: "적 하나에게 60% 피해.\n<link=\"combo\"><color=#FD5>[연격]</color></link> 1당 피해량 + 25%.\n명중 시 <link=\"burn\"><color=#F82>[화상]</color></link> 3 부여"
+  skillDescription: "적 하나에게 60% 피해 | 명중 시 <link=\"burn\"><color=#F82>[화상]</color></link> 3 부여\n<link=\"combo\"><color=#FD5>[연격]</color></link> 1당 피해량 + 25%"
   TargetType: 1
   Cost: 4
   castSound: {fileID: 0}

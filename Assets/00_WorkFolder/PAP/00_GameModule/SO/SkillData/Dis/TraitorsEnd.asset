@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 17
   skillName: "배신자의 최후"
-  skillDescription: "적 하나에게 120% 피해.\n대상의 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1당 피해량 + 10%.\n대상의 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1당 피해량 + 10%"
+  skillDescription: "적 하나에게 120% 피해 | 대상의 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1당 피해량 + 10%\n대상의 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1당 피해량 + 10%"
   TargetType: 1
   Cost: 3
   castSound: {fileID: 0}

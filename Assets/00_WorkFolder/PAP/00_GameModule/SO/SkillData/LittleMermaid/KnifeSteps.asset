@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 1
   skillName: "칼날 위의 걸음"
-  skillDescription: "적 하나에게 60% 피해.\n명중 시 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 2 부여\n자신도 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1 얻음"
+  skillDescription: "적 하나에게 60% 피해 | 명중 시 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 2 부여\n자신도 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1 얻음"
   TargetType: 1
   Cost: 1
   castSound: {fileID: 8300000, guid: 57401a20b6645206a5c776bc069ea133, type: 3}

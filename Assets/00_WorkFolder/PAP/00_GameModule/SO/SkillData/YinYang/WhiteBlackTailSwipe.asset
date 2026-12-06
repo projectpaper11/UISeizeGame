@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WhiteBlackTailSwipe
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   skillName: "\uAF2C\uB9AC\uCE58\uAE30-\uC74C\uC591"
-  skillDescription: "55% \uD53C\uD574\uB97C 2\uD68C \uC785\uD799\uB2C8\uB2E4.\n<link=\"shield\"><color=#9CF>[\uBCF4\uD638\uB9C9]</color></link> 5 \uC5BB\uC74C\n<link=\"oneweakness\"><color=#F11>[\uC77C\uC2DC \uC57D\uD654]</color></link> 1 \uBD80\uC5EC"
+  skillDescription: "55% 피해를 2회 입힙니다 | <link=\"oneweakness\"><color=#F11>[일시 약화]</color></link> 1 부여\n<link=\"shield\"><color=#9CF>[보호막]</color></link> 5 얻음"
   TargetType: 1
   Cost: 2
   castSound: {fileID: 8300000, guid: 57401a20b6645206a5c776bc069ea133, type: 3}

@@ -114,12 +114,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             DrawChargeCost();
 
             if (unit.Data.OpenEffect != null)
-            {
-                MMF_Player player = Instantiate(unit.Data.OpenEffect, transform.position, Quaternion.identity);
-                player.PlayFeedbacks();
-            }
+                PlayOpenEffectAsync(unit.Data.OpenEffect).Forget();
 
             originPos = transform.position;
+        }
+
+        // 최종전 시작처럼 막간 대사가 먼저 나오는 경우, 대사가 끝나고 화면이 걷힌 뒤에 등장 연출을 튼다
+        private async UniTaskVoid PlayOpenEffectAsync(MMF_Player prefab)
+        {
+            if (StoryInterlude.IsPlaying)
+                await UniTask.WaitUntil(() => !StoryInterlude.IsPlaying,
+                    cancellationToken: this.GetCancellationTokenOnDestroy());
+
+            MMF_Player player = Instantiate(prefab, transform.position, Quaternion.identity);
+            player.PlayFeedbacks();
         }
 
         protected virtual void InitEnemyUI()

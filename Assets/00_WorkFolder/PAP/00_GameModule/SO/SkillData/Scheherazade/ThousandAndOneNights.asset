@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 36
   skillName: "천하룻밤"
-  skillDescription: "적 하나에게 80% 피해.\n살아 있는 아군 소환물 1기당 공격력의 30%만큼 피해 증가.\n<link=\"combo\"><color=#FD5>[연격]</color></link> 1당 피해량 + 15%"
+  skillDescription: "적 하나에게 80% 피해 | <link=\"combo\"><color=#FD5>[연격]</color></link> 1당 피해량 + 15%\n살아 있는 아군 소환물 1기당 공격력의 30%만큼 피해 증가"
   TargetType: 1
   Cost: 3
   castSound: {fileID: 0}
