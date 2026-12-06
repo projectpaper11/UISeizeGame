@@ -14,14 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 16
   skillName: "\uC0BC\uB3C4\uCC9C\uC758 \uBB3C\uC0B4"
-  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 170% \uD53C\uD574\n\uBA85\uC911
+  skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 170% \uD53C\uD574 | \uBA85\uC911
     \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 1 \uBD80\uC5EC\n<link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link>\uAC00
     5 \uC774\uC0C1\uC778 \uC801\uC5D0\uAC8C \uD53C\uD574\uB7C9 +50%"
   TargetType: 4
   Cost: 3
-  castSound: {fileID: 8300000, guid: 6f7ab7a56d4209a4e9a8571c43f650d5, type: 3}
-  impactStyle: 3
   skillCooldown: 2
+  battleUseLimit: 0
+  impactStyle: 3
+  castSound: {fileID: 8300000, guid: 6f7ab7a56d4209a4e9a8571c43f650d5, type: 3}
   beforeSoloEffects:
   - rid: 101
   - rid: 102
@@ -51,13 +52,18 @@ MonoBehaviour:
         hits:
         - fixedDamage: 0
           percent: 170
+          attackPercentPerAlliedSummon: 0
+          countedSummonType: {fileID: 0}
           delay: 0
           isDirection: 1
+          impactStyle: 0
           vfx: {fileID: 11400000, guid: f828d0ae843f449eb68c83ab1cb3b045, type: 3}
+          impactSound: {fileID: 0}
           missVfx: {fileID: 0}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 11400000, guid: 858f837f3cb645bbbe1e0dd7268a6fbe, type: 2}
           onHitStacks: 1
+          requiredAllyForOnHitStatus: {fileID: 0}
           modifiers: []
           lastModifiers:
           - rid: 110

@@ -18,13 +18,19 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private const int NormalFragmentPerLevel = 5;
         private const int BossFragmentPerLevel = 30;
         private const float BonusRevealDelay = 0.15f;
-        private const float BonusFadeSeconds = 0.25f;
-        private const float BonusCountSeconds = 0.45f;
-        private const float BackingAlpha = 0.85f;
-        private const float BackingStartWidth = 0.4f;
-        private const float BackingHeightOneLine = 120f;
-        private const float BackingHeightTwoLines = 200f;
-        private const string ChainRestoredLine = "\n<size=35%> \n</size><size=85%><color=#E6E6E6>모든 사슬이 복구되었다.</color></size>";
+        private const float BackingAlpha = 1f;
+        private const float BackingStartWidth = 0.6f;
+        private const float DividerDrawSeconds = 0.45f;
+        private const float DividerAlpha = 0.9f;
+        private const float BonusTextLag = 0.12f;
+        private const float BonusFadeSeconds = 0.3f;
+        private const float BonusRiseDistance = 16f;
+        private const float BonusCountSeconds = 0.55f;
+        private const float BonusPunchScale = 0.08f;
+        private const float BonusPunchSeconds = 0.3f;
+        private const float ChainLineLag = 0.15f;
+        private const float ChainFadeSeconds = 0.5f;
+        private const string ChainRestoredLine = "모든 사슬이 복구되었다";
 
         [SerializeField] private CanvasGroup group;
         [SerializeField] private Image circleGradient;
@@ -36,6 +42,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         [SerializeField] private SceneIndex targetScene = SceneIndex.NULL;
         [SerializeField] private TextMeshProUGUI bonusText;
         [SerializeField] private Image bonusBacking;
+        [SerializeField] private Image bonusDivider;
+        [SerializeField] private TextMeshProUGUI chainText;
         [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private TutorialMain2 tutorial;
 
@@ -97,7 +105,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             // 승리 배너가 내려앉은 뒤에 보상 문구를 따로 띄워 눈에 들어오게 한다
             if (bonusText)
                 InsertBonusReveal(landedAt + BonusRevealDelay, addFragment,
-                    gameData.IsBossStage && !gameData.IsFinalStage ? ChainRestoredLine : "");
+                    gameData.IsBossStage && !gameData.IsFinalStage);
             _seq.AppendCallback(() => _canContinue = true);
             _seq.AppendCallback(() =>
             {
@@ -108,24 +116,43 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         }
 
-        private void InsertBonusReveal(float at, int fragment, string chainLine)
+        // 먹선 띠가 번지고 붉은 선이 그어지고 → 파편 수치가 떠오르며 올라가고 → (보스) 사슬 복구 문구가 천천히 번진다
+        private void InsertBonusReveal(float at, int fragment, bool chainRestored)
         {
-            bonusText.SetText(FormatBonus(0, chainLine));
-            _seq.Insert(at, bonusText.DOFade(1f, BonusFadeSeconds));
-            _seq.Insert(at, DOTween.To(() => 0, value => bonusText.SetText(FormatBonus(value, chainLine)),
-                fragment, BonusCountSeconds).SetEase(Ease.OutCubic));
+            if (bonusBacking)
+            {
+                _seq.Insert(at, bonusBacking.DOFade(BackingAlpha, DividerDrawSeconds));
+                _seq.Insert(at, bonusBacking.rectTransform.DOScaleX(1f, DividerDrawSeconds).From(BackingStartWidth).SetEase(Ease.OutCubic));
+            }
+            if (bonusDivider)
+            {
+                _seq.Insert(at, bonusDivider.DOFade(DividerAlpha, DividerDrawSeconds));
+                _seq.Insert(at, bonusDivider.rectTransform.DOScaleX(1f, DividerDrawSeconds).From(0f).SetEase(Ease.OutCubic));
+            }
 
-            if (!bonusBacking)
+            float textAt = at + BonusTextLag;
+            var textTrm = bonusText.rectTransform;
+            float textY = textTrm.anchoredPosition.y;
+            bonusText.SetText(FormatBonus(0));
+            _seq.Insert(textAt, bonusText.DOFade(1f, BonusFadeSeconds));
+            _seq.Insert(textAt, textTrm.DOAnchorPosY(textY, BonusFadeSeconds).From(new Vector2(textTrm.anchoredPosition.x, textY - BonusRiseDistance)).SetEase(Ease.OutCubic));
+            _seq.Insert(textAt, DOTween.To(() => 0, value => bonusText.SetText(FormatBonus(value)),
+                fragment, BonusCountSeconds).SetEase(Ease.OutCubic));
+            float countedAt = textAt + BonusCountSeconds;
+            _seq.Insert(countedAt, textTrm.DOPunchScale(Vector3.one * BonusPunchScale, BonusPunchSeconds, 6, 0f));
+
+            if (!chainRestored || !chainText)
                 return;
-            var backing = bonusBacking.rectTransform;
-            backing.sizeDelta = new Vector2(backing.sizeDelta.x,
-                chainLine.Length > 0 ? BackingHeightTwoLines : BackingHeightOneLine);
-            _seq.Insert(at, bonusBacking.DOFade(BackingAlpha, BonusFadeSeconds));
-            _seq.Insert(at, backing.DOScaleX(1f, BonusFadeSeconds).From(BackingStartWidth).SetEase(Ease.OutCubic));
+            var chainTrm = chainText.rectTransform;
+            float chainY = chainTrm.anchoredPosition.y;
+            chainText.SetText(ChainRestoredLine);
+            float chainAt = countedAt + ChainLineLag;
+            _seq.Insert(chainAt, chainText.DOFade(1f, ChainFadeSeconds).SetEase(Ease.OutSine));
+            _seq.Insert(chainAt, chainTrm.DOAnchorPosY(chainY, ChainFadeSeconds).From(new Vector2(chainTrm.anchoredPosition.x, chainY - BonusRiseDistance * 0.5f)).SetEase(Ease.OutCubic));
         }
 
-        private static string FormatBonus(int fragment, string chainLine) =>
-            $"<size=125%>파편 <color=#FF5A5A>+{fragment}</color></size>{chainLine}";
+        private static string FormatBonus(int fragment) =>
+            $"<size=55%><color=#D9D9D9><cspace=0.3em>파편</cspace></color></size>  +{fragment}";
 
         private void OnDestroy()
         {
@@ -149,7 +176,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
                 await tutorial.ShowAfterVictory().ToUniTask(cancellationToken: this.GetCancellationTokenOnDestroy());
 
             if (_interludeLines != null && StoryInterlude.Instance != null)
-                await StoryInterlude.Instance.PlayAsync(_interludeLines);
+                await StoryInterlude.Instance.PlayAsync(_interludeLines, holdBlack: true);
 
             if (_clearedRun)
                 SeungChunManager.RecordClear(BattleSetup.Instance.GameData);

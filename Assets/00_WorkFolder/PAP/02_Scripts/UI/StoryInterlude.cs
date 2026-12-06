@@ -2,6 +2,7 @@ using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using Febucci.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,7 +13,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
     // 클릭이나 Space/Enter로 넘긴다. 보여 주는 동안에는 전투 단축키와 다음 턴 진행이 멈춘다.
     public class StoryInterlude : MonoBehaviour
     {
+        private const float PanelFadeInSeconds = 0.6f;
+        private const float PanelFadeOutSeconds = 0.5f;
+        private const float LineFadeOutSeconds = 0.35f;
+        private const float LineGapSeconds = 0.12f;
+
         [SerializeField] private GameObject panel;
+        [SerializeField] private CanvasGroup panelGroup;
+        [SerializeField] private CanvasGroup lineGroup;
         [SerializeField] private TypewriterByCharacter writer;
         [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private UnitDataSO secondPhaseBoss; // 이 보스가 전투 중에 나타나면 페이즈 전환 대사를 보여 준다
@@ -58,7 +66,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private void Awake()
         {
             Instance = this;
-            panel.SetActive(false);
+            // 최종전은 씬이 열리자마자 검은 화면 그대로 대사를 시작한다 (전장이 잠깐 비치지 않게)
+            panel.SetActive(gameData.IsFinalStage);
             if (gameData.IsFinalStage)
                 PlayAsync(FinalBattleStart).Forget();
         }
@@ -88,17 +97,26 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
                 PlayAsync(SecondPhase).Forget();
         }
 
-        public async UniTask PlayAsync(string[] lines)
+        // holdBlack: 끝난 뒤 검은 화면을 걷지 않는다 (바로 다음 씬으로 넘어갈 때 화면이 한 번 비쳤다 다시 어두워지지 않게)
+        public async UniTask PlayAsync(string[] lines, bool holdBlack = false)
         {
             if (lines == null || _playing) return;
 
             _playing = true;
             BattleInput.Map?.Disable();
-            panel.SetActive(true);
-
-            foreach (string line in lines)
+            writer.ShowText("");
+            lineGroup.alpha = 1f;
+            if (!panel.activeSelf)
             {
-                writer.ShowText(line);
+                panelGroup.alpha = 0f;
+                panel.SetActive(true);
+                await FadeAsync(panelGroup, 1f, PanelFadeInSeconds);
+            }
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                lineGroup.alpha = 1f;
+                writer.ShowText(lines[i]);
                 await WaitPressAsync();
                 // 글자가 나오는 중에 누르면 먼저 끝까지 보여 준다
                 if (writer.isShowingText)
@@ -106,14 +124,34 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
                     writer.SkipTypewriter();
                     await WaitPressAsync();
                 }
+
+                // 다음 줄로 넘어갈 때 지금 줄을 스르륵 지운다 (마지막 줄은 패널과 함께 사라진다)
+                if (i < lines.Length - 1)
+                {
+                    await FadeAsync(lineGroup, 0f, LineFadeOutSeconds);
+                    await UniTask.Delay(System.TimeSpan.FromSeconds(LineGapSeconds), ignoreTimeScale: true);
+                }
             }
 
+            if (holdBlack)
+            {
+                await FadeAsync(lineGroup, 0f, PanelFadeOutSeconds);
+                BattleInput.Map?.Enable();
+                _playing = false;
+                return;
+            }
+
+            await FadeAsync(panelGroup, 0f, PanelFadeOutSeconds);
             panel.SetActive(false);
             // 마지막으로 누른 Space가 턴 종료로 이어지지 않게 한 프레임 뒤에 단축키를 켠다
             await UniTask.NextFrame();
             BattleInput.Map?.Enable();
             _playing = false;
         }
+
+        private async UniTask FadeAsync(CanvasGroup target, float alpha, float seconds) =>
+            await target.DOFade(alpha, seconds).SetEase(Ease.OutSine).SetUpdate(true).SetLink(gameObject)
+                .ToUniTask(cancellationToken: this.GetCancellationTokenOnDestroy());
 
         private static async UniTask WaitPressAsync()
         {
