@@ -259,8 +259,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
             if (team == Team.Enemy)
                 SwapBgm(data.bgmClip);
-            if (team == Team.Enemy && TurnManager.Instance.CurrentTurn > 0 && StoryInterlude.Instance != null)
-                StoryInterlude.Instance.OnBossSpawned(data);
 
             if (team == Team.Enemy && HasFinalBossCostBonus && !_finalBossSecondPhaseCostGranted)
             {

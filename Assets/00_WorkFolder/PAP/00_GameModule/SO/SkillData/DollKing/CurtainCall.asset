@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: CurtainCall
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.SkillDataSO
   deckTag: 32
-  skillName: "커튼콜"
-  skillDescription: "적 하나에게 150% 피해. 살아 있는 아군 줄인형 1기당 공격력의 30%만큼 피해 증가."
+  skillName: "\uCEE4\uD2BC\uCF5C"
+  skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 100% \uD53C\uD574. \uC0B4\uC544
+    \uC788\uB294 \uC544\uAD70 \uC904\uC778\uD615 1\uAE30\uB2F9 \uACF5\uACA9\uB825\uC758
+    30%\uB9CC\uD07C \uD53C\uD574 \uC99D\uAC00."
   TargetType: 1
-  Cost: 3
+  Cost: 2
+  skillCooldown: 1
+  battleUseLimit: 0
+  impactStyle: 0
   castSound: {fileID: 8300000, guid: 23ebe2062b825bb59c773a2e79c2a1a2, type: 3}
-  skillCooldown: 0
   beforeSoloEffects:
   - rid: 901
   - rid: 902
@@ -34,17 +38,22 @@ MonoBehaviour:
       data:
         hits:
         - fixedDamage: 0
-          percent: 150
-          delay: 0
-          isDirection: 0
-          vfx: {fileID: 11400000, guid: 3cd020f529624e369a112fa8f81ef47f, type: 3}
-          onHitStatus: {fileID: 0}
-          onHitStacks: 0
-          modifiers: []
-          lastModifiers: []
+          percent: 100
           attackPercentPerAlliedSummon: 30
           countedSummonType: {fileID: 11400000, guid: e963f50ec3aea167f563df51d0060863, type: 2}
+          delay: 0
+          isDirection: 0
+          impactStyle: 0
+          vfx: {fileID: 11400000, guid: 3cd020f529624e369a112fa8f81ef47f, type: 3}
+          impactSound: {fileID: 0}
+          missVfx: {fileID: 0}
+          freeNextUseOnMiss: 0
+          onHitStatus: {fileID: 0}
+          onHitStacks: 0
           requiredAllyForOnHitStatus: {fileID: 0}
+          modifiers: []
+          lastModifiers: []
+        suppressHitPassives: 0
     - rid: 102
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:

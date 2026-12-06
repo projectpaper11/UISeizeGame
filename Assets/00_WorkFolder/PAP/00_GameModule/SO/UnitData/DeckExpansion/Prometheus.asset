@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: Prometheus
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 160
-  damage: 10
-  cost: 7
+  health: 100
+  damage: 7
+  cost: 5
   unitName: "\uD504\uB85C\uBA54\uD14C\uC6B0\uC2A4"
   profile: {fileID: 6121299697807078342, guid: 0ddaa5de6a094400b20e24cf0a99c4b0, type: 3}
   skillDatas:

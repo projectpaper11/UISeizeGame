@@ -37,8 +37,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO
         private const int Act3FirstStage = 8;
         private const int FinalBossStage = 10;
         private const float Act1BossRate = 0.9f;   // 1막 보스 체력·공격력
-        private const float Act3Rate = 0.5f;       // 3막 일반 몬스터 체력·공격력
-        private const float FinalBossRate = 0.75f; // 최종 보스 체력·공격력
+        private const float Act3Rate = 1f;         // 3막 일반 몬스터 체력·공격력
+        private const float FinalBossRate = 1f;    // 최종 보스 체력·공격력
 
         public float HealthRate(int level, int stage, bool boss = false) =>
             Rate(healthBaseRate, healthPerLevel, healthPerStage, level, stage) * (boss ? bossHealthMultiplier : 1f) * ActRate(stage);

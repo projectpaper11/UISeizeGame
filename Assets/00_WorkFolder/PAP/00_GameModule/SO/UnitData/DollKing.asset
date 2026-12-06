@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 286
   damage: 4
-  cost: 6
+  cost: 5
   unitName: "\uC778\uD615\uC0AC"
   profile: {fileID: 8459918486342135947, guid: e908c8e0ab304a046b65bed9bcea1b47, type: 3}
   skillDatas:
@@ -28,10 +28,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9ca3e2a82ac04cb4b84bd341f1fb5d18, type: 2}
   - {fileID: 11400000, guid: 883be7cd013dc584d92e1090e75fffb5, type: 2}
   - {fileID: 11400000, guid: fa9487945e4140028e9c92dfbe25d650, type: 2}
-  - {fileID: 11400000, guid: 0ca61d79524dbbe42b3961d8ca918738, type: 2}
   isMain: 0
   knockbackImmune: 0
   bgmClip: {fileID: 8300000, guid: af751d42d61ecb344a5e63fae4144b06, type: 3}
   behindName: "\uADF9\uBCF8\uAC00"
-  behindDescription: "모든 것이 그가 쓴 극본대로 흘러갔다.\n무대 위 누구도 대사를 바꿀 수 없었다."
+  behindDescription: "\uBAA8\uB4E0 \uAC83\uC774 \uADF8\uAC00 \uC4F4 \uADF9\uBCF8\uB300\uB85C
+    \uD758\uB7EC\uAC14\uB2E4.\n\uBB34\uB300 \uC704 \uB204\uAD6C\uB3C4 \uB300\uC0AC\uB97C
+    \uBC14\uAFC0 \uC218 \uC5C6\uC5C8\uB2E4."
   OpenEffect: {fileID: 0}

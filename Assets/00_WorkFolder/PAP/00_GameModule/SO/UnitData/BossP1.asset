@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e65ea78b25de4d9886644e6a866f7774, type: 3}
   m_Name: BossP1
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
-  health: 300
-  damage: 6
+  health: 200
+  damage: 4
   cost: 6
   unitName: "\uB9C8\uB9AC\uC544"
   profile: {fileID: 673744819362801349, guid: 12207fa38c3030a4b81f2d92a34d4824, type: 3}

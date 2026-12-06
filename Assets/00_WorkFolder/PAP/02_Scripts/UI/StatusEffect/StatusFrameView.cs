@@ -20,10 +20,13 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
 
         public void Refresh(List<StatusInstance> instances)
         {
+            // 유닛이 죽거나 정리되어 틀이 파괴된 뒤에도 대기 중인 갱신이 들어올 수 있다
+            if (!this) return;
+
             StatusDescriptionManager.Instance.HideDescription();
             foreach (StatusInstance inst in instances)
             {
-                if (!_icons.TryGetValue(inst, out StatusIconView view))
+                if (!_icons.TryGetValue(inst, out StatusIconView view) || !view)
                 {
                     view = Instantiate(iconView, targetTrm);
                     view.Initialize(inst);
@@ -36,7 +39,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect
             {
                 if (!instances.Contains(inst))
                 {
-                    _icons[inst].RemoveView();
+                    if (_icons[inst]) _icons[inst].RemoveView();
                     _icons.Remove(inst);
                 }
             }

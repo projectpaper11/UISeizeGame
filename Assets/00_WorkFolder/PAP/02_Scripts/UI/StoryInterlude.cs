@@ -23,7 +23,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         [SerializeField] private CanvasGroup lineGroup;
         [SerializeField] private TypewriterByCharacter writer;
         [SerializeField] private CurrentGameDataSO gameData;
-        [SerializeField] private UnitDataSO secondPhaseBoss; // 이 보스가 전투 중에 나타나면 페이즈 전환 대사를 보여 준다
 
         private static readonly string[] AfterFirstBoss =
         {
@@ -91,11 +90,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
             return null;
         }
 
-        public void OnBossSpawned(UnitDataSO data)
-        {
-            if (data == secondPhaseBoss)
-                PlayAsync(SecondPhase).Forget();
-        }
+        // 1페이즈 보스가 쓰러지기 직전에 대사를 먼저 보여 주고, 끝난 뒤에 변신 연출이 이어진다 (Fate)
+        public UniTask PlaySecondPhaseAsync() => PlayAsync(SecondPhase);
 
         // holdBlack: 끝난 뒤 검은 화면을 걷지 않는다 (바로 다음 씬으로 넘어갈 때 화면이 한 번 비쳤다 다시 어두워지지 않게)
         public async UniTask PlayAsync(string[] lines, bool holdBlack = false)
