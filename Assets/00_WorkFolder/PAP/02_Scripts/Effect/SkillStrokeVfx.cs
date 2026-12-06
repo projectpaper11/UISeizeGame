@@ -7,7 +7,11 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
     [DisallowMultipleComponent]
     public sealed class SkillStrokeVfx : MonoBehaviour
     {
-        public enum Shape { Glow, Arc, Bolt, Threads, Shard, Feather, Flame, Bone, Flash, Shield, Drop, Link, Slash }
+        public enum Shape
+        {
+            Glow, Arc, Bolt, Threads, Shard, Feather, Flame, Bone, Flash, Shield, Drop, Link, Slash,
+            Match, Heel, Note, Harpoon, Page, Bottle, Crown, Wave, Teeth, Lamp, Bell, Wing, Crack
+        }
 
         [Serializable]
         private struct Layer
@@ -57,6 +61,35 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         {
             new(-0.47f, 0.29f), new(0, 0.49f), new(0.47f, 0.29f), new(0.36f, -0.14f),
             new(0, -0.5f), new(-0.36f, -0.14f), new(-0.47f, 0.29f)
+        };
+
+        private static readonly Vector2[] Crown =
+        {
+            new(-0.46f, -0.34f), new(-0.46f, 0.36f), new(-0.21f, 0.03f), new(0f, 0.48f),
+            new(0.21f, 0.03f), new(0.46f, 0.36f), new(0.46f, -0.34f)
+        };
+        private static readonly Vector2[] Bottle =
+        {
+            new(-0.15f, 0.49f), new(0.15f, 0.49f), new(0.15f, 0.21f), new(0.42f, -0.06f),
+            new(0.32f, -0.45f), new(-0.32f, -0.45f), new(-0.42f, -0.06f), new(-0.15f, 0.21f),
+            new(-0.15f, 0.49f)
+        };
+        private static readonly Vector2[] Crack =
+        {
+            new(-0.5f, 0.31f), new(-0.29f, 0.17f), new(-0.17f, 0.26f), new(-0.07f, -0.04f),
+            new(0.12f, 0.08f), new(0.27f, -0.14f), new(0.37f, -0.12f), new(0.5f, -0.39f)
+        };
+        private static readonly Vector2[] Wave =
+        {
+            new(-0.5f, -0.41f), new(-0.3f, -0.32f), new(-0.17f, 0.09f), new(0.11f, 0.41f),
+            new(0.43f, 0.4f), new(0.49f, 0.13f), new(0.26f, 0.29f), new(0.12f, 0.11f),
+            new(0.33f, -0.05f), new(0.47f, -0.42f)
+        };
+        private static readonly Vector2[] Wing =
+        {
+            new(-0.48f, -0.36f), new(-0.37f, 0.17f), new(0.05f, 0.43f), new(0.49f, 0.48f),
+            new(0.24f, 0.14f), new(0.4f, 0.18f), new(0.1f, -0.16f), new(0.24f, -0.08f),
+            new(-0.17f, -0.42f)
         };
 
         // The prefab calls this through its MMF player's play event.
@@ -148,6 +181,22 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
                 case Shape.Drop:
                     Quad(pose, new(-0.48f, -0.05f), new(-0.18f, -0.38f), new(0.48f, 0.43f), new(-0.39f, 0.27f));
                     break;
+                case Shape.Match:
+                    Line(pose, new(0, -0.5f), new(0, 0.29f), 0.015f, 0.028f);
+                    Disk(pose, new(0, 0.37f), 0.097f, 1f);
+                    break;
+                case Shape.Heel: Heel(pose); break;
+                case Shape.Note: Note(pose); break;
+                case Shape.Harpoon: Harpoon(pose); break;
+                case Shape.Page: Page(pose, t); break;
+                case Shape.Bottle: Path(pose, Bottle, 0.043f, false); break;
+                case Shape.Crown: Fan(pose, Crown, new(0, -0.25f)); break;
+                case Shape.Wave: Fan(pose, Wave, new(0.02f, -0.33f)); break;
+                case Shape.Teeth: Teeth(pose); break;
+                case Shape.Lamp: Lamp(pose); break;
+                case Shape.Bell: Bell(pose); break;
+                case Shape.Wing: Fan(pose, Wing, new(-0.29f, 0.06f)); break;
+                case Shape.Crack: Path(pose, Crack, 0.052f, true); break;
             }
         }
 
@@ -187,6 +236,56 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
                 float widthB = taper ? 0.005f + thickness * Mathf.Sin(b * Mathf.PI) * (0.42f + 0.58f * b) : thickness;
                 Quad(pose, from * 0.5f, to * 0.5f, to * (0.5f - widthB), from * (0.5f - widthA));
             }
+        }
+
+        private void Heel(Pose pose)
+        {
+            Quad(pose, new(-0.48f, -0.22f), new(-0.33f, -0.03f), new(0.23f, 0.02f), new(0.42f, -0.06f));
+            Quad(pose, new(-0.48f, -0.22f), new(0.4f, -0.16f), new(0.49f, 0.4f), new(0.17f, 0.19f));
+            Line(pose, new(0.39f, -0.07f), new(0.35f, -0.48f), 0.079f, 0.009f);
+        }
+
+        private void Note(Pose pose)
+        {
+            Disk(pose, new(-0.2f, -0.30f), 0.17f, 1f);
+            Line(pose, new(-0.07f, -0.3f), new(-0.07f, 0.44f), 0.034f, 0.034f);
+            Line(pose, new(-0.07f, 0.44f), new(0.31f, 0.21f), 0.058f, 0.018f);
+        }
+
+        private void Harpoon(Pose pose)
+        {
+            Line(pose, new(0, -0.5f), new(0, 0.28f), 0.02f, 0.025f);
+            Quad(pose, new(0, 0.5f), new(-0.16f, 0.14f), new(0, 0.23f), new(0.16f, 0.14f));
+        }
+
+        private void Page(Pose pose, float t)
+        {
+            var fold = new Vector2(Mathf.Lerp(-0.28f, 0.21f, t), 0.39f);
+            Quad(pose, new(-0.49f, -0.28f), fold, new(0.49f, 0.20f), new(0.28f, -0.46f));
+            Line(pose, fold, new(0.28f, -0.46f), 0.014f, 0.004f);
+        }
+
+        private void Teeth(Pose pose)
+        {
+            for (int i = -2; i <= 2; i++)
+            {
+                var root = new Vector2(i * 0.19f, 0.37f - i * i * 0.047f);
+                Line(pose, root, root + new Vector2(-i * 0.019f, -0.28f), 0.075f, 0.003f);
+            }
+        }
+
+        private void Lamp(Pose pose)
+        {
+            Quad(pose, new(-0.49f, 0.18f), new(-0.14f, 0.01f), new(0.33f, 0.13f), new(0.25f, -0.21f));
+            Line(pose, new(0.11f, -0.15f), new(0.12f, -0.32f), 0.058f, 0.12f);
+            Disk(pose, new(0.42f, 0.13f), 0.08f, 1f);
+            Line(pose, new(0.02f, 0.14f), new(0.12f, 0.33f), 0.14f, 0.023f);
+        }
+
+        private void Bell(Pose pose)
+        {
+            Quad(pose, new(-0.44f, -0.21f), new(-0.19f, 0.29f), new(0.19f, 0.29f), new(0.44f, -0.21f));
+            Disk(pose, new(0, -0.27f), 0.11f, 1f);
         }
 
         private void Threads(Pose pose)

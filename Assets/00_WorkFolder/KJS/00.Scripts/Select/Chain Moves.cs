@@ -72,6 +72,7 @@ public class ChainMoves : MonoBehaviour
     private readonly List<RectTransform> _hangingChains = new List<RectTransform>();   // 프레임이 매달린 긴 사슬
     private readonly List<Link> _links = new List<Link>();
     private bool _landed;
+    private int _impacts;       // 선택 후 박힌 사슬 수. 첫 사슬만 '촤르르', 나머지는 '칭'
     private Transform _frame;   // UI 프레임(RectTransform) 또는 월드 UnitView
     private RectTransform _linkContainer;
     private Vector3 _frameBaseScale;
@@ -147,7 +148,7 @@ public class ChainMoves : MonoBehaviour
     private void OnHoverEnter()
     {
         if (!_landed) return;
-        SeizeAudio.Instance?.PlaySelectChainRattle();
+        SeizeAudio.Instance?.PlaySelectHover();
         RattleChains(hoverRattle);
         Transform lift = frameSelection.DropTarget;   // 프레임과 같이 매달린 묶음
         lift.DOComplete();
@@ -227,7 +228,8 @@ public class ChainMoves : MonoBehaviour
     // 걸려 있던 사슬을 끊는다. 선택 안 된 칸은 프레임까지 떨어지며 사라진다
     private void BreakChains(bool isSelected)
     {
-        SeizeAudio.Instance?.PlaySelectChainBreak();
+        SeizeAudio.Instance?.StopSelectFlow();   // 위험 스테이지에서 계속 흐르던 끌림 소리도 여기서 끊긴다
+        SeizeAudio.Instance?.PlaySelectBreak();
         if (chainBreakEffect != null)
         {
             Vector3 breakPoint = FrameTopWorld();
@@ -379,7 +381,9 @@ public class ChainMoves : MonoBehaviour
     // 매달린 사슬이 덜컹이고, 옆 칸도 같이 울리고, 화면이 짧게 흔들린다
     private void Impact(Vector2 pushDir, Vector2 attachLocal)
     {
-        SeizeAudio.Instance?.PlaySelectChainImpact();
+        // 전투에서 사슬이 걸릴 때와 같은 소리로, 첫 사슬 '촤르르 칭칭칭' 뒤로 '칭' '칭'이 이어져 촤차착 박힌다
+        if (_impacts++ == 0) SeizeAudio.Instance?.PlaySeizeHook();
+        else SeizeAudio.Instance?.PlaySeizeTing();
         // 겹치는 펀치끼리 위치가 밀리지 않게 이전 것은 끝까지 마무리하고 새로 건다
         _punchPos?.Complete();
         _punchRot?.Complete();

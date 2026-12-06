@@ -490,7 +490,6 @@ GameObject:
   - component: {fileID: 42274600}
   - component: {fileID: 42274599}
   - component: {fileID: 42274598}
-  - component: {fileID: 42274597}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -517,18 +516,6 @@ RectTransform:
   m_AnchoredPosition: {x: 798.3032, y: -363.92505}
   m_SizeDelta: {x: 107.1799, y: 92.8585}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &42274597
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 42274595}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bb30dc14047fb84bad5002ee6ffcfba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.UIRotateOnHover
 --- !u!114 &42274598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4012,7 +3999,6 @@ GameObject:
   - component: {fileID: 187342720}
   - component: {fileID: 187342719}
   - component: {fileID: 187342718}
-  - component: {fileID: 187342717}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -4039,18 +4025,6 @@ RectTransform:
   m_AnchoredPosition: {x: 798.3032, y: -363.92505}
   m_SizeDelta: {x: 107.1799, y: 92.8585}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &187342717
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 187342715}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bb30dc14047fb84bad5002ee6ffcfba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.UIRotateOnHover
 --- !u!114 &187342718
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12278,7 +12252,6 @@ GameObject:
   - component: {fileID: 690574882}
   - component: {fileID: 690574881}
   - component: {fileID: 690574880}
-  - component: {fileID: 690574879}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -12305,18 +12278,6 @@ RectTransform:
   m_AnchoredPosition: {x: 798.3032, y: -363.92505}
   m_SizeDelta: {x: 107.1799, y: 92.8585}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &690574879
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 690574877}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bb30dc14047fb84bad5002ee6ffcfba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.UIRotateOnHover
 --- !u!114 &690574880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12424,7 +12385,6 @@ GameObject:
   - component: {fileID: 699111088}
   - component: {fileID: 699111087}
   - component: {fileID: 699111086}
-  - component: {fileID: 699111089}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -12546,18 +12506,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 699111084}
   m_CullTransparentMesh: 1
---- !u!114 &699111089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 699111084}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bb30dc14047fb84bad5002ee6ffcfba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.UIRotateOnHover
 --- !u!1 &717500679
 GameObject:
   m_ObjectHideFlags: 0
@@ -20299,7 +20247,6 @@ GameObject:
   - component: {fileID: 1182952203}
   - component: {fileID: 1182952202}
   - component: {fileID: 1182952201}
-  - component: {fileID: 1182952200}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -20326,18 +20273,6 @@ RectTransform:
   m_AnchoredPosition: {x: 798.3032, y: -363.92505}
   m_SizeDelta: {x: 107.1799, y: 92.8585}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1182952200
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1182952198}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bb30dc14047fb84bad5002ee6ffcfba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.UIRotateOnHover
 --- !u!114 &1182952201
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30811,7 +30746,6 @@ GameObject:
   - component: {fileID: 1848696804}
   - component: {fileID: 1848696803}
   - component: {fileID: 1848696802}
-  - component: {fileID: 1848696801}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -30838,18 +30772,6 @@ RectTransform:
   m_AnchoredPosition: {x: 798.3032, y: -363.92505}
   m_SizeDelta: {x: 107.1799, y: 92.8585}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1848696801
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1848696799}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bb30dc14047fb84bad5002ee6ffcfba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.UIRotateOnHover
 --- !u!114 &1848696802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31200,7 +31122,6 @@ GameObject:
   - component: {fileID: 1864353351}
   - component: {fileID: 1864353350}
   - component: {fileID: 1864353349}
-  - component: {fileID: 1864353348}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -31227,18 +31148,6 @@ RectTransform:
   m_AnchoredPosition: {x: 798.3032, y: -363.92505}
   m_SizeDelta: {x: 107.1799, y: 92.8585}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1864353348
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1864353346}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bb30dc14047fb84bad5002ee6ffcfba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.UIRotateOnHover
 --- !u!114 &1864353349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35437,7 +35346,6 @@ GameObject:
   - component: {fileID: 2100418829}
   - component: {fileID: 2100418828}
   - component: {fileID: 2100418827}
-  - component: {fileID: 2100418826}
   m_Layer: 0
   m_Name: Button
   m_TagString: Untagged
@@ -35464,18 +35372,6 @@ RectTransform:
   m_AnchoredPosition: {x: 798.3032, y: -363.92505}
   m_SizeDelta: {x: 107.1799, y: 92.8585}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2100418826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2100418824}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bb30dc14047fb84bad5002ee6ffcfba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Dictionary.UIRotateOnHover
 --- !u!114 &2100418827
 MonoBehaviour:
   m_ObjectHideFlags: 0

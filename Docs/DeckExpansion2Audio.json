@@ -1,6 +1,8 @@
 {
   "합계": {
-    "연결": 39
+    "연결": 39,
+    "전용연출": 39,
+    "추가시전연출": 3
   },
   "결과": [
     {
@@ -20,7 +22,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/464/464052_9395330-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/MatchGirl/MatchstickImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Match · Flash · Flame · Shard"
     },
     {
       "유닛": "성냥팔이 소녀",
@@ -39,7 +44,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/826/826338_189858-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/MatchGirl/FadingLightImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Flame · Arc · Shard"
     },
     {
       "유닛": "빨간 구두",
@@ -58,7 +66,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/151/151207_140737-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/RedShoes/StepImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Heel · Flash · Crack · Drop"
     },
     {
       "유닛": "빨간 구두",
@@ -77,7 +88,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/753/753292_13973196-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/RedShoes/EndlessDanceImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Heel · Slash · Drop"
     },
     {
       "유닛": "피리 부는 사나이",
@@ -96,7 +110,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/529/529982_9159316-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/PiedPiper/RatcatcherTuneImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Arc · Note"
     },
     {
       "유닛": "피리 부는 사나이",
@@ -115,7 +132,11 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/590/590174_13308993-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/PiedPiper/LivelyAirImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Note · Arc",
+      "시전연출": "Assets/00_WorkFolder/PAP/04_Prefabs/Effects/DeckExpansion2/LivelyAirCast.prefab"
     },
     {
       "유닛": "모로즈코",
@@ -134,7 +155,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/452/452645_612689-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Morozko/AreYouWarmImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Link · Crack · Shard · Glow"
     },
     {
       "유닛": "모로즈코",
@@ -153,7 +177,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/213/213579_154322-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Morozko/IceStaffImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Crack · Shard · Bolt · Flash"
     },
     {
       "유닛": "인어공주",
@@ -166,13 +193,16 @@
       "상태": "연결",
       "클립": "Assets/00_WorkFolder/KJS/05.Sounds/HitClips/DeckExpansion2/KnifeSteps.wav",
       "클립GUID": "18e44c2cf4e54a0fae409221c0d53619",
-      "길이초": 0.797,
+      "길이초": 0.8,
       "제목": "Knife slice by NeoSpica",
       "원본URL": "https://freesound.org/people/NeoSpica/sounds/504610/",
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/504/504610_7704891-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/LittleMermaid/KnifeStepsImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Harpoon · Drop · Slash"
     },
     {
       "유닛": "인어공주",
@@ -191,7 +221,11 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/210/210428_71257-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/LittleMermaid/DeepSeaChillImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Wave · Crack · Shard",
+      "시전연출": "Assets/00_WorkFolder/PAP/04_Prefabs/Effects/DeckExpansion2/DeepSeaChillCast.prefab"
     },
     {
       "유닛": "인어공주",
@@ -204,13 +238,16 @@
       "상태": "연결",
       "클립": "Assets/00_WorkFolder/KJS/05.Sounds/HitClips/DeckExpansion2/SeaWitchDagger.wav",
       "클립GUID": "39d6f584c67342e9add554518680eb8f",
-      "길이초": 0.482,
+      "길이초": 0.48,
       "제목": "Knife Swing 1_7 by Joao_Janz",
       "원본URL": "https://freesound.org/people/Joao_Janz/sounds/485269/",
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/485/485269_9961300-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/LittleMermaid/SeaWitchDaggerImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Slash · Harpoon · Drop"
     },
     {
       "유닛": "지킬과 하이드",
@@ -229,7 +266,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/333/333259_5273348-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/JekyllHyde/TransformationImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Bottle · Arc · Wave · Crack · Shard"
     },
     {
       "유닛": "지킬과 하이드",
@@ -248,7 +288,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/569/569541_12816528-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/JekyllHyde/CaneFlurryImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Bone · Slash · Flash · Shard"
     },
     {
       "유닛": "지킬과 하이드",
@@ -261,13 +304,16 @@
       "상태": "연결",
       "클립": "Assets/00_WorkFolder/KJS/05.Sounds/HitClips/DeckExpansion2/HydeGrin.wav",
       "클립GUID": "1b6857e7b08f45a794e2e2836bc0e327",
-      "길이초": 0.958,
+      "길이초": 0.96,
       "제목": "Hit Swing Sword by CogFireStudios",
       "원본URL": "https://freesound.org/people/CogFireStudios/sounds/547038/",
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/547/547038_7614679-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/JekyllHyde/HydeGrinImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Arc · Teeth · Slash · Flash"
     },
     {
       "유닛": "이카로스",
@@ -286,7 +332,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/414/414671_6651484-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Icarus/FeatherVolleyImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Feather · Flame · Flash"
     },
     {
       "유닛": "이카로스",
@@ -305,7 +354,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/877/877979_19512113-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Icarus/TowardTheSunImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Link · Wing · Flame · Glow"
     },
     {
       "유닛": "이카로스",
@@ -318,13 +370,16 @@
       "상태": "연결",
       "클립": "Assets/00_WorkFolder/KJS/05.Sounds/HitClips/DeckExpansion2/Fall.wav",
       "클립GUID": "9885d86006cd4bfca53c1bcd03142a43",
-      "길이초": 0.394,
+      "길이초": 0.86,
       "제목": "Whoosh - Weighted string - Airy whistle by Sadiquecat",
       "원본URL": "https://freesound.org/people/Sadiquecat/sounds/855733/",
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/855/855733_5287430-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Icarus/FallImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Wing · Flame · Flash · Crack"
     },
     {
       "유닛": "서쪽 마녀",
@@ -343,7 +398,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/753/753334_13973196-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/WickedWitch/GoldenCapImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Crown · Arc · Wing"
     },
     {
       "유닛": "서쪽 마녀",
@@ -362,7 +420,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/267/267887_5025429-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/WickedWitch/BurnTheScarecrowImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Threads · Flame · Shard"
     },
     {
       "유닛": "서쪽 마녀",
@@ -381,7 +442,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/657/657541_6142149-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/WickedWitch/WitchCurseImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Shield · Crack · Drop · Arc"
     },
     {
       "유닛": "에이해브 선장",
@@ -394,13 +458,16 @@
       "상태": "연결",
       "클립": "Assets/00_WorkFolder/KJS/05.Sounds/HitClips/DeckExpansion2/HarpoonThrow.wav",
       "클립GUID": "4f288e540f074ae79c3bb9f0ce150682",
-      "길이초": 0.596,
+      "길이초": 0.6,
       "제목": "Arrow Flying 2 by Ali_6868",
       "원본URL": "https://freesound.org/people/Ali_6868/sounds/384910/",
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/384/384910_984733-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Ahab/HarpoonThrowImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Harpoon · Threads · Flash · Drop"
     },
     {
       "유닛": "에이해브 선장",
@@ -419,7 +486,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/376/376794_6128004-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Ahab/BloodyWakeImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Wave · Slash"
     },
     {
       "유닛": "에이해브 선장",
@@ -438,7 +508,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/384/384909_984733-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Ahab/HarpoonVolleyImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Harpoon · Flash"
     },
     {
       "유닛": "에이해브 선장",
@@ -457,7 +530,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/353/353233_5477651-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Ahab/QuarterdeckOathImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Bell · Link · Harpoon"
     },
     {
       "유닛": "셰에라자드",
@@ -476,7 +552,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/144/144110_401105-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Scheherazade/StoryFragmentImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Page · Shard · Flash"
     },
     {
       "유닛": "셰에라자드",
@@ -495,7 +574,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/880/880769_19512113-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Scheherazade/RubTheLampImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Lamp · Flame · Arc · Flash"
     },
     {
       "유닛": "셰에라자드",
@@ -514,7 +596,11 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/500/500911_6714882-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Scheherazade/ThousandAndOneNightsImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Page · Slash · Flash",
+      "시전연출": "Assets/00_WorkFolder/PAP/04_Prefabs/Effects/DeckExpansion2/ThousandAndOneNightsCast.prefab"
     },
     {
       "유닛": "셰에라자드",
@@ -533,7 +619,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/879/879797_19512113-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Scheherazade/UntilTomorrowNightImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Page · Slash · Flash"
     },
     {
       "유닛": "디스",
@@ -552,7 +641,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/569/569109_10612333-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Dis/SixWingWindImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Wing"
     },
     {
       "유닛": "디스",
@@ -565,13 +657,16 @@
       "상태": "연결",
       "클립": "Assets/00_WorkFolder/KJS/05.Sounds/HitClips/DeckExpansion2/ThreeMouths.wav",
       "클립GUID": "49b5329f340f4d2292cc739584fc9366",
-      "길이초": 0.528,
+      "길이초": 0.53,
       "제목": "Horror / Zombie - Biting on bones by Breviceps",
       "원본URL": "https://freesound.org/people/Breviceps/sounds/445987/",
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/445/445987_9159316-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Dis/ThreeMouthsImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Teeth · Flash"
     },
     {
       "유닛": "디스",
@@ -590,7 +685,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/342/342546_3562222-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Dis/FrozenLakeImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Link · Crack · Shard"
     },
     {
       "유닛": "디스",
@@ -609,7 +707,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/221/221528_1038806-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Dis/TraitorsEndImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Bolt · Crack · Shard · Drop"
     },
     {
       "유닛": "수르트",
@@ -628,7 +729,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/876/876166_19429311-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Surtr/FlameSwordImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Slash · Flame"
     },
     {
       "유닛": "수르트",
@@ -647,7 +751,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/260/260555_3968707-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Surtr/MuspelFlameImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Crack · Flame · Shard"
     },
     {
       "유닛": "수르트",
@@ -666,7 +773,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/637/637523_612689-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Surtr/AshesImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Flame · Arc · Shard"
     },
     {
       "유닛": "수르트",
@@ -685,7 +795,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/592/592000_5487341-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Surtr/WorldFireImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Flash · Crack · Flame · Wave"
     },
     {
       "유닛": "쥐 떼",
@@ -704,7 +817,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/536/536753_1415754-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/RatSwarm/GnawImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Teeth · Drop"
     },
     {
       "유닛": "날개 달린 원숭이",
@@ -723,7 +839,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/877/877978_19512113-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/WingedMonkey/SnatchImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Wing · Slash · Shard"
     },
     {
       "유닛": "램프의 정령",
@@ -742,7 +861,10 @@
       "라이선스": "CC0 1.0",
       "라이선스URL": "https://creativecommons.org/publicdomain/zero/1.0/",
       "다운로드URL": "https://cdn.freesound.org/previews/442/442774_71257-hq.mp3",
-      "다운로드일": "2026-12-04"
+      "다운로드일": "2026-12-04",
+      "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/LampJinn/OneWishImpact.prefab",
+      "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
+      "연출형태": "Lamp · Arc · Link · Flash"
     }
   ]
 }

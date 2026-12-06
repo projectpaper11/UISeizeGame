@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 11400000}
   - component: {fileID: 11400001}
   m_Layer: 0
-  m_Name: BlizzardSleighImpact
+  m_Name: SixWingWindImpact
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -238,9 +238,9 @@ MonoBehaviour:
         PlayMethod: 2
         PoolSize: 10
         UseLegacyEventsMode: 0
-        StopSoundOnFeedbackStop: 1
-        MinVolume: 0.8
-        MaxVolume: 0.8
+        StopSoundOnFeedbackStop: 0
+        MinVolume: 0.82
+        MaxVolume: 0.82
         MinPitch: 1
         MaxPitch: 1
         SfxAudioMixerGroup: {fileID: -7867424038866107404, guid: 8b9bdd83fc3cfe44cbef6f013e0672d9, type: 2}
@@ -293,116 +293,66 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.Effect.SkillStrokeVfx
   material: {fileID: 2100000, guid: 7a49da38f02742f4af9d9a4cab6cc197, type: 2}
-  offset: {x: 0, y: 0.8}
-  shake: 0
+  offset: {x: 0, y: 0.69}
+  shake: 0.07
   layers:
-  - shape: 12
-    color: {r: 0.2, g: 0.3294, b: 0.5451, a: 1}
-    offset: {x: -0.63, y: -0.45}
-    travel: {x: 1.46, y: 0.77}
-    size: {x: 4.9, y: 1.6}
-    angle: 174
-    spin: 0
+  - shape: 24
+    color: {r: 0.37647, g: 0.32157, b: 0.42353, a: 1}
+    offset: {x: -0.32, y: -0.25}
+    travel: {x: -0.77, y: 0.38}
+    size: {x: 1.77, y: 1.04}
+    angle: -12
+    spin: 67
     delay: 0
+    duration: 0.53
+    endScale: 1
+  - shape: 24
+    color: {r: 0.43137, g: 0.61569, b: 0.93725, a: 1}
+    offset: {x: 0.34, y: -0.1}
+    travel: {x: 0.76, y: 0.65}
+    size: {x: 1.48, y: 0.83}
+    angle: -111
+    spin: -56
+    delay: 0.07
+    duration: 0.55
+    endScale: 1
+  - shape: 24
+    color: {r: 0.64706, g: 0.88627, b: 1, a: 1}
+    offset: {x: -0.33, y: 0.39}
+    travel: {x: -0.67, y: 0.57}
+    size: {x: 1.23, y: 0.65}
+    angle: 14
+    spin: 45
+    delay: 0.14
+    duration: 0.49
+    endScale: 1
+  - shape: 24
+    color: {r: 0.37647, g: 0.32157, b: 0.42353, a: 1}
+    offset: {x: 0.25, y: 0.48}
+    travel: {x: 0.64, y: 0.63}
+    size: {x: 1.35, y: 0.69}
+    angle: -156
+    spin: -40
+    delay: 0.21
+    duration: 0.48
+    endScale: 1
+  - shape: 24
+    color: {r: 0.64706, g: 0.88627, b: 1, a: 1}
+    offset: {x: -0.36, y: 0.54}
+    travel: {x: -0.66, y: 0.67}
+    size: {x: 1.07, y: 0.62}
+    angle: 46
+    spin: 79
+    delay: 0.28
+    duration: 0.46
+    endScale: 1
+  - shape: 24
+    color: {r: 0.37647, g: 0.32157, b: 0.42353, a: 1}
+    offset: {x: 0.31, y: 0.61}
+    travel: {x: 0.83, y: 0.66}
+    size: {x: 1.02, y: 0.58}
+    angle: -112
+    spin: -68
+    delay: 0.34
     duration: 0.45
-    endScale: 1.32
-  - shape: 12
-    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 1}
-    offset: {x: -0.7, y: -0.44}
-    travel: {x: 1.5, y: 0.74}
-    size: {x: 4.5, y: 1.25}
-    angle: 166
-    spin: 0
-    delay: 0
-    duration: 0.41
-    endScale: 1.35
-  - shape: 8
-    color: {r: 1, g: 0.9647, b: 0.9412, a: 1}
-    offset: {x: 0.62, y: 0.1}
-    travel: {x: 0, y: 0}
-    size: {x: 1.57, y: 1.11}
-    angle: -21
-    spin: 0
-    delay: 0.03
-    duration: 0.24
-    endScale: 0.37
-  - shape: 4
-    color: {r: 1, g: 0.9647, b: 0.9412, a: 0.92}
-    offset: {x: 0.3172, y: 0.1906}
-    travel: {x: 0.9875, y: 0.5933}
-    size: {x: 0.23, y: 0.18}
-    angle: 31
-    spin: 26
-    delay: 0.07
-    duration: 0.38
-    endScale: 0.48
-  - shape: 4
-    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 0.92}
-    offset: {x: 0.0864, y: 0.3598}
-    travel: {x: 0.3138, y: 1.3069}
-    size: {x: 0.35, y: 0.27}
-    angle: 76.49896794919948
-    spin: -39
-    delay: 0.095
-    duration: 0.46
-    endScale: 0.48
-  - shape: 4
-    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 0.92}
-    offset: {x: -0.185, y: 0.3204}
-    travel: {x: -0.7681, y: 1.3302}
-    size: {x: 0.23, y: 0.36}
-    angle: 120.00292716619005
-    spin: 52
-    delay: 0.12
-    duration: 0.54
-    endScale: 0.48
-  - shape: 4
-    color: {r: 1, g: 0.9647, b: 0.9412, a: 0.92}
-    offset: {x: -0.3612, y: 0.0801}
-    travel: {x: -1.1247, y: 0.2495}
-    size: {x: 0.35, y: 0.18}
-    angle: 167.49345308208473
-    spin: -65
-    delay: 0.07
-    duration: 0.38
-    endScale: 0.48
-  - shape: 4
-    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 0.92}
-    offset: {x: -0.3236, y: -0.1795}
-    travel: {x: -1.1753, y: -0.6518}
-    size: {x: 0.23, y: 0.27}
-    angle: 209.0127498946203
-    spin: 78
-    delay: 0.095
-    duration: 0.46
-    endScale: 0.48
-  - shape: 4
-    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 0.92}
-    offset: {x: -0.0739, y: -0.3625}
-    travel: {x: -0.3068, y: -1.505}
-    size: {x: 0.35, y: 0.36}
-    angle: 258.47760978325357
-    spin: -91
-    delay: 0.12
-    duration: 0.54
-    endScale: 0.48
-  - shape: 4
-    color: {r: 1, g: 0.9647, b: 0.9412, a: 0.92}
-    offset: {x: 0.1739, y: -0.3266}
-    travel: {x: 0.5415, y: -1.0168}
-    size: {x: 0.23, y: 0.18}
-    angle: 298.0363160591605
-    spin: 104
-    delay: 0.07
-    duration: 0.38
-    endScale: 0.48
-  - shape: 4
-    color: {r: 0.4902, g: 0.851, b: 0.9216, a: 0.92}
-    offset: {x: 0.3637, y: -0.0678}
-    travel: {x: 1.3213, y: -0.2462}
-    size: {x: 0.35, y: 0.27}
-    angle: 349.4446318159327
-    spin: -117
-    delay: 0.095
-    duration: 0.46
-    endScale: 0.48
+    endScale: 1

@@ -34,7 +34,7 @@ MonoBehaviour:
       type: {class: FeedbackDirectionEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
-        player: {fileID: 11400000, guid: d904f57c70f44c09981b729d43c1e217, type: 3}
+        player: {fileID: 11400000, guid: c548cd690ed5452fa5d17aba8210d3d0, type: 3}
     - rid: 102
       type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:

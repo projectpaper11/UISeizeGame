@@ -99,18 +99,22 @@ namespace _00.Scripts.Select
         }
 
         // 사슬에 매달린 채 내려오다 살짝 지나쳤다가(OutBack) 걸리고, 걸린 반동으로 한 번 흔들린다
+        // 내려오기 시작해서 사슬이 팽팽히 걸리기까지의 시간.
+        // OutBack은 목표를 지나쳤다 돌아오는데, 가장 많이 지나쳐 되돌아서는 순간이 걸리는 순간이다
+        // (DOTween OutBack: u=t-1 일 때 u²((s+1)u+s)+1 → 꼭짓점 u = -2s/3(s+1))
+        public float CatchTime => dropDuration * (1f - 2f * dropOvershoot / (3f * (dropOvershoot + 1f)));
+
         public void ShowDownFrame()
         {
-            SeizeAudio.Instance?.PlaySelectChainSlide();
             OnShowDownStarted?.Invoke();
             DropTarget.DOLocalMoveY(dropY, dropDuration)
                 .SetEase(Ease.OutBack, dropOvershoot)
-                .OnComplete(() =>
-                {
-                    SeizeAudio.Instance?.PlaySelectFrameCatch();
-                    _target.DOPunchRotation(new Vector3(0f, 0f, catchSwing), 0.8f, 5, 0.6f);
-                    OnShownDown?.Invoke();
-                });
+                .OnComplete(() => OnShownDown?.Invoke());
+            DOVirtual.DelayedCall(CatchTime, () =>
+            {
+                SeizeAudio.Instance?.PlaySelectFrameCatch();
+                _target.DOPunchRotation(new Vector3(0f, 0f, catchSwing), 0.8f, 5, 0.6f);
+            }).SetLink(gameObject);
         }
     }
 }

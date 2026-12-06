@@ -53,6 +53,8 @@ public class SelectionManager : MonoBehaviour
             repairText.SetText("끝.");
         }
 
+        SeizeAudio.Instance?.StartSelectFlow();   // 사슬이 흘러내리는 동안 계속 '스르르륵'
+
         _randomQueue = new Queue<FrameSelection>();
         index = Random.Range(0, _rects.Count);
 
@@ -157,12 +159,18 @@ public class SelectionManager : MonoBehaviour
 
         Sequence seq = DOTween.Sequence().SetLink(gameObject);
         int i = 0;
+        float lastCatch = 0f;
         while (_randomQueue.Count > 0)
         {
             FrameSelection frame = _randomQueue.Dequeue();
             if (!frame.gameObject.activeSelf) continue;
-            seq.InsertCallback(startDelay + dropInterval * i++, frame.ShowDownFrame).ToUniTask().Forget();
+            float at = startDelay + dropInterval * i++;
+            seq.InsertCallback(at, frame.ShowDownFrame).ToUniTask().Forget();
+            lastCatch = at + frame.CatchTime;
         }
+
+        if (!currentGameDataSO.IsBossStage)
+            seq.InsertCallback(lastCatch, () => SeizeAudio.Instance?.StopSelectFlow()).ToUniTask().Forget();
     }
 
     private void ActiveFalse()

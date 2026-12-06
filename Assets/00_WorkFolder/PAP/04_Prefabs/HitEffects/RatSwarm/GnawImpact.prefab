@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 11400000}
   - component: {fileID: 11400001}
   m_Layer: 0
-  m_Name: HuntingSignalImpact
+  m_Name: GnawImpact
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -238,9 +238,9 @@ MonoBehaviour:
         PlayMethod: 2
         PoolSize: 10
         UseLegacyEventsMode: 0
-        StopSoundOnFeedbackStop: 1
-        MinVolume: 0.8
-        MaxVolume: 0.8
+        StopSoundOnFeedbackStop: 0
+        MinVolume: 0.82
+        MaxVolume: 0.82
         MinPitch: 1
         MaxPitch: 1
         SfxAudioMixerGroup: {fileID: -7867424038866107404, guid: 8b9bdd83fc3cfe44cbef6f013e0672d9, type: 2}
@@ -293,76 +293,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.Effect.SkillStrokeVfx
   material: {fileID: 2100000, guid: 7a49da38f02742f4af9d9a4cab6cc197, type: 2}
-  offset: {x: 0, y: 0.8}
-  shake: 0
+  offset: {x: 0, y: 0.41}
+  shake: 0.055
   layers:
-  - shape: 1
-    color: {r: 0.2863, g: 0.2431, b: 0.3765, a: 1}
-    offset: {x: 0, y: 0}
-    travel: {x: 0, y: 0}
-    size: {x: 3.5, y: 1.2}
-    angle: -49
-    spin: 27
+  - shape: 21
+    color: {r: 1, g: 0.94118, b: 0.78431, a: 1}
+    offset: {x: -0.18, y: 0.43}
+    travel: {x: 0.16, y: -0.32}
+    size: {x: 1.24, y: 0.59}
+    angle: 28
+    spin: -9
     delay: 0
-    duration: 0.41
-    endScale: 1.44
-  - shape: 12
-    color: {r: 1, g: 0.9647, b: 0.9412, a: 1}
-    offset: {x: 0, y: 0}
-    travel: {x: 0, y: 0}
-    size: {x: 3.8, y: 1.7}
-    angle: -80
-    spin: -45
+    duration: 0.28
+    endScale: 1
+  - shape: 21
+    color: {r: 1, g: 0.94118, b: 0.78431, a: 1}
+    offset: {x: 0.1, y: -0.43}
+    travel: {x: -0.09, y: 0.26}
+    size: {x: 1.23, y: 0.52}
+    angle: 208
+    spin: -9
     delay: 0
+    duration: 0.28
+    endScale: 1
+  - shape: 10
+    color: {r: 0.44314, g: 0.066667, b: 0.17647, a: 1}
+    offset: {x: -0.03, y: -0.18}
+    travel: {x: 0.31, y: 0.27}
+    size: {x: 0.26, y: 0.21}
+    angle: -24
+    spin: 36
+    delay: 0.13
     duration: 0.32
-    endScale: 1.12
-  - shape: 4
-    color: {r: 1, g: 0.9647, b: 0.9412, a: 0.92}
-    offset: {x: 0.3172, y: 0.1906}
-    travel: {x: 0.8332, y: 0.5006}
-    size: {x: 0.23, y: 0.18}
-    angle: 31
-    spin: 26
-    delay: 0.07
-    duration: 0.38
-    endScale: 0.48
-  - shape: 4
-    color: {r: 0.6078, g: 0.6784, b: 0.8078, a: 0.92}
-    offset: {x: -0.0864, y: 0.3598}
-    travel: {x: -0.2647, y: 1.1027}
-    size: {x: 0.35, y: 0.27}
-    angle: 103.49896794919948
-    spin: -39
-    delay: 0.095
-    duration: 0.46
-    endScale: 0.48
-  - shape: 4
-    color: {r: 0.6078, g: 0.6784, b: 0.8078, a: 0.92}
-    offset: {x: -0.368, y: 0.0387}
-    travel: {x: -1.2889, y: 0.1354}
-    size: {x: 0.23, y: 0.36}
-    angle: 174.00292716619003
-    spin: 52
-    delay: 0.12
-    duration: 0.54
-    endScale: 0.48
-  - shape: 4
-    color: {r: 1, g: 0.9647, b: 0.9412, a: 0.92}
-    offset: {x: -0.1356, y: -0.3442}
-    travel: {x: -0.3563, y: -0.9043}
-    size: {x: 0.35, y: 0.18}
-    angle: 248.49345308208473
-    spin: -65
-    delay: 0.07
-    duration: 0.38
-    endScale: 0.48
-  - shape: 4
-    color: {r: 0.6078, g: 0.6784, b: 0.8078, a: 0.92}
-    offset: {x: 0.2707, y: -0.2523}
-    travel: {x: 0.8295, y: -0.7732}
-    size: {x: 0.23, y: 0.27}
-    angle: 317.0127498946203
-    spin: 78
-    delay: 0.095
-    duration: 0.46
-    endScale: 0.48
+    endScale: 0.45
