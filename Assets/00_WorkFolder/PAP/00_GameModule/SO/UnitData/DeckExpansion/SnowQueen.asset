@@ -18,7 +18,6 @@ MonoBehaviour:
   unitName: "\uB208\uC758 \uC5EC\uC655"
   profile: {fileID: 6121299697807078342, guid: 321730955a5d4de7b4e092ba3e96154a, type: 3}
   skillDatas:
-  - {fileID: 11400000, guid: e186d83d2c414142a84099f0ddb5f417, type: 2}
   - {fileID: 11400000, guid: c0c2cdea5527448ca221a7065a6c277e, type: 2}
   - {fileID: 11400000, guid: 9bc42beb61c5406bab336e096326232b, type: 2}
   - {fileID: 11400000, guid: 11a385a0d5634858a56d47c24cec7c46, type: 2}

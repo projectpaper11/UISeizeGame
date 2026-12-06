@@ -47,7 +47,7 @@ MonoBehaviour:
           delay: 0.15
           isDirection: 0
           vfx: {fileID: 11400000, guid: 5400accffae74ee496e31d4d5d2f6b83, type: 3}
-          impactSound: {fileID: 8300000, guid: 525f50ed27b355dab3082a3d8318f089, type: 3}
+          impactSound: {fileID: 8300000, guid: 11ecf7c30fc95f7eba12809287cd22a8, type: 3}
           missVfx: {fileID: 0}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 0}
