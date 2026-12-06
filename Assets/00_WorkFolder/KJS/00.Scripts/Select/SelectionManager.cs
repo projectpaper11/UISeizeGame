@@ -115,7 +115,7 @@ public class SelectionManager : MonoBehaviour
         if (currentGameDataSO.IsFinalStage)
             bossCountText.SetText($"{act}막  ·  끝");
         else if (left == 0)
-            bossCountText.SetText($"{act}막  ·  고위험");
+            bossCountText.SetText($"{act}막  ·  <color=#F55>고위험</color>");
         else
             bossCountText.SetText($"{act}막  ·  고위험군 진입 <color=#F55>{left}</color> 남음");
     }
