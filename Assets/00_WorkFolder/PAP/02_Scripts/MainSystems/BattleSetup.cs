@@ -16,6 +16,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
     {
         private const float FormationSpacing = 4.5f;
         private const float SummonHorizontalMargin = 2f;
+        private const int MaxFieldUnitsForSummon = 3;          // 한 팀 필드에 살아 있는 유닛이 이만큼이면 소환 불가
         private const int FinalBossPhaseCostBonus = 4;
         private const float BgmSwapFadeDuration = 0.6f;
         private const float BgmEndFadeDuration = 1.5f;
@@ -128,6 +129,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             var sequence = SequenceManager.Instance;
             if (!data || data.isMain || !data.profile || !spawn || !sequence)
                 return false;
+            if (LivingUnitCount(team) >= MaxFieldUnitsForSummon)
+                return false;
 
             var positions = sequence.UnitPositions;
             var camera = Camera.main;
@@ -142,6 +145,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
 
             return false;
+        }
+
+        private static int LivingUnitCount(Team team)
+        {
+            int count = 0;
+            if (!TurnManager.Instance) return count;
+            foreach (Unit.Unit unit in TurnManager.Instance.GetUnits(team, true))
+                if (unit.Health > 0 && !unit.IsDead) count++;
+            return count;
         }
 
         private Transform GetSpawnPoint(Team team) => team switch

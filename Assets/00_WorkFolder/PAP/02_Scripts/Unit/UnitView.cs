@@ -52,6 +52,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         private float _dimAmount;
         private Tween _dimTween;
         private MaterialPropertyBlock _mpb;
+        private Vector3 originPos;
 
         private const int OpenSortOrder = 4;
         private const int MainSortOrder = 4;
@@ -117,6 +118,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                 MMF_Player player = Instantiate(unit.Data.OpenEffect, transform.position, Quaternion.identity);
                 player.PlayFeedbacks();
             }
+
+            originPos = transform.position;
         }
 
         protected virtual void InitEnemyUI()
@@ -280,7 +283,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public async UniTask Return(Vector3 pos, float speed)
         {
-            await transform.DOMove(pos, 0.8f * 1/speed).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
+            await transform.DOMove(originPos, 0.8f * 1/speed).SetEase(Ease.OutQuart).AsyncWaitForCompletion();
             _sortBoost = 0;
             RefreshSorting();
         }
