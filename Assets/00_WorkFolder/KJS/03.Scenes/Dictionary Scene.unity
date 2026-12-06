@@ -10578,6 +10578,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4f797ffa2e0647d78158b103fc02cc44, type: 2}
   - {fileID: 11400000, guid: 8f86d69306694b8eaa58ad494c1077fa, type: 2}
   - {fileID: 11400000, guid: c6e6ae79009e48fa8cfa6ca473998900, type: 2}
+  - {fileID: 11400000, guid: fbb92d1438e54f5da1a6e1b2cd9e5fcf, type: 2}
   - {fileID: 11400000, guid: 5d5650ddb9b64171b82b5ce9bbe96c83, type: 2}
   - {fileID: 11400000, guid: d665a4a2e98e46d2af9a0fcf02c2542d, type: 2}
   - {fileID: 11400000, guid: 5d7f1ea1b8e54993af0fd49a5999624f, type: 2}
@@ -10623,6 +10624,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cb7f7342f3094772ba44c607909ea033, type: 2}
   - {fileID: 11400000, guid: 060a90d4d42f4885b5c280f989f15c25, type: 2}
   - {fileID: 11400000, guid: 9ba4a9a9e0894bb5bb66253407673b24, type: 2}
+  - {fileID: 11400000, guid: 93259e57dffe4babb6111127913b8cf0, type: 2}
   - {fileID: 11400000, guid: 7cbe499b64e44c64b548753f768e2d90, type: 2}
   - {fileID: 11400000, guid: 703b398e0fa643bb9fe2db96908b7b4f, type: 2}
   - {fileID: 11400000, guid: 7bcc2a51e1a449b58e4cc17fcac08392, type: 2}
@@ -10662,6 +10664,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dcebf8ba94df42189ae3e55ed7c0765c, type: 2}
   - {fileID: 11400000, guid: 925bab2c613b480ba7fb15980efe73be, type: 2}
   - {fileID: 11400000, guid: 72c6ba23ed9843c18c596c7e6450204f, type: 2}
+  - {fileID: 11400000, guid: 60b932c1a10a40ae864247171614a237, type: 2}
   previewName: {fileID: 1983867959}
   previewCost: {fileID: 2000051002}
   previewCooldown: {fileID: 1299800652}
@@ -10944,6 +10947,16 @@ MonoBehaviour:
     clip: {fileID: 32900000, guid: e0cc23344e9c7274ca96e5420a6b29e3, type: 3}
   - skill: {fileID: 11400000, guid: 72c6ba23ed9843c18c596c7e6450204f, type: 2}
     clip: {fileID: 32900000, guid: bc426fdee10b7fd499193687ec86df1a, type: 3}
+  - skill: {fileID: 11400000, guid: ebbc9d4ae9ca95d4e8a9abe4a5c5b69c, type: 2}
+    clip: {fileID: 32900000, guid: d2b135a9bde38134cb468822bf6f4133, type: 3}
+  - skill: {fileID: 11400000, guid: e29132c378abff6409accba87ab76555, type: 2}
+    clip: {fileID: 32900000, guid: c91ec9d53bac74a4f8d6ebf2a5559555, type: 3}
+  - skill: {fileID: 11400000, guid: 93259e57dffe4babb6111127913b8cf0, type: 2}
+    clip: {fileID: 32900000, guid: 0d116f8177ec537488455b5cc671bfec, type: 3}
+  - skill: {fileID: 11400000, guid: 60b932c1a10a40ae864247171614a237, type: 2}
+    clip: {fileID: 32900000, guid: 2731484454ec1124298fc2d44f4326ed, type: 3}
+  - skill: {fileID: 11400000, guid: fbb92d1438e54f5da1a6e1b2cd9e5fcf, type: 2}
+    clip: {fileID: 32900000, guid: 0eb679b3ecee11043988902beb8f5889, type: 3}
 --- !u!1 &1706017273
 GameObject:
   m_ObjectHideFlags: 0

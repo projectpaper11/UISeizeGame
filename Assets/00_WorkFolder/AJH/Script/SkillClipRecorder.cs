@@ -46,6 +46,13 @@ namespace _00_WorkFolder.AJH.Script
             if (!EditorApplication.isPlaying)
             {
                 if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+                // 저장 안 된 씬이 있으면 씬 전환으로 작업이 날아가지 않게 녹화를 시작하지 않는다
+                for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
+                    if (UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)
+                    {
+                        File.WriteAllText(StatusPath, "waiting: unsaved scene " + UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).name);
+                        return;
+                    }
                 PrepareGameData();
                 EditorSceneManager.OpenScene(BattleScenePath);
                 EditorApplication.EnterPlaymode();
@@ -90,7 +97,17 @@ namespace _00_WorkFolder.AJH.Script
                 var skill = AssetDatabase.LoadAssetAtPath<SkillDataSO>(AssetDatabase.GUIDToAssetPath(g));
                 if (skill == null) continue;
                 var owners = units.Where(u => u.skillDatas != null && u.skillDatas.Contains(skill)).ToList();
-                if (owners.Count == 0) continue;
+                if (owners.Count == 0)
+                {
+                    // 아무 유닛도 안 가진 스킬은 주인공이 시전, 기본 적을 맞을 상대로 둔다
+                    jobs.Add(new SkillClipRecorder.Job
+                    {
+                        Skill = skill,
+                        Dummy = units.FirstOrDefault(u => !u.isMain && u.skillDatas != null && u.skillDatas.Any()),
+                        File = Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g)),
+                    });
+                    continue;
+                }
                 // 주인공(isMain)이 쓰는 스킬은 주인공이 시전, 아니면 첫 번째 사용 유닛이 시전
                 var main = owners.FirstOrDefault(u => u.isMain);
                 jobs.Add(new SkillClipRecorder.Job
