@@ -5,6 +5,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
     [DefaultExecutionOrder(10000)]
     internal sealed class MariaCameraImpact : MonoBehaviour
     {
+        // 스킬 타격/연출에서 오는 카메라 튕김 전체 세기 배율
+        private const float StrengthScale = 0.55f;
+
         private Vector2 push;
         private Vector3 restingPosition;
         private Vector3 appliedOffset;
@@ -21,7 +24,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
                 impact = camera.gameObject.AddComponent<MariaCameraImpact>();
 
             // Apply the first kick even if the effect starts after LateUpdate.
-            Vector2 kick = direction * (camera.orthographic ? camera.orthographicSize / 7f : 1f);
+            Vector2 kick = direction * (StrengthScale * (camera.orthographic ? camera.orthographicSize / 7f : 1f));
             float now = Time.unscaledTime;
             // Several enemies can be hit in one frame. Keep the strongest kick from that impact.
             if (impact.duration > 0f && now - impact.startedAt < 0.055f &&
