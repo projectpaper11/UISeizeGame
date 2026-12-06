@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FirstWitch
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.SO.UnitDataSO
   health: 40
-  damage: 5
+  damage: 4
   cost: 3
   unitName: "\uCCAB\uC9F8 \uB9C8\uB140"
   profile: {fileID: 6121299697807078342, guid: e724307a0ea04d48bd5b05644a3f1610, type: 3}
