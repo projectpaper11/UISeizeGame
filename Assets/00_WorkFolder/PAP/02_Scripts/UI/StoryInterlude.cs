@@ -104,14 +104,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
             _playing = true;
             BattleInput.Map?.Disable();
-            writer.ShowText("");
             lineGroup.alpha = 1f;
-            if (!panel.activeSelf)
+            bool fadeIn = !panel.activeSelf;
+            if (fadeIn)
             {
                 panelGroup.alpha = 0f;
                 panel.SetActive(true);
-                await FadeAsync(panelGroup, 1f, PanelFadeInSeconds);
             }
+            // 텍스트는 패널이 켜진 뒤에 비운다 (꺼진 상태에서 건드리면 TMP가 초기화 전이라 예외가 난다)
+            writer.ShowText("");
+            if (fadeIn)
+                await FadeAsync(panelGroup, 1f, PanelFadeInSeconds);
 
             for (int i = 0; i < lines.Length; i++)
             {
