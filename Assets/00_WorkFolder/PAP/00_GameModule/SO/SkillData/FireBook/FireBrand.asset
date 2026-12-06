@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 80% \uD53C\uD574\uB97C \uC8FC\uACE0 <link=\"burn\"><color=#F82>[\uD654\uC0C1]</color></link> 3\uC744 \uBD80\uC5EC\uD569\uB2C8\uB2E4."
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: 68933c2feb91548b9d31eee33f3ddd8b, type: 3}
+  impactStyle: 2
   skillCooldown: 0
   beforeSoloEffects:
   - rid: 11

@@ -37,6 +37,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             if (itemPanel == null)
                 return;
 
+            Seize.Audio.SeizeAudio.Instance?.PlayWindowOpen();
             if (monster != null && itemPanel.TryGetComponent<MonsterPanelView>(out var panel))
             {
                 panel.Show(monster, Image);

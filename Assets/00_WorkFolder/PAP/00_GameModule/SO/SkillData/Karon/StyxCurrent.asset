@@ -19,6 +19,8 @@ MonoBehaviour:
     5 \uC774\uC0C1\uC778 \uC801\uC5D0\uAC8C \uD53C\uD574\uB7C9 +50%"
   TargetType: 4
   Cost: 3
+  castSound: {fileID: 8300000, guid: 6f7ab7a56d4209a4e9a8571c43f650d5, type: 3}
+  impactStyle: 3
   skillCooldown: 2
   beforeSoloEffects:
   - rid: 101

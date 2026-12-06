@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "모든 적에게 120% 피해.\n<link=\"burn\"><color=#F82>[화상]</color></link> 2 부여"
   TargetType: 4
   Cost: 2
+  castSound: {fileID: 8300000, guid: 68933c2feb91548b9d31eee33f3ddd8b, type: 3}
+  impactStyle: 4
   skillCooldown: 1
   beforeSoloEffects: []
   skillEffects: 

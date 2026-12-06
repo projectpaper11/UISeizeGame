@@ -27,6 +27,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             if (itemPanel == null)
                 return;
 
+            Seize.Audio.SeizeAudio.Instance?.PlayWindowOpen();
             passiveName.text = Id;
             passiveDescription.text = Description;
             passivePortrait.sprite = Image;

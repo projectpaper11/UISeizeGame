@@ -17,6 +17,7 @@ MonoBehaviour:
   TargetType: 1
   Cost: 2
   skillCooldown: 0
+  impactStyle: 1
   beforeSoloEffects: []
   skillEffects:
   - rid: 105
@@ -35,6 +36,7 @@ MonoBehaviour:
           delay: 0.1
           isDirection: 1
           vfx: {fileID: 11400000, guid: 0f71939b32b646a6a748754c773fef2f, type: 3}
+          impactSound: {fileID: 8300000, guid: 22b0ee13abc04da7b51c060e9a7f4782, type: 3}
           onHitStatus: {fileID: 11400000, guid: 0cb451883a17f2e4eb279269520aaaba, type: 2}
           onHitStacks: 2
           modifiers: []

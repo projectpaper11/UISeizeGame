@@ -19,13 +19,17 @@ MonoBehaviour:
   victory: {fileID: 8300000, guid: 21e36ffb70425903b8169ec1ebfa4595, type: 3}
   allyTurnStart: {fileID: 8300000, guid: 5bd907b015fb41ef42043b84b50a5d7a, type: 3}
   enemyTurnStart: {fileID: 8300000, guid: 5bd907b015fb41ef42043b84b50a5d7a, type: 3}
-  skillDenied: {fileID: 8300000, guid: e4ac51fe6123f3747a24663aa97bc7a8, type: 3}
+  skillDenied: {fileID: 8300000, guid: dfc608e84a73b464e97ad809a2c4363f, type: 3}
   unitDeath: {fileID: 8300000, guid: 8cf9066479e1390d0a45a69bfd07ba55, type: 3}
   unitVanish: {fileID: 8300000, guid: 754f9c521a4300e154474fd7cdafda0d, type: 3}
   uiWindowOpen: {fileID: 8300000, guid: 6448e9f3a4f343c189858e91b81f9534, type: 3}
   uiSkillSelect: {fileID: 8300000, guid: 41877ec0c38e43b4a0d51ad346463aa8, type: 3}
+  uiHover: {fileID: 8300000, guid: 10aba25898f94c319a080edd84842c0b, type: 3}
+  uiPageFlip: {fileID: 8300000, guid: 2641f6f79b784a9aa5523e2be8c5bddf, type: 3}
   seizeRattle: {fileID: 8300000, guid: 40a5ff78095a4739afddc8dbdbfbc7a6, type: 3}
   seizeClink: {fileID: 8300000, guid: ddc5dcdf23ed4f379767015150fcdc6f, type: 3}
+  seizeStrike: {fileID: 8300000, guid: 0cd33d86422b46059eff41942546e564, type: 3}
+  seizeStrikeLight: {fileID: 8300000, guid: 22b0ee13abc04da7b51c060e9a7f4782, type: 3}
   seizePull: {fileID: 8300000, guid: 34057f0b5e1602d4dbc5294049895323, type: 3}
   seizeGainSkill: {fileID: 8300000, guid: 81cf0726095119f44a2701672cacfb14, type: 3}
   seizeGainStatus: {fileID: 8300000, guid: 4431955a1c38e4c4fabaa2251fcba0ee, type: 3}
@@ -34,6 +38,7 @@ MonoBehaviour:
   seizeGainCost: {fileID: 8300000, guid: 7400d6c07635d907437284e23cd36168, type: 3}
   selectChainSlide: {fileID: 8300000, guid: 34057f0b5e1602d4dbc5294049895323, type: 3}
   selectChainFlow: {fileID: 8300000, guid: aec9d874af374ec58019cb5e44e6a700, type: 3}
+  selectChainShatter: {fileID: 8300000, guid: 8c4d83fea6af44689e54efbafeba6ec4, type: 3}
   selectFrameCatch: {fileID: 8300000, guid: 0995577cc09b04e41848e9befcc337ac, type: 3}
   selectChainRattle: {fileID: 8300000, guid: a5ff1ec1607930d46beeb9fd9f9ebb1e, type: 3}
   selectChainImpact: {fileID: 8300000, guid: a8d9ebcba4b4d3f45abf6c3f963548f6, type: 3}

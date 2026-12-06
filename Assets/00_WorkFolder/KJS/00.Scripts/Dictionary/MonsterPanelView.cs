@@ -100,6 +100,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             if (!isActiveAndEnabled || exitMotion != null)
                 return;
 
+            Seize.Audio.SeizeAudio.Instance?.PlayWindowClose();
             statusTooltip?.ClearPanel();
             var viewport = (RectTransform)panelRect.parent;
             float exitX = DictionaryPreviewEntrance.OffscreenPosition(panelRect, viewport, fromLeft: true).x;

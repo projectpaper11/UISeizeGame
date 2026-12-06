@@ -17,7 +17,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         public override void OnPointerEnter(PointerEventData eventData)
         {
-            if (SeizeMainManager.Instance.CurrentEnable)
+            if (SeizeMainManager.Instance.CurrentEnable && CanSeizeNow())
                 HoverEffect();
         }
 

@@ -16,6 +16,7 @@ MonoBehaviour:
   skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 100% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"oneweakness\"><color=#F11>[\uC77C\uC2DC \uC57D\uD654]</color></link> 2 \uBD80\uC5EC"
   TargetType: 4
   Cost: 3
+  impactStyle: 4
   skillCooldown: 2
   beforeSoloEffects:
   - rid: 101
@@ -45,6 +46,7 @@ MonoBehaviour:
           delay: 0.12
           isDirection: 0
           vfx: {fileID: 11400000, guid: e9846f51d7e449c78020449df7de569e, type: 3}
+          impactSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
           onHitStatus: {fileID: 11400000, guid: 181404068e3c4c743a51aef693d2980d, type: 2}
           onHitStacks: 2
           modifiers: []

@@ -18,6 +18,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Tutorials
         [SerializeField] private CurrentGameDataSO gameData;
         [SerializeField] private UnitDataSO unitData;
         [SerializeField] private UnitDataSO targetData;
+        [SerializeField] private GameObject publicCostHud;
 
         private void Start()
         {
@@ -40,6 +41,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Tutorials
             {
                 targetData
             };
+            if (publicCostHud)
+                publicCostHud.SetActive(true);
             writer.ShowText("대상을 강탈하세요.");
         }
     }

@@ -17,6 +17,7 @@ MonoBehaviour:
   skillDescription: "90% 피해"
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: ea60736e2bb154e2abc80dfecdea604a, type: 3}
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects: 

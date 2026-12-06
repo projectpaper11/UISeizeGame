@@ -5,6 +5,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 using _00_WorkFolder.KJS._00.Scripts.SeungChun;
+using Seize.Audio;
 
 namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 {
@@ -42,20 +43,20 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         {
             _panel = (RectTransform)descriptionBar.parent;
             descriptionBar.gameObject.SetActive(false);
-            CalculateBonus();
+            if (DataManager.TryLoad(out RogueLiteData data))
+                CalculateBonus(data);
         }
 
-        private void CalculateBonus()
+        private void CalculateBonus(RogueLiteData data)
         {
-            DataManager.TryLoad(out RogueLiteData data);
             gameData.chainPoint = data.ChainPoint;
             gameData.addHp = 0;
             gameData.addDamage = 0;
             gameData.addCost = 0;
             gameData.addChain = 0;
-            for (int i = 0; i < data.Nodes.Length; i++)
+            for (int i = 0; i < nodes.Length; i++)
             {
-                if (!data.Nodes[i])
+                if (data.Nodes == null || i >= data.Nodes.Length || !data.Nodes[i])
                 {
                     nodes[i].SetEnable(false);
                     continue;
@@ -95,9 +96,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             // 무엇을 얻는지와 함께 비용(또는 이미 얻었는지)을 같이 보여 준다
             DataManager.TryLoad(out RogueLiteData data);
             bool owned = data.Nodes != null && index < data.Nodes.Length && data.Nodes[index];
-            descriptionText.text = owned
-                ? $"{descriptions[index]}\n<size=80%><color=#AAAAAA>획득함</color></size>"
-                : $"{descriptions[index]}\n<size=80%><color=#F55>필요 파편 {_needCosts[index]}</color></size>";
+            ShowNodeText(index, owned);
 
             Vector3 scale = descriptionBar.localScale;
             scale.x = 0f;
@@ -121,29 +120,61 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         public void TryEnableNode(UpgradeHover hover)
         {
-            DataManager.TryLoad(out RogueLiteData data);
             int index = Array.IndexOf(nodes, hover);
-            if (!data.Nodes[index])
+            if (index < 0 || index >= _needCosts.Length) return;
+            if (!DataManager.TryLoad(out RogueLiteData data) || data.Nodes == null || index >= data.Nodes.Length)
             {
-                if (gameData.chainPoint >= _needCosts[index])
-                {
-                    gameData.chainPoint -= _needCosts[index];
-                    data.ChainPoint = gameData.chainPoint;
-                    data.Nodes[index] = true;
-                    DataManager.TrySave(data);
-                    CalculateBonus();
-                }
-                else
-                {
-                    NotifyTexts($"파편이 부족합니다. (필요 파편 : {_needCosts[index] - gameData.chainPoint})");
-                }
+                RejectNode("승천 정보를 불러올 수 없습니다.");
+                return;
             }
+            if (data.Nodes[index])
+            {
+                RejectNode("이미 활성화된 노드입니다.");
+                return;
+            }
+
+            int cost = _needCosts[index];
+            if (data.ChainPoint < cost)
+            {
+                RejectNode($"파편이 부족합니다. (필요 파편 : {cost - data.ChainPoint})");
+                return;
+            }
+
+            data.ChainPoint -= cost;
+            data.Nodes[index] = true;
+            if (!DataManager.TrySave(data))
+            {
+                RejectNode("승천 정보를 저장할 수 없습니다.");
+                return;
+            }
+
+            CalculateBonus(data);
+            if (_hoveredLevel == hover)
+                ShowNodeText(index, true);
+            SeizeAudio.Instance?.PlayAscensionUnlock();
+        }
+
+        private void ShowNodeText(int index, bool owned)
+        {
+            descriptionText.text = owned
+                ? $"{descriptions[index]}\n<size=80%><color=#AAAAAA>획득함</color></size>"
+                : $"{descriptions[index]}\n<size=80%><color=#F55>필요 파편 {_needCosts[index]}</color></size>";
+        }
+
+        private void RejectNode(string message)
+        {
+            SeizeAudio.Instance?.PlayAscensionDenied();
+            NotifyTexts(message);
         }
 
         // 승천 초기화: 얻은 노드를 모두 해제하고 쓴 파편을 돌려준다
         public void ResetAllNodes()
         {
-            DataManager.TryLoad(out RogueLiteData data);
+            if (!DataManager.TryLoad(out RogueLiteData data) || data.Nodes == null)
+            {
+                NotifyTexts("승천 정보를 불러올 수 없습니다.");
+                return;
+            }
             int refund = 0;
             for (int i = 0; i < data.Nodes.Length && i < _needCosts.Length; i++)
             {
@@ -159,8 +190,12 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             }
 
             data.ChainPoint += refund;
-            DataManager.TrySave(data);
-            CalculateBonus();
+            if (!DataManager.TrySave(data))
+            {
+                NotifyTexts("승천 정보를 저장할 수 없습니다.");
+                return;
+            }
+            CalculateBonus(data);
             NotifyTexts($"승천 초기화 완료. (파편 {refund} 반환)");
         }
 

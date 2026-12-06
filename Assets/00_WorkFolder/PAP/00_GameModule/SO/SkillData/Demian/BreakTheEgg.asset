@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "적 하나에게 120% 피해. 자신이 <link=\"patience\"><color=#99F>[보호]</color></link> 1 얻음."
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: 8f9b822021015ff8a319b70dbd93eaca, type: 3}
+  impactStyle: 4
   skillCooldown: 1
   beforeSoloEffects:
   - rid: 901

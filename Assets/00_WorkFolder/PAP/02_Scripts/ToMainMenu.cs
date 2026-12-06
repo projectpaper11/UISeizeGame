@@ -7,6 +7,7 @@ namespace _00_WorkFolder.PAP._02_Scripts
     {
         public void ReturnToMenu()
         {
+            if (!MainMenu.Instance.IsFading) Seize.Audio.SeizeAudio.Instance?.PlayMenuSelect(back: true);
             MainMenu.Instance.FadeLoadScene((int)SceneIndex.MainMenu);
         }
     }

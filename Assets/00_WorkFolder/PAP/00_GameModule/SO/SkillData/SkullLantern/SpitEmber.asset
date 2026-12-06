@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "50% 피해.\n<link=\"burn\"><color=#F82>[화상]</color></link> 2 부여"
   TargetType: 1
   Cost: 1
+  castSound: {fileID: 8300000, guid: 7e86eeb0e5cc9a8475678305f63201c5, type: 3}
+  impactStyle: 2
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects: 

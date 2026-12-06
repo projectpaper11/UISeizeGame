@@ -17,6 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 120% 피해. 살아 있는 아군 소환물 1기당 공격력의 20%만큼 피해 증가."
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: ea60736e2bb154e2abc80dfecdea604a, type: 3}
   skillCooldown: 1
   beforeSoloEffects:
   - rid: 901

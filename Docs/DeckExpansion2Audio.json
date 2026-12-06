@@ -2,7 +2,10 @@
   "합계": {
     "연결": 39,
     "전용연출": 39,
-    "추가시전연출": 3
+    "추가시전연출": 3,
+    "연출재조정": 42,
+    "그림연출": 42,
+    "그림아틀라스": 15
   },
   "결과": [
     {
@@ -25,7 +28,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/MatchGirl/MatchstickImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Match · Flash · Flame · Shard"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/MatchGirl.png"
     },
     {
       "유닛": "성냥팔이 소녀",
@@ -47,7 +52,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/MatchGirl/FadingLightImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Flame · Arc · Shard"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 11,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/MatchGirl.png"
     },
     {
       "유닛": "빨간 구두",
@@ -69,7 +76,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/RedShoes/StepImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Heel · Flash · Crack · Drop"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 11,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/RedShoes.png"
     },
     {
       "유닛": "빨간 구두",
@@ -91,7 +100,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/RedShoes/EndlessDanceImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Heel · Slash · Drop"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/RedShoes.png"
     },
     {
       "유닛": "피리 부는 사나이",
@@ -113,7 +124,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/PiedPiper/RatcatcherTuneImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Arc · Note"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/PiedPiper.png"
     },
     {
       "유닛": "피리 부는 사나이",
@@ -135,8 +148,11 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/PiedPiper/LivelyAirImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Note · Arc",
-      "시전연출": "Assets/00_WorkFolder/PAP/04_Prefabs/Effects/DeckExpansion2/LivelyAirCast.prefab"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "시전연출": "Assets/00_WorkFolder/PAP/04_Prefabs/Effects/DeckExpansion2/LivelyAirCast.prefab",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/PiedPiper.png",
+      "시전그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/PiedPiper.png"
     },
     {
       "유닛": "모로즈코",
@@ -158,7 +174,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Morozko/AreYouWarmImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Link · Crack · Shard · Glow"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Morozko.png"
     },
     {
       "유닛": "모로즈코",
@@ -180,7 +198,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Morozko/IceStaffImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Crack · Shard · Bolt · Flash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 13,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Morozko.png"
     },
     {
       "유닛": "인어공주",
@@ -202,7 +222,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/LittleMermaid/KnifeStepsImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Harpoon · Drop · Slash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 11,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/LittleMermaid.png"
     },
     {
       "유닛": "인어공주",
@@ -224,8 +246,11 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/LittleMermaid/DeepSeaChillImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Wave · Crack · Shard",
-      "시전연출": "Assets/00_WorkFolder/PAP/04_Prefabs/Effects/DeckExpansion2/DeepSeaChillCast.prefab"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "시전연출": "Assets/00_WorkFolder/PAP/04_Prefabs/Effects/DeckExpansion2/DeepSeaChillCast.prefab",
+      "연출레이어": 13,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/LittleMermaid.png",
+      "시전그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/LittleMermaid.png"
     },
     {
       "유닛": "인어공주",
@@ -247,7 +272,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/LittleMermaid/SeaWitchDaggerImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Slash · Harpoon · Drop"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 11,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/LittleMermaid.png"
     },
     {
       "유닛": "지킬과 하이드",
@@ -269,7 +296,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/JekyllHyde/TransformationImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Bottle · Arc · Wave · Crack · Shard"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/JekyllHyde.png"
     },
     {
       "유닛": "지킬과 하이드",
@@ -291,7 +320,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/JekyllHyde/CaneFlurryImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Bone · Slash · Flash · Shard"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 11,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/JekyllHyde.png"
     },
     {
       "유닛": "지킬과 하이드",
@@ -313,7 +344,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/JekyllHyde/HydeGrinImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Arc · Teeth · Slash · Flash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/JekyllHyde.png"
     },
     {
       "유닛": "이카로스",
@@ -335,7 +368,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Icarus/FeatherVolleyImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Feather · Flame · Flash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Icarus.png"
     },
     {
       "유닛": "이카로스",
@@ -357,7 +392,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Icarus/TowardTheSunImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Link · Wing · Flame · Glow"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Icarus.png"
     },
     {
       "유닛": "이카로스",
@@ -379,7 +416,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Icarus/FallImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Wing · Flame · Flash · Crack"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 13,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Icarus.png"
     },
     {
       "유닛": "서쪽 마녀",
@@ -401,7 +440,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/WickedWitch/GoldenCapImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Crown · Arc · Wing"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/WickedWitch.png"
     },
     {
       "유닛": "서쪽 마녀",
@@ -423,7 +464,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/WickedWitch/BurnTheScarecrowImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Threads · Flame · Shard"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 13,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/WickedWitch.png"
     },
     {
       "유닛": "서쪽 마녀",
@@ -445,7 +488,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/WickedWitch/WitchCurseImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Shield · Crack · Drop · Arc"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/WickedWitch.png"
     },
     {
       "유닛": "에이해브 선장",
@@ -467,7 +512,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Ahab/HarpoonThrowImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Harpoon · Threads · Flash · Drop"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Ahab.png"
     },
     {
       "유닛": "에이해브 선장",
@@ -489,7 +536,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Ahab/BloodyWakeImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Wave · Slash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 13,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Ahab.png"
     },
     {
       "유닛": "에이해브 선장",
@@ -511,7 +560,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Ahab/HarpoonVolleyImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Harpoon · Flash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Ahab.png"
     },
     {
       "유닛": "에이해브 선장",
@@ -533,7 +584,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Ahab/QuarterdeckOathImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Bell · Link · Harpoon"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 11,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Ahab.png"
     },
     {
       "유닛": "셰에라자드",
@@ -555,7 +608,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Scheherazade/StoryFragmentImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Page · Shard · Flash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Scheherazade.png"
     },
     {
       "유닛": "셰에라자드",
@@ -577,7 +632,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Scheherazade/RubTheLampImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Lamp · Flame · Arc · Flash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Scheherazade.png"
     },
     {
       "유닛": "셰에라자드",
@@ -599,8 +656,11 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Scheherazade/ThousandAndOneNightsImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Page · Slash · Flash",
-      "시전연출": "Assets/00_WorkFolder/PAP/04_Prefabs/Effects/DeckExpansion2/ThousandAndOneNightsCast.prefab"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "시전연출": "Assets/00_WorkFolder/PAP/04_Prefabs/Effects/DeckExpansion2/ThousandAndOneNightsCast.prefab",
+      "연출레이어": 13,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Scheherazade.png",
+      "시전그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/ScheherazadeCast.png"
     },
     {
       "유닛": "셰에라자드",
@@ -622,7 +682,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Scheherazade/UntilTomorrowNightImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Page · Slash · Flash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 11,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Scheherazade.png"
     },
     {
       "유닛": "디스",
@@ -644,7 +706,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Dis/SixWingWindImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Wing"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Dis.png"
     },
     {
       "유닛": "디스",
@@ -666,7 +730,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Dis/ThreeMouthsImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Teeth · Flash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 13,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Dis.png"
     },
     {
       "유닛": "디스",
@@ -688,7 +754,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Dis/FrozenLakeImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Link · Crack · Shard"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 14,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Dis.png"
     },
     {
       "유닛": "디스",
@@ -710,7 +778,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Dis/TraitorsEndImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Bolt · Crack · Shard · Drop"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 14,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Dis.png"
     },
     {
       "유닛": "수르트",
@@ -732,7 +802,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Surtr/FlameSwordImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Slash · Flame"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 13,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Surtr.png"
     },
     {
       "유닛": "수르트",
@@ -754,7 +826,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Surtr/MuspelFlameImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Crack · Flame · Shard"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 13,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Surtr.png"
     },
     {
       "유닛": "수르트",
@@ -776,7 +850,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Surtr/AshesImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Flame · Arc · Shard"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 13,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Surtr.png"
     },
     {
       "유닛": "수르트",
@@ -798,7 +874,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/Surtr/WorldFireImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Flash · Crack · Flame · Wave"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 14,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Surtr.png"
     },
     {
       "유닛": "쥐 떼",
@@ -820,7 +898,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/RatSwarm/GnawImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Teeth · Drop"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 11,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Summons.png"
     },
     {
       "유닛": "날개 달린 원숭이",
@@ -842,7 +922,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/WingedMonkey/SnatchImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Wing · Slash · Shard"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Summons.png"
     },
     {
       "유닛": "램프의 정령",
@@ -864,7 +946,9 @@
       "다운로드일": "2026-12-04",
       "전용연출": "Assets/00_WorkFolder/PAP/04_Prefabs/HitEffects/LampJinn/OneWishImpact.prefab",
       "사운드보강": "기존 개별 음원에 시전·타격용 합성 폴리를 혼합",
-      "연출형태": "Lamp · Arc · Link · Flash"
+      "연출형태": "게임 아트 기반의 붓그림 스프라이트",
+      "연출레이어": 12,
+      "그림아틀라스": "Assets/00_WorkFolder/PAP/03_Sprites/Effects/DeckExpansion2Painted/Summons.png"
     }
   ]
 }

@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 250% \uD53C\uD574\uB97C \uC900 \uB4A4 \uC790\uC2E0\uC5D0\uAC8C <link=\"strength\"><color=#F99>[\uD798]</color></link> 1\uC744 \uBD80\uC5EC\uD569\uB2C8\uB2E4."
   TargetType: 1
   Cost: 4
+  castSound: {fileID: 8300000, guid: 28722396b6d95a83b9783bf8f9ed18e4, type: 3}
+  impactStyle: 5
   skillCooldown: 1
   beforeSoloEffects:
   - rid: 19

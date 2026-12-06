@@ -19,6 +19,7 @@ namespace Seize.Audio
         private SeizeAudioConfig config;
         private AudioSource defeat;
         private AudioSource skillSounds;
+        private readonly Dictionary<AudioClip, float> lastSkillImpactAt = new();
         private AudioSource selectSounds;
         private Coroutine defeatRoutine;
         private bool defeated, victoryPlayed;
@@ -30,12 +31,15 @@ namespace Seize.Audio
         private const float SkillGainLeadIn = .35f;   // Seize_Gain_Skill 앞쪽 무음
         private const float SeizeVolume = .8f;
         private const float PullFadeOut = .15f;       // 획득 소리가 날 때 끌어오기 소리를 줄이는 시간
-        private const float HookVolume = .8f;
-        private const float TingVolume = .5f;         // 나머지 사슬은 첫 '촤르르' 밑에 깔리게
-        private const float TingPitchMin = .95f;      // 사슬마다 음높이를 조금씩 달리해 '칭칭칭' 하고 갈라져 들리게
+        private const float HookVolume = .9f;         // 첫 사슬: 유리 깨지듯 '촹' 한 방
+        private const float TingVolume = .6f;         // 나머지 사슬: 짧고 밝은 '창', 첫 한 방 밑에 깔리게
+        private const float TingPitchMin = 1f;        // 사슬마다 음높이를 조금씩 올려 '창창창' 하고 맑게 갈라져 들리게
         private const float TingPitchMax = 1.25f;
-        private const float LandTingPitch = .8f;      // 안착은 조금 낮고 묵직하게
+        private const float LandTingPitch = .95f;     // 안착도 맑게, 조금만 낮춘다
         private const float LandTingVolume = .9f;
+        private const float SelectStrikePitch = 1f;   // 선택 씬: 고른 칸에 첫 사슬이 박힐 때 '촹'
+        private const float SelectStrikeVolume = 1f;
+        private const float SelectShatterVolume = 1f; // 고른 칸의 사슬이 끊길 때 '쨍그랑' 크게
         private const float ModeOnPitch = 1.1f;       // 모드 켜기는 밝게, 끄기는 낮게
         private const float ModeOffPitch = .85f;
         private const float ModeVolume = .7f;
@@ -48,13 +52,26 @@ namespace Seize.Audio
         private const float FlowVolume = .45f;        // 선택 씬: 사슬이 흘러내리는 동안 계속 '스르르륵'
         private const float FlowFadeIn = .2f;
         private const float FlowFadeOut = .12f;       // 마지막 프레임이 걸리면 짧게 끊어 '덜컥'만 남긴다
-        private const float BreakVolume = .45f;       // 사슬이 끊길 때 강탈 사슬 소리를 낮게
-        private const float BreakPitchMin = .8f;
-        private const float BreakPitchMax = .95f;
+        private const float BreakVolume = .5f;        // 다른 칸 사슬이 끊길 때 '쨍그랑'은 고른 칸보다 작게
+        private const float BreakPitchMin = .9f;
+        private const float BreakPitchMax = 1.05f;
         private const float HoverRattleVolume = .35f; // 선택 씬 마우스 올림: 강탈 사슬 소리를 약하게, 음높이는 조금씩 다르게
         private const float HoverPitchMin = .95f;
         private const float HoverPitchMax = 1.1f;
+        private const float UiHoverVolume = .3f;      // 메인 메뉴·도감: 마우스 올림은 낮고 부드러운 '톡'
+        private const float UiHoverPitchMin = .95f;
+        private const float UiHoverPitchMax = 1.08f;
+        private const float WindowClosePitch = .8f;   // 창 닫기는 여는 소리를 낮게
+        private const float WindowCloseVolume = .35f;
+        private const float PageFlipVolume = .5f;     // 도감 탭 열고 닫기·쪽 넘기기
+        private const float PageClosePitch = .9f;
+        private const float MenuSelectPitch = 1f;     // 메인 메뉴에서 고르면 사슬 '촤르르'
+        private const float MenuBackPitch = .85f;     // 메뉴로 돌아갈 때는 낮게
+        private const float MenuSelectVolume = .55f;
+        private const float UiRepeatGuard = .05f;     // 한 번 눌렀는데 두 곳에서 같은 소리를 부르면 한 번만 낸다
         private AudioSource seizePull, seizeGain, selectSlide;
+        private AudioClip lastUiClip;
+        private float lastUiTime;
         private readonly AudioSource[] tings = new AudioSource[TingVoices];
         private int nextTing;
 
@@ -99,10 +116,15 @@ namespace Seize.Audio
         }
 
         // 첫 사슬이 걸리는 순간
-        public void PlaySeizeHook() => PlayVoice(config.seizeRattle, 1f, HookVolume);
+        public void PlaySeizeHook() => PlayVoice(config.seizeStrike, 1f, HookVolume);
 
         // 나머지 사슬 하나가 걸리는 순간
-        public void PlaySeizeTing() => PlayVoice(config.seizeClink, Random.Range(TingPitchMin, TingPitchMax), TingVolume);
+        public void PlaySeizeTing() =>
+            PlayVoice(config.seizeStrikeLight, Random.Range(TingPitchMin, TingPitchMax), TingVolume);
+
+        // 선택 씬: 고른 칸에 첫 사슬이 박힐 때 / 고른 칸의 사슬이 끊길 때
+        internal void PlaySelectStrike() => PlayVoice(config.seizeStrike, SelectStrikePitch, SelectStrikeVolume);
+        internal void PlaySelectBreakStrike() => PlayVoice(config.selectChainShatter, 1f, SelectShatterVolume);
 
         public void PlaySeizeMode(bool on) => PlayVoice(config.seizeRattle, on ? ModeOnPitch : ModeOffPitch, ModeVolume);
 
@@ -110,7 +132,7 @@ namespace Seize.Audio
 
         public void PlaySeizeGain(SeizeType type)
         {
-            PlayVoice(config.seizeClink, LandTingPitch, LandTingVolume);
+            PlayVoice(config.seizeStrikeLight, LandTingPitch, LandTingVolume);
             seizePull.DOKill();
             if (seizePull.isPlaying)
                 seizePull.DOFade(0f, PullFadeOut).OnComplete(seizePull.Stop).ToUniTask().Forget();
@@ -194,9 +216,28 @@ namespace Seize.Audio
 
         public void PlayAllyTurnStart() => PlayFeel(config.allyTurnStart, .8f, 0);
         public void PlayEnemyTurnStart() => PlayFeel(config.enemyTurnStart, EnemyTurnVolume, 0, EnemyTurnPitch);
-        public void PlayWindowOpen() => PlayVoice(config.uiWindowOpen, 1f, WindowOpenVolume);
+        public void PlayWindowOpen() => PlayUi(config.uiWindowOpen, 1f, WindowOpenVolume);
         public void PlaySkillSelect() => PlayVoice(config.uiSkillSelect, 1f, SkillSelectVolume);
+        public void PlayWindowClose() => PlayUi(config.uiWindowOpen, WindowClosePitch, WindowCloseVolume);
+        public void PlayUiHover() =>
+            PlayUi(config.uiHover, Random.Range(UiHoverPitchMin, UiHoverPitchMax), UiHoverVolume);
+        public void PlayUiClick() => PlayUi(config.uiSkillSelect, 1f, SkillSelectVolume);
+        public void PlayPageFlip(bool open = true) =>
+            PlayUi(config.uiPageFlip, open ? 1f : PageClosePitch, PageFlipVolume);
+        public void PlayMenuSelect(bool back = false) =>
+            PlayUi(config.seizeRattle, back ? MenuBackPitch : MenuSelectPitch, MenuSelectVolume);
+
+        // 메뉴·도감 UI는 같은 클릭이 버튼 onClick과 스크립트 양쪽에서 불릴 수 있어 겹치면 한 번만 낸다
+        private void PlayUi(AudioClip clip, float pitch, float volume)
+        {
+            if (clip == lastUiClip && Time.unscaledTime - lastUiTime < UiRepeatGuard) return;
+            lastUiClip = clip;
+            lastUiTime = Time.unscaledTime;
+            PlayVoice(clip, pitch, volume);
+        }
         public void PlaySkillDenied() => PlayFeel(config.skillDenied, .8f, 0);
+        public void PlayAscensionUnlock() => PlayUi(config.seizeClink, 1f, .55f);
+        public void PlayAscensionDenied() => PlayUi(config.skillDenied, .96f, .53f);
         public void PlayUnitDeath() => PlayFeel(config.unitDeath, .8f, 0);
         public void PlayUnitVanish() => PlayFeel(config.unitVanish, .8f, 0);
 
@@ -211,7 +252,7 @@ namespace Seize.Audio
             PlayVoice(config.seizeRattle, Random.Range(HoverPitchMin, HoverPitchMax), HoverRattleVolume);
 
         internal void PlaySelectBreak() =>
-            PlayVoice(config.seizeRattle, Random.Range(BreakPitchMin, BreakPitchMax), BreakVolume);
+            PlayVoice(config.selectChainShatter, Random.Range(BreakPitchMin, BreakPitchMax), BreakVolume);
 
         // 선택 씬에 사슬이 흘러내리는 동안 하나로 이어지는 '스르르륵'. 프레임들은 그 위로 차례로 '덜컥' 걸린다
         internal void StartSelectFlow()
@@ -248,6 +289,15 @@ namespace Seize.Audio
         internal bool TryPlaySkillSoundEarly(MMF_Sound sound)
         {
             return CanPlaySkillSoundEarly(sound) && PlaySkillSound(sound.Sfx, sound.MinVolume);
+        }
+
+        internal void PlaySkillImpact(AudioClip clip, float volume)
+        {
+            float now = Time.unscaledTime;
+            // A simultaneous area hit uses one transient rather than stacking identical samples.
+            if (clip && (!lastSkillImpactAt.TryGetValue(clip, out float last) || now - last >= 0.06f) &&
+                PlaySkillSound(clip, volume))
+                lastSkillImpactAt[clip] = now;
         }
 
         internal bool PlaySkillSound(AudioClip clip, float volume)

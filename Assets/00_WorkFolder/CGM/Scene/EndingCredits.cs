@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -40,6 +41,22 @@ public class EndingCredits : MonoBehaviour
     [Min(1f)] public float creditSpeed = 100f;
     [Min(0f)] public float creditsFadeTime = 1f;
 
+    [Header("크레딧 BGM")]
+    [Tooltip("크레딧이 올라가기 시작할 때 재생할 오디오 소스. Play On Awake는 꺼 둔다.")]
+    public AudioSource creditsMusic;
+
+    [Tooltip("켜면 크레딧이 BGM이 끝날 때쯤 같이 끝나도록 스크롤 속도를 자동으로 맞춘다.")]
+    public bool matchMusicLength = true;
+
+    [Tooltip("자동 속도를 쓸 때 이보다 느려지지는 않는다 (1080p 기준 px/s)")]
+    [Min(1f)] public float minCreditSpeed = 40f;
+
+    [Tooltip("BGM 마지막 몇 초는 크레딧 없이 남겨 둔다")]
+    [Min(0f)] public float musicTailTime = 4f;
+
+    [Tooltip("메인메뉴로 나갈 때 BGM이 줄어드는 시간")]
+    [Min(0f)] public float musicFadeOutTime = 1.5f;
+
     private enum State
     {
         Hidden,
@@ -58,9 +75,17 @@ public class EndingCredits : MonoBehaviour
     private Vector2 layoutSize;
     private float totalHeight;
     private float elapsed;
+    private float activeSpeed;
 
     private void Awake()
     {
+        // 대사·컷씬 동안에는 BGM이 나오지 않게 한다.
+        if (creditsMusic != null)
+        {
+            creditsMusic.playOnAwake = false;
+            creditsMusic.Stop();
+        }
+
         if (skipButton != null)
             skipButton.onClick.AddListener(FinishCredits);
 
@@ -121,7 +146,32 @@ public class EndingCredits : MonoBehaviour
 
         Canvas.ForceUpdateCanvases();
         BuildContent();
+        activeSpeed = GetScrollSpeed();
+        PlayCreditsMusic();
         UpdateScroll();
+    }
+
+    private float GetScrollSpeed()
+    {
+        if (!matchMusicLength || creditsMusic == null || creditsMusic.clip == null)
+            return creditSpeed;
+
+        float duration = creditsMusic.clip.length / Mathf.Max(0.01f, Mathf.Abs(creditsMusic.pitch)) - musicTailTime;
+        if (duration <= 0f)
+            return creditSpeed;
+
+        // 화면 아래에서 시작해 마지막 줄이 화면 위로 사라질 때까지 이동하는 거리.
+        return Mathf.Max(minCreditSpeed, (ReferenceHeight + totalHeight) / duration);
+    }
+
+    private void PlayCreditsMusic()
+    {
+        if (creditsMusic == null) return;
+
+        StopAllCoroutines();
+        creditsMusic.loop = false;
+        creditsMusic.time = 0f;
+        creditsMusic.Play();
     }
 
     public void StopCredits()
@@ -176,6 +226,22 @@ public class EndingCredits : MonoBehaviour
         }
 
         state = State.Loading;
+        StartCoroutine(FadeMusicAndLoad(sceneName));
+    }
+
+    private IEnumerator FadeMusicAndLoad(string sceneName)
+    {
+        if (creditsMusic != null && creditsMusic.isPlaying && musicFadeOutTime > 0f)
+        {
+            float startVolume = creditsMusic.volume;
+            for (float t = 0f; t < musicFadeOutTime; t += Time.unscaledDeltaTime)
+            {
+                creditsMusic.volume = Mathf.Lerp(startVolume, 0f, t / musicFadeOutTime);
+                yield return null;
+            }
+            creditsMusic.Stop();
+        }
+
         SceneManager.LoadSceneAsync(sceneName);
     }
 
@@ -312,7 +378,7 @@ public class EndingCredits : MonoBehaviour
 
     private void UpdateScroll()
     {
-        float distance = elapsed * creditSpeed;
+        float distance = elapsed * activeSpeed;
         float scale = content.localScale.y;
 
         content.anchoredPosition = new Vector2(0f, distance * scale);

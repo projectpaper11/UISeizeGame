@@ -40,7 +40,9 @@ MonoBehaviour:
           percent: 50
           delay: 0
           isDirection: 1
+          impactStyle: 1
           vfx: {fileID: 0}
+          impactSound: {fileID: 8300000, guid: 033927d3f86350b794ce24a0039919f2, type: 3}
           modifiers: []
           lastModifiers: []
         suppressHitPassives: 1

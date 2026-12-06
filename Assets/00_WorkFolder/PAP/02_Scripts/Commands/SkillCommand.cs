@@ -10,6 +10,7 @@ using _00_WorkFolder.PAP._02_Scripts.SO;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData;
 using Cysharp.Threading.Tasks;
+using Seize.Audio;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Commands
@@ -113,6 +114,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
 
         private void ApplySkillEffects(IReadOnlyList<Unit.Unit> targets)
         {
+            if (_skill.data.castSound)
+                SequenceManager.Instance.Append(new CastSoundAction(_skill.data.castSound));
+
             EffectContext effectContext = new EffectContext(_caster, null) { skillUse = this };
             foreach (AbstractSkillEffect effect in _skill.data.beforeSoloEffects)
             {
@@ -148,6 +152,21 @@ namespace _00_WorkFolder.PAP._02_Scripts.Commands
                     new StatusEffect { targetStatus = combo, addCount = 1, targetType = TargetType.Self }.Apply(effectContext);
                     _caster.TriggerPassives(PassiveTrigger.OnComboChanged, new PassiveContext(_caster, 0));
                 }
+            }
+        }
+
+        private sealed class CastSoundAction : PresentAction
+        {
+            private readonly AudioClip clip;
+
+            internal CastSoundAction(AudioClip clip) => this.clip = clip;
+
+            public override UniTask Play(SequenceManager sequence)
+            {
+                var audio = SeizeAudio.Instance;
+                if (audio)
+                    audio.PlaySkillSound(clip, 0.58f);
+                return UniTask.CompletedTask;
             }
         }
 

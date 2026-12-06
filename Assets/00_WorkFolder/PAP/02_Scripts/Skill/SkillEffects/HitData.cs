@@ -1,3 +1,4 @@
+using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.StatusEffects;
 ﻿using System;
 using System.Collections.Generic;
@@ -17,7 +18,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects
         public UnitDataSO countedSummonType;
         public float delay;
         public bool isDirection = true;
+        public SkillImpactStyle impactStyle;
         public MMF_Player vfx;
+        public AudioClip impactSound;
         public MMF_Player missVfx;
         public bool freeNextUseOnMiss;
         public AbstractStatusSO onHitStatus;

@@ -558,7 +558,7 @@ MonoBehaviour:
           ButtonText: Automatic Shaker Setup
         Owner: {fileID: 11400000}
         DebugActive: 0
-        Sfx: {fileID: 8300000, guid: 8a71d54f448a582a8ae8a14c81f1a407, type: 3}
+        Sfx: {fileID: 8300000, guid: 24eeb0e41cf258dc9d5910216b2f6846, type: 3}
         RandomSfx: []
         TestPlayButton:
           ButtonText: Debug Play Sound

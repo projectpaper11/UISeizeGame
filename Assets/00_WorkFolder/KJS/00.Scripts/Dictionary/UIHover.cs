@@ -17,6 +17,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            Seize.Audio.SeizeAudio.Instance?.PlayUiHover();
             rectTransform.DOScale(scale, 0.2f).SetEase(Ease.OutCubic);
         }
 

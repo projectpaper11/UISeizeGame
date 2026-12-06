@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "적 하나에게 50% 피해를 3회 입힙니다.\n명중할 때마다 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1 부여"
   TargetType: 1
   Cost: 4
+  castSound: {fileID: 8300000, guid: 5ec4d0669001a7a4d9f67b0b0ce503bd, type: 3}
+  impactStyle: 5
   skillCooldown: 2
   battleUseLimit: 0
   beforeSoloEffects: []
@@ -26,7 +28,8 @@ MonoBehaviour:
   - {rid: 103}
   - {rid: 104}
   - {rid: 105}
-  afterSoloEffects: []
+  afterSoloEffects:
+  - {rid: 106}
   references:
     version: 2
     RefIds:
@@ -97,3 +100,8 @@ MonoBehaviour:
           countedSummonType: {fileID: 0}
           requiredAllyForOnHitStatus: {fileID: 0}
         suppressHitPassives: 0
+    - rid: 106
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.45

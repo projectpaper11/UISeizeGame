@@ -17,13 +17,16 @@ MonoBehaviour:
   skillDescription: "적 하나에게 80% 피해.\n대상의 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1당 피해량 + 10%"
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: 6dc4214ef22bc9d44d546e1ee2300565, type: 3}
+  impactStyle: 3
   skillCooldown: 0
   battleUseLimit: 0
   beforeSoloEffects: []
   skillEffects:
   - {rid: 101}
   - {rid: 103}
-  afterSoloEffects: []
+  afterSoloEffects:
+  - {rid: 104}
   references:
     version: 2
     RefIds:
@@ -57,3 +60,8 @@ MonoBehaviour:
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
+    - rid: 104
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.42

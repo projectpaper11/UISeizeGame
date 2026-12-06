@@ -19,7 +19,16 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         [SerializeField] private Image enemyCostFrame;
         
 
-        private void Awake() => Instance = this;
+        private Color playerFrameColor;
+        private Color enemyFrameColor;
+        private static readonly Color SpendColor = new(1f, 0.24f, 0.27f);
+
+        private void Awake()
+        {
+            Instance = this;
+            playerFrameColor = playerCostFrame.color;
+            enemyFrameColor = enemyCostFrame.color;
+        }
 
         private int PlayerCost;
         private int EnemyCost;
@@ -89,24 +98,28 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 
         public void ShowDiscost(Team targetTeam, int amount)
         {
-            if (amount >= 0) return;
-            switch (targetTeam)
-            {
-                case Team.Player:
-                    playerDiscostText.DOFade(1f, 0.2f);
-                    playerDiscostText.SetText(amount.ToString());
-                    break;
-                case Team.Enemy:
-                    enemyDiscostText.DOFade(1f, 0.2f);
-                    enemyDiscostText.SetText(amount.ToString());
-                    break;
-            }
+            if (amount >= 0 || targetTeam is not (Team.Player or Team.Enemy)) return;
+            var text = targetTeam == Team.Player ? playerDiscostText : enemyDiscostText;
+            var frame = targetTeam == Team.Player ? playerCostFrame : enemyCostFrame;
+            text.DOKill();
+            frame.DOKill();
+            text.SetText(amount.ToString());
+            text.DOColor(SpendColor, 0.12f);
+            frame.DOColor(SpendColor, 0.12f);
         }
 
         public void HideDiscost()
         {
-            playerDiscostText.DOFade(0f, 0.2f);
-            enemyDiscostText.DOFade(0f, 0.2f);
+            RestoreCost(playerDiscostText, playerCostFrame, playerFrameColor);
+            RestoreCost(enemyDiscostText, enemyCostFrame, enemyFrameColor);
+        }
+
+        private static void RestoreCost(TextMeshProUGUI text, Image frame, Color color)
+        {
+            text.DOKill();
+            frame.DOKill();
+            text.DOFade(0f, 0.12f);
+            frame.DOColor(color, 0.12f);
         }
     }
 }

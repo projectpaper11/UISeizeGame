@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "90%의 피해를 4회 입힙니다."
   TargetType: 1
   Cost: 5
+  castSound: {fileID: 8300000, guid: 8f9b822021015ff8a319b70dbd93eaca, type: 3}
+  impactStyle: 4
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects: 
@@ -70,6 +72,7 @@ MonoBehaviour:
             delay: 0
             isDirection: 1
             vfx: {fileID: 11400000, guid: 8a3cb9f05fe0f74bb557ba4c790b2051, type: 3}
+            impactSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
             missVfx: {fileID: 0}
             freeNextUseOnMiss: 0
             onHitStatus: {fileID: 0}
@@ -95,6 +98,7 @@ MonoBehaviour:
             delay: 0
             isDirection: 1
             vfx: {fileID: 11400000, guid: 532ad4eef33f13c837fd21f4448baa29, type: 3}
+            impactSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
             missVfx: {fileID: 0}
             freeNextUseOnMiss: 0
             onHitStatus: {fileID: 0}
@@ -120,6 +124,7 @@ MonoBehaviour:
             delay: 0
             isDirection: 1
             vfx: {fileID: 11400000, guid: 532ad4eef33f13c837fd21f4448baa29, type: 3}
+            impactSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
             missVfx: {fileID: 0}
             freeNextUseOnMiss: 0
             onHitStatus: {fileID: 0}

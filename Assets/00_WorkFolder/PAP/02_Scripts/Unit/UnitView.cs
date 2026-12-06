@@ -132,6 +132,25 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
             var portrait = _profile.GetComponentInChildren<SpriteRenderer>();
             if (!portrait || !portrait.sprite) return _profile.transform.position;
 
+            Bounds bounds = GetVisiblePortraitBounds(portrait);
+            if (shell && bounds.size.x > 0f && bounds.size.y > 0f)
+                FrozenIceView.Show(_profile.transform, portrait, bounds, shell, actionBlock);
+
+            return bounds.center;
+        }
+
+        internal Vector3 GetHitPosition()
+        {
+            var portrait = _profile ? _profile.PortraitRenderer : null;
+            Vector3 position = portrait && portrait.sprite
+                ? GetVisiblePortraitBounds(portrait).center
+                : transform.position + Vector3.up * 0.7f;
+            position.z = transform.position.z - 0.05f;
+            return position;
+        }
+
+        private Bounds GetVisiblePortraitBounds(SpriteRenderer portrait)
+        {
             Bounds bounds = portrait.bounds;
             if (portrait.maskInteraction == SpriteMaskInteraction.VisibleInsideMask)
             {
@@ -140,10 +159,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
                     bounds = mask.bounds;
             }
 
-            if (shell && bounds.size.x > 0f && bounds.size.y > 0f)
-                FrozenIceView.Show(_profile.transform, portrait, bounds, shell, actionBlock);
-
-            return bounds.center;
+            return bounds;
         }
 
         public PresentAction PrepareSummonEntrance(float delay, float duration, float height, FeedbackAction arrivalFeedback = null)

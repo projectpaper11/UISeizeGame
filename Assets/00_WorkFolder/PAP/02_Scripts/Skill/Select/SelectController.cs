@@ -34,6 +34,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         private Unit.Unit _currentUnit;
         private UnitView _currentView;
         private SkillInstance _currentSkill;
+        private SkillInstance _costPreviewSkill;
 
         private UnitView _currentEnemyView;
         
@@ -113,12 +114,23 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
         {
             SkillDescriptionView view = viewType == CurrentViewType.Use ? descriptionView : enemyDescriptionView;
             view.ShowSkill(inst);
+
+            if (viewType != CurrentViewType.Use || _currentSkill != null) return;
+            var turn = TurnManager.Instance;
+            if (_currentView && _currentUnit == inst._unit && _isEnable && turn &&
+                turn.CurrentTeam == Team.Player && !turn.IsBusy &&
+                !_currentUnit.IsStunt && !inst.OnCooldown() && inst.CanUse() && HasCost(inst))
+                PreviewCost(inst);
+            else
+                ClearCostPreview();
         }
 
         public void UnHoverSkillView(CurrentViewType viewType)
         {
             SkillDescriptionView view = viewType == CurrentViewType.Use ? descriptionView : enemyDescriptionView;
             view.HideSkill();
+            if (viewType == CurrentViewType.Use && _currentSkill == null)
+                ClearCostPreview();
         }
 
         public void CloseAll()
@@ -136,6 +148,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
 
         public void DisableAll()
         {
+            if (_currentSkill == null)
+                ClearCostPreview();
             selectGroup.blocksRaycasts = false;
             _isEnable = false;
         }
@@ -169,15 +183,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             
             _currentView.CharacterUIOpen();
             
-            _currentView.ReturnCost();
+            ClearCostPreview();
             
             CursorManager.Instance.DeActiveTarget();
-            PublicCostManager.Instance.HideDiscost();
         }
 
         private void CancelUnit()
         {
             if (_currentUnit == null) return;
+            ClearCostPreview();
             RemoveCancel(CancelLayer.Caster);
             _currentView.CharacterScaleClose();
             
@@ -200,6 +214,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
 
         private void CancelAll()
         {
+            ClearCostPreview();
             _cancelStack.Clear();
             _currentSkill = null;
             
@@ -248,9 +263,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
                         break;
                 }
                 
-                _currentView.ReturnCost();
-                
-                PublicCostManager.Instance.HideDiscost();
+                ClearCostPreview();
 
                 SkillCommand command = new SkillCommand(_currentUnit, targets, _currentSkill);
                 TurnManager.Instance.Submit(command);
@@ -302,10 +315,10 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
                 return false;
             }
             if (instance.OnCooldown() || !instance.CanUse()) return false;
-            if (!CheckCostSkill(instance)) return false;
+            if (!HasCost(instance)) return false;
             _currentSkill = instance;
             _currentView.CharacterUIClose();
-            _currentView.DrawNeedCost(instance.CurrentCost);
+            PreviewCost(instance);
             CursorManager.Instance.ActiveTarget();
             SeizeAudio.Instance?.PlaySkillSelect();
 
@@ -313,11 +326,26 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.Select
             return true;
         }
 
-        private bool CheckCostSkill(SkillInstance instance)
+        private bool HasCost(SkillInstance instance) =>
+            _currentUnit.Cost + PublicCostManager.Instance.GetTeamCost(_currentUnit.CurrentTeam) >= instance.CurrentCost;
+
+        private void PreviewCost(SkillInstance instance)
         {
-            if (_currentUnit.Cost + PublicCostManager.Instance.GetTeamCost(_currentUnit.CurrentTeam) < instance.CurrentCost ) return false;
+            if (_costPreviewSkill == instance) return;
+            ClearCostPreview();
+            if (instance.CurrentCost <= 0) return;
+
+            _costPreviewSkill = instance;
+            _currentView.DrawNeedCost(instance.CurrentCost);
             PublicCostManager.Instance.ShowDiscost(_currentUnit.CurrentTeam, _currentUnit.Cost - instance.CurrentCost);
-            return true;
+        }
+
+        private void ClearCostPreview()
+        {
+            if (_costPreviewSkill == null) return;
+            _costPreviewSkill = null;
+            if (_currentView) _currentView.ReturnCost();
+            PublicCostManager.Instance?.HideDiscost();
         }
 
         #endregion

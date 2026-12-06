@@ -19,6 +19,8 @@ MonoBehaviour:
     \uC788\uC73C\uBA74 \uD53C\uD574\uB7C9 +30%"
   TargetType: 1
   Cost: 3
+  castSound: {fileID: 8300000, guid: 303f0a19d0bb6ee468ed83211d02a51f, type: 3}
+  impactStyle: 4
   skillCooldown: 2
   battleUseLimit: 0
   beforeSoloEffects: []

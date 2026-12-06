@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using _00_WorkFolder.PAP._02_Scripts.Commands;
+using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
@@ -54,8 +54,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
 
             int damage = Mathf.RoundToInt(effectContext.caster.Damage * (attackPercent / 100f));
             int finalDamage = damage;
-            HitInfo info = new HitInfo(effectContext.target, damage, hit.delay, hit.vfx);
-
             foreach (AbstractDamageModifier modifier in hit.modifiers.ToList())
             {
                 EffectContext statusCtx = new()
@@ -215,15 +213,24 @@ namespace _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects
             }
             #endregion
 
-            if (info.vfx != null)
+            if (opposingTarget && finalDamage > 0 && previousHealth > 0)
             {
-                Vector2 dir = (Vector2)view.transform.position - (Vector2)SequenceManager.Instance.UnitViews[effectContext.caster].transform.position;
-                dir.Normalize();
-
-                Quaternion rot = hit.isDirection ? Quaternion.Euler(new Vector3(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90)) : Quaternion.identity;
-                FeedbackAction feedbackAction = new FeedbackAction(info.vfx, view.transform.position, rot);
-                SequenceManager.Instance.Append(feedbackAction);
-
+                var sequence = SequenceManager.Instance;
+                var style = hit.impactStyle != SkillImpactStyle.Strike ? hit.impactStyle :
+                    effectContext.skillUse?.SkillData.impactStyle ?? SkillImpactStyle.Strike;
+                sequence.UnitViews.TryGetValue(effectContext.caster, out var casterView);
+                float attackStrength = Mathf.InverseLerp(35f, 165f, attackPercent);
+                float healthStrength = Mathf.InverseLerp(0.06f, 0.5f,
+                    (previousHealth - currentHealth) / (float)Mathf.Max(1, effectContext.target.MaxHealth));
+                sequence.Append(new SkillHitAction(view, casterView, hit.vfx, hit.isDirection, style,
+                    Mathf.Max(attackStrength, healthStrength), guarded: previousHealth == currentHealth,
+                    impactSound: hit.impactSound));
+            }
+            else if (hit.vfx)
+            {
+                var sequence = SequenceManager.Instance;
+                var source = hit.isDirection ? sequence.UnitViews[effectContext.caster].transform : null;
+                sequence.Append(new FeedbackAction(hit.vfx, view.transform, Quaternion.identity, directionSource: source));
             }
             if (hit.delay > 0)
                 SequenceManager.Instance.AppendInterval(hit.delay);

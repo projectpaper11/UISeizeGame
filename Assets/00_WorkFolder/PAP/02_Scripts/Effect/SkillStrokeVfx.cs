@@ -10,7 +10,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         public enum Shape
         {
             Glow, Arc, Bolt, Threads, Shard, Feather, Flame, Bone, Flash, Shield, Drop, Link, Slash,
-            Match, Heel, Note, Harpoon, Page, Bottle, Crown, Wave, Teeth, Lamp, Bell, Wing, Crack
+            Match, Heel, Note, Harpoon, Page, Bottle, Crown, Wave, Teeth, Lamp, Bell, Wing, Crack,
+            BrushSweep, BrushTrail, BrushSpiral
         }
 
         [Serializable]
@@ -26,6 +27,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             [Min(0)] public float delay;
             [Min(0.02f)] public float duration;
             [Min(0)] public float endScale;
+            [Min(0)] public float emission;
         }
 
         [SerializeField] private Material material;
@@ -36,6 +38,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
         private readonly List<Vector3> vertices = new(768);
         private readonly List<Color> colors = new(768);
         private readonly List<Vector2> paint = new(768);
+        private readonly List<Vector2> uv = new(768);
         private readonly List<int> triangles = new(1152);
         private Mesh mesh;
         private float elapsed;
@@ -135,6 +138,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             vertices.Clear();
             colors.Clear();
             paint.Clear();
+            uv.Clear();
             triangles.Clear();
             foreach (var layer in layers)
             {
@@ -146,6 +150,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             mesh.Clear();
             mesh.SetVertices(vertices);
             mesh.SetColors(colors);
+            mesh.SetUVs(0, uv);
             mesh.SetUVs(1, paint);
             mesh.SetTriangles(triangles, 0);
         }
@@ -161,7 +166,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             var pivot = (Vector2)transform.InverseTransformDirection(new Vector3(offset.x, offset.y)) +
                 layer.offset + layer.travel * move;
             float angle = (layer.angle + layer.spin * move) * Mathf.Deg2Rad;
-            var pose = new Pose(pivot, layer.size * scale, angle, color);
+            var pose = new Pose(pivot, layer.size * scale, angle, color,
+                layer.emission > 0f ? layer.emission : 1f);
             switch (layer.shape)
             {
                 case Shape.Glow: Disk(pose, Vector2.zero, 0.5f, 0f); break;
@@ -197,6 +203,9 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
                 case Shape.Bell: Bell(pose); break;
                 case Shape.Wing: Fan(pose, Wing, new(-0.29f, 0.06f)); break;
                 case Shape.Crack: Path(pose, Crack, 0.052f, true); break;
+                case Shape.BrushSweep: Brush(pose, t, BrushProfile.Sweep); break;
+                case Shape.BrushTrail: Brush(pose, t, BrushProfile.Trail); break;
+                case Shape.BrushSpiral: Brush(pose, t, BrushProfile.Spiral); break;
             }
         }
 
@@ -207,13 +216,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             private readonly float sine;
             private readonly float cosine;
             public readonly Color color;
-            public Pose(Vector2 center, Vector2 size, float angle, Color color)
+            public readonly float emission;
+            public Pose(Vector2 center, Vector2 size, float angle, Color color, float emission)
             {
                 this.center = center;
                 this.size = size;
                 sine = Mathf.Sin(angle);
                 cosine = Mathf.Cos(angle);
                 this.color = color;
+                this.emission = emission;
             }
 
             public Vector2 Point(Vector2 position)
@@ -235,6 +246,47 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
                 float widthA = taper ? 0.005f + thickness * Mathf.Sin(a * Mathf.PI) * (0.42f + 0.58f * a) : thickness;
                 float widthB = taper ? 0.005f + thickness * Mathf.Sin(b * Mathf.PI) * (0.42f + 0.58f * b) : thickness;
                 Quad(pose, from * 0.5f, to * 0.5f, to * (0.5f - widthB), from * (0.5f - widthA));
+            }
+        }
+
+        private enum BrushProfile { Sweep, Trail, Spiral }
+
+        private void Brush(Pose pose, float time, BrushProfile profile)
+        {
+            const int segments = 26;
+            float lead = Mathf.SmoothStep(0.38f, 1f, Mathf.Clamp01(time * 3.7f));
+            float tail = Mathf.SmoothStep(0f, 0.31f, time);
+            for (int i = 0; i <= segments; i++)
+            {
+                float progress = (float)i / segments;
+                float u = Mathf.Lerp(tail, lead, progress);
+                Vector2 center = BrushPoint(profile, u);
+                Vector2 normal = Vector2.Perpendicular(
+                    (BrushPoint(profile, u + 0.002f) - center).normalized);
+                float taper = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(progress * Mathf.PI)), 0.72f);
+                float width = 0.003f + taper * (0.09f + 0.065f * progress);
+                float textureU = u + time * 0.15f;
+
+                int inner = Vertex(pose, center - normal * width, 1f, new Vector2(textureU, 0f), true);
+                Vertex(pose, center + normal * width, 1f, new Vector2(textureU, 1f), true);
+                if (i > 0)
+                {
+                    Triangle(inner - 2, inner - 1, inner + 1);
+                    Triangle(inner - 2, inner + 1, inner);
+                }
+            }
+        }
+
+        private static Vector2 BrushPoint(BrushProfile profile, float t)
+        {
+            switch (profile)
+            {
+                case BrushProfile.Trail:
+                    return new Vector2(t - 0.5f, (t - 0.5f) * 0.46f + Mathf.Sin(t * Mathf.PI) * 0.16f);
+                case BrushProfile.Spiral:
+                    return Circle(Mathf.Lerp(-0.7f, 6.4f, t)) * Mathf.Lerp(0.13f, 0.53f, t);
+                default:
+                    return Circle(Mathf.Lerp(1.14f, 3.92f, t)) * 0.50f;
             }
         }
 
@@ -362,14 +414,15 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
             Triangle(i, i + 2, i + 3);
         }
 
-        private int Vertex(Pose pose, Vector2 point, float alpha = 1f)
+        private int Vertex(Pose pose, Vector2 point, float alpha = 1f, Vector2 brushUv = default, bool brushed = false)
         {
             var color = pose.color;
             color.a *= alpha;
             int index = vertices.Count;
             vertices.Add(pose.Point(point));
             colors.Add(color);
-            paint.Add(new Vector2(0f, 1f));
+            uv.Add(brushUv);
+            paint.Add(new Vector2(brushed ? 5f : 0f, pose.emission));
             return index;
         }
 

@@ -17,6 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 30% 피해.\n명중 시 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1 부여"
   TargetType: 1
   Cost: 0
+  castSound: {fileID: 8300000, guid: ea60736e2bb154e2abc80dfecdea604a, type: 3}
   skillCooldown: 1
   battleUseLimit: 0
   beforeSoloEffects: []
@@ -25,7 +26,8 @@ MonoBehaviour:
   - {rid: 102}
   - {rid: 103}
   - {rid: 104}
-  afterSoloEffects: []
+  afterSoloEffects:
+  - {rid: 105}
   references:
     version: 2
     RefIds:
@@ -61,3 +63,8 @@ MonoBehaviour:
       data:
         speed: 1.6
         timeTrack: 1
+    - rid: 105
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.17

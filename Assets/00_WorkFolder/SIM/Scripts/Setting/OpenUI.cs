@@ -91,6 +91,8 @@ public class OpenUI : MonoBehaviour
     {
         isOpen = !isOpen;
         if (!isOpen) CloseKeyBind();
+        if (isOpen) Seize.Audio.SeizeAudio.Instance?.PlayWindowOpen();
+        else Seize.Audio.SeizeAudio.Instance?.PlayWindowClose();
 
         Time.timeScale = isOpen ? 0f : 1f;
 

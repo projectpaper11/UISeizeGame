@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05da8c1262896ff4095e4cac0944d04a, type: 3}
+  m_Name: SkillImpactLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.Effect.SkillImpactLibrary
+  collision: {fileID: 11400001, guid: 66cf0f245ee85495a0bdd82b9d1224d2, type: 3}
+  cut: {fileID: 11400001, guid: d7b6c108233a5e2aa7acd9b5d6fd168f, type: 3}
+  spell: {fileID: 11400001, guid: c28c4a05ab8155fcb474a72a43a0da00, type: 3}
+  strikeSound: {fileID: 8300000, guid: 54f64bedd2e15ecb87706e46ad2dc5e1, type: 3}
+  slashSound: {fileID: 8300000, guid: 40eb49bf10a7563a98eb0c08d9d4fdc4, type: 3}
+  fireSound: {fileID: 8300000, guid: ca071c3ba4705928adf712f3f0bb96f5, type: 3}
+  frostSound: {fileID: 8300000, guid: 41671965f2975eec882eddd71241a0ae, type: 3}
+  spellSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
+  guardSound: {fileID: 8300000, guid: ecd9a78943835bb7a90036f683cdd1f8, type: 3}

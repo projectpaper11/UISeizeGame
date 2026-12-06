@@ -18,6 +18,8 @@ MonoBehaviour:
     \uC2DC <link=\"frost\"><color=#AEC9F5>[\uC11C\uB9AC]</color></link> 2 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: 6dc4214ef22bc9d44d546e1ee2300565, type: 3}
+  impactStyle: 3
   skillCooldown: 1
   battleUseLimit: 0
   beforeSoloEffects: []

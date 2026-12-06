@@ -1,0 +1,233 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &100000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 400000}
+  - component: {fileID: 11400001}
+  m_Layer: 0
+  m_Name: BrushSlashImpact
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400000
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &11400001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e045caa308ab1468482bd785845de7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.Effect.PaintedSkillVfx
+  material: {fileID: 2100000, guid: c820639201e340b68529b0b94e410c89, type: 2}
+  art: {fileID: 2800000, guid: dc3d48a64b2c583599c126f303bf5b35, type: 3}
+  fragments: {fileID: 2800000, guid: dc3d48a64b2c583599c126f303bf5b35, type: 3}
+  backgroundThreshold: {x: 0, y: 0}
+  offset: {x: 0, y: 0}
+  shake: 0
+  layers:
+  - source: 0
+    atlasRegion: {x: 0.005, y: 0.005, z: 0.49, w: 0.49}
+    tint: {r: 0.74, g: 0.72, b: 0.84, a: 0.95}
+    position: {x: 0, y: 0}
+    travel: {x: 0.23, y: 0.08}
+    size: {x: 3.34, y: 2.07}
+    angle: 16
+    rotation: 0
+    delay: 0
+    duration: 0.4
+    startScale: 0.43
+    endScale: 1.12
+    reveal: 0
+    intensity: 1
+    useImpactTint: 0
+  - source: 0
+    atlasRegion: {x: 0.505, y: 0.505, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0, y: 0}
+    travel: {x: 0.36, y: 0.12}
+    size: {x: 3.66, y: 2.88}
+    angle: 10
+    rotation: 21
+    delay: 0
+    duration: 0.32
+    startScale: 0.7
+    endScale: 1.28
+    reveal: 0.19
+    intensity: 1
+    useImpactTint: 0
+  - source: 0
+    atlasRegion: {x: 0.005, y: 0.505, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0, y: 0}
+    travel: {x: 0, y: 0}
+    size: {x: 1.61, y: 1.31}
+    angle: -9
+    rotation: 0
+    delay: 0
+    duration: 0.18
+    startScale: 0.55
+    endScale: 1.36
+    reveal: 0
+    intensity: 1
+    useImpactTint: 1
+  - source: 0
+    atlasRegion: {x: 0.505, y: 0.505, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 0.76}
+    position: {x: 0.21, y: -0.48}
+    travel: {x: 0, y: 0}
+    size: {x: 2.5, y: 1.8}
+    angle: 0
+    rotation: 14
+    delay: 0.045
+    duration: 0.27
+    startScale: 0.64
+    endScale: 1.18
+    reveal: 0
+    intensity: 1
+    useImpactTint: 1
+  - source: 0
+    atlasRegion: {x: 0.505, y: 0.005, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.34931, y: 0.087092}
+    travel: {x: 1.4263, y: 0.35563}
+    size: {x: 0.4224, y: 0.3256}
+    angle: -10
+    rotation: -38
+    delay: 0.022
+    duration: 0.34
+    startScale: 0.88
+    endScale: 0.42
+    reveal: 0
+    intensity: 1
+    useImpactTint: 0
+  - source: 0
+    atlasRegion: {x: 0.505, y: 0.005, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 0.85}
+    position: {x: 0.2116, y: 0.29125}
+    travel: {x: 0.99982, y: 1.3761}
+    size: {x: 0.5192, y: 0.4048}
+    angle: 30
+    rotation: 0
+    delay: 0.034
+    duration: 0.38
+    startScale: 0.88
+    endScale: 0.42
+    reveal: 0
+    intensity: 1
+    useImpactTint: 1
+  - source: 0
+    atlasRegion: {x: 0.505, y: 0.005, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: -0.03763, y: 0.35803}
+    travel: {x: -0.20195, y: 1.9214}
+    size: {x: 0.616, y: 0.484}
+    angle: 72
+    rotation: 38
+    delay: 0.046
+    duration: 0.42
+    startScale: 0.88
+    endScale: 0.42
+    reveal: 0
+    intensity: 1
+    useImpactTint: 1
+  - source: 0
+    atlasRegion: {x: 0.505, y: 0.005, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 0.85}
+    position: {x: -0.32076, y: 0.16344}
+    travel: {x: -1.9272, y: 0.98198}
+    size: {x: 0.7128, y: 0.3256}
+    angle: 129
+    rotation: -38
+    delay: 0.058
+    duration: 0.34
+    startScale: 0.88
+    endScale: 0.42
+    reveal: 0
+    intensity: 1
+    useImpactTint: 0
+  - source: 0
+    atlasRegion: {x: 0.505, y: 0.005, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: -0.34427, y: -0.10525}
+    travel: {x: -1.4058, y: -0.42979}
+    size: {x: 0.4224, y: 0.4048}
+    angle: 173
+    rotation: 0
+    delay: 0.022
+    duration: 0.38
+    startScale: 0.88
+    endScale: 0.42
+    reveal: 0
+    intensity: 1
+    useImpactTint: 1
+  - source: 0
+    atlasRegion: {x: 0.505, y: 0.005, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 0.85}
+    position: {x: -0.19607, y: -0.30192}
+    travel: {x: -0.92643, y: -1.4266}
+    size: {x: 0.5192, y: 0.484}
+    angle: 213
+    rotation: 38
+    delay: 0.034
+    duration: 0.42
+    startScale: 0.88
+    endScale: 0.42
+    reveal: 0
+    intensity: 1
+    useImpactTint: 1
+  - source: 0
+    atlasRegion: {x: 0.505, y: 0.005, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    position: {x: 0.17453, y: -0.31486}
+    travel: {x: 0.93665, y: -1.6898}
+    size: {x: 0.616, y: 0.3256}
+    angle: 275
+    rotation: -38
+    delay: 0.046
+    duration: 0.34
+    startScale: 0.88
+    endScale: 0.42
+    reveal: 0
+    intensity: 1
+    useImpactTint: 0
+  - source: 0
+    atlasRegion: {x: 0.505, y: 0.005, z: 0.49, w: 0.49}
+    tint: {r: 1, g: 1, b: 1, a: 0.85}
+    position: {x: 0.33379, y: -0.13486}
+    travel: {x: 2.0055, y: -0.81027}
+    size: {x: 0.7128, y: 0.4048}
+    angle: 314
+    rotation: 0
+    delay: 0.058
+    duration: 0.38
+    startScale: 0.88
+    endScale: 0.42
+    reveal: 0
+    intensity: 1
+    useImpactTint: 1

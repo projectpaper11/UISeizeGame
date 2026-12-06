@@ -99,6 +99,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private void Open()
         {
             _unit = gameData.PlayerUnitList is { Count: > 0 } ? gameData.PlayerUnitList[0] : null;
+            Seize.Audio.SeizeAudio.Instance?.PlayWindowOpen();
             Refresh();
             HideDetail(skillDetail);
             HideDetail(passiveDetail);
@@ -109,6 +110,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
 
         private void Close()
         {
+            Seize.Audio.SeizeAudio.Instance?.PlayWindowClose();
             panel.DOKill();
             panel.DOFade(0f, FadeDuration)
                 .OnComplete(() => panel.gameObject.SetActive(false))
@@ -168,6 +170,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private void ShowSkill(int index)
         {
             if (!_unit || index >= _unit.skillDatas.Count) return;
+            Seize.Audio.SeizeAudio.Instance?.PlayUiClick();
             SkillDataSO skill = _unit.skillDatas[index];
             skillName.SetText(skill.skillName);
             skillDescription.SetText(skill.skillDescription);
@@ -181,6 +184,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
         private void ShowPassive(int index)
         {
             if (!_unit || index >= _unit.passiveDatas.Count) return;
+            Seize.Audio.SeizeAudio.Instance?.PlayUiClick();
             PassiveDataSO passive = _unit.passiveDatas[index];
             passivePortrait.sprite = passive.Portrait;
             passivePortrait.enabled = passive.Portrait;

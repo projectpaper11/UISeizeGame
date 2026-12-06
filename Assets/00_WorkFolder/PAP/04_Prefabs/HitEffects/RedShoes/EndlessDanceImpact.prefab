@@ -135,7 +135,7 @@ MonoBehaviour:
           m_PersistentCalls:
             m_Calls:
             - m_Target: {fileID: 11400001}
-              m_TargetAssemblyTypeName: _00_WorkFolder.PAP._02_Scripts.Effect.SkillStrokeVfx, Assembly-CSharp
+              m_TargetAssemblyTypeName: _00_WorkFolder.PAP._02_Scripts.Effect.PaintedSkillVfx, Assembly-CSharp
               m_MethodName: Play
               m_Mode: 1
               m_Arguments:
@@ -289,60 +289,181 @@ MonoBehaviour:
   m_GameObject: {fileID: 7834397035710292162}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8263e55816396f44bda41e24ef33bc9, type: 3}
+  m_Script: {fileID: 11500000, guid: 36e045caa308ab1468482bd785845de7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.Effect.SkillStrokeVfx
-  material: {fileID: 2100000, guid: 7a49da38f02742f4af9d9a4cab6cc197, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._02_Scripts.Effect.PaintedSkillVfx
+  material: {fileID: 2100000, guid: c820639201e340b68529b0b94e410c89, type: 2}
+  art: {fileID: 2800000, guid: 05b34cf7b14349839038763f3fa6a543, type: 3}
+  fragments: {fileID: 2800000, guid: afa917887b594d64ae4496e338d11f7b, type: 3}
+  backgroundThreshold: {x: 0, y: 0}
   offset: {x: 0, y: 0.58}
-  shake: 0.06
+  shake: 0.1
   layers:
-  - shape: 14
-    color: {r: 0.44314, g: 0.066667, b: 0.17647, a: 1}
-    offset: {x: -0.6, y: 0.36}
-    travel: {x: 1.27, y: -0.64}
-    size: {x: 0.9, y: 0.67}
-    angle: -44
-    spin: 116
-    delay: 0
-    duration: 0.43
-    endScale: 1
-  - shape: 14
-    color: {r: 0.86275, g: 0.14118, b: 0.28235, a: 1}
-    offset: {x: 0.65, y: 0.3}
-    travel: {x: -1.3, y: -0.6}
-    size: {x: 0.79, y: 0.54}
-    angle: 97
-    spin: -137
-    delay: 0.13
-    duration: 0.46
-    endScale: 1
-  - shape: 12
-    color: {r: 0.86275, g: 0.14118, b: 0.28235, a: 1}
-    offset: {x: -0.38, y: -0.31}
-    travel: {x: 0.3, y: 0.28}
-    size: {x: 2.16, y: 1.48}
-    angle: -37
-    spin: 139
-    delay: 0.05
-    duration: 0.49
-    endScale: 1.19
-  - shape: 12
-    color: {r: 1, g: 0.94118, b: 0.78431, a: 1}
-    offset: {x: 0.37, y: -0.2}
-    travel: {x: -0.48, y: 0.26}
-    size: {x: 1.77, y: 1.7}
-    angle: 122
-    spin: -115
-    delay: 0.18
-    duration: 0.33
-    endScale: 1.13
-  - shape: 10
-    color: {r: 0.44314, g: 0.066667, b: 0.17647, a: 1}
-    offset: {x: 0.3, y: 0.02}
-    travel: {x: 0.69, y: 0.48}
-    size: {x: 0.26, y: 0.16}
-    angle: 7
-    spin: 31
-    delay: 0.2
-    duration: 0.36
-    endScale: 0.4
+  - source: 0
+    atlasRegion: {x: 0.5438596, y: 0.5725678, z: 0.3596491, w: 0.3133971}
+    tint: {r: 0.4, g: 0.0470588, b: 0.2196078, a: 0.34}
+    position: {x: -0.13, y: -0.2}
+    travel: {x: 0.54, y: 0.22}
+    size: {x: 3.663084, y: 3.192}
+    angle: -34
+    rotation: 44.02
+    delay: 0.025
+    duration: 0.83
+    startScale: 0.64
+    endScale: 1.39
+    reveal: 0.37
+    intensity: 0.86
+  - source: 0
+    atlasRegion: {x: 0.5438596, y: 0.5725678, z: 0.3596491, w: 0.3133971}
+    tint: {r: 1, g: 1, b: 1, a: 0.99}
+    position: {x: 0.03, y: -0.03}
+    travel: {x: 0.54, y: 0.22}
+    size: {x: 3.663084, y: 3.192}
+    angle: -26
+    rotation: 62
+    delay: 0.08
+    duration: 0.73
+    startScale: 0.51
+    endScale: 1.23
+    reveal: 0.21
+    intensity: 1.18
+  - source: 0
+    atlasRegion: {x: 0.5438596, y: 0.5725678, z: 0.3596491, w: 0.3133971}
+    tint: {r: 1, g: 0.9294118, b: 0.8470588, a: 0.47}
+    position: {x: 0.12, y: 0.06}
+    travel: {x: 0.54, y: 0.22}
+    size: {x: 3.663084, y: 3.192}
+    angle: -26
+    rotation: 62
+    delay: 0.155
+    duration: 0.27
+    startScale: 0.81
+    endScale: 1.15
+    reveal: 0.13
+    intensity: 1.53
+  - source: 0
+    atlasRegion: {x: 0.5438596, y: 0.5725678, z: 0.3596491, w: 0.3133971}
+    tint: {r: 1, g: 1, b: 1, a: 0.27}
+    position: {x: 0.2, y: -0.09}
+    travel: {x: 0.6912, y: 0.2816}
+    size: {x: 3.663084, y: 3.192}
+    angle: -12
+    rotation: 48.98
+    delay: 0.29
+    duration: 0.74
+    startScale: 0.67
+    endScale: 1.43
+    reveal: 0.16
+    intensity: 0.85
+  - source: 1
+    atlasRegion: {x: 0.108453, y: 0.1283892, z: 0.3660287, w: 0.2591707}
+    tint: {r: 1, g: 0.9294118, b: 0.8470588, a: 0.6825343}
+    position: {x: 0.17904, y: -0.18183}
+    travel: {x: 0.7097161, y: -0.6901454}
+    size: {x: 0.5515978, y: 0.3905649}
+    angle: -5.1816012
+    rotation: -120.7052985
+    delay: 0.2310449
+    duration: 0.608612
+    startScale: 0.7416612
+    endScale: 0.5011876
+    reveal: 0
+    intensity: 1.18
+  - source: 1
+    atlasRegion: {x: 0.108453, y: 0.1283892, z: 0.3660287, w: 0.2591707}
+    tint: {r: 0.9647059, g: 0.1960784, b: 0.4117647, a: 0.658067}
+    position: {x: 0.16059, y: -0.07441}
+    travel: {x: 0.6218633, y: -0.2018663}
+    size: {x: 0.4631438, y: 0.3279341}
+    angle: -33.1649269
+    rotation: -139.6450695
+    delay: 0.3168515
+    duration: 0.5723169
+    startScale: 0.9445231
+    endScale: 0.5585387
+    reveal: 0
+    intensity: 1.18
+  - source: 1
+    atlasRegion: {x: 0.108453, y: 0.1283892, z: 0.3660287, w: 0.2591707}
+    tint: {r: 0.9647059, g: 0.1960784, b: 0.4117647, a: 0.9171599}
+    position: {x: 0.38164, y: -0.08897}
+    travel: {x: 1.6744599, y: -0.2680246}
+    size: {x: 0.6953474, y: 0.4923484}
+    angle: 35.4122295
+    rotation: 78.2485564
+    delay: 0.1518471
+    duration: 0.4398172
+    startScale: 0.7352577
+    endScale: 0.589784
+    reveal: 0
+    intensity: 1.18
+  - source: 1
+    atlasRegion: {x: 0.108453, y: 0.1283892, z: 0.3660287, w: 0.2591707}
+    tint: {r: 1, g: 0.9294118, b: 0.8470588, a: 0.6981901}
+    position: {x: 0.361, y: 0.08661}
+    travel: {x: 1.5761848, y: 0.5300552}
+    size: {x: 0.655062, y: 0.4638238}
+    angle: 26.714056
+    rotation: -2.6712483
+    delay: 0.2598774
+    duration: 0.656441
+    startScale: 0.802815
+    endScale: 0.76981
+    reveal: 0
+    intensity: 1.18
+  - source: 1
+    atlasRegion: {x: 0.108453, y: 0.1283892, z: 0.3660287, w: 0.2591707}
+    tint: {r: 0.9647059, g: 0.1960784, b: 0.4117647, a: 0.844752}
+    position: {x: 0.12577, y: 0.0406}
+    travel: {x: 0.4560431, y: 0.3208875}
+    size: {x: 0.6517568, y: 0.4614836}
+    angle: -3.1916685
+    rotation: -10.4976756
+    delay: 0.2284618
+    duration: 0.6399475
+    startScale: 0.7029935
+    endScale: 0.6241287
+    reveal: 0
+    intensity: 1.18
+  - source: 1
+    atlasRegion: {x: 0.108453, y: 0.1283892, z: 0.3660287, w: 0.2591707}
+    tint: {r: 0.9647059, g: 0.1960784, b: 0.4117647, a: 0.641434}
+    position: {x: 0.09508, y: 0.18935}
+    travel: {x: 0.3099266, y: 0.9970597}
+    size: {x: 0.3342531, y: 0.2366716}
+    angle: 65.503114
+    rotation: -21.4173604
+    delay: 0.1727293
+    duration: 0.6772776
+    startScale: 0.9753034
+    endScale: 0.806768
+    reveal: 0
+    intensity: 1.18
+  - source: 1
+    atlasRegion: {x: 0.108453, y: 0.1283892, z: 0.3660287, w: 0.2591707}
+    tint: {r: 1, g: 0.9294118, b: 0.8470588, a: 0.8068761}
+    position: {x: -0.00483, y: 0.21724}
+    travel: {x: -0.16588, y: 1.1238286}
+    size: {x: 0.4879956, y: 0.3455307}
+    angle: 99.5364741
+    rotation: -54.568981
+    delay: 0.2896674
+    duration: 0.4594993
+    startScale: 0.9285425
+    endScale: 0.4319789
+    reveal: 0
+    intensity: 1.18
+  - source: 1
+    atlasRegion: {x: 0.108453, y: 0.1283892, z: 0.3660287, w: 0.2591707}
+    tint: {r: 0.9647059, g: 0.1960784, b: 0.4117647, a: 0.7654537}
+    position: {x: -0.10597, y: 0.11883}
+    travel: {x: -0.6474597, y: 0.6765157}
+    size: {x: 0.3744507, y: 0.2651339}
+    angle: 88.5370371
+    rotation: 14.3520068
+    delay: 0.1928783
+    duration: 0.5888761
+    startScale: 0.7066308
+    endScale: 0.6988131
+    reveal: 0
+    intensity: 1.18

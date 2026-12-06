@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "적 하나에게 70% 피해.\n아군 소환물 1기당 <link=\"burn\"><color=#F82>[화상]</color></link> 1 부여"
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: 7e86eeb0e5cc9a8475678305f63201c5, type: 3}
+  impactStyle: 2
   skillCooldown: 0
   battleUseLimit: 0
   beforeSoloEffects: []
@@ -24,7 +26,8 @@ MonoBehaviour:
   - {rid: 101}
   - {rid: 102}
   - {rid: 103}
-  afterSoloEffects: []
+  afterSoloEffects:
+  - {rid: 104}
   references:
     version: 2
     RefIds:
@@ -56,3 +59,8 @@ MonoBehaviour:
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data:
         speed: 1
+    - rid: 104
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.47

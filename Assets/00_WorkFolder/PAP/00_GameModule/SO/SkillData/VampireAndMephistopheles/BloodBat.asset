@@ -18,6 +18,8 @@ MonoBehaviour:
     2 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: 206c11a3f62f5233a83cf6d895dbbd08, type: 3}
+  impactStyle: 5
   skillCooldown: 0
   battleUseLimit: 0
   beforeSoloEffects: []

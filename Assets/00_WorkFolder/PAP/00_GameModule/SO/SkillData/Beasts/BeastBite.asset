@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "90% \uD53C\uD574.\n<link=\"bleeding\"><color=#A00>[\uCD9C\uD608]</color></link> 1 \uBD80\uC5EC"
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: dca67cfe5a0a5b9b8417bc4cdde2d87d, type: 3}
+  impactStyle: 5
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects:

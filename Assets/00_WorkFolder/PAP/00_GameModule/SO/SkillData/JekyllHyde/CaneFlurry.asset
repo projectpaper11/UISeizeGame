@@ -17,10 +17,12 @@ MonoBehaviour:
   skillDescription: "적 하나에게 30% 피해를 4회 입힙니다."
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: ea60736e2bb154e2abc80dfecdea604a, type: 3}
   skillCooldown: 0
   battleUseLimit: 0
   beforeSoloEffects: []
   skillEffects:
+  - {rid: 109}
   - {rid: 101}
   - {rid: 102}
   - {rid: 103}
@@ -28,7 +30,9 @@ MonoBehaviour:
   - {rid: 105}
   - {rid: 106}
   - {rid: 107}
-  afterSoloEffects: []
+  - {rid: 110}
+  afterSoloEffects:
+  - {rid: 108}
   references:
     version: 2
     RefIds:
@@ -123,3 +127,17 @@ MonoBehaviour:
           countedSummonType: {fileID: 0}
           requiredAllyForOnHitStatus: {fileID: 0}
         suppressHitPassives: 0
+    - rid: 108
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.18
+    - rid: 109
+      type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1.6
+    - rid: 110
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1.6
+        timeTrack: 1

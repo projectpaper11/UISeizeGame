@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.MainSystems;
 using _00_WorkFolder.PAP._02_Scripts.PresentActions;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
@@ -23,11 +24,18 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
             int amount = damage + (caster.MaxHealth - caster.Health) * lostHealthPercent / 100;
             if (amount <= 0) return true;
 
+            var sequence = SequenceManager.Instance;
+            sequence.UnitViews.TryGetValue(caster, out var casterView);
             foreach (Unit.Unit unit in TurnManager.Instance.GetUnits(caster.CurrentTeam, false))
             {
-                unit.TakeDamage(amount, effectContext);
+                int previousHealth = unit.Health;
+                int currentHealth = unit.TakeDamage(amount, effectContext);
 
-                UnitView view = SequenceManager.Instance.UnitViews[unit];
+                UnitView view = sequence.UnitViews[unit];
+                if (previousHealth > 0)
+                    sequence.Append(new SkillHitAction(view, casterView, vfx, false, SkillImpactStyle.Arcane,
+                        Mathf.InverseLerp(0.06f, 0.5f, amount / (float)Mathf.Max(1, unit.MaxHealth)),
+                        guarded: currentHealth == previousHealth));
                 DamageNumberAction damageAction = new DamageNumberAction(view.transform.position, amount, view.transform, Color.red);
                 SequenceManager.Instance.Append(damageAction);
 
@@ -48,8 +56,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Passive.PassiveOnlyEffect
                 SequenceManager.Instance.Append(drawHealthAction);
                 
                 
-                    FeedbackAction feedbackAction = new FeedbackAction(vfx, view.transform.position,Quaternion.identity);
-                    SequenceManager.Instance.Append(feedbackAction);
             }
             return true;
         }

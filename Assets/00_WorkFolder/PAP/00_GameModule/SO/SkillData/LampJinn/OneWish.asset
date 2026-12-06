@@ -17,12 +17,15 @@ MonoBehaviour:
   skillDescription: "적 하나에게 90% 피해."
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: 68c5be1b1b14076478d3417f8347e5ec, type: 3}
+  impactStyle: 4
   skillCooldown: 0
   battleUseLimit: 0
   beforeSoloEffects: []
   skillEffects:
   - {rid: 101}
-  afterSoloEffects: []
+  afterSoloEffects:
+  - {rid: 102}
   references:
     version: 2
     RefIds:
@@ -45,3 +48,8 @@ MonoBehaviour:
           countedSummonType: {fileID: 0}
           requiredAllyForOnHitStatus: {fileID: 0}
         suppressHitPassives: 0
+    - rid: 102
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.54

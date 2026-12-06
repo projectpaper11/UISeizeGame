@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using _00_WorkFolder.PAP._02_Scripts.Effect;
 using _00_WorkFolder.PAP._02_Scripts.Passive;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using UnityEngine;
@@ -17,6 +18,8 @@ namespace _00_WorkFolder.PAP._02_Scripts.SO
         public int Cost;
         public int skillCooldown;
         [Min(0)] public int battleUseLimit;
+        public SkillImpactStyle impactStyle;
+        public AudioClip castSound;
         [SerializeReference] public List<AbstractSkillEffect> beforeSoloEffects = new List<AbstractSkillEffect>();
         [SerializeReference] public List<AbstractSkillEffect> skillEffects;
         [SerializeReference] public List<AbstractSkillEffect> afterSoloEffects = new List<AbstractSkillEffect>();

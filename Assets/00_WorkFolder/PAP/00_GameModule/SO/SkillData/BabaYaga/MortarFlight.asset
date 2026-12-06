@@ -17,6 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 110% 피해."
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: fb70e8ea79da5cbfa9c21075400c80da, type: 3}
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects: 

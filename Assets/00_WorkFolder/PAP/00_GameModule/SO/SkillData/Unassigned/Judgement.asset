@@ -17,6 +17,7 @@ MonoBehaviour:
   SkillType: 0
   TargetType: 1
   Cost: 1
+  castSound: {fileID: 8300000, guid: ea60736e2bb154e2abc80dfecdea604a, type: 3}
   skillEffects:
   - rid: 4099939655845150732
   - rid: 8000

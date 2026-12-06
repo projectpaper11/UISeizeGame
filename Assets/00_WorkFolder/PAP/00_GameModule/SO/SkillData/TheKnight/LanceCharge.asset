@@ -16,6 +16,8 @@ MonoBehaviour:
   skillDescription: "\uACF5\uACA9\uB825\uC758 120% \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4. \uBE57\uB098\uAC00\uBA74 \uB2E4\uC74C \uCC3D \uB3CC\uACA9\uC758 \uBE44\uC6A9\uC774 0\uC774 \uB429\uB2C8\uB2E4."
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: 5ec4d0669001a7a4d9f67b0b0ce503bd, type: 3}
+  impactStyle: 1
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects:

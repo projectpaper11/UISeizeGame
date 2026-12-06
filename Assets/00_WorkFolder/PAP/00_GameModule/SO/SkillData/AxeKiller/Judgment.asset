@@ -17,6 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나의 <link=\"bleeding\"><color=#A00>[출혈]</color></link>을 발동시킵니다. (<link=\"bleeding\"><color=#A00>[출혈]</color></link>만큼 피해, 절반 소모)"
   TargetType: 1
   Cost: 2
+  impactStyle: 5
   skillCooldown: 1
   beforeSoloEffects: []
   skillEffects: 
@@ -37,6 +38,7 @@ MonoBehaviour:
       data: 
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
         vfx: {fileID: 0}
+        impactSound: {fileID: 8300000, guid: 54f64bedd2e15ecb87706e46ad2dc5e1, type: 3}
     - rid: 103
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 

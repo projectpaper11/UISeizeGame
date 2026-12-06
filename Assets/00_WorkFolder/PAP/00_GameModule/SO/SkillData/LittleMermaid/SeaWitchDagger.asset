@@ -17,12 +17,17 @@ MonoBehaviour:
   skillDescription: "적 하나에게 130% 피해.\n대상의 <link=\"bleeding\"><color=#A00>[출혈]</color></link> 1당 피해량 + 10%"
   TargetType: 1
   Cost: 3
+  castSound: {fileID: 8300000, guid: 57401a20b6645206a5c776bc069ea133, type: 3}
   skillCooldown: 2
   battleUseLimit: 0
+  impactStyle: 1
   beforeSoloEffects: []
   skillEffects:
+  - {rid: 104}
   - {rid: 101}
-  afterSoloEffects: []
+  - {rid: 105}
+  afterSoloEffects:
+  - {rid: 103}
   references:
     version: 2
     RefIds:
@@ -52,3 +57,17 @@ MonoBehaviour:
         targetStatus: {fileID: 11400000, guid: ee8d9db9b65ea714ca78db08064723f0, type: 2}
         percent: 10
         checkCaster: 0
+    - rid: 103
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.19
+    - rid: 104
+      type: {class: LungeEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1.6
+    - rid: 105
+      type: {class: ReturnMoveEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1.6
+        timeTrack: 1

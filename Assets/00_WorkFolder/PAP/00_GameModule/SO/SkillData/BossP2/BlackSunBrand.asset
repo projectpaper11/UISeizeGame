@@ -16,6 +16,7 @@ MonoBehaviour:
   skillDescription: "\uC801 \uD558\uB098\uC5D0\uAC8C 90% \uD53C\uD574.\n\uBA85\uC911 \uC2DC <link=\"target\"><color=#F66>[\uD45C\uC801]</color></link> 1 \uBD80\uC5EC."
   TargetType: 1
   Cost: 2
+  impactStyle: 4
   skillCooldown: 1
   beforeSoloEffects:
   - rid: 101
@@ -45,6 +46,7 @@ MonoBehaviour:
           delay: 0.13
           isDirection: 0
           vfx: {fileID: 11400000, guid: 82a96ecbef82df6ec630d514a5a34906, type: 3}
+          impactSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
           missVfx: {fileID: 0}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 11400000, guid: e03935cf14d2e5d4ea09d3db0e6f2d27, type: 2}

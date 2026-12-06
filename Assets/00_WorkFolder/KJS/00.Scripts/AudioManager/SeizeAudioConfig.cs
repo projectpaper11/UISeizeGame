@@ -24,11 +24,20 @@ namespace Seize.Audio
         public AudioClip uiWindowOpen;
         [Tooltip("스킬을 골랐을 때")]
         public AudioClip uiSkillSelect;
+        [Header("Menu · Dictionary UI")]
+        [Tooltip("메인 메뉴·도감 버튼에 마우스를 올릴 때 '톡'")]
+        public AudioClip uiHover;
+        [Tooltip("도감 탭을 열고 닫거나 쪽을 넘길 때 책장 소리")]
+        public AudioClip uiPageFlip;
         [Header("Seize Chain")]
         [Tooltip("사슬이 '촤르르 칭칭칭' 부딪히는 소리. 첫 사슬이 걸릴 때·강탈 모드를 켜고 끌 때")]
         public AudioClip seizeRattle;
         [Tooltip("'칭' 하는 쇠 소리. 나머지 사슬이 걸릴 때·안착할 때")]
         public AudioClip seizeClink;
+        [Tooltip("첫 사슬이 박힐 때 유리 깨지듯 '촹' 한 방 (선택 씬 선택에도 쓴다)")]
+        public AudioClip seizeStrike;
+        [Tooltip("나머지 사슬이 박힐 때·안착할 때 짧고 밝은 '창'")]
+        public AudioClip seizeStrikeLight;
         [Tooltip("끌어오는 동안 반복되는 사슬 끌리는 소리")]
         public AudioClip seizePull;
         public AudioClip seizeGainSkill;
@@ -40,6 +49,8 @@ namespace Seize.Audio
         public AudioClip selectChainSlide;
         [Tooltip("사슬이 흘러내리는 동안 이음매 없이 반복되는 소리")]
         public AudioClip selectChainFlow;
+        [Tooltip("사슬이 끊길 때 '쨍그랑' 유리 깨지는 소리")]
+        public AudioClip selectChainShatter;
         public AudioClip selectFrameCatch;
         public AudioClip selectChainRattle;
         public AudioClip selectChainImpact;

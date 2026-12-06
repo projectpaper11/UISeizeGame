@@ -29,6 +29,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            Seize.Audio.SeizeAudio.Instance?.PlayUiHover();
             AnimateHover(true);
             hoverAnimation?.Show(this, hoverCategories);
             passiveHoverAnimation?.Show();
@@ -66,6 +67,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         public void Open()
         {
+            Seize.Audio.SeizeAudio.Instance?.PlayPageFlip();   // 도감 탭을 펼치는 책장 소리
             hoverAnimation?.Hide();
             passiveHoverAnimation?.Hide();
             skillHoverAnimation?.Hide();
@@ -77,6 +79,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         public void Close()
         {
+            Seize.Audio.SeizeAudio.Instance?.PlayPageFlip(false);
             if (paintTransition != null && paintTransition.isActiveAndEnabled)
                 paintTransition.Close(dictionary.gameObject);
             else

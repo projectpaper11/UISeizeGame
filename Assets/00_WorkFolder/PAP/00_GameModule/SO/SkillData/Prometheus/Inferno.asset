@@ -17,6 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나의 <link=\"burn\"><color=#F82>[화상]</color></link>을 발동시킵니다. (<link=\"burn\"><color=#F82>[화상]</color></link>만큼 피해, 절반 소모)"
   TargetType: 1
   Cost: 2
+  impactStyle: 2
   skillCooldown: 1
   beforeSoloEffects: []
   skillEffects: 
@@ -37,6 +38,7 @@ MonoBehaviour:
       data: 
         targetStatus: {fileID: 11400000, guid: 32a97d352d3627f40ab67f150845b2de, type: 2}
         vfx: {fileID: 0}
+        impactSound: {fileID: 8300000, guid: ca071c3ba4705928adf712f3f0bb96f5, type: 3}
     - rid: 103
       type: {class: KnockbackEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
       data: 

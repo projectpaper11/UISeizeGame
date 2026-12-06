@@ -17,6 +17,7 @@ MonoBehaviour:
     \uC785\uD799\uB2C8\uB2E4."
   TargetType: 4
   Cost: 3
+  impactStyle: 4
   skillCooldown: 0
   beforeSoloEffects:
   - rid: 101
@@ -46,6 +47,7 @@ MonoBehaviour:
           delay: 0.26
           isDirection: 0
           vfx: {fileID: 11400000, guid: 879dd0e0c5c9d62e9cce2212ddf04e2a, type: 3}
+          impactSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
           missVfx: {fileID: 0}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 0}
@@ -57,6 +59,7 @@ MonoBehaviour:
           delay: 0.16
           isDirection: 0
           vfx: {fileID: 11400000, guid: 18bdcbe949b1c5dba04136a0dccb36de, type: 3}
+          impactSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
           missVfx: {fileID: 0}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 0}

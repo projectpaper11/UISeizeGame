@@ -30,13 +30,17 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
 
         public void NeedCost()
         {
+            if (isRot) return;
             isRot = true;
-            inside.DOColor(new Color(1f, 0.5f, 0.5f,1f), 0.2f);
+            inside.DOKill();
+            inside.DOColor(new Color(1f, 0.24f, 0.27f), 0.12f);
         }
         
         public void UnNeedCost()
         {
+            if (!isRot) return;
             isRot = false;
+            inside.DOKill();
             inside.DOColor(new Color(1f, 1f, 0.5f,1f), 0.2f);
             outside.transform.DORotate(Vector2.zero, 0.2f,RotateMode.FastBeyond360);
         }
@@ -45,6 +49,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             if (!isCharge) return;
             isCharge = false;
+            inside.DOKill();
             inside.transform.DOScale(new Vector3(6,6,6),0.5f).OnComplete(()=> inside.transform.localScale = Vector3.one);
            inside.DOFade(0f, 0.5f); 
         }

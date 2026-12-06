@@ -17,14 +17,17 @@ MonoBehaviour:
   skillDescription: "적 하나에게 30% 피해를 2회 입힙니다.\n명중할 때마다 <link=\"burn\"><color=#F82>[화상]</color></link> 1 부여"
   TargetType: 1
   Cost: 1
+  castSound: {fileID: 8300000, guid: 77e4f25b512b5dcbb951682bc0f1b939, type: 3}
   skillCooldown: 0
   battleUseLimit: 0
+  impactStyle: 1
   beforeSoloEffects: []
   skillEffects:
   - {rid: 101}
   - {rid: 102}
   - {rid: 103}
-  afterSoloEffects: []
+  afterSoloEffects:
+  - {rid: 104}
   references:
     version: 2
     RefIds:
@@ -71,3 +74,8 @@ MonoBehaviour:
           countedSummonType: {fileID: 0}
           requiredAllyForOnHitStatus: {fileID: 0}
         suppressHitPassives: 0
+    - rid: 104
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.47

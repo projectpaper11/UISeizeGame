@@ -19,6 +19,7 @@ MonoBehaviour:
     \uC785\uD799\uB2C8\uB2E4."
   TargetType: 4
   Cost: 5
+  impactStyle: 4
   skillCooldown: 4
   battleUseLimit: 0
   beforeSoloEffects:
@@ -58,6 +59,7 @@ MonoBehaviour:
           delay: 0.13
           isDirection: 0
           vfx: {fileID: 11400000, guid: f9b51cbc2aa44622ae38046f64ba6bf3, type: 3}
+          impactSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
           missVfx: {fileID: 0}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 0}

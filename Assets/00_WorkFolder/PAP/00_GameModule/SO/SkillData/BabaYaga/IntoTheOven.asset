@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "적 하나에게 120% 피해.\n아군 소환물 1기당 <link=\"burn\"><color=#F82>[화상]</color></link> 2 부여"
   TargetType: 1
   Cost: 3
+  castSound: {fileID: 8300000, guid: 7e86eeb0e5cc9a8475678305f63201c5, type: 3}
+  impactStyle: 2
   skillCooldown: 2
   beforeSoloEffects: []
   skillEffects: 

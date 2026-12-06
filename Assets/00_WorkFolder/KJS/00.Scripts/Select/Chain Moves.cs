@@ -229,7 +229,9 @@ public class ChainMoves : MonoBehaviour
     private void BreakChains(bool isSelected)
     {
         SeizeAudio.Instance?.StopSelectFlow();   // 위험 스테이지에서 계속 흐르던 끌림 소리도 여기서 끊긴다
-        SeizeAudio.Instance?.PlaySelectBreak();
+        // 사슬이 유리처럼 '쨍그랑' 깨진다. 고른 칸은 크게, 나머지는 작게
+        if (isSelected) SeizeAudio.Instance?.PlaySelectBreakStrike();
+        else SeizeAudio.Instance?.PlaySelectBreak();
         if (chainBreakEffect != null)
         {
             Vector3 breakPoint = FrameTopWorld();
@@ -382,7 +384,7 @@ public class ChainMoves : MonoBehaviour
     private void Impact(Vector2 pushDir, Vector2 attachLocal)
     {
         // 전투에서 사슬이 걸릴 때와 같은 소리로, 첫 사슬 '촤르르 칭칭칭' 뒤로 '칭' '칭'이 이어져 촤차착 박힌다
-        if (_impacts++ == 0) SeizeAudio.Instance?.PlaySeizeHook();
+        if (_impacts++ == 0) SeizeAudio.Instance?.PlaySelectStrike();   // 고른 순간 첫 사슬은 '촹', 나머지는 '창창'
         else SeizeAudio.Instance?.PlaySeizeTing();
         // 겹치는 펀치끼리 위치가 밀리지 않게 이전 것은 끝까지 마무리하고 새로 건다
         _punchPos?.Complete();

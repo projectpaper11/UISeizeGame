@@ -66,6 +66,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
             if (itemPanel == null)
                 return;
 
+            Seize.Audio.SeizeAudio.Instance?.PlayWindowOpen();
             skillName.text = Id;
             skillDescription.text = Description;
             itemPanel.SetActive(true);

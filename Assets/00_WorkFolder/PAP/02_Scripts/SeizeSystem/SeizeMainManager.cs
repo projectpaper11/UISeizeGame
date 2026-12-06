@@ -234,7 +234,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.SeizeSystem
                     .SetEase(Ease.OutCubic).OnComplete(() =>
                     {
                         PlaySparkle(toWorld);
-                        // 첫 사슬은 '촤르르 칭칭칭', 나머지 사슬은 걸릴 때마다 '칭'
+                        // 첫 사슬은 유리 깨지듯 '촹' 한 방, 나머지 사슬은 걸릴 때마다 맑은 '창'
                         if (firstHook)
                         {
                             PlayHookImpact(toWorld, toTrm, chainCount);

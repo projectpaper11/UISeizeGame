@@ -14,6 +14,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
         [SerializeField] private TextMeshProUGUI previewName;
         [SerializeField] private TextMeshProUGUI previewCost;
         [SerializeField] private TextMeshProUGUI previewCooldown;
+        [SerializeField] private GameObject previewCostBadge;
+        [SerializeField] private GameObject previewCooldownBadge;
         [SerializeField] private TextMeshProUGUI previewDescription;
 
         [Serializable]
@@ -32,10 +34,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         protected override void OnEnable()
         {
-            if (previewCooldown == null)
-                previewCooldown = Array.Find(GetComponentsInChildren<TextMeshProUGUI>(true),
-                    text => string.Equals(text.gameObject.name, "SkillCooltime", StringComparison.OrdinalIgnoreCase));
-
             hoveredSlot = null;
             pinnedSlot = null;
             SetPreview(null);
@@ -97,12 +95,17 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 
         private void SetPreview(SkillDataSO skill)
         {
+            bool showCooldown = skill != null && skill.skillCooldown > 0;
             if (previewName != null)
                 previewName.text = skill != null ? skill.skillName : string.Empty;
             if (previewCost != null)
-                previewCost.text = skill != null ? $"Cost {skill.Cost}" : string.Empty;
+                previewCost.text = skill != null ? skill.Cost.ToString() : string.Empty;
             if (previewCooldown != null)
-                previewCooldown.text = skill != null ? $"Cooldown {skill.skillCooldown}" : string.Empty;
+                previewCooldown.text = showCooldown ? skill.skillCooldown.ToString() : string.Empty;
+            if (previewCostBadge != null)
+                previewCostBadge.SetActive(skill != null);
+            if (previewCooldownBadge != null)
+                previewCooldownBadge.SetActive(showCooldown);
             if (previewDescription != null)
                 previewDescription.text = skill != null ? skill.skillDescription ?? string.Empty : string.Empty;
         }

@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "적 하나에게 120% 피해. 명중 시 <link=\"bleeding\"><color=#F88>[출혈]</color></link> 2 부여."
   TargetType: 1
   Cost: 2
+  castSound: {fileID: 8300000, guid: 9b69ddaf820e11545b19a3f0f1431d0c, type: 3}
+  impactStyle: 5
   skillCooldown: 1
   beforeSoloEffects:
   - rid: 901

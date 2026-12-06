@@ -17,6 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 40% 피해.\n<link=\"swift\"><color=#FF8>[신속]</color></link> 1 얻음"
   TargetType: 1
   Cost: 0
+  castSound: {fileID: 8300000, guid: ea60736e2bb154e2abc80dfecdea604a, type: 3}
   skillCooldown: 1
   beforeSoloEffects: []
   skillEffects: 

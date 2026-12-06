@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "30% 피해를 2회 입힙니다."
   TargetType: 1
   Cost: 1
+  castSound: {fileID: 8300000, guid: 88fdf3c644815b27a8d8f8baa2bf4c20, type: 3}
+  impactStyle: 5
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects: 

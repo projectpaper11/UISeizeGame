@@ -70,6 +70,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                 return;
 
             pageIndex++;
+            Seize.Audio.SeizeAudio.Instance?.PlayPageFlip();
             RefreshPage();
         }
 
@@ -79,13 +80,17 @@ namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
                 return;
 
             pageIndex--;
+            Seize.Audio.SeizeAudio.Instance?.PlayPageFlip();
             RefreshPage();
         }
 
         public void CloseItem()
         {
-            if (itemPanel != null)
-                itemPanel.SetActive(false);
+            if (itemPanel == null)
+                return;
+            if (itemPanel.activeSelf)
+                Seize.Audio.SeizeAudio.Instance?.PlayWindowClose();
+            itemPanel.SetActive(false);
         }
 
         private void LoadEntries()

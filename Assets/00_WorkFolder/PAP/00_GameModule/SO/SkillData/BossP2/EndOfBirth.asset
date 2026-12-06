@@ -16,6 +16,7 @@ MonoBehaviour:
   skillDescription: "\uBAA8\uB4E0 \uC801\uC5D0\uAC8C 170% \uD53C\uD574."
   TargetType: 4
   Cost: 4
+  impactStyle: 4
   skillCooldown: 2
   beforeSoloEffects:
   - rid: 101
@@ -46,6 +47,7 @@ MonoBehaviour:
           delay: 0.15
           isDirection: 0
           vfx: {fileID: 11400000, guid: 5400accffae74ee496e31d4d5d2f6b83, type: 3}
+          impactSound: {fileID: 8300000, guid: 525f50ed27b355dab3082a3d8318f089, type: 3}
           missVfx: {fileID: 0}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 0}

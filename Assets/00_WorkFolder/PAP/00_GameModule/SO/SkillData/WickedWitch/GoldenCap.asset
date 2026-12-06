@@ -22,7 +22,8 @@ MonoBehaviour:
   beforeSoloEffects: []
   skillEffects:
   - {rid: 101}
-  afterSoloEffects: []
+  afterSoloEffects:
+  - {rid: 102}
   references:
     version: 2
     RefIds:
@@ -35,3 +36,8 @@ MonoBehaviour:
         entranceDelay: 0
         entranceDuration: 0.35
         entranceHeight: -1
+    - rid: 102
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.31

@@ -21,8 +21,14 @@ namespace _00_WorkFolder.PAP._02_Scripts.Effect
                 impact = camera.gameObject.AddComponent<MariaCameraImpact>();
 
             // Apply the first kick even if the effect starts after LateUpdate.
-            impact.push = direction * (camera.orthographic ? camera.orthographicSize / 7f : 1f);
-            impact.startedAt = Time.unscaledTime;
+            Vector2 kick = direction * (camera.orthographic ? camera.orthographicSize / 7f : 1f);
+            float now = Time.unscaledTime;
+            // Several enemies can be hit in one frame. Keep the strongest kick from that impact.
+            if (impact.duration > 0f && now - impact.startedAt < 0.055f &&
+                impact.push.sqrMagnitude >= kick.sqrMagnitude)
+                return;
+            impact.push = kick;
+            impact.startedAt = now;
             impact.duration = seconds;
             impact.oscillations = rebounds;
             impact.ApplyAt(impact.startedAt);

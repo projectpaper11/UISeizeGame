@@ -16,6 +16,8 @@ MonoBehaviour:
   skillDescription: "(25% + \uCD5C\uB300 \uB9C8\uB098) \uD53C\uD574\uB97C 3\uD68C \uC785\uD799\uB2C8\uB2E4."
   TargetType: 1
   Cost: 3
+  castSound: {fileID: 8300000, guid: 68c5be1b1b14076478d3417f8347e5ec, type: 3}
+  impactStyle: 4
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects:
@@ -44,6 +46,7 @@ MonoBehaviour:
           delay: 0
           isDirection: 0
           vfx: {fileID: 0}
+          impactSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
           missVfx: {fileID: 0}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 0}
@@ -100,6 +103,7 @@ MonoBehaviour:
           delay: 0
           isDirection: 0
           vfx: {fileID: 0}
+          impactSound: {fileID: 8300000, guid: bcecaa3a7791571db3b35771a15b2f74, type: 3}
           missVfx: {fileID: 0}
           freeNextUseOnMiss: 0
           onHitStatus: {fileID: 0}

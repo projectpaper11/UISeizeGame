@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "60% 피해.\n<link=\"oneweakness\"><color=#F11>[일시 약화]</color></link> 1 부여"
   TargetType: 1
   Cost: 1
+  castSound: {fileID: 8300000, guid: ac5afba29cc35c1d9709ab227872a56e, type: 3}
+  impactStyle: 4
   skillCooldown: 0
   beforeSoloEffects: []
   skillEffects: 

@@ -25,6 +25,7 @@ MonoBehaviour:
   - {rid: 102}
   afterSoloEffects:
   - {rid: 103}
+  - {rid: 104}
   references:
     version: 2
     RefIds:
@@ -47,3 +48,8 @@ MonoBehaviour:
         addCount: 1
         targetType: 1
         onlyOwnedSummons: 0
+    - rid: 104
+      type: {class: IntervalEffect, ns: _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects, asm: Assembly-CSharp}
+      data:
+        speed: 1
+        interval: 0.52

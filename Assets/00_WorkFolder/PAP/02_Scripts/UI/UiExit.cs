@@ -6,6 +6,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.UI
     {
         public void Exit()
         {
+            Seize.Audio.SeizeAudio.Instance?.PlayUiClick();
             Application.Quit();
         }
     }

@@ -17,6 +17,8 @@ MonoBehaviour:
   skillDescription: "적 하나에게 160% 피해.\n대상의 <link=\"frost\"><color=#AEC9F5>[서리]</color></link> 1당 피해량 + 15%"
   TargetType: 1
   Cost: 3
+  castSound: {fileID: 8300000, guid: 6dc4214ef22bc9d44d546e1ee2300565, type: 3}
+  impactStyle: 3
   skillCooldown: 2
   beforeSoloEffects: []
   skillEffects: 

@@ -17,6 +17,7 @@ MonoBehaviour:
   skillDescription: "적 하나에게 150% 피해. 음양의 짝이 아군에 살아 있으면 명중 시 <link=\"oneweakness\"><color=#C9F>[일시 약화]</color></link> 1 부여."
   TargetType: 1
   Cost: 3
+  castSound: {fileID: 8300000, guid: b6b4226ac23d568cbaaac71795e59dae, type: 3}
   skillCooldown: 2
   beforeSoloEffects:
   - rid: 901
