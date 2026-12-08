@@ -12,6 +12,7 @@ using _00_WorkFolder.PAP._02_Scripts.StatusEffects.EffectData;
 using Cysharp.Threading.Tasks;
 using Seize.Audio;
 using UnityEngine;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 
 namespace _00_WorkFolder.PAP._02_Scripts.Commands
 {

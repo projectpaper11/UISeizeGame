@@ -4,6 +4,7 @@ using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects.Effects;
 using _00_WorkFolder.PAP._02_Scripts.SO;
 using MoreMountains.Feedbacks;
 using UnityEngine;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {

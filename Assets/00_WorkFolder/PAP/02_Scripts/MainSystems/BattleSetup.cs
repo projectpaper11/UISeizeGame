@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using _00_WorkFolder.KJS._00.Scripts.Dictionary;
 using _00_WorkFolder.PAP._02_Scripts.SeizeSystem;
 using _00_WorkFolder.PAP._02_Scripts.SO;
-using _00_WorkFolder.PAP._02_Scripts.UI;
 using _00_WorkFolder.PAP._02_Scripts.UI.StatusEffect;
 using _00_WorkFolder.PAP._02_Scripts.Unit;
 using Cysharp.Threading.Tasks;

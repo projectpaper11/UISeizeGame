@@ -22,10 +22,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9557ae70b811791026c3fbc1c1ca8ba1, type: 2}
   - {fileID: 11400000, guid: 6377f0e76f2598c87b99edb12ed9ec25, type: 2}
   - {fileID: 11400000, guid: 54d96168fcf9654a0e64999d9161f706, type: 2}
-  passiveDatas:
-  - {fileID: 11400000, guid: 6645b9bb0ae3530438d479f4e133162e, type: 2}
-  - {fileID: 11400000, guid: 364d808a0a425694da861a03cd474587, type: 2}
-  - {fileID: 11400000, guid: abb514d8328d392469bccefca4bba1a1, type: 2}
+  passiveDatas: []
   isMain: 0
   knockbackImmune: 1
   bgmClip: {fileID: 8300000, guid: 46ddf031deaa20e42a9f4976c4be428c, type: 3}

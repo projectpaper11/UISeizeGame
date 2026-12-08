@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Dictionary
 {

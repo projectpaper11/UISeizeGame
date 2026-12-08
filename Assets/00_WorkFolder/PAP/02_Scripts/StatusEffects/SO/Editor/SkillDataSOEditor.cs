@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Skill.SkillEffects;
 using UnityEditor;
 using UnityEngine;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SO.Editor
 {

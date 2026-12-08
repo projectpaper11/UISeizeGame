@@ -25,7 +25,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         public int MaxHealth;
         public int Damage;
         public const int MaxCostLimit = 10;
-        // 플레이어 팀 최대 마나 상한 (승천 단계에 따라 BattleSetup이 전투 시작 때 정한다)
         public static int PlayerCostLimit { get; set; } = MaxCostLimit;
         private int _maxCost;
         private int _cost;
@@ -248,7 +247,7 @@ namespace _00_WorkFolder.PAP._02_Scripts.Unit
         {
             if (_frostImmunityTurns > 0) return false;
 
-            _frostImmunityTurns = 2; // 얼어붙은 턴 + 서리가 쌓이지 않는 1턴
+            _frostImmunityTurns = 2;
             return true;
         }
 

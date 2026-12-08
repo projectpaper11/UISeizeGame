@@ -3,10 +3,6 @@ using UnityEngine.InputSystem;
 
 namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
 {
-    /// <summary>
-    /// 전투 단축키. InputSystem_Actions 에셋의 "Battle" 액션 맵을 쓴다.
-    /// 설정창에서 바꾼 키는 PlayerPrefs에 저장하고 게임 시작 때 불러온다.
-    /// </summary>
     public static class BattleInput
     {
         public const string MapName = "Battle";
@@ -34,7 +30,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
             return action != null && action.WasPressedThisFrame();
         }
 
-        // 도메인 리로드를 끈 경우에도 플레이할 때마다 다시 불러오게 한다
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetLoaded()
         {

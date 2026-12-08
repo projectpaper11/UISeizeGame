@@ -45,7 +45,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
         public async UniTaskVoid BeginTurn(Team team)
         {
             IsBusy = true;
-            // 막간 대사가 나오는 동안에는 다음 턴을 시작하지 않는다
             await UniTask.WaitUntil(() => !StoryInterlude.IsPlaying);
             CurrentTeam = team;
             SelectController.Instance.CloseAll();
@@ -132,7 +131,6 @@ namespace _00_WorkFolder.PAP._02_Scripts.MainSystems
                             target = GetUnits(unit.CurrentTeam, true);
                             break;
                         case TargetType.Opponent:
-                            // 플레이어 쪽 살아 있는 유닛 중 랜덤으로 노린다
                             List<Unit.Unit> opponents = _units.Where(x => x.CurrentTeam == Team.Player && x.Health > 0 && !x.IsDead).ToList();
                             if (opponents.Count > 0)
                                 target.Add(opponents[Random.Range(0, opponents.Count)]);

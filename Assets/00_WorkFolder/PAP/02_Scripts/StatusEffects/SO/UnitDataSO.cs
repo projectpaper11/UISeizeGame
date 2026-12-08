@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using _00_WorkFolder.PAP._02_Scripts.Effect;
 using MoreMountains.Feedbacks;
 using UnityEngine;
+using _00_WorkFolder.PAP._02_Scripts.StatusEffects.SO;
 
 namespace _00_WorkFolder.PAP._02_Scripts.SO
 {
