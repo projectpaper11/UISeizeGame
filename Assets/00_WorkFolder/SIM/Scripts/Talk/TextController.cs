@@ -86,7 +86,7 @@ public class TextController : MonoBehaviour
         if (speaker == null)
         {
             Debug.LogError(
-                $"대사 {index + 1}번째 줄의 화자 ID '{line.speakerId}'를 확인하세요.",
+                $"엄.",
                 active
             );
             PlayNextTalk();
